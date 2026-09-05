@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Microfone</title>
+  <desc id="desc">Um microfone sobre uma base.</desc>
+  <rect x="34" y="12" width="28" height="48" rx="14" fill="#ffe8d9" stroke="#dd6f45" stroke-width="5"/>
+  <path d="M22 45a26 26 0 0 0 52 0M48 71v12M35 83h26" fill="none" stroke="#dd6f45" stroke-width="5" stroke-linecap="round"/>
+</svg>

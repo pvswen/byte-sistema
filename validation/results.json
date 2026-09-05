@@ -1,0 +1,65 @@
+{
+  "app": "Byte",
+  "validationDate": "2026-09-04",
+  "browser": "Microsoft Edge (Chromium), headless",
+  "data": {
+    "modules": 123,
+    "lessons": 369,
+    "questions": 1968,
+    "puzzlesChecked": 738
+  },
+  "browserFlow": "Excel: 3 lessons, 16 questions, identify game drag, 5 crossword words, completion 100%",
+  "otherGames": [
+    "sequence",
+    "match"
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1365
+  ],
+  "text200": [
+    {
+      "screen": "home",
+      "overflow": false
+    },
+    {
+      "screen": "profile",
+      "overflow": false
+    },
+    {
+      "screen": "settings",
+      "overflow": false
+    },
+    {
+      "screen": "modules",
+      "overflow": false
+    },
+    {
+      "screen": "lesson",
+      "overflow": false
+    },
+    {
+      "screen": "activity",
+      "overflow": false
+    }
+  ],
+  "mascot": {
+    "wave": "byte-wave",
+    "jump": "byte-jump",
+    "blinkCycle": "4s",
+    "appReducedMotion": "passed",
+    "systemReducedMotion": "passed"
+  },
+  "keyboard": [
+    "ArrowLeft",
+    "ArrowRight",
+    "Home",
+    "End"
+  ],
+  "svgCount": 32,
+  "svgErrors": [],
+  "missingAssets": [],
+  "consoleErrors": []
+}

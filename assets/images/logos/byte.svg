@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Byte</title>
+  <desc id="logo-desc">Logo Byte com um monitorzinho sorridente.</desc>
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6844d7"/>
+      <stop offset="1" stop-color="#18b6a4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="72" height="72" rx="24" fill="url(#logo-bg)"/>
+  <rect x="16" y="19" width="48" height="37" rx="9" fill="#254260"/>
+  <rect x="20" y="23" width="40" height="27" rx="6" fill="#a5eced"/>
+  <circle cx="31" cy="35" r="3.5" fill="#254260"/>
+  <circle cx="49" cy="35" r="3.5" fill="#254260"/>
+  <path d="M34 41q6 5 12 0" fill="none" stroke="#254260" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="26" cy="42" r="2.5" fill="#ffaaa4"/>
+  <circle cx="54" cy="42" r="2.5" fill="#ffaaa4"/>
+  <path d="M40 56v7m-14 4h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="54" cy="24" r="2" fill="#ffd35e"/>
+  <text x="91" y="55" fill="#25314d" font-family="Trebuchet MS, Segoe UI, Arial, sans-serif" font-size="43" font-weight="900" letter-spacing="-.8">Byte</text>
+</svg>
