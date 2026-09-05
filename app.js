@@ -427,6 +427,7 @@ const state = {
   gameStep: 0,
   gameSolved: false,
   level: Number(localStorage.getItem("byte-level") || 0) || null,
+  introDone: localStorage.getItem("byte-intro-done") === "1",
   tutorialDone: localStorage.getItem("byte-tutorial-done") === "1",
   tutorialStep: 0,
   tutorialStepDone: false,
@@ -774,7 +775,8 @@ function layout(content) {
   const inModule = ["lesson", "activity", "game", "crossword", "complete"].includes(state.page);
   const voiceIcon = state.narration ? asset.ui.volumeOn : asset.ui.volumeOff;
   const voiceLabel = state.narration ? "Voz ligada" : "Voz desligada";
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div id=\"speechWait\" class=\"speech-wait\" role=\"status\" aria-live=\"polite\" aria-hidden=\"true\" hidden><span class=\"speech-wait-dot\" aria-hidden=\"true\">•</span><span>Aguarde o Byte terminar de falar para continuar.</span></div><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\"><button " + action("go", ["modules"]) + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">Atividades</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">Progresso</button><button class=\"voice-toggle\" role=\"switch\" aria-checked=\"" + state.narration + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + "><img src=\"" + voiceIcon + "\" alt=\"\"><span>" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\"><img src=\"" + asset.ui.settings + "\" alt=\"\"></button></nav></header><main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main><audio id=\"selectSound\" preload=\"metadata\" src=\"assets/audio/select-click.mp3\"></audio><audio id=\"rewardSound\" preload=\"metadata\" src=\"assets/audio/reward-chime.mp3\"></audio></div>";
+  const navigation = state.page === "welcome" ? "" : "<button " + action("go", ["modules"]) + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">Atividades</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">Progresso</button><button class=\"voice-toggle\" role=\"switch\" aria-checked=\"" + state.narration + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + "><img src=\"" + voiceIcon + "\" alt=\"\"><span>" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\"><img src=\"" + asset.ui.settings + "\" alt=\"\"></button>";
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div id=\"speechWait\" class=\"speech-wait\" role=\"status\" aria-live=\"polite\" aria-hidden=\"true\" hidden><span class=\"speech-wait-dot\" aria-hidden=\"true\">•</span><span>Aguarde o Byte terminar de falar para continuar.</span></div><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header><main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main><audio id=\"selectSound\" preload=\"metadata\" src=\"assets/audio/select-click.mp3\"></audio><audio id=\"rewardSound\" preload=\"metadata\" src=\"assets/audio/reward-chime.mp3\"></audio></div>";
 }
 
 function mascotButton(className) {
@@ -784,6 +786,20 @@ function mascotButton(className) {
 function home() {
   const buttonLabel = state.tutorialDone ? (state.level ? "Continuar atividades" : "Escolher meu perfil") : "Começar a aprender";
   return layout("<section class=\"hero\"><div class=\"hero-copy\"><span class=\"eyebrow\">UM PASSO DE CADA VEZ</span><h1>Oi! Eu sou o Byte.</h1><p>Vamos aprender informática com imagens claras, instruções curtas e tempo tranquilo?</p><button class=\"primary hero-button\" " + action("startLearning", []) + ">" + forwardLabel(buttonLabel) + "</button><button class=\"text-button\" " + action("go", ["tutorial"]) + ">Como usar o Byte</button></div><div class=\"mascot-stage\">" + mascotButton("home-mascot") + "<div id=\"mascotBubble\" class=\"mascot-bubble\" aria-live=\"polite\">Olá! Toque em mim: eu pulo e conto uma dica.</div><span class=\"mascot-hint\">Toque no Byte para brincar</span></div></section><section class=\"color-steps\" aria-label=\"Como funciona\"><div><b>1</b><span>Observe</span></div><div><b>2</b><span>Tente</span></div><div><b>3</b><span>Comemore</span></div></section>");
+}
+
+function welcome() {
+  const mascot = document.getElementById("byte-mascot-template").innerHTML;
+  return layout("<section class=\"section welcome-section\"><div class=\"card welcome-card\"><div class=\"welcome-top\"><div class=\"welcome-copy\"><span class=\"eyebrow\">BOAS-VINDAS</span><h1>Bem-vindo ao Byte!</h1><p>O Byte é um espaço tranquilo para aprender informática com imagens, explicações claras e atividades no seu ritmo.</p><p>Você pode observar um exemplo, tentar uma ação, responder perguntas e revisar quando quiser. Não existe contagem regressiva: cada passo pode ser repetido com calma.</p></div><div class=\"welcome-mascot\" aria-hidden=\"true\">" + mascot + "</div></div><div class=\"welcome-how\"><h2>Como o sistema funciona</h2><div class=\"welcome-points\"><div class=\"welcome-point\"><b>1</b><span><strong>Observe</strong><small>Veja a imagem e leia a explicação antes de agir.</small></span></div><div class=\"welcome-point\"><b>2</b><span><strong>Tente</strong><small>Faça uma etapa por vez e escolha uma resposta.</small></span></div><div class=\"welcome-point\"><b>3</b><span><strong>Comemore</strong><small>Receba feedback, dicas e acompanhe seu progresso.</small></span></div></div></div><div class=\"welcome-voice-choice\"><div><span class=\"eyebrow\">PREFERÊNCIA DE VOZ</span><h2>Você quer ouvir as instruções?</h2><p>Escolha agora. Essa opção pode ser alterada depois em Configurações.</p></div><div class=\"welcome-voice-actions\"><button class=\"primary\" " + action("finishWelcome", [1]) + ">Sim, ativar voz</button><button class=\"secondary-button\" " + action("finishWelcome", [0]) + ">Não, deixar desligada</button></div></div></div></section>");
+}
+
+function finishWelcome(enabled) {
+  state.narration = Number(enabled) === 1;
+  state.introDone = true;
+  localStorage.setItem("byte-intro-done", "1");
+  saveSettings();
+  playSound("select");
+  go("home");
 }
 
 function startLearning() {
@@ -1667,6 +1683,7 @@ function readPage(page) {
   const category = currentCategory();
   const module = currentModule();
   const scope = state.activeCategory + "-" + state.moduleIndex;
+  if (page === "welcome") return;
   if (page === "home") return speakMascot("Oi! Eu sou o Byte. Clique em mim para ouvir uma dica ou escolha como começar.", "page-home");
   if (page === "profile") return speakOnce("Escolha o ritmo que combina com você. Isso não é uma avaliação.", "page-profile");
   if (page === "modules") return speakOnce("Escolha uma categoria. " + category.label + " tem " + category.modules.length + " módulos para você explorar.", "page-modules-" + category.key);
@@ -1706,8 +1723,9 @@ function go(page, options) {
   navigationVersion += 1;
   stopTimer();
   cancelSpeech();
+  if (!state.introDone && page !== "welcome") page = "welcome";
   state.page = page;
-  const pages = { home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
+  const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
   document.getElementById("app").innerHTML = pages[page]();
   document.body.classList.toggle("reduce-motion", state.reduceMotion);
   document.body.dataset.density = state.visualDensity;
@@ -1774,4 +1792,4 @@ document.addEventListener("click", function (event) {
 
 window.addEventListener("resize", centerModuleJourney);
 
-go("home");
+go(state.introDone ? "home" : "welcome");

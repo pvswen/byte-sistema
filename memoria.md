@@ -187,6 +187,21 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - Os cinco SVGs foram conferidos no diretório local e carregam sem dependências externas.
 - A trilha “Começando” foi aberta no Microsoft Edge e exibiu os módulos adicionais sem erros no console.
 
+## Tela de boas-vindas e escolha de voz — 05/09/2026
+
+- A primeira visita agora começa com uma tela de introdução que dá boas-vindas ao usuário e explica o fluxo do Byte: observar, tentar e acompanhar o progresso.
+- Antes de entrar na página inicial, a pessoa escolhe se deseja ouvir as instruções. A decisão é salva em \`byte-settings\` e pode ser alterada depois em Configurações.
+- A tela de boas-vindas não inicia narração automaticamente antes da escolha e mantém apenas a marca do Byte no cabeçalho, evitando que a pessoa pule a apresentação por engano.
+- A escolha “Sim, ativar voz” retorna à página inicial com a narração ligada; “Não, deixar desligada” retorna com a narração desligada.
+- A introdução usa o mesmo mascote SVG, layout responsivo e botões de destaque da plataforma, com texto claro e sem contagem regressiva.
+
+### Verificações desta atualização
+
+- Sintaxe do app.js validada com o runtime Node local.
+- A tela foi aberta no Microsoft Edge e exibiu boas-vindas, explicação do sistema e as duas opções de voz.
+- A opção “Não, deixar desligada” levou à página inicial e manteve o controle superior como “Voz desligada”.
+- O console do navegador permaneceu sem erros ou avisos.
+
 ## Materiais externos de apoio — 04/09/2026
 
 - As telas de explicação passaram a oferecer um cartão opcional “Material externo recomendado”, sem substituir as ilustrações locais nem interromper a atividade.

@@ -139,6 +139,51 @@
 .module-number { width: 34px; flex: 0 0 34px; color: var(--muted); font-size: .85rem; font-weight: 900; text-align: center; }
 .module-icon-wrap { display: grid; place-items: center; width: 56px; height: 56px; flex: 0 0 56px; padding: 7px; background: #f1effb; border: 2px solid #e4def5; border-radius: 16px; }
 .module-icon { width: 100%; height: 100%; padding: 0; background: transparent; border-radius: 8px; }
+
+/* First-visit welcome screen: explain the rhythm before asking for the voice preference. */
+.welcome-section { max-width: 1040px; margin-right: auto; margin-left: auto; }
+.welcome-card { position: relative; overflow: hidden; padding: clamp(24px, 5vw, 48px); background: linear-gradient(135deg, #fffdf8 0%, #f4efff 100%); border-color: #d8cdf5; }
+.welcome-card::after { content: ""; position: absolute; width: 260px; height: 260px; right: -100px; top: -110px; border: 32px solid #e6dcfa; border-radius: 50%; pointer-events: none; }
+.welcome-top { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: center; gap: 30px; }
+.welcome-copy { position: relative; z-index: 1; }
+.welcome-copy h1 { max-width: 650px; margin: 12px 0 14px; }
+.welcome-copy p { max-width: 700px; margin: 0 0 12px; }
+.welcome-mascot { display: grid; position: relative; z-index: 1; min-height: 220px; place-items: center; padding: 10px; background: #fff3c8; border: 9px solid #fffaf0; border-radius: 50%; box-shadow: 0 8px 0 #c4e2d5; }
+.welcome-mascot .mascot { width: 195px; max-width: 100%; }
+.welcome-how { margin-top: 30px; }
+.welcome-how h2, .welcome-voice-choice h2 { margin: 0 0 14px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.welcome-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.welcome-point { display: flex; align-items: flex-start; gap: 12px; min-height: 112px; padding: 16px; background: #fff; border: 2px solid #e0d7f3; border-radius: 18px; }
+.welcome-point > b { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; color: #fff; background: #6844d7; border-radius: 12px; font-size: 1.1rem; }
+.welcome-point:nth-child(2) > b { background: #2f78bc; }
+.welcome-point:nth-child(3) > b { background: #168362; }
+.welcome-point span { display: grid; gap: 5px; }
+.welcome-point strong { color: var(--ink); font-size: 1.03rem; }
+.welcome-point small { color: var(--muted); line-height: 1.45; }
+.welcome-voice-choice { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 22px; background: #eaf8f1; border: 2px solid #bfe5d2; border-radius: 20px; }
+.welcome-voice-choice p { margin: 0; color: var(--muted); }
+.welcome-voice-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.welcome-voice-actions .primary, .welcome-voice-actions .secondary-button { min-height: 56px; }
+.welcome-voice-actions .secondary-button { margin: 0; }
+@media (max-width: 760px) {
+  .welcome-top { grid-template-columns: 1fr; text-align: center; }
+  .welcome-copy p { margin-right: auto; margin-left: auto; }
+  .welcome-mascot { width: min(220px, 100%); margin: 0 auto; }
+  .welcome-points { grid-template-columns: 1fr; }
+  .welcome-point { min-height: 0; }
+  .welcome-voice-choice { align-items: stretch; flex-direction: column; }
+  .welcome-voice-actions { justify-content: stretch; }
+  .welcome-voice-actions > button { flex: 1 1 220px; }
+}
+@media (max-width: 520px) {
+  .welcome-card { padding: 22px 16px; }
+  .welcome-copy h1 { font-size: 2rem; }
+  .welcome-mascot { min-height: 180px; }
+  .welcome-mascot .mascot { width: 160px; }
+  .welcome-voice-choice { padding: 17px 14px; }
+  .welcome-voice-actions { flex-direction: column; }
+  .welcome-voice-actions > button { width: 100%; }
+}
 .module-status { display: block; min-width: 94px; color: var(--muted); font-size: .78rem; font-weight: 900; text-align: right; }
 .module-row:has(.module-status:not(:empty)) .module-status { color: var(--teal); }
 .module-arrow { display: grid; place-items: center; width: 32px; flex: 0 0 32px; }

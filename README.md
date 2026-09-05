@@ -16,6 +16,7 @@ Plataforma infantil local para introdução ao uso do computador e aos aplicativ
 ## Conteúdo implementado
 
 - Tutorial inicial interativo, obrigatório na primeira visita e revisável em Configurações.
+- Tela de boas-vindas na primeira visita, com explicação do sistema e escolha inicial para ligar ou desligar a voz.
 - Perfis de apoio 1, 2 e 3, com ritmo e quantidade de apoio diferentes.
 - 3 etapas ilustradas antes das perguntas.
 - 11 módulos na trilha inicial “Começando”, incluindo monitor, mouse, teclado, fones de ouvido, webcam, microfone, impressora e dispositivo USB.
