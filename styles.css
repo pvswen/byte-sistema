@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 600;
+  src: url('assets/fonts/material-symbols-rounded.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   --ink: #25314d;
   --muted: #58637a;
@@ -18,7 +26,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
 
 body {
   margin: 0;
@@ -28,6 +40,8 @@ body {
   background: #f6f5fc;
   font-size: 16px;
   line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 button, input { font: inherit; }
@@ -50,7 +64,8 @@ input:focus-visible,
 .shell {
   width: min(100%, 1120px);
   margin: 0 auto;
-  padding: 24px 24px 48px;
+  padding: clamp(12px, 3vw, 24px) clamp(10px, 3vw, 20px) clamp(36px, 5vw, 48px);
+  box-sizing: border-box;
 }
 
 .topbar {
@@ -101,8 +116,8 @@ input:focus-visible,
 .back-link,
 .help,
 .text-button {
-  min-height: 46px;
-  padding: 11px 16px;
+  min-height: 54px;
+  padding: 13px 18px;
   color: var(--ink);
   background: transparent;
   border-radius: 13px;
@@ -349,11 +364,16 @@ input:focus-visible,
 
 .color-steps b {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   place-items: center;
   color: white;
   border-radius: 50%;
+}
+
+.color-steps b .sym {
+  font-size: 24px;
+  color: white;
 }
 
 .color-steps div:nth-child(1) { border-color: #ead6ae; background: #fff9e9; }
@@ -571,9 +591,16 @@ input:focus-visible,
 }
 
 .module-status {
-  color: var(--teal);
-  font-size: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-size: 1rem;
   font-weight: 900;
+}
+
+.module-status.done {
+  color: var(--good);
 }
 
 .activity {
@@ -727,20 +754,23 @@ input:focus-visible,
 .answer-option.wrong .answer-letter { background: var(--bad); }
 
 .feedback {
-  min-height: 48px;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
   margin: 16px 0;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 14px;
+  border-left: 6px solid transparent;
   font-weight: 900;
   line-height: 1.5;
 }
 
-.feedback:empty { padding: 0; }
-.feedback.success { color: var(--good); background: #e9f8ef; }
+.feedback:empty { padding: 0; border-left-width: 0; }
+.feedback.success { color: var(--good); background: #e9f8ef; border-left-color: #2ecc71; }
 .feedback.gentle-error,
-.feedback.incorrect { color: var(--bad); background: #fff1e9; }
-.feedback.hint { color: #086758; background: #eaf7f1; }
-.feedback.incomplete { color: #825711; background: #fff5d8; }
+.feedback.incorrect { color: var(--bad); background: #fff1e9; border-left-color: #e67e22; }
+.feedback.hint { color: #086758; background: #eaf7f1; border-left-color: #16a895; }
+.feedback.incomplete { color: #825711; background: #fff5d8; border-left-color: #f39c12; }
 
 .next-button {
   margin: 0 auto;
@@ -1511,6 +1541,116 @@ body.is-dragging { cursor: grabbing; }
   margin-right: 5px;
   object-fit: contain;
   vertical-align: middle;
+}
+
+/* --- Biblioteca de Ícones Acessíveis: Material Symbols Rounded --- */
+.sym,
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+}
+
+.sym.nav-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.sym.action-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.sym.control-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+}
+
+.sym.button-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.sym.step-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.sym.profile-icon {
+  font-size: 36px;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+
+.level-choice:nth-child(1) .sym.profile-icon { background: #fffaea; color: #a25613; }
+.level-choice:nth-child(2) .sym.profile-icon { background: #f0edff; color: var(--blue); }
+.level-choice:nth-child(3) .sym.profile-icon { background: #eaf8f1; color: var(--teal); }
+
+.sym.feedback-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+
+.feedback.success .sym.feedback-icon { color: var(--good); }
+.feedback.gentle-error .sym.feedback-icon,
+.feedback.incorrect .sym.feedback-icon { color: var(--bad); }
+.feedback.hint .sym.feedback-icon { color: #086758; }
+
+.sym.completion-trophy {
+  display: flex;
+  font-size: 80px;
+  width: 80px;
+  height: 80px;
+  margin: 12px auto;
+  color: #f59e0b;
+}
+
+.sym.inline-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  color: #f59e0b;
+}
+
+.sym.word-found-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--good);
+  margin-left: 4px;
+}
+
+.sym.journey-check {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--good);
 }
 
 .completion-star {
