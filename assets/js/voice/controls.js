@@ -13,14 +13,20 @@
   }
 
   function panelHTML() {
-    return "<section class=\"voice-panel\" data-voice-panel aria-live=\"polite\" aria-label=\"Controles de leitura do Byte\">" +
-      "<div class=\"voice-panel-copy\"><span class=\"voice-panel-kicker\">LEITURA DO BYTE</span><strong data-voice-status>Pronto para ler</strong><span data-voice-notice>Escolha Ouvir quando quiser escutar esta tela.</span></div>" +
-      "<div class=\"voice-panel-actions\" role=\"group\" aria-label=\"Controles de voz\">" +
-        "<button type=\"button\" class=\"voice-control-button voice-read-button\" data-voice-control data-voice-action=\"read\">" + icon("volume_up") + "<span>Ouvir</span></button>" +
-        "<button type=\"button\" class=\"voice-control-button\" data-voice-control data-voice-action=\"repeat\">" + icon("replay") + "<span>Repetir</span></button>" +
-        "<button type=\"button\" class=\"voice-control-button voice-stop-button\" data-voice-control data-voice-action=\"stop\">" + icon("stop_circle") + "<span>Parar</span></button>" +
+    return "<section class=\"voice-panel voice-panel-minimal\" data-voice-panel aria-live=\"polite\" aria-label=\"Controles de leitura do Byte\">" +
+      "<div class=\"voice-panel-left\">" +
+        "<span class=\"voice-panel-indicator\" aria-hidden=\"true\">" + icon("graphic_eq") + "</span>" +
+        "<div class=\"voice-panel-info\">" +
+          "<strong data-voice-status class=\"voice-panel-status\">Pronto para ler</strong>" +
+          "<span data-voice-notice class=\"voice-panel-notice\">Toque em Ouvir para escutar esta tela</span>" +
+        "</div>" +
       "</div>" +
-      "<div class=\"voice-panel-mode\"><span data-voice-mode-label>Modo automático</span><button type=\"button\" class=\"voice-mode-link\" data-voice-control data-voice-action=\"enable\">Ativar leitura manual</button></div>" +
+      "<div class=\"voice-panel-actions\" role=\"group\" aria-label=\"Controles de voz\">" +
+        "<button type=\"button\" class=\"voice-control-button voice-read-button\" data-voice-control data-voice-action=\"read\" title=\"Ouvir orientação desta tela\">" + icon("volume_up") + "<span>Ouvir</span></button>" +
+        "<button type=\"button\" class=\"voice-control-button voice-repeat-button\" data-voice-control data-voice-action=\"repeat\" title=\"Repetir fala\">" + icon("replay") + "<span>Repetir</span></button>" +
+        "<button type=\"button\" class=\"voice-control-button voice-stop-button\" data-voice-control data-voice-action=\"stop\" title=\"Parar fala\">" + icon("stop_circle") + "<span>Parar</span></button>" +
+      "</div>" +
+      "<div class=\"voice-panel-mode\"><span data-voice-mode-label>Modo automático</span><button type=\"button\" class=\"voice-mode-link\" data-voice-control data-voice-action=\"enable\">Manual</button></div>" +
     "</section>";
   }
 

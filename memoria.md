@@ -1216,5 +1216,49 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
 
 - app.js e os cinco módulos de voz passaram por node --check.
 - tests/voice/unit.test.js validou migração, limites de preferência, segmentação decimal, aplicação de volume e velocidade, deduplicação por visita, transição de estados e modo off.
-- tests/voice/browser.test.js percorreu a introdução, ativação, recarga com preferências, abertura de módulo, avanço até perguntas e controle Ouvir alternativas no Microsoft Edge headless, sem erros de página.
 - Não foi declarado teste de escuta real em dispositivos físicos; isso depende de vozes instaladas e deve ser registrado separadamente no ambiente de uso.
+
+---
+
+## Barra Minimalista, Música Dinâmica, Boas-Vindas Acessível e Nova Identidade Visual — 12/09/2026
+
+### 1. Barra de Leitura do Byte Minimalista (`voice-panel`)
+- **Redesign Compacto e Moderno em Formato Pill/Dock**:
+  - A barra de leitura foi reestruturada de um card vertical volumoso para uma barra horizontal esbelta e elegante (~46px de altura).
+  - Integrada com `border-radius: 999px`, fundo com efeito *glassmorphism* translúcido (`backdrop-filter: blur(10px)` e fundo `rgba(255, 255, 255, 0.95)`), borda delicada e sombra suave.
+  - Indicador de status circular com ícone sonoro animado (`graphic_eq`) que pulsa suavemente durante a fala (`.voice-panel.is-speaking`).
+  - Botões de ação com cantos arredondados, tamanho ergonômico compacto e alto contraste:
+    - `Ouvir` com destaque suave em lavanda (`.voice-read-button`).
+    - `Repetir` discreto e elegante (`.voice-repeat-button`).
+    - `Parar` com acento vermelho/coral quando ativo (`.voice-stop-button`).
+  - Totalmente compatível com seletores de acessibilidade (`[data-voice-panel]`, `[data-voice-status]`, etc.) e testes automatizados.
+
+### 2. Motor de Música de Fundo Dinâmica e Variável (Web Audio API)
+- **4 Seções Musicais Intercambiáveis**:
+  - *Brisa Serena*: Acordes de 9ª suaves e abertos (Cmaj9, Am9, Fmaj7, G6), pad aveludado e percussão sutil.
+  - *Exploração Curiosa*: Ritmo com toques de madeira acústica (woodblock) e shaker suave, acordes de 7ª e melodia saltitante de kalimba.
+  - *Céu Aberto*: Progressão expansiva (Dm7, Em7, Fmaj7, G), arpejos fluidos e respiração dinâmica.
+  - *Chuva de Estrelas*: Sinos celestes (*sparkles*) e glockenspiel no registro agudo sobre harmonia calma.
+- **Instrumentos Sintetizados Orgânicos e Seguros**:
+  - Marimba e kalimba modeladas com síntese aditiva e sobretom acústico aveludado.
+  - Bumbo arredondado sem estalos de ataque e baixo contínuo suave.
+  - Sinos celestes generativos com probabilidade controlada para evitar repetição mecânica.
+  - Filtro master *low-pass* em 4.600 Hz para corte de frequências agudas estridentes, proporcionando conforto auditivo ideal para autistas (TEA) e crianças.
+  - *Auto-ducking* imediato durante a fala da voz sintetizada.
+
+### 3. Nova Tela de Boas-Vindas para Crianças e Pessoas Autistas (TEA)
+- **Autonomia Sensorial e Sem Pressão de Tempo**:
+  - Mensagem direta e afetuosa do mascote Byte em balão de fala acolhedor: *"Oi, amigo! Eu sou o Byte! Aqui você aprende informática brincando, no seu próprio ritmo. Não existe relógio correndo e você pode tentar quantas vezes quiser!"*.
+  - Botão sonoro para escutar a mensagem do Byte na própria tela de introdução (`.welcome-bubble-listen-btn`).
+  - **Roteiro Visual de Previsibilidade**: 3 passos claros e ilustrados (*1. Veja com calma*, *2. Pratique sem pressa*, *3. Aprenda brincando*), estabelecendo expectativas calmas e eliminando ansiedade.
+  - **Controle de Autonomia Imediato**: Escolha direta entre *"Quero ouvir o Byte"* (leitura em voz alta) e *"Prefiro em silêncio"*, além de alternador instantâneo da *Música de fundo calma*.
+  - Botão de início grande e acolhedor: *"Começar Minha Aventura!"* com formato arredondado e alvos de toque amplos (>56px).
+
+### 4. Nova Logo e Novo Favicon
+- **Logo (`assets/images/logos/byte.svg`)**:
+  - Redesenhada com **apenas o nome Byte**, em tipografia vetorial geométrica, moderna e amigável.
+  - Letras desenhadas sob medida com curvas suaves, ponto azul/índigo acolhedor no final e gradiente vibrante.
+- **Favicon (`assets/images/logos/favicon.svg`)**:
+  - Redesenhado apresentando o **mascote Byte**: rosto do simpático robô-monitor azul, antena com orbe luminoso, tela clara de alto contraste, olhos expressivos com brilho, bochechas coradas e sorriso acolhedor.
+  - Otimizado em 64x64 para máxima nitidez em abas de navegadores e atalhos móveis.
+

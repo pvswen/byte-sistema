@@ -1161,23 +1161,186 @@ function saveProgress() {
   localStorage.setItem("byte-completed", JSON.stringify(state.completed));
 }
 
+/* -------------------------------------------------------
+   Efeitos sonoros sintetizados via Web Audio API
+   Fallback para <audio> mp3 se Web Audio nao disponivel
+   ------------------------------------------------------- */
+let _sfxContext = null;
+
+function _getSfxContext() {
+  if (_sfxContext && _sfxContext.state !== "closed") return _sfxContext;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  _sfxContext = new Ctx();
+  return _sfxContext;
+}
+
+function _synthSelect(vol) {
+  const ctx = _getSfxContext();
+  if (!ctx) return;
+  if (ctx.state === "suspended") ctx.resume();
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(880, now);
+  osc.frequency.exponentialRampToValueAtTime(440, now + 0.06);
+  env.gain.setValueAtTime(vol * 0.35, now);
+  env.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+  osc.connect(env);
+  env.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
+function _synthReward(vol) {
+  const ctx = _getSfxContext();
+  if (!ctx) return;
+  if (ctx.state === "suspended") ctx.resume();
+  const notes = [523.25, 659.25, 783.99, 880.00, 1046.50];
+  const step = 0.115;
+  const now = ctx.currentTime;
+  notes.forEach(function (freq, i) {
+    const t = now + i * step;
+    const osc = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const env = ctx.createGain();
+    osc.type = "triangle";
+    osc2.type = "sine";
+    osc.frequency.value = freq;
+    osc2.frequency.value = freq * 2.01;
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(vol * 0.28, t + 0.025);
+    env.gain.exponentialRampToValueAtTime(vol * 0.18, t + step * 0.6);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + step + 0.06);
+    osc.connect(env);
+    osc2.connect(env);
+    env.connect(ctx.destination);
+    osc.start(t);
+    osc2.start(t);
+    osc.stop(t + step + 0.08);
+    osc2.stop(t + step + 0.08);
+  });
+}
+
 function playSound(kind) {
   if (!state.sound) return;
+  const vol = Math.max(0, Math.min(1, state.volume));
+  const useWebAudio = !!(window.AudioContext || window.webkitAudioContext);
+  if (useWebAudio) {
+    if (kind === "reward") _synthReward(vol);
+    else _synthSelect(vol);
+    return;
+  }
   const audio = document.getElementById(kind === "reward" ? "rewardSound" : "selectSound");
   if (!audio) return;
-  audio.volume = state.volume;
+  audio.volume = vol;
   audio.currentTime = 0;
   audio.play().catch(function () {});
 }
 
+/* -------------------------------------------------------
+   Motor de musica generativa dinamica e variavel - foco para TEA
+   4 seções tematicas (Brisa, Exploracao, Ceu Aberto, Estrelas),
+   instrumentos organicos (marimba, kalimba, sinos celestes,
+   pad analogico quente e percussao acustica suave filtrada).
+   Master chain com low-pass e compressor suave (zero picos).
+   ------------------------------------------------------- */
 let musicContext = null;
 let musicMaster = null;
-let musicTimer = null;
-let musicStep = 0;
-const focusNotes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+let musicFilter = null;
+let musicSchedulerTimer = null;
+let _musicRunning = false;
+
+const _musicBPM = 76;
+const _musicBeat = 60 / _musicBPM;
+const _musicLookahead = 0.12;
+const _musicScheduleInterval = 50;
+
+let _musicBeat16 = 0;
+let _musicNextBeat = 0;
+let _musicPhrase = 0;
+let _musicSectionIndex = 0;
+
+/* Escalas pentatonicas e notas de apoio */
+const _scalePentatonic = [
+  261.63, 293.66, 329.63, 392.00, 440.00,
+  523.25, 587.33, 659.25, 783.99, 880.00, 1046.50
+];
+
+const _musicSections = [
+  {
+    name: "Brisa Serena",
+    chords: [
+      [130.81, 196.00, 246.94, 293.66], /* Cmaj9 */
+      [110.00, 164.81, 220.00, 293.66], /* Am9 */
+      [174.61, 220.00, 261.63, 329.63], /* Fmaj7 */
+      [196.00, 246.94, 293.66, 329.63]  /* G6 */
+    ],
+    bass: [65.41, 55.00, 87.31, 98.00],
+    kickPattern:   [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    shakerPattern: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    tapPattern:    [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    melodyPatterns: [
+      [0, -1, 2, -1, 4, -1, 2, -1, 5, -1, 4, -1, 2, -1, 0, -1],
+      [-1, 2, -1, 4, -1, 7, -1, 5, -1, 4, -1, 2, 0, -1, -1, -1]
+    ]
+  },
+  {
+    name: "Exploracao Curiosa",
+    chords: [
+      [174.61, 220.00, 261.63, 329.63], /* Fmaj7 */
+      [196.00, 261.63, 293.66, 392.00], /* Gsus4 */
+      [164.81, 196.00, 246.94, 293.66], /* Em7 */
+      [110.00, 174.61, 220.00, 261.63]  /* Am7 */
+    ],
+    bass: [87.31, 98.00, 82.41, 55.00],
+    kickPattern:   [1,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0],
+    shakerPattern: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    tapPattern:    [0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,1,0],
+    melodyPatterns: [
+      [2, -1, 3, -1, 5, -1, 4, 2, -1, 3, -1, 5, 7, -1, 5, -1],
+      [-1, 4, -1, 2, 0, -1, 2, -1, 4, -1, 7, -1, 5, -1, 4, -1]
+    ]
+  },
+  {
+    name: "Ceu Aberto",
+    chords: [
+      [146.83, 174.61, 220.00, 261.63], /* Dm7 */
+      [164.81, 196.00, 246.94, 329.63], /* Em7 */
+      [174.61, 220.00, 261.63, 329.63], /* Fmaj7 */
+      [196.00, 246.94, 293.66, 392.00]  /* G */
+    ],
+    bass: [73.42, 82.41, 87.31, 98.00],
+    kickPattern:   [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    shakerPattern: [0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,1,0],
+    tapPattern:    [0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,1,0],
+    melodyPatterns: [
+      [4, -1, 5, -1, 7, -1, 8, -1, 7, -1, 5, -1, 4, -1, 2, -1],
+      [2, -1, 4, -1, 5, -1, 7, -1, 5, -1, 4, -1, 2, 0, 2, -1]
+    ]
+  },
+  {
+    name: "Chuva de Estrelas",
+    chords: [
+      [130.81, 196.00, 246.94, 329.63], /* Cmaj7 */
+      [123.47, 196.00, 246.94, 293.66], /* G/B */
+      [110.00, 164.81, 220.00, 261.63], /* Am7 */
+      [174.61, 220.00, 261.63, 329.63]  /* Fmaj7 */
+    ],
+    bass: [65.41, 61.74, 55.00, 87.31],
+    kickPattern:   [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    shakerPattern: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    tapPattern:    [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    melodyPatterns: [
+      [7, -1, 8, -1, 10, -1, 8, -1, 7, -1, 5, -1, 4, -1, 5, -1],
+      [-1, 5, -1, 7, -1, 8, -1, 10, -1, 8, -1, 7, 5, -1, 4, -1]
+    ]
+  }
+];
 
 function musicLevel() {
-  return Math.max(0, Math.min(1, state.volume)) * 0.12;
+  return Math.max(0, Math.min(1, state.volume)) * 0.11;
 }
 
 function updateMusicVolume() {
@@ -1186,19 +1349,205 @@ function updateMusicVolume() {
   musicMaster.gain.setTargetAtTime(target, musicContext.currentTime, 0.35);
 }
 
-function scheduleFocusNote(frequency, startTime) {
+/* Bumbo suave arredondado sem estalo */
+function _schedSoftKick(t) {
   if (!musicContext || !musicMaster) return;
-  const oscillator = musicContext.createOscillator();
-  const envelope = musicContext.createGain();
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-  envelope.gain.setValueAtTime(0.0001, startTime);
-  envelope.gain.exponentialRampToValueAtTime(0.34, startTime + 0.35);
-  envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + 2.35);
-  oscillator.connect(envelope);
-  envelope.connect(musicMaster);
-  oscillator.start(startTime);
-  oscillator.stop(startTime + 2.4);
+  const osc = musicContext.createOscillator();
+  const env = musicContext.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(88, t);
+  osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+  env.gain.setValueAtTime(0.45, t);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+  osc.connect(env);
+  env.connect(musicMaster);
+  osc.start(t);
+  osc.stop(t + 0.24);
+}
+
+/* Shaker sutil com filtro passa-faixa suave */
+function _schedShaker(t) {
+  if (!musicContext || !musicMaster) return;
+  const sampleRate = musicContext.sampleRate;
+  const bufLen = Math.floor(sampleRate * 0.035);
+  const buf = musicContext.createBuffer(1, bufLen, sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * 0.18;
+  const src = musicContext.createBufferSource();
+  const band = musicContext.createBiquadFilter();
+  const env = musicContext.createGain();
+  band.type = "bandpass";
+  band.frequency.value = 4500;
+  band.Q.value = 2.0;
+  src.buffer = buf;
+  env.gain.setValueAtTime(0.18, t);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+  src.connect(band);
+  band.connect(env);
+  env.connect(musicMaster);
+  src.start(t);
+}
+
+/* Toque amadeirado tipo woodblock acolhedor */
+function _schedWoodTap(t) {
+  if (!musicContext || !musicMaster) return;
+  const osc = musicContext.createOscillator();
+  const env = musicContext.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(950, t);
+  osc.frequency.exponentialRampToValueAtTime(480, t + 0.03);
+  env.gain.setValueAtTime(0.16, t);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  osc.connect(env);
+  env.connect(musicMaster);
+  osc.start(t);
+  osc.stop(t + 0.05);
+}
+
+/* Baixo quente e aveludado */
+function _schedBass(t, freq) {
+  if (!musicContext || !musicMaster || !freq) return;
+  const osc = musicContext.createOscillator();
+  const env = musicContext.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  const dur = _musicBeat * 1.8;
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.linearRampToValueAtTime(0.24, t + 0.04);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(env);
+  env.connect(musicMaster);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+/* Pad harmonico envolvente com leve detune */
+function _schedPad(t, duration, chord) {
+  if (!musicContext || !musicMaster || !chord) return;
+  chord.forEach(function (freq, i) {
+    const osc1 = musicContext.createOscillator();
+    const osc2 = musicContext.createOscillator();
+    const env = musicContext.createGain();
+    osc1.type = "sine";
+    osc2.type = "triangle";
+    osc1.frequency.value = freq;
+    osc2.frequency.value = freq * 1.002;
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.linearRampToValueAtTime(0.09 - i * 0.015, t + 0.8);
+    env.gain.setValueAtTime(0.09 - i * 0.015, t + duration - 0.7);
+    env.gain.linearRampToValueAtTime(0.0001, t + duration);
+    osc1.connect(env);
+    osc2.connect(env);
+    env.connect(musicMaster);
+    osc1.start(t);
+    osc2.start(t);
+    osc1.stop(t + duration + 0.05);
+    osc2.stop(t + duration + 0.05);
+  });
+}
+
+/* Marimba acustica e kalimba suave */
+function _schedMarimba(t, noteIndex, accent) {
+  if (!musicContext || !musicMaster || noteIndex < 0) return;
+  const freq = _scalePentatonic[noteIndex % _scalePentatonic.length];
+  const oscFundamental = musicContext.createOscillator();
+  const oscHarmonic = musicContext.createOscillator();
+  const env = musicContext.createGain();
+  const envHarmonic = musicContext.createGain();
+
+  oscFundamental.type = "sine";
+  oscHarmonic.type = "sine";
+  oscFundamental.frequency.value = freq;
+  oscHarmonic.frequency.value = freq * 3.98;
+
+  const dur = _musicBeat * (accent ? 0.45 : 0.28);
+  const vol = accent ? 0.24 : 0.18;
+
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  envHarmonic.gain.setValueAtTime(0.0001, t);
+  envHarmonic.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.008);
+  envHarmonic.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.4);
+
+  oscFundamental.connect(env);
+  oscHarmonic.connect(envHarmonic);
+  env.connect(musicMaster);
+  envHarmonic.connect(musicMaster);
+
+  oscFundamental.start(t);
+  oscHarmonic.start(t);
+  oscFundamental.stop(t + dur + 0.02);
+  oscHarmonic.stop(t + dur + 0.02);
+}
+
+/* Sino celeste / sparkle cintilante suave */
+function _schedSparkle(t, noteIndex) {
+  if (!musicContext || !musicMaster) return;
+  const freq = _scalePentatonic[noteIndex % _scalePentatonic.length] * 2;
+  const osc = musicContext.createOscillator();
+  const env = musicContext.createGain();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+  const dur = _musicBeat * 0.5;
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(0.08, t + 0.015);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(env);
+  env.connect(musicMaster);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+function _musicTick() {
+  if (!musicContext || !_musicRunning) return;
+  const now = musicContext.currentTime;
+
+  while (_musicNextBeat < now + _musicLookahead) {
+    const step16 = _musicBeat16 % 16;
+    const t = _musicNextBeat;
+    const currentSec = _musicSections[_musicSectionIndex % _musicSections.length];
+    const phraseInSec = Math.floor(_musicPhrase / 4) % currentSec.chords.length;
+
+    /* Pad harmonico e baixo na cabeca do compasso de 16 passos */
+    if (step16 === 0) {
+      const currentChord = currentSec.chords[phraseInSec];
+      const currentBass = currentSec.bass[phraseInSec];
+      _schedPad(t, _musicBeat * 16 * 0.96, currentChord);
+      _schedBass(t, currentBass);
+
+      _musicPhrase++;
+      /* Alterna entre as seções tematicas a cada 16 compassos */
+      if (_musicPhrase > 0 && _musicPhrase % 16 === 0) {
+        _musicSectionIndex = (_musicSectionIndex + 1) % _musicSections.length;
+      }
+    }
+
+    /* Percussao dinamica e suave */
+    if (currentSec.kickPattern[step16]) _schedSoftKick(t);
+    if (currentSec.shakerPattern[step16]) _schedShaker(t);
+    if (currentSec.tapPattern[step16]) _schedWoodTap(t);
+
+    /* Linha melodica viva e variada */
+    const melodyPatternList = currentSec.melodyPatterns;
+    const patIdx = Math.floor(_musicPhrase / 2) % melodyPatternList.length;
+    const pattern = melodyPatternList[patIdx];
+    const noteIdx = pattern[step16];
+    if (noteIdx >= 0) {
+      const isAccent = (step16 === 0 || step16 === 8);
+      _schedMarimba(t, noteIdx, isAccent);
+    }
+
+    /* Brilho estelar pontual generativo (acento organico sem sobrecarga) */
+    if ((step16 === 7 || step16 === 15) && Math.random() > 0.6) {
+      _schedSparkle(t, 6 + Math.floor(Math.random() * 4));
+    }
+
+    _musicBeat16++;
+    _musicNextBeat += _musicBeat * 0.25;
+  }
+  musicSchedulerTimer = setTimeout(_musicTick, _musicScheduleInterval);
 }
 
 function startBackgroundMusic() {
@@ -1207,30 +1556,34 @@ function startBackgroundMusic() {
   if (!AudioContextClass) return;
   if (!musicContext) {
     musicContext = new AudioContextClass();
+
+    /* Filtro master anti-fadiga para autistas: suaviza frequencias cortantes */
+    musicFilter = musicContext.createBiquadFilter();
+    musicFilter.type = "lowpass";
+    musicFilter.frequency.value = 4600;
+    musicFilter.Q.value = 0.7;
+
     musicMaster = musicContext.createGain();
     musicMaster.gain.value = 0;
-    musicMaster.connect(musicContext.destination);
+
+    musicMaster.connect(musicFilter);
+    musicFilter.connect(musicContext.destination);
   }
   const resume = musicContext.state === "suspended" ? musicContext.resume() : Promise.resolve();
   resume.then(function () {
-    if (!state.music || musicTimer) return;
+    if (!state.music || _musicRunning) return;
+    _musicRunning = true;
+    _musicNextBeat = musicContext.currentTime + 0.05;
     updateMusicVolume();
-    const tick = function () {
-      if (!musicContext || !state.music) return;
-      scheduleFocusNote(focusNotes[musicStep % focusNotes.length], musicContext.currentTime + 0.05);
-      musicStep += 1;
-    };
-    tick();
-    musicTimer = window.setInterval(tick, 2200);
+    _musicTick();
   }).catch(function () {});
 }
 
 function stopBackgroundMusic() {
-  if (musicTimer) window.clearInterval(musicTimer);
-  musicTimer = null;
+  _musicRunning = false;
+  if (musicSchedulerTimer) { clearTimeout(musicSchedulerTimer); musicSchedulerTimer = null; }
   updateMusicVolume();
 }
-
 function syncVoiceSnapshot(snapshot) {
   const value = snapshot || voiceController.getSnapshot();
   const prefs = value.preferences || voicePreferences.get();
@@ -1358,7 +1711,7 @@ function layout(content) {
   const modulesLabel = !isFirstModuleUnlocked ? "1ª Aventura" : "Atividades";
   const navigation = state.page === "welcome" ? "" : "<button " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" + sym("menu_book", "nav-icon") + " " + modulesLabel + "</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">" + sym("insights", "nav-icon") + " Progresso</button><button class=\"voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" + voiceIcon + "<span>" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\">" + sym("settings") + "</button>";
   const voicePanel = state.page === "welcome" ? "" : (window.ByteVoice.controls ? window.ByteVoice.controls.panelHTML() : "");
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main><audio id=\"selectSound\" preload=\"metadata\" src=\"assets/audio/select-click.mp3\"></audio><audio id=\"rewardSound\" preload=\"metadata\" src=\"assets/audio/reward-chime.mp3\"></audio></div>";
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
 }
 
 function mascotButton(className) {
@@ -1504,12 +1857,14 @@ function home() {
             sym("favorite", "principle-icon") +
             "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
           "</div>" +
+
+
           "<div class=\"principle-item\">" +
             sym("star", "principle-icon") +
             "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
           "</div>" +
         "</div>" +
-
+        "</div>" +
       "</div>" +
     "</section>"
   );
@@ -1517,77 +1872,115 @@ function home() {
 
 function welcome() {
   const mascot = document.getElementById("byte-mascot-template").innerHTML;
+  const greetingText = "Oi, amigo! Eu sou o Byte! Aqui você aprende informática brincando, no seu próprio ritmo. Não existe relógio correndo e você pode tentar quantas vezes quiser!";
+  const musicActive = Boolean(state.music);
+
   return layout(
-    "<section class=\"section welcome-section\">" +
-      "<div class=\"card welcome-card-modern\">" +
-        "<div class=\"welcome-header-zone\">" +
-          "<div class=\"welcome-hero-copy\">" +
-            "<span class=\"eyebrow welcome-eyebrow\">" + sym("favorite", "eyebrow-icon") + " SEU ESPAÇO DE APRENDIZADO TRANQUILO</span>" +
-            "<h1>Bem-vindo ao Byte!</h1>" +
-            "<p class=\"welcome-lead\">O Byte foi feito especialmente para você aprender informática de forma calma, clara e divertida, sem nenhuma pressa.</p>" +
+    "<section class=\"section welcome-section\" aria-label=\"Boas-vindas ao Byte\">" +
+      "<div class=\"card welcome-card-modern welcome-autism-friendly\">" +
+        
+        /* Hero Zone com Mascote e Balão de Acolhimento */
+        "<div class=\"welcome-hero-zone\">" +
+          "<div class=\"welcome-mascot-pod\">" +
+            "<div class=\"welcome-mascot-avatar\" aria-hidden=\"true\">" + mascot + "</div>" +
+            "<span class=\"welcome-mascot-tag\">" + sym("verified", "tag-icon") + " Seu amigo Byte</span>" +
           "</div>" +
-          "<div class=\"welcome-mascot-stage\">" +
-            "<div class=\"welcome-mascot-circle\">" + mascot + "</div>" +
-            "<span class=\"mascot-friend-tag\">" + sym("verified") + " Seu amigo Byte</span>" +
-          "</div>" +
-        "</div>" +
-
-        "<div class=\"welcome-pillars-container\">" +
-          "<h2 class=\"welcome-sub-heading\">Como você aprende aqui:</h2>" +
-          "<div class=\"welcome-pillars-grid\">" +
-            "<div class=\"pillar-card\">" +
-              "<div class=\"pillar-icon-box p-see\">" + sym("visibility") + "</div>" +
-              "<div class=\"pillar-text\">" +
-                "<b>1. Veja com calma</b>" +
-                "<p>Imagens grandes e explicações curtas passo a passo.</p>" +
-              "</div>" +
-            "</div>" +
-            "<div class=\"pillar-card\">" +
-              "<div class=\"pillar-icon-box p-try\">" + sym("touch_app") + "</div>" +
-              "<div class=\"pillar-text\">" +
-                "<b>2. Faça no seu ritmo</b>" +
-                "<p>Toque ou arraste quando quiser. Não há relógio correndo!</p>" +
-              "</div>" +
-            "</div>" +
-            "<div class=\"pillar-card\">" +
-              "<div class=\"pillar-icon-box p-cheer\">" + sym("emoji_events") + "</div>" +
-              "<div class=\"pillar-text\">" +
-                "<b>3. Comemore sempre</b>" +
-                "<p>Sem sons de erro chatos. Dicas sempre disponíveis.</p>" +
-              "</div>" +
-            "</div>" +
+          "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
+            "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
+            "<span class=\"welcome-dialog-eyebrow\">" + sym("favorite", "eyebrow-icon") + " ESPAÇO TRANQUILO E SEGURO</span>" +
+            "<h1>Olá! Bem-vindo ao Byte!</h1>" +
+            "<p class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
+            "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speak", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +
+              sym("volume_up", "btn-icon") + " <span>Ouvir o Byte falar</span>" +
+            "</button>" +
           "</div>" +
         "</div>" +
 
-        "<div class=\"welcome-voice-selector\">" +
-          "<div class=\"voice-selector-header\">" +
-            "<span class=\"eyebrow voice-eyebrow\">" + sym("volume_up") + " COMO PREFERE APRENDER?</span>" +
-            "<h2>Você quer ouvir a voz do Byte lendo as instruções?</h2>" +
-            "<p>Escolha a opção mais confortável para você. Você pode mudar isso quando quiser nas Configurações.</p>" +
+        /* Roteiro Visual de Previsibilidade (3 passos simples e visuais) */
+        "<div class=\"welcome-routine-container\">" +
+          "<h2 class=\"welcome-routine-title\">" + sym("checklist", "routine-title-icon") + " O que vamos fazer juntos:</h2>" +
+          "<div class=\"welcome-routine-grid\">" +
+            "<div class=\"routine-card routine-step-1\">" +
+              "<div class=\"routine-badge\" aria-hidden=\"true\">1</div>" +
+              "<div class=\"routine-icon-box\">" + sym("visibility") + "</div>" +
+              "<div class=\"routine-info\">" +
+                "<b>Veja com calma</b>" +
+                "<p>Fotos reais e botões bem visíveis para você conhecer cada parte.</p>" +
+              "</div>" +
+            "</div>" +
+            "<div class=\"routine-card routine-step-2\">" +
+              "<div class=\"routine-badge\" aria-hidden=\"true\">2</div>" +
+              "<div class=\"routine-icon-box\">" + sym("touch_app") + "</div>" +
+              "<div class=\"routine-info\">" +
+                "<b>Pratique sem pressa</b>" +
+                "<p>Toque e arraste com liberdade. Não há relógio nem contagem regressiva.</p>" +
+              "</div>" +
+            "</div>" +
+            "<div class=\"routine-card routine-step-3\">" +
+              "<div class=\"routine-badge\" aria-hidden=\"true\">3</div>" +
+              "<div class=\"routine-icon-box\">" + sym("stars") + "</div>" +
+              "<div class=\"routine-info\">" +
+                "<b>Aprenda brincando</b>" +
+                "<p>Você ganha estrelas, dicas carinhosas e comemora cada passo.</p>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+
+        /* Painel de Autonomia Sensorial (Som e Voz) */
+        "<div class=\"welcome-comfort-zone\">" +
+          "<div class=\"comfort-zone-header\">" +
+            "<span class=\"comfort-eyebrow\">" + sym("tune") + " SEU CONFORTO EM PRIMEIRO LUGAR</span>" +
+            "<h2>Como você prefere usar o Byte hoje?</h2>" +
+            "<p>Escolha o que te deixa mais confortável. Você pode mudar tudo a qualquer momento!</p>" +
           "</div>" +
           "<div class=\"voice-cards-grid\">" +
-            "<button class=\"voice-option-card voice-on\" " + action("finishWelcome", [1]) + ">" +
+            "<button class=\"voice-option-card voice-on\" " + action("finishWelcome", [1]) + " aria-label=\"Quero ouvir o Byte: Voz ativada com leitura das instruções\">" +
               "<div class=\"voice-option-icon\">" + sym("volume_up") + "</div>" +
               "<div class=\"voice-option-text\">" +
                 "<b>Quero ouvir o Byte</b>" +
-                "<small>Voz ativada com leitura das instruções</small>" +
+                "<small>O Byte lê cada pergunta e botão para você em voz alta</small>" +
               "</div>" +
               sym("arrow_forward", "voice-arrow") +
             "</button>" +
-            "<button class=\"voice-option-card voice-off\" " + action("finishWelcome", [0]) + ">" +
+            "<button class=\"voice-option-card voice-off\" " + action("finishWelcome", [0]) + " aria-label=\"Prefiro em silêncio: Leio no meu ritmo sem voz\">" +
               "<div class=\"voice-option-icon\">" + sym("volume_off") + "</div>" +
               "<div class=\"voice-option-text\">" +
                 "<b>Prefiro em silêncio</b>" +
-                "<small>Sem leitura automática por voz</small>" +
+                "<small>Você lê no seu próprio tempo, sem leitura por voz</small>" +
               "</div>" +
               sym("arrow_forward", "voice-arrow") +
             "</button>" +
           "</div>" +
+          "<div class=\"welcome-music-row\">" +
+            "<div class=\"music-row-label\">" +
+              sym("music_note", "music-icon") +
+              "<div><b>Música de fundo calma</b><small>Melodia suave de marimba e sinos para concentração</small></div>" +
+            "</div>" +
+            "<button type=\"button\" class=\"toggle " + (musicActive ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + musicActive + "\" " + action("welcomeToggleMusic", []) + ">" +
+              (musicActive ? "Música Ligada" : "Música Desligada") +
+            "</button>" +
+          "</div>" +
+        "</div>" +
+
+        /* Ação direta de início */
+        "<div class=\"welcome-bottom-action\">" +
+          "<button class=\"primary welcome-start-btn\" " + action("finishWelcome", [state.voiceMode === "off" ? 0 : 1]) + ">" +
+            sym("rocket_launch", "start-icon") + " <span>Começar Minha Aventura!</span> " + sym("arrow_forward", "start-arrow") +
+          "</button>" +
         "</div>" +
 
       "</div>" +
     "</section>"
   );
+}
+
+function welcomeToggleMusic() {
+  state.music = !state.music;
+  saveSettings();
+  if (state.music) startBackgroundMusic();
+  else stopBackgroundMusic();
+  go("welcome", { skipNarration: true });
 }
 
 function finishWelcome(enabled) {
@@ -1600,13 +1993,6 @@ function finishWelcome(enabled) {
   saveSettings();
   playSound("select");
   go("home");
-}
-
-function startLearning() {
-  if (!state.tutorialDone) return go("tutorial");
-  if (!state.level) return go("profile");
-  if (!state.completed["computer-0"]) return openModule("computer", 0);
-  go("modules");
 }
 
 function mascotInteract() {
@@ -3438,10 +3824,73 @@ function complete() {
 }
 
 function settings() {
-  const voiceSettings = window.ByteVoice.controls ? window.ByteVoice.controls.settingsHTML(voiceController.getSnapshot()) : "";
-  return layout("<section class=\"section narrow\"><div class=\"card settings-card\"><span class=\"eyebrow\">CONFORTO E APOIO</span><h1>Configurações</h1><p>Escolha o que deixa a experiência mais confortável para você.</p><div class=\"setting-row\"><span><b>Sons suaves</b><small>Desligados por padrão. Sem sons de erro.</small></span><button class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button></div><div class=\"setting-row\"><span><b>Música de fundo</b><small>Melodia instrumental, lenta e em volume baixo para acompanhar a concentração.</small></span><button class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button></div><div class=\"setting-row\"><label for=\"volume\"><b>Volume dos sons e da música</b><small>" + Math.round(state.volume * 100) + "%</small></label><input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\"></div>" + voiceSettings + "<div class=\"setting-row\"><span><b>Movimento</b><small>Transições calmas e sem efeitos rápidos.</small></span><button class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button></div><div class=\"setting-row\"><span><b>Espaço visual</b><small>Mais espaço ajuda a separar os botões.</small></span><button class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaço" : "Padrão") + "</button></div><div class=\"setting-row\"><span><b>Tempo de resposta</b><small>Nunca existe contagem regressiva.</small></span><button class=\"toggle on\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button></div><button class=\"secondary-button full\" " + action("go", ["profile"]) + ">" + sym("volunteer_activism", "action-icon") + " <span>Trocar perfil de apoio</span></button><button class=\"secondary-button full\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button><button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button></div></section>");
+  const voiceSettings = window.ByteVoice && window.ByteVoice.controls ? window.ByteVoice.controls.settingsHTML(voiceController.getSnapshot()) : "";
+  const soundCard =
+    "<div class=\"settings-section-card settings-card-sound\">" +
+      "<div class=\"settings-section-header\">" +
+        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">music_note</span>" +
+        "<div><h2>Som e Musica</h2><p>Sons de interacao e melodia de fundo.</p></div>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Sons suaves</b><small>Feedback sonoro ao tocar botoes. Desligados por padrao.</small></span>" +
+        "<button class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Musica de fundo</b><small>Melodia instrumental variada e calma. Desligada por padrao.</small></span>" +
+        "<button class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<label for=\"volume\"><b>Volume geral</b><small>" + Math.round(state.volume * 100) + "%</small></label>" +
+        "<input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\">" +
+      "</div>" +
+      "<button class=\"secondary-button\" " + action("previewSounds", []) + ">" +
+        "<span class=\"sym action-icon\">hearing</span> <span>Testar sons agora</span>" +
+      "</button>" +
+    "</div>";
+  const voiceCard =
+    "<div class=\"settings-section-card settings-card-voice\">" +
+      "<div class=\"settings-section-header\">" +
+        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">record_voice_over</span>" +
+        "<div><h2>Voz e Leitura</h2><p>O Byte pode ler as instrucoes em voz alta.</p></div>" +
+      "</div>" +
+      voiceSettings +
+    "</div>";
+  const visualCard =
+    "<div class=\"settings-section-card settings-card-visual\">" +
+      "<div class=\"settings-section-header\">" +
+        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">visibility</span>" +
+        "<div><h2>Visual e Conforto</h2><p>Ajuste o ritmo e o espaco visual.</p></div>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Movimento</b><small>Transicoes calmas e sem efeitos rapidos.</small></span>" +
+        "<button class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Espaco visual</b><small>Mais espaco ajuda a separar os botoes.</small></span>" +
+        "<button class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaco" : "Padrao") + "</button>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Tempo de resposta</b><small>Nunca existe contagem regressiva.</small></span>" +
+        "<button class=\"toggle on\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button>" +
+      "</div>" +
+    "</div>";
+  const actionsBlock =
+    "<div class=\"settings-actions\">" +
+      "<button class=\"secondary-button\" " + action("go", ["profile"]) + ">" + sym("volunteer_activism", "action-icon") + " <span>Trocar perfil de apoio</span></button>" +
+      "<button class=\"secondary-button\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button>" +
+      "<button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button>" +
+    "</div>";
+  return layout(
+    "<section class=\"section narrow\">" +
+      "<div class=\"settings-page-header\">" +
+        "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
+        "<h1>Configuracoes</h1>" +
+        "<p>Escolha o que deixa a experiencia mais confortavel para voce.</p>" +
+      "</div>" +
+      soundCard + voiceCard + visualCard + actionsBlock +
+    "</section>"
+  );
 }
-
 function toggleSound() {
   state.sound = !state.sound;
   saveSettings();
@@ -3463,6 +3912,16 @@ function setVolume(value) {
   const input = document.querySelector("#volume");
   const small = input && input.parentElement.querySelector("small");
   if (small) small.textContent = Math.round(state.volume * 100) + "%";
+}
+
+function previewSounds() {
+  const prevSound = state.sound;
+  state.sound = true;
+  _synthSelect(Math.max(0.15, state.volume));
+  setTimeout(function () {
+    _synthReward(Math.max(0.15, state.volume));
+    state.sound = prevSound;
+  }, 400);
 }
 
 function toggleNarration() {
