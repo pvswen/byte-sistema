@@ -1130,3 +1130,91 @@ Implementação em `interactions.css` baseada nos princípios clássicos de anim
   - `test_flow_and_pages.js`: 100% aprovado.
   - `test_redesigned_game_system.js`: 100% aprovado.
   - `test_activity_game_crossword.js`: 100% aprovado.
+
+---
+
+## Diversificação, Contextualização e Correção das Imagens dos Módulos — 12/09/2026
+
+### 1. Eliminação de Duplicatas e Substituição por Fotos Contextuais Panorâmicas (16:9)
+- **Eliminação de 100% das Duplicatas Binárias**:
+  - `apagar.jpg`: substituído por fotografia 16:9 focada no close-up da tecla Backspace com setinha para a esquerda e iluminação de aprendizado clara (antes era cópia exata de `teclado.jpg`).
+  - `planilha.jpg`: substituído por fotografia 16:9 nítida da interface do Excel com grade quadriculada de linhas 1, 2, 3, colunas A, B, C e células preenchidas (antes era cópia de `programa.jpg`).
+  - `default-topic.jpg`: substituído por ilustração acolhedora do Mascote Byte ao lado de um computador com estrelas e material de estudo (antes era cópia de `monitor.jpg`).
+- **Adequação de 7 Imagens Verticais para Proporção Paisagem (16:9 / 3:2)**:
+  - `abrir.jpg`: janela do Word abrindo na área de trabalho em notebook moderno.
+  - `microfone.jpg`: microfone de computador montado em suporte sobre a mesa de estudos.
+  - `negrito.jpg`: tela de processador de texto destacando a palavra **BYTE** em negrito e o botão [ B ] ativo.
+  - `soma.jpg`: cálculo de adição no Excel destacando 2 + 2 = 4 em células coloridas.
+  - `layout.jpg`, `mouse.jpg`, `imagem.jpg`: reenquadrados em tela panorâmica 16:9 com enquadramento centralizado, eliminando qualquer perda de informação por corte vertical.
+- **Resultado em Disco**: 52 arquivos únicos, 0 colisões MD5, 100% das imagens em proporção paisagem (ratios entre 1.25 e 1.79).
+
+### 2. Eliminação da Imagem Dupla e Correção de Contexto nas Questões (*Pratique*)
+- **Fim da Foto Dupla Simultânea**:
+  - Removido o badge circular de 44px cortado no banner de cabeçalho (`.question-header-banner .photo-badge`).
+  - Substituído pelo novo componente `.question-topic-badge` contendo o ícone vetorial da área ou do tema (`category.logo` ou `module.icon`), eliminando redundância e sobrecarga sensorial.
+  - O elemento fotográfico real agora fica exclusivamente no quadro hero central (`.activity-photo-frame`).
+- **Correção da Legenda e Acessibilidade (`alt`)**:
+  - A função construtora `question()` e o gerador `makeQuestions()` agora gravam a propriedade `topicName` em cada uma das 2.096 perguntas.
+  - A etiqueta `.activity-photo-tag` e o atributo `alt` agora exibem dinamicamente o tema específico da pergunta (`Cena real: ${esc(questionTopicName)}`), corrigindo a discrepância onde perguntas sobre Ícones ou Papel de Parede exibiam a legenda fixa de Área de Trabalho.
+
+### 3. Progressão Visual em 3 Camadas nas Lições (*Veja*)
+- As lições foram enriquecidas com metadados `stepType` e `tag` pedagógica:
+  - **Etapa 1 (Observar)**: Ancoragem visual e reconhecimento do objeto real com pílula `1/3 · Veja a Imagem` e tag `Foto real: ${card.name} · Reconhecimento do objeto`.
+  - **Etapa 2 (Conceito)**: Foco essencial na função com pílula `2/3 · Entenda a Ideia`, tag `Conceito essencial: ${card.name} · Para que serve` e classe CSS `.lesson-step-1`.
+  - **Etapa 3 (Prática)**: Orientação de uso seguro com pílula `3/3 · Como Usar`, tag `Prática guiada: ${card.name} · Ação prática e segura` e classe CSS `.lesson-step-2`.
+
+### 4. Diferenciação dos 3 Estágios (*Conhecer*, *Praticar*, *Revisar*)
+- **Trilha do Mapa de Aventuras (`modulesPage`)**:
+  - Inclusão da pílula de estágio `.trail-stage-pill` (`stage-badge-0`, `stage-badge-1`, `stage-badge-2`) identificando visualmente se a fase pertence a *Conhecer*, *Praticar* ou *Revisar*.
+- **Central de Conquistas (`adult`)**:
+  - Cada miniatura de módulo agora possui o selo de canto `.thumb-stage-corner` (`CON`, `PRA`, `REV`) com cores suaves e a etiqueta de microestágio `.thumb-stage-micro`, eliminando a impressão de repetição nas 30 fases de cada categoria.
+
+### 5. Estilos e Enquadramento Responsivo (`interactions.css`)
+- `.activity-photo-img`: `aspect-ratio: 16 / 9 !important`, `max-height: 270px !important`, `object-fit: cover !important`, `object-position: center center !important`.
+- `.lesson-photo-img`: `aspect-ratio: 16 / 9`, `max-height: 380px`, `object-position: center center`.
+- Adicionadas regras para `.lesson-photo-stage-pill`, `.question-topic-badge`, `.badge-icon-img`, `.trail-stage-pill` e `.thumb-stage-corner`.
+
+### 6. Testes Automatizados e Validação via CMD
+- **Execução da suíte completa `scratch/test_suite.js` via `cmd.exe`**:
+  - **TEST 1 (Integridade & MD5)**: 52 fotos locais verificadas, 0 duplicatas. **100% APROVADO**.
+  - **TEST 2 (Dimensões & Aspect Ratio)**: 52 fotos em proporção paisagem (>= 1.25), 0 verticais. **100% APROVADO**.
+  - **TEST 3 (Contexto dos Módulos & Questões)**: 131 módulos e 2.096 perguntas validados com `topicName` e etapas pedagógicas. **100% APROVADO**.
+  - **TEST 4 (Fluxo de Navegação & Renderização)**: Todas as 10 páginas renderizadas com zero erros, ausência de foto dupla no cabeçalho e presença de badges de estágio. **100% APROVADO**.
+
+---
+
+## Implementação da reconstrução do sistema de voz e leitura — 12/09/2026
+
+A reconstrução planejada foi aplicada e esta seção substitui o plano anterior. A leitura agora tem um único controlador, preferências versionadas, conteúdo estruturado por tela e controles acessíveis.
+
+### Componentes entregues
+
+- assets/js/voice/preferences.js: armazenamento byte-voice-settings v1, modos automatic, manual e off, migração idempotente de byte-settings, validação de idioma, velocidade e volume, e fallback em memória quando o armazenamento falha.
+- assets/js/voice/browser-engine.js: adaptador isolado para Web Speech API, seleção previsível de voz em português, preferência por voz local, acompanhamento de voiceschanged, volume e velocidade aplicados em cada utterance, cancelamento seguro e códigos de erro.
+- assets/js/voice/controller.js: máquina de estados idle, preparing, speaking, unavailable e error; fila de segmentos; deduplicação por visita; substituição de leituras manuais; cancelamento idempotente; limites de início e duração; repetição; snapshots para a interface; e interrupção ao trocar de tela.
+- assets/js/voice/reading-content.js: normalização de blocos, remoção de marcação e segmentação por frases sem extrair document.body.innerText nem cortar números decimais ou palavras.
+- assets/js/voice/controls.js e assets/js/voice/voice.css: painel com Ouvir, Repetir e Parar, estados textuais, ativação manual, modos de leitura, teste de voz, seleção de voz disponível, volume próprio e velocidade.
+- index.html: carregamento local e determinístico dos módulos antes de app.js.
+
+### Integração no Byte
+
+- A introdução continua aguardando a escolha explícita entre voz automática e silêncio; a escolha é gravada no novo formato.
+- O cabeçalho mostra o estado atual da voz. Desligar muda para o modo manual ao ser ligado novamente, evitando iniciar leituras automáticas inesperadas.
+- Cada tela cria blocos reais de conteúdo para leitura. Lição inclui título, explicação e apoio; pergunta inclui enunciado e contexto do tema sem revelar resposta; jogo, caça-palavras, conclusão, progresso e configurações têm textos próprios.
+- As alternativas possuem controle separado Ouvir alternativas, que lê apenas A, B, C e D na ordem exibida.
+- Chamadas antigas speak, speakOnce e speakMascot permanecem somente como adaptadores finos para a nova camada, preservando ações inline existentes. Elas não controlam mais speechSynthesis diretamente.
+- Foram removidos o identificador de requisição antigo, activeSpeechKey, a memória permanente byte-voice-memory e o bloqueio global que liberava a interface por eventos atrasados.
+- Enquanto preparing ou speaking, respostas, arrastes e avanço ficam protegidos. Parar, Desligar voz e controles marcados como voz permanecem utilizáveis e exibem o aviso para aguardar quando uma ação pedagógica é tentada.
+- Música e efeitos continuam independentes da voz. A música é reduzida durante a leitura e restaurada quando a leitura termina, respeitando a preferência de música.
+- Ao ocultar a tela ou navegar, a leitura é cancelada; ao retornar, Repetir fica disponível sem retomar áudio sozinho.
+
+### Migração e limites conhecidos
+
+As preferências antigas narration, voiceRate e volume são lidas uma vez e convertidas para o novo modelo, sem alterar progresso, perfil, música, efeitos ou introdução. O volume da voz é separado do volume de música e efeitos. Quando o navegador ainda não entregou sua lista de vozes, o adaptador aguarda por até cinco segundos antes de tentar a síntese; ausência de voz em português ou indisponibilidade do Web Speech API aparece como estado recuperável. A implementação não promete voz offline ou comportamento idêntico em todos os navegadores.
+
+### Validação executada
+
+- app.js e os cinco módulos de voz passaram por node --check.
+- tests/voice/unit.test.js validou migração, limites de preferência, segmentação decimal, aplicação de volume e velocidade, deduplicação por visita, transição de estados e modo off.
+- tests/voice/browser.test.js percorreu a introdução, ativação, recarga com preferências, abertura de módulo, avanço até perguntas e controle Ouvir alternativas no Microsoft Edge headless, sem erros de página.
+- Não foi declarado teste de escuta real em dispositivos físicos; isso depende de vozes instaladas e deve ser registrado separadamente no ambiente de uso.

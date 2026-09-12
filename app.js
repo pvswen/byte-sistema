@@ -53,8 +53,8 @@ function topicPhoto(term) {
   return "assets/images/photos/" + clean + ".jpg";
 }
 
-function question(text, options, answer, image, hint) {
-  return { text, options, answer, image, hint };
+function question(text, options, answer, image, hint, topicName) {
+  return { text, options, answer, image, hint, topicName: topicName || "" };
 }
 
 function topic(name, term, icon, meaning, action, example, safe) {
@@ -262,11 +262,11 @@ function makeQuestions(plan) {
   return data.flatMap(function (item, index) {
     const photo = item.photo || topicPhoto(item.term);
     return [
-      question("Leia a explicação com atenção: o que é " + item.name + " e como podemos reconhecê-lo nesta atividade?", rotateOptions(answerCopy(item, "meaning"), meanings, index), answerCopy(item, "meaning"), photo, hintCopy(item, "meaning")),
-      question("Pensando em " + item.name + ", qual ação descreve melhor o que devemos fazer, passo a passo?", rotateOptions(answerCopy(item, "action"), actions, index + 1), answerCopy(item, "action"), photo, hintCopy(item, "action")),
-      question("Qual exemplo apresenta uma pista clara para reconhecer " + item.name + " durante a atividade?", rotateOptions(answerCopy(item, "example"), examples, index + 2), answerCopy(item, "example"), photo, hintCopy(item, "example")),
-      question("Observe o tema da atividade: qual nome devemos procurar para identificar esta parte do computador ou aplicativo?", rotateOptions(answerCopy(item, "name"), names, index + 3), answerCopy(item, "name"), photo, hintCopy(item, "name")),
-      question("Qual atitude torna o uso de " + item.name + " mais seguro, organizado e tranquilo para quem está aprendendo?", rotateOptions(answerCopy(item, "safe"), safeChoices, index + 4), answerCopy(item, "safe"), photo, hintCopy(item, "safe"))
+      question("Leia a explicação com atenção: o que é " + item.name + " e como podemos reconhecê-lo nesta atividade?", rotateOptions(answerCopy(item, "meaning"), meanings, index), answerCopy(item, "meaning"), photo, hintCopy(item, "meaning"), item.name),
+      question("Pensando em " + item.name + ", qual ação descreve melhor o que devemos fazer, passo a passo?", rotateOptions(answerCopy(item, "action"), actions, index + 1), answerCopy(item, "action"), photo, hintCopy(item, "action"), item.name),
+      question("Qual exemplo apresenta uma pista clara para reconhecer " + item.name + " durante a atividade?", rotateOptions(answerCopy(item, "example"), examples, index + 2), answerCopy(item, "example"), photo, hintCopy(item, "example"), item.name),
+      question("Observe o tema da atividade: qual nome devemos procurar para identificar esta parte do computador ou aplicativo?", rotateOptions(answerCopy(item, "name"), names, index + 3), answerCopy(item, "name"), photo, hintCopy(item, "name"), item.name),
+      question("Qual atitude torna o uso de " + item.name + " mais seguro, organizado e tranquilo para quem está aprendendo?", rotateOptions(answerCopy(item, "safe"), safeChoices, index + 4), answerCopy(item, "safe"), photo, hintCopy(item, "safe"), item.name)
     ];
   });
 }
@@ -835,20 +835,23 @@ function makeModules(plan, count) {
   const total = count || 30;
   return Array.from({ length: total }, function (_, index) {
     const card = plan.topics[index % plan.topics.length];
-    const stage = stageNames[Math.floor(index / plan.topics.length)];
+    const stageIndex = Math.floor(index / plan.topics.length);
+    const stage = stageNames[stageIndex] || stageNames[0];
     const cardPhoto = card.photo || topicPhoto(card.term);
     return {
       id: plan.key + "-" + index,
       title: stage + ": " + card.name,
+      stage: stage,
+      stageIndex: stageIndex,
       description: "Aprenda a reconhecer, entender e praticar " + card.name.toLowerCase() + " em etapas curtas.",
       icon: card.icon,
       photo: cardPhoto,
       topic: card,
       resource: lessonResources[plan.key] || lessonResources.computer,
       lessons: [
-        { title: "Veja a Imagem", text: lessonCopy(card, 0), image: cardPhoto },
-        { title: "Entenda a Ideia", text: lessonCopy(card, 1), image: cardPhoto },
-        { title: "Como Usar", text: lessonCopy(card, 2), image: cardPhoto }
+        { title: "Veja a Imagem", text: lessonCopy(card, 0), image: cardPhoto, stepType: "observe", tag: "Foto real: " + card.name + " · Reconhecimento do objeto" },
+        { title: "Entenda a Ideia", text: lessonCopy(card, 1), image: cardPhoto, stepType: "concept", tag: "Conceito essencial: " + card.name + " · Para que serve" },
+        { title: "Como Usar", text: lessonCopy(card, 2), image: cardPhoto, stepType: "practice", tag: "Prática guiada: " + card.name + " · Ação prática e segura" }
       ],
       questions: Array.from({ length: 16 }, function (_, questionIndex) {
         return plan.questions[(index * 5 + questionIndex) % plan.questions.length];
@@ -881,7 +884,6 @@ const mascotMessages = [
 ];
 let mascotMessageIndex = 0;
 let navigationVersion = 0;
-let speechRequestId = 0;
 const voiceRates = [0.85, 1.08, 1.30];
 
 function readStoredObject(key, fallback) {
@@ -960,7 +962,6 @@ function action(name, args) {
 
 const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
-const savedVoiceMemory = readStoredObject("byte-voice-memory", {});
 const state = {
   page: "home",
   activeCategory: "computer",
@@ -987,8 +988,6 @@ const state = {
   visualDensity: savedSettings.visualDensity || "normal",
   responseTime: savedSettings.responseTime || "calm",
   voiceRate: normalizeVoiceRate(savedSettings.voiceRate),
-  voiceMemory: savedVoiceMemory,
-  activeSpeechKey: "",
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -1008,6 +1007,25 @@ const state = {
   lastMessageClass: "",
   finalTime: ""
 };
+
+const voicePreferences = window.ByteVoice.preferences.createPreferences(window.localStorage, {
+  introDone: localStorage.getItem("byte-intro-done") === "1",
+  legacy: savedSettings
+});
+const voiceEngine = window.ByteVoice.engine.createBrowserEngine(window);
+const voiceController = window.ByteVoice.controller.createController({
+  engine: voiceEngine,
+  preferences: voicePreferences,
+  startupTimeoutMs: 5000,
+  durationTimeoutMs: 30000
+});
+let voiceControlsBinding = null;
+let currentVoiceVisit = "";
+const initialVoicePreferences = voicePreferences.get();
+state.voiceMode = initialVoicePreferences.mode;
+state.narration = initialVoicePreferences.mode !== "off";
+state.voiceRate = initialVoicePreferences.rate;
+state.voiceVolume = initialVoicePreferences.volume;
 
 const totalModules = categories.reduce(function (total, category) { return total + category.modules.length; }, 0);
 
@@ -1112,34 +1130,31 @@ function refreshModuleJourney() {
 }
 
 function saveSettings() {
+  const voice = voicePreferences ? voicePreferences.get() : {
+    mode: state.narration ? "automatic" : "off",
+    voiceURI: "",
+    language: "pt-BR",
+    rate: state.voiceRate,
+    volume: state.volume
+  };
   localStorage.setItem("byte-settings", JSON.stringify({
     sound: state.sound,
     music: state.music,
     volume: state.volume,
-    narration: state.narration,
+    narration: voice.mode !== "off",
+    voiceMode: voice.mode,
+    voiceURI: voice.voiceURI,
+    language: voice.language,
+    voiceRate: voice.rate,
+    voiceVolume: voice.volume,
     reduceMotion: state.reduceMotion,
     visualDensity: state.visualDensity,
-    responseTime: state.responseTime,
-    voiceRate: state.voiceRate
+    responseTime: state.responseTime
   }));
-}
-
-function saveVoiceMemory() {
-  const keys = Object.keys(state.voiceMemory);
-  if (keys.length > 500) {
-    keys.slice(0, keys.length - 500).forEach(function (key) { delete state.voiceMemory[key]; });
-  }
-  localStorage.setItem("byte-voice-memory", JSON.stringify(state.voiceMemory));
 }
 
 function voiceRateLabel(rate) {
   return normalizeVoiceRate(rate).toFixed(2).replace(".", ",") + "×";
-}
-
-function rememberSpeech(key) {
-  if (!key) return;
-  state.voiceMemory[key] = Date.now();
-  saveVoiceMemory();
 }
 
 function saveProgress() {
@@ -1216,87 +1231,97 @@ function stopBackgroundMusic() {
   updateMusicVolume();
 }
 
-function setSpeechLock(locked) {
-  state.speaking = Boolean(locked);
+function syncVoiceSnapshot(snapshot) {
+  const value = snapshot || voiceController.getSnapshot();
+  const prefs = value.preferences || voicePreferences.get();
+  state.speaking = Boolean(value.active);
+  state.voiceMode = prefs.mode;
+  state.narration = prefs.mode !== "off";
+  state.voiceRate = prefs.rate;
+  state.voiceVolume = prefs.volume;
   updateMusicVolume();
   const page = document.querySelector(".page");
-  if (!page) return;
-  page.classList.toggle("speech-locked", state.speaking);
-  page.setAttribute("aria-busy", state.speaking ? "true" : "false");
-  const wait = document.getElementById("speechWait");
-  if (wait) {
-    wait.hidden = !state.speaking;
-    wait.setAttribute("aria-hidden", state.speaking ? "false" : "true");
+  if (page) {
+    page.classList.toggle("speech-locked", state.speaking);
+    page.setAttribute("aria-busy", state.speaking ? "true" : "false");
   }
+  const mascotButton = document.querySelector(".mascot-button");
+  if (mascotButton) mascotButton.classList.toggle("mascot-speaking", value.active);
+  if (voiceControlsBinding && typeof voiceControlsBinding.refresh === "function") voiceControlsBinding.refresh(value);
 }
 
-function cancelSpeech() {
-  speechRequestId += 1;
-  state.activeSpeechKey = "";
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  setSpeechLock(false);
-  const mascotButton = document.querySelector(".mascot-button");
-  if (mascotButton) mascotButton.classList.remove("mascot-speaking");
+voiceController.subscribe(syncVoiceSnapshot);
+
+function initializeVoiceControls() {
+  if (voiceControlsBinding && typeof voiceControlsBinding.destroy === "function") voiceControlsBinding.destroy();
+  const appRoot = document.getElementById("app");
+  if (!appRoot || !window.ByteVoice.controls) return;
+  voiceControlsBinding = window.ByteVoice.controls.bind(voiceController, {
+    root: appRoot,
+    onRead: function () { readCurrentVoice("manual"); },
+    onEnable: function () {
+      voiceController.configure({ mode: "manual" });
+      readCurrentVoice("manual", { force: true });
+    },
+    onTest: function () {
+      readVoiceContent("manual", "Esta é uma frase de teste. Se você ouvir minha voz com clareza, o volume e a velocidade estão prontos.", "voice-test", { force: true });
+    }
+  });
+}
+
+function readVoiceContent(source, text, contentId, options) {
+  const value = String(text == null ? "" : text).trim();
+  if (!value) return false;
+  const config = options || {};
+  const segments = window.ByteVoice.content.segment([{ id: contentId || "voice-content", text: value }], { maxLength: 240 });
+  return voiceController.read({
+    screenId: state.page,
+    visitId: currentVoiceVisit,
+    contentId: contentId || "voice-content",
+    source: source || "manual",
+    force: Boolean(config.force),
+    segments: segments,
+    onstart: config.onStart,
+    onend: config.onEnd,
+    onerror: config.onError
+  });
+}
+
+function cancelSpeech(reason) {
+  return voiceController.stop(reason || "cancelled");
 }
 
 function speak(text, callbacks) {
   const options = callbacks || {};
-  const onStart = options.onStart;
-  const onEnd = options.onEnd;
-  const key = options.key || "";
-  if (!state.narration || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-    setSpeechLock(false);
-    if (onEnd) onEnd();
-    return;
-  }
-  if (!options.force && key && (state.voiceMemory[key] || state.activeSpeechKey === key)) {
-    setSpeechLock(false);
-    if (onEnd) onEnd();
-    return;
-  }
-  const requestId = ++speechRequestId;
-  state.activeSpeechKey = key;
-  window.speechSynthesis.cancel();
-  setSpeechLock(true);
-  const finish = function () {
-    if (requestId !== speechRequestId) return;
-    state.activeSpeechKey = "";
-    setSpeechLock(false);
-    if (onEnd) onEnd();
-  };
-  try {
-    const utterance = new SpeechSynthesisUtterance(String(text));
-    utterance.lang = "pt-BR";
-    utterance.rate = normalizeVoiceRate(state.voiceRate);
-    utterance.onstart = function () {
-      if (requestId !== speechRequestId) return;
-      if (onStart) onStart();
-    };
-    utterance.onend = function () {
-      if (requestId !== speechRequestId) return;
-      rememberSpeech(key);
-      finish();
-    };
-    utterance.onerror = finish;
-    window.speechSynthesis.speak(utterance);
-  } catch (error) {
-    finish();
-  }
+  return readVoiceContent("manual", text, options.key || "manual-" + state.page, {
+    force: Boolean(options.force),
+    onStart: options.onStart,
+    onEnd: options.onEnd,
+    onError: options.onError
+  });
 }
 
 function speakOnce(text, key, callbacks) {
-  const options = Object.assign({}, callbacks || {}, { key: key });
-  return speak(text, options);
+  const options = Object.assign({}, callbacks || {}, { key: key, force: true });
+  return readVoiceContent("feedback", text, key || "feedback-" + state.page, {
+    force: options.force,
+    onStart: options.onStart,
+    onEnd: options.onEnd,
+    onError: options.onError
+  });
 }
 
 function speakMascot(text, key) {
   const button = document.querySelector(".mascot-button");
-  if (!button) return speak(text);
   const callbacks = {
-    onStart: function () { button.classList.add("mascot-speaking"); },
-    onEnd: function () { button.classList.remove("mascot-speaking"); }
+    onStart: function () {
+      if (button) button.classList.add("mascot-speaking");
+    },
+    onEnd: function () {
+      if (button) button.classList.remove("mascot-speaking");
+    }
   };
-  return key ? speakOnce(text, key, callbacks) : speak(text, callbacks);
+  return readVoiceContent("manual", text, key || "mascot-" + state.page, { force: true, onStart: callbacks.onStart, onEnd: callbacks.onEnd });
 }
 
 function formatTime(seconds) {
@@ -1325,13 +1350,15 @@ function startTimer() {
 
 function layout(content) {
   const inModule = ["lesson", "activity", "game", "crossword", "complete"].includes(state.page);
-  const voiceIcon = sym(state.narration ? "volume_up" : "volume_off");
-  const voiceLabel = state.narration ? "Voz ligada" : "Voz desligada";
+  const voiceMode = voicePreferences ? voicePreferences.get().mode : (state.narration ? "automatic" : "off");
+  const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up");
+  const voiceLabel = voiceMode === "off" ? "Voz desligada" : voiceMode === "manual" ? "Voz manual" : "Voz automática";
   const isFirstModuleUnlocked = Boolean(state.completed["computer-0"]);
   const modulesAction = !isFirstModuleUnlocked ? action("openModule", ["computer", 0]) : action("go", ["modules"]);
   const modulesLabel = !isFirstModuleUnlocked ? "1ª Aventura" : "Atividades";
-  const navigation = state.page === "welcome" ? "" : "<button " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" + sym("menu_book", "nav-icon") + " " + modulesLabel + "</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">" + sym("insights", "nav-icon") + " Progresso</button><button class=\"voice-toggle\" role=\"switch\" aria-checked=\"" + state.narration + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" + voiceIcon + "<span>" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\">" + sym("settings") + "</button>";
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div id=\"speechWait\" class=\"speech-wait\" role=\"status\" aria-live=\"polite\" aria-hidden=\"true\" hidden><span class=\"speech-wait-dot\" aria-hidden=\"true\">•</span><span>Aguarde o Byte terminar de falar para continuar.</span></div><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header><main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main><audio id=\"selectSound\" preload=\"metadata\" src=\"assets/audio/select-click.mp3\"></audio><audio id=\"rewardSound\" preload=\"metadata\" src=\"assets/audio/reward-chime.mp3\"></audio></div>";
+  const navigation = state.page === "welcome" ? "" : "<button " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" + sym("menu_book", "nav-icon") + " " + modulesLabel + "</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">" + sym("insights", "nav-icon") + " Progresso</button><button class=\"voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" + voiceIcon + "<span>" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\">" + sym("settings") + "</button>";
+  const voicePanel = state.page === "welcome" ? "" : (window.ByteVoice.controls ? window.ByteVoice.controls.panelHTML() : "");
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main><audio id=\"selectSound\" preload=\"metadata\" src=\"assets/audio/select-click.mp3\"></audio><audio id=\"rewardSound\" preload=\"metadata\" src=\"assets/audio/reward-chime.mp3\"></audio></div>";
 }
 
 function mascotButton(className) {
@@ -1564,7 +1591,10 @@ function welcome() {
 }
 
 function finishWelcome(enabled) {
-  state.narration = Number(enabled) === 1;
+  const mode = Number(enabled) === 1 ? "automatic" : "off";
+  voiceController.configure({ mode: mode });
+  state.voiceMode = mode;
+  state.narration = mode !== "off";
   state.introDone = true;
   localStorage.setItem("byte-intro-done", "1");
   saveSettings();
@@ -2038,6 +2068,10 @@ function modulesPage() {
           btnIcon = "play_arrow";
         }
 
+        const stageName = module.stage || "Conhecer";
+        const stageIndex = module.stageIndex !== undefined ? module.stageIndex : 0;
+        const stageBadgeClass = "stage-badge-" + (stageIndex % 3);
+
         return "<div class=\"trail-node " + statusClass + "\" role=\"listitem\">" +
           "<div class=\"trail-step-circle\">" +
             (done ? sym("check", "circle-icon") : isNext ? sym("play_arrow", "circle-icon") : "<span>" + (index + 1) + "</span>") +
@@ -2049,6 +2083,7 @@ function modulesPage() {
             "<div class=\"trail-info\">" +
               "<div class=\"trail-title-row\">" +
                 "<span class=\"trail-phase-tag\">Fase " + phaseNum + "</span>" +
+                "<span class=\"trail-stage-pill " + stageBadgeClass + "\">" + stageName + "</span>" +
                 statusBadge +
               "</div>" +
               "<h4>" + esc(module.title) + "</h4>" +
@@ -2162,12 +2197,13 @@ function lessonPage() {
 
         stepperHtml +
 
-        "<div class=\"lesson-photo-frame\">" +
+        "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
           "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
           "<div class=\"lesson-photo-tag\">" +
-            sym("photo_camera", "photo-tag-icon") +
-            "<span>Foto real: <strong>" + esc(module.topic.name) + "</strong></span>" +
+            sym(state.lessonIndex === 0 ? "photo_camera" : state.lessonIndex === 1 ? "lightbulb" : "touch_app", "photo-tag-icon") +
+            "<span>" + esc(lesson.tag || ("Foto real: " + module.topic.name)) + "</span>" +
           "</div>" +
+          "<span class=\"lesson-photo-stage-pill\">" + (state.lessonIndex + 1) + "/3 · " + esc(steps[state.lessonIndex].title) + "</span>" +
         "</div>" +
 
         "<div class=\"lesson-copy lesson-copy-card\">" +
@@ -2221,6 +2257,7 @@ function activity() {
   const totalNum = module.questions.length;
   const qPercent = Math.round((currentNum / totalNum) * 100);
   const photoUrl = item.image || module.topic.photo || topicPhoto(module.topic.term);
+  const questionTopicName = item.topicName || module.topic.name;
   const pastelClasses = ["pastel-purple", "pastel-mint", "pastel-amber", "pastel-rose"];
 
   return layout(
@@ -2234,7 +2271,7 @@ function activity() {
           "</div>" +
         "</div>" +
         "<div class=\"question-header-banner\">" +
-          "<img class=\"module-badge image-badge photo-badge\" src=\"" + photoUrl + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+          "<div class=\"module-badge question-topic-badge\"><img src=\"" + (module.icon || category.logo) + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
           "<div class=\"question-header-text\">" +
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
             "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
@@ -2244,10 +2281,10 @@ function activity() {
           "<span style=\"width:" + qPercent + "%\"></span>" +
         "</div>" +
         "<div class=\"question-visual-frame activity-photo-frame\">" +
-          "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+          "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
           "<div class=\"activity-photo-tag\">" +
             sym("photo_camera", "badge-camera-icon") +
-            "<span>Cena real: <strong>" + esc(module.topic.name) + "</strong> · Observe a imagem com atenção e responda</span>" +
+            "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem com atenção e responda</span>" +
           "</div>" +
         "</div>" +
         "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
@@ -2275,6 +2312,9 @@ function activity() {
           "</button>" +
           "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
             sym("hearing", "control-icon") + "Ouvir pergunta" +
+          "</button>" +
+          "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
+            sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
           "</button>" +
         "</div>" +
       "</div>" +
@@ -3398,11 +3438,8 @@ function complete() {
 }
 
 function settings() {
-  const rateIndex = voiceRates.indexOf(state.voiceRate);
-  const slowerDisabled = rateIndex <= 0 ? "disabled" : "";
-  const fasterDisabled = rateIndex >= voiceRates.length - 1 ? "disabled" : "";
-  const voiceSpeedControl = "<div class=\"setting-row voice-rate-row\"><span><b>Velocidade da voz</b><small>Escolha a velocidade que fica mais confortável.</small></span><div class=\"voice-speed-controls\"><button class=\"secondary-button\" " + slowerDisabled + " " + action("changeVoiceRate", [-1]) + ">Mais devagar</button><strong class=\"voice-speed-value\" aria-live=\"polite\">" + voiceRateLabel(state.voiceRate) + "</strong><button class=\"secondary-button\" " + fasterDisabled + " " + action("changeVoiceRate", [1]) + ">Mais rápido</button></div></div>";
-  return layout("<section class=\"section narrow\"><div class=\"card settings-card\"><span class=\"eyebrow\">CONFORTO E APOIO</span><h1>Configurações</h1><p>Escolha o que deixa a experiência mais confortável para você.</p><div class=\"setting-row\"><span><b>Sons suaves</b><small>Desligados por padrão. Sem sons de erro.</small></span><button class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button></div><div class=\"setting-row\"><span><b>Música de fundo</b><small>Melodia instrumental, lenta e em volume baixo para acompanhar a concentração.</small></span><button class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button></div><div class=\"setting-row\"><label for=\"volume\"><b>Volume</b><small>" + Math.round(state.volume * 100) + "%</small></label><input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\"></div><div class=\"setting-row\"><span><b>Narração</b><small>Cada instrução automática é lida uma vez. O botão Ouvir repete quando você quiser.</small></span><button class=\"toggle " + (state.narration ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.narration + "\" " + action("toggleNarration", []) + ">" + (state.narration ? "Ligada" : "Desligada") + "</button></div>" + voiceSpeedControl + "<div class=\"setting-row\"><span><b>Movimento</b><small>Transições calmas e sem efeitos rápidos.</small></span><button class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button></div><div class=\"setting-row\"><span><b>Espaço visual</b><small>Mais espaço ajuda a separar os botões.</small></span><button class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaço" : "Padrão") + "</button></div><div class=\"setting-row\"><span><b>Tempo de resposta</b><small>Nunca existe contagem regressiva.</small></span><button class=\"toggle on\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button></div><button class=\"secondary-button full\" " + action("go", ["profile"]) + ">" + sym("volunteer_activism", "action-icon") + " <span>Trocar perfil de apoio</span></button><button class=\"secondary-button full\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button><button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button></div></section>");
+  const voiceSettings = window.ByteVoice.controls ? window.ByteVoice.controls.settingsHTML(voiceController.getSnapshot()) : "";
+  return layout("<section class=\"section narrow\"><div class=\"card settings-card\"><span class=\"eyebrow\">CONFORTO E APOIO</span><h1>Configurações</h1><p>Escolha o que deixa a experiência mais confortável para você.</p><div class=\"setting-row\"><span><b>Sons suaves</b><small>Desligados por padrão. Sem sons de erro.</small></span><button class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button></div><div class=\"setting-row\"><span><b>Música de fundo</b><small>Melodia instrumental, lenta e em volume baixo para acompanhar a concentração.</small></span><button class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button></div><div class=\"setting-row\"><label for=\"volume\"><b>Volume dos sons e da música</b><small>" + Math.round(state.volume * 100) + "%</small></label><input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\"></div>" + voiceSettings + "<div class=\"setting-row\"><span><b>Movimento</b><small>Transições calmas e sem efeitos rápidos.</small></span><button class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button></div><div class=\"setting-row\"><span><b>Espaço visual</b><small>Mais espaço ajuda a separar os botões.</small></span><button class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaço" : "Padrão") + "</button></div><div class=\"setting-row\"><span><b>Tempo de resposta</b><small>Nunca existe contagem regressiva.</small></span><button class=\"toggle on\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button></div><button class=\"secondary-button full\" " + action("go", ["profile"]) + ">" + sym("volunteer_activism", "action-icon") + " <span>Trocar perfil de apoio</span></button><button class=\"secondary-button full\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button><button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button></div></section>");
 }
 
 function toggleSound() {
@@ -3429,22 +3466,26 @@ function setVolume(value) {
 }
 
 function toggleNarration() {
-  state.narration = !state.narration;
+  const nextMode = voicePreferences.get().mode === "off" ? "manual" : "off";
+  voiceController.configure({ mode: nextMode });
+  state.voiceMode = nextMode;
+  state.narration = nextMode !== "off";
+  cancelSpeech("voice-mode");
   saveSettings();
-  cancelSpeech();
   go(state.page, { skipNarration: true });
-  if (state.narration) speak("Voz ligada. A leitura automática acontece uma vez em cada parte da atividade.", { force: true });
+  if (state.narration) readVoiceContent("manual", "Voz ligada no modo manual. Toque em Ouvir quando quiser escutar.", "voice-mode-enabled", { force: true });
 }
 
 function changeVoiceRate(direction) {
-  const currentIndex = voiceRates.indexOf(state.voiceRate);
+  const currentIndex = voiceRates.indexOf(normalizeVoiceRate(voicePreferences.get().rate));
   const nextIndex = Math.max(0, Math.min(voiceRates.length - 1, currentIndex + Number(direction)));
   if (nextIndex === currentIndex) return;
+  voiceController.configure({ rate: voiceRates[nextIndex] });
   state.voiceRate = voiceRates[nextIndex];
   saveSettings();
-  cancelSpeech();
+  cancelSpeech("voice-rate");
   go("settings", { skipNarration: true });
-  speakOnce("Velocidade da voz: " + voiceRateLabel(state.voiceRate) + ".", "voice-rate-" + state.voiceRate);
+  readVoiceContent("manual", "Velocidade da voz: " + voiceRateLabel(state.voiceRate) + ".", "voice-rate-" + state.voiceRate, { force: true });
 }
 
 function toggleMotion() {
@@ -3562,13 +3603,17 @@ function adult() {
           const phaseStr = String(mIdx + 1).padStart(2, "0");
           const modPhoto = mod.photo || mod.icon;
           const statusClass = modDone ? "thumb-done" : "thumb-pending";
+          const stageName = mod.stage || "Conhecer";
+          const stageShort = stageName.slice(0, 3).toUpperCase();
+          const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
 
           return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [cat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
             "<div class=\"thumb-img-box\">" +
               "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
               (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
+              "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
             "</div>" +
-            "<span class=\"thumb-label\">" + esc(mod.topic.name) + "</span>" +
+            "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
           "</button>";
         }).join("");
 
@@ -3658,65 +3703,116 @@ function adult() {
   );
 }
 
-function readPage(page) {
+function voicePageContent(page) {
   const category = currentCategory();
   const module = currentModule();
   const scope = state.activeCategory + "-" + state.moduleIndex;
-  if (page === "welcome") return;
-  if (page === "home") return speakMascot("Oi! Eu sou o Byte. Clique em mim para ouvir uma dica ou escolha como começar.", "page-home");
-  if (page === "profile") return speakOnce("Escolha o ritmo que combina com você. Isso não é uma avaliação.", "page-profile");
-  if (page === "modules") return speakOnce("Escolha sua próxima aventura. O card em destaque mostra o seu próximo passo, ou explore as fases da trilha.", "page-modules-" + category.key);
+  if (page === "welcome") return null;
+  if (page === "home") return { id: "page-home", text: "Oi! Eu sou o Byte. Escolha como começar e avance no seu próprio ritmo. Você pode tocar em mim quando quiser ouvir uma dica." };
+  if (page === "profile") return { id: "page-profile", text: "Escolha o ritmo que combina com você. Isso não é uma avaliação. A opção escolhida pode ser alterada nas configurações." };
+  if (page === "modules") return { id: "page-modules-" + category.key, text: "Escolha sua próxima aventura. O card em destaque mostra o seu próximo passo. Você também pode explorar as fases da trilha e rever uma missão quando quiser." };
   if (page === "tutorial") {
-    const tutorialText = [
-      "Tutorial inicial. Clique uma vez no botão para praticar.",
-      "Tutorial inicial. Arraste com calma. Segure a estrela, leve até o quadro e solte.",
-      "Tutorial inicial. Avance quando estiver pronto. Clique no botão para praticar."
-    ][state.tutorialStep];
-    return speakOnce(tutorialText, "tutorial-step-" + state.tutorialStep);
+    return { id: "tutorial-step-" + state.tutorialStep, text: [
+      "Tutorial inicial. Vamos praticar o toque. Clique uma vez no botão colorido. Não é preciso clicar muitas vezes.",
+      "Tutorial inicial. Pratique o arraste com calma. Segure a estrela, leve-a até o quadro e solte quando ela estiver sobre a mesa.",
+      "Tutorial inicial. Este é o botão de avançar. Toque nele quando terminar a etapa e estiver pronto para continuar."
+    ][state.tutorialStep] };
   }
   if (page === "lesson") {
     const lesson = module.lessons[state.lessonIndex];
-    return speakOnce("Etapa " + (state.lessonIndex + 1) + ". " + lesson.title + ". " + lesson.text, "lesson-" + scope + "-" + state.lessonIndex);
+    return { id: "lesson-" + scope + "-" + state.lessonIndex, blocks: [
+      { id: "lesson-title", text: "Etapa " + (state.lessonIndex + 1) + ". " + lesson.title + ". Tema: " + module.topic.name + "." },
+      { id: "lesson-text", text: lesson.text },
+      { id: "lesson-support", text: lessonSupportCopy(module.topic, state.lessonIndex) }
+    ] };
   }
   if (page === "activity") {
     const item = module.questions[state.questionIndex];
-    return speakOnce("Pergunta " + (state.questionIndex + 1) + ". " + item.text, "question-" + scope + "-" + state.questionIndex);
+    return { id: "question-" + scope + "-" + state.questionIndex, blocks: [
+      { id: "question-title", text: "Pergunta " + (state.questionIndex + 1) + " de " + module.questions.length + "." },
+      { id: "question-text", text: item.text },
+      { id: "question-topic", text: "Observe a imagem relacionada a " + (item.topicName || module.topic.name) + " antes de escolher uma alternativa." }
+    ] };
   }
-  if (page === "game") return speakOnce(module.game.title + ". " + (module.game.audioText || module.game.text), "game-" + scope);
+  if (page === "game") return { id: "game-" + scope, text: module.game.title + ". " + (module.game.audioText || module.game.text) };
   if (page === "crossword") {
-    return speakOnce("Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Clique e arraste em linha reta, coluna ou diagonal.", "crossword-" + scope + "-" + state.round);
+    return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Clique e arraste em linha reta, coluna ou diagonal. As palavras aparecem na lista; não é necessário ler todas as células." };
   }
   if (page === "complete") {
     const isFirstModuleUnlock = state.activeCategory === "computer" && state.moduleIndex === 0;
     if (isFirstModuleUnlock) {
-      return speakOnce("Parabéns! Você concluiu sua primeira missão e desbloqueou o Mapa de Aventuras! Agora você pode explorar todas as atividades.", "complete-first-module");
+      return { id: "complete-first-module", text: "Parabéns! Você concluiu sua primeira missão e desbloqueou o Mapa de Aventuras. Agora você pode explorar todas as atividades." };
     }
-    return speakOnce("Parabéns! Você concluiu " + module.title + ". O tempo do caça-palavras foi " + (state.finalTime || "zero minutos") + ".", "complete-" + scope);
+    return { id: "complete-" + scope, text: "Parabéns! Você concluiu " + module.title + ". O tempo do caça-palavras foi " + (state.finalTime || "zero minutos") + "." };
   }
   if (page === "settings") {
-    return speakOnce("Configurações. Aqui você pode ligar ou desligar a voz, escolher uma música de fundo calma, ajustar sua velocidade e escolher o ritmo da experiência.", "page-settings");
+    return { id: "page-settings", text: "Configurações. Aqui você pode escolher entre leitura automática, leitura manual ou leitura desligada. Também pode testar a voz, ajustar o volume da fala e escolher uma velocidade confortável. Música, sons, movimento e espaço visual ficam nesta mesma tela." };
   }
   if (page === "adult") {
     const completedCount = Object.keys(state.completed).length;
     let speech = "Seu progresso no Byte. Você concluiu " + completedCount + " de " + totalModules + " aventuras. ";
     if (completedCount === 0) speech += "Escolha sua primeira missão para começar!";
-    else if (completedCount >= totalModules) speech += "Parabéns, você completou todas as 51 missões do Byte!";
+    else if (completedCount >= totalModules) speech += "Parabéns, você completou todas as " + totalModules + " missões do Byte!";
     else speech += "Continue aprendendo com calma e no seu próprio ritmo.";
-    return speakOnce(speech, "page-adult-" + completedCount);
+    return { id: "page-adult-" + completedCount, text: speech };
   }
+  return null;
+}
+
+function readCurrentVoice(source, options) {
+  const content = voicePageContent(state.page);
+  if (!content) return false;
+  const config = options || {};
+  const blocks = content.blocks || [{ id: content.id, text: content.text }];
+  const segments = window.ByteVoice.content.segment(blocks, { maxLength: 240 });
+  return voiceController.read({
+    screenId: state.page,
+    visitId: currentVoiceVisit,
+    contentId: content.id,
+    source: source || "manual",
+    force: Boolean(config.force),
+    segments: segments
+  });
+}
+
+function readAlternatives() {
+  if (state.page !== "activity") return false;
+  const module = currentModule();
+  const item = module.questions[state.questionIndex];
+  if (!item) return false;
+  const options = item.options.map(function (option, index) {
+    return { id: "alternative-" + index, text: "Alternativa " + String.fromCharCode(65 + index) + ": " + option };
+  });
+  const segments = window.ByteVoice.content.segment(options, { maxLength: 240 });
+  return voiceController.read({
+    screenId: "activity",
+    visitId: currentVoiceVisit,
+    contentId: "alternatives-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.questionIndex,
+    source: "manual",
+    force: true,
+    segments: segments
+  });
+}
+
+function readPage(page) {
+  if (page === "welcome") return false;
+  return readCurrentVoice("automatic");
 }
 
 function go(page, options) {
   navigationVersion += 1;
   stopTimer();
-  cancelSpeech();
+  cancelSpeech("navigation");
   if (!state.introDone && page !== "welcome") page = "welcome";
   if (page === "modules" && !state.completed["computer-0"]) {
     return openModule("computer", 0);
   }
   state.page = page;
+  currentVoiceVisit = state.page + "-" + navigationVersion;
+  voiceController.setContext(state.page, currentVoiceVisit);
   const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
   document.getElementById("app").innerHTML = pages[page]();
+  initializeVoiceControls();
   document.body.classList.toggle("reduce-motion", state.reduceMotion);
   document.body.dataset.density = state.visualDensity;
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -3750,17 +3846,21 @@ document.addEventListener("pointercancel", function () {
   renderSelection();
 });
 function showSpeechWaitFeedback() {
-  const wait = document.getElementById("speechWait");
-  if (!wait) return;
-  wait.classList.remove("speech-wait-pulse");
-  void wait.offsetWidth;
-  wait.classList.add("speech-wait-pulse");
+  const panel = document.querySelector("[data-voice-panel]");
+  if (!panel) return;
+  panel.classList.remove("voice-wait-pulse");
+  void panel.offsetWidth;
+  panel.classList.add("voice-wait-pulse");
+}
+
+function isVoiceControl(element) {
+  return Boolean(element && (element.closest("[data-voice-control]") || element.closest(".voice-toggle")));
 }
 
 document.addEventListener("pointerdown", function (event) {
   if (!state.speaking) return;
-  const blockedButton = event.target.closest("button");
-  if (!blockedButton) return;
+  const interactive = event.target.closest("button, input, select, textarea");
+  if (!interactive || isVoiceControl(interactive)) return;
   event.preventDefault();
   event.stopPropagation();
   showSpeechWaitFeedback();
@@ -3768,12 +3868,11 @@ document.addEventListener("pointerdown", function (event) {
 
 document.addEventListener("click", function (event) {
   if (state.speaking) {
-    const blockedButton = event.target.closest("button");
-    if (blockedButton) {
-      event.preventDefault();
-      event.stopPropagation();
-      showSpeechWaitFeedback();
-    }
+    const interactive = event.target.closest("button, input, select, textarea");
+    if (!interactive || isVoiceControl(interactive)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    showSpeechWaitFeedback();
     return;
   }
   const button = event.target.closest("button");
@@ -3781,5 +3880,18 @@ document.addEventListener("click", function (event) {
 }, true);
 
 window.addEventListener("resize", centerModuleJourney);
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) cancelSpeech("hidden");
+});
+window.addEventListener("pagehide", function () {
+  cancelSpeech("pagehide");
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || !state.speaking) return;
+  const target = event.target;
+  if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+  event.preventDefault();
+  cancelSpeech("escape");
+}, true);
 
 go(state.introDone ? "home" : "welcome");

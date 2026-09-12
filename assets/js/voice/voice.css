@@ -1,0 +1,249 @@
+.voice-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 18px;
+  align-items: center;
+  width: min(100%, 980px);
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border: 2px solid #ddd3fb;
+  border-radius: 18px;
+  background: #faf9ff;
+  color: #22345e;
+}
+
+.voice-panel-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.voice-panel-kicker {
+  color: #6844d7;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.voice-panel-copy strong {
+  font-size: 1rem;
+}
+
+.voice-panel-copy [data-voice-notice] {
+  color: #5d6680;
+  font-size: .84rem;
+  line-height: 1.35;
+}
+
+.voice-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.voice-control-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #cdbff5;
+  border-radius: 12px;
+  background: #fff;
+  color: #5132ad;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.voice-control-button:hover,
+.voice-control-button:focus-visible {
+  border-color: #6844d7;
+  background: #f0ebff;
+}
+
+.voice-control-button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.voice-stop-button {
+  border-color: #f1b5b1;
+  color: #a43b3b;
+}
+
+.voice-panel-mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+  color: #5d6680;
+  font-size: .84rem;
+}
+
+.voice-mode-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6844d7;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.voice-panel.is-speaking {
+  border-color: #8c74e9;
+  box-shadow: 0 0 0 3px rgba(104, 68, 215, .11);
+}
+
+.voice-panel.is-unavailable {
+  border-color: #f0c56a;
+  background: #fffaf0;
+}
+
+.voice-panel.voice-wait-pulse {
+  animation: voice-wait-pulse .36s ease-in-out;
+}
+
+@keyframes voice-wait-pulse {
+  50% { transform: translateY(-2px); box-shadow: 0 0 0 5px rgba(240, 197, 106, .26); }
+}
+
+.voice-settings {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+  padding: 20px;
+  border: 2px solid #e4ddfb;
+  border-radius: 18px;
+  background: #fbfaff;
+}
+
+.voice-settings-heading {
+  display: grid;
+  gap: 5px;
+}
+
+.voice-settings-heading h2,
+.voice-settings-heading p {
+  margin: 0;
+}
+
+.voice-settings-heading p {
+  color: #5d6680;
+  line-height: 1.45;
+}
+
+.voice-mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.voice-mode-option {
+  display: grid;
+  gap: 5px;
+  min-height: 100px;
+  padding: 14px;
+  border: 2px solid #ddd3fb;
+  border-radius: 14px;
+  background: #fff;
+  color: #263760;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.voice-mode-option span {
+  color: #5d6680;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.voice-mode-option.selected {
+  border-color: #6844d7;
+  background: #f0ebff;
+  box-shadow: 0 0 0 3px rgba(104, 68, 215, .1);
+}
+
+.voice-setting-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.voice-setting-fields label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #263760;
+  font-weight: 750;
+}
+
+.voice-setting-fields output {
+  color: #6844d7;
+}
+
+.voice-setting-fields input[type="range"] {
+  width: 100%;
+  accent-color: #6844d7;
+}
+
+.voice-setting-fields select {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cdbff5;
+  border-radius: 10px;
+  background: #fff;
+  color: #263760;
+  font: inherit;
+}
+
+.voice-no-voices {
+  margin: 2px 0 0;
+  color: #5d6680;
+  font-size: .82rem;
+}
+
+.page.speech-locked button[data-voice-control],
+.page.speech-locked input[data-voice-control] {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.page.speech-locked {
+  user-select: text;
+}
+
+.page.speech-locked .voice-control-button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+@media (max-width: 700px) {
+  .voice-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .voice-panel-actions {
+    justify-content: flex-start;
+  }
+
+  .voice-mode-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-panel,
+  .voice-panel.voice-wait-pulse {
+    transition: none;
+    animation: none;
+  }
+}

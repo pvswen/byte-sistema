@@ -4241,9 +4241,10 @@
 
 .lesson-photo-img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 380px;
   object-fit: cover;
+  object-position: center center;
   display: block;
   transition: transform 0.3s ease;
 }
@@ -4276,6 +4277,31 @@
 .photo-tag-icon {
   font-size: 1.1rem;
   color: #63b3ed;
+}
+
+.lesson-photo-stage-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 99px;
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.lesson-step-1 .lesson-photo-img {
+  filter: contrast(1.03) brightness(1.02);
+}
+
+.lesson-step-2 .lesson-photo-img {
+  filter: contrast(1.02) saturate(1.04);
 }
 
 /* Lesson Copy & Byte Tip */
@@ -4357,8 +4383,10 @@
 
 .activity-photo-img {
   width: 100% !important;
-  height: 220px !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: 270px !important;
   object-fit: cover !important;
+  object-position: center center !important;
   display: block;
 }
 
@@ -4386,10 +4414,97 @@
   color: #6844d7;
 }
 
+.question-topic-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ede9fe;
+  border: 2px solid #ded5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex: 0 0 44px;
+}
+
+.badge-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .photo-badge {
   object-fit: cover !important;
   border-radius: 50% !important;
   border: 2px solid #ded5f2;
+}
+
+/* Trail Stage Pills */
+.trail-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 8px;
+  letter-spacing: 0.02em;
+}
+
+.trail-stage-pill.stage-badge-0 {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.trail-stage-pill.stage-badge-1 {
+  background: #ede9fe;
+  color: #6b21a8;
+  border: 1px solid #ddd6fe;
+}
+
+.trail-stage-pill.stage-badge-2 {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* Central de Conquistas Stage Elements */
+.thumb-stage-corner {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  text-transform: uppercase;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.thumb-stage-corner.stage-0 {
+  background: #166534;
+  color: #ffffff;
+}
+
+.thumb-stage-corner.stage-1 {
+  background: #6b21a8;
+  color: #ffffff;
+}
+
+.thumb-stage-corner.stage-2 {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.thumb-stage-micro {
+  display: block;
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 2px;
 }
 
 /* Pastel Tactile Options Styling */
