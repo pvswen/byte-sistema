@@ -1743,6 +1743,34 @@ function mascotButton(className) {
   return "<button class=\"mascot-button " + (className || "") + "\" data-no-sound=\"true\" " + action("mascotInteract", []) + " aria-label=\"Fazer o Byte pular e receber uma dica\">" + document.getElementById("byte-mascot-template").innerHTML + "</button>";
 }
 
+function startLearning() {
+  if (!state.tutorialDone) {
+    go("tutorial");
+  } else if (!state.level) {
+    go("profile");
+  } else if (!state.completed["computer-0"]) {
+    openModule("computer", 0);
+  } else {
+    let nextMod = null;
+    const cats = categories || [];
+    for (let i = 0; i < cats.length; i++) {
+      const c = cats[i];
+      for (let m = 0; m < c.modules.length; m++) {
+        if (!state.completed[c.key + "-" + m]) {
+          nextMod = { catKey: c.key, index: m };
+          break;
+        }
+      }
+      if (nextMod) break;
+    }
+    if (nextMod) {
+      openModule(nextMod.catKey, nextMod.index);
+    } else {
+      go("modules");
+    }
+  }
+}
+
 function home() {
   const category = currentCategory();
   const completedKeys = Object.keys(state.completed).filter(function (k) { return state.completed[k]; });
@@ -1751,7 +1779,7 @@ function home() {
   let buttonLabel = "Começar a aprender";
   let missionTitle = "Conhecendo o Monitor";
   let missionSub = "Sua primeira aventura com o Byte";
-  let missionIcon = "assets/images/topics/computer-monitor.png";
+  let missionIcon = topicPhoto("MONITOR");
   let missionCategory = "Computador e Windows";
   let isFirstModule = !state.completed["computer-0"];
 
@@ -1759,10 +1787,12 @@ function home() {
     buttonLabel = "Começar Treino de Gestos";
     missionTitle = "Treino de Gestos do Byte";
     missionSub = "Aprenda a tocar e arrastar sem pressa";
+    missionIcon = topicPhoto("ARRASTAR");
   } else if (!state.level) {
     buttonLabel = "Escolher Meu Perfil";
     missionTitle = "Seu Ritmo de Apoio";
     missionSub = "Defina quanto apoio você deseja nas lições";
+    missionIcon = topicPhoto("MONITOR");
   } else if (isFirstModule) {
     buttonLabel = "Começar 1ª Missão: O Monitor";
     missionTitle = "Módulo 1: O Monitor";
@@ -1912,7 +1942,6 @@ function welcome() {
           "</div>" +
           "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
             "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
-            "<span class=\"welcome-dialog-eyebrow\">" + sym("favorite", "eyebrow-icon") + " ESPAÇO TRANQUILO E SEGURO</span>" +
             "<h1>Olá! Bem-vindo ao Byte!</h1>" +
             "<p class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
             "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speak", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +

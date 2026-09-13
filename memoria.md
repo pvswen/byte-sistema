@@ -1328,4 +1328,27 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
   - A animação pulsante contínua é desativada (`animation: none !important`).
   - A boca permanece suavemente aberta em escala estática confortável (`transform: scaleY(0.75) !important`), sinalizando que o Byte está falando sem nenhum piscar ou vibração visual desconfortável.
 
+---
+
+## Correção do Treino de Gestos, Resolução de 404 e Limpeza de Boas-Vindas — 12/09/2026
+
+### 1. Resolução do Erro `ReferenceError: startLearning is not defined`
+- **Causa Raiz**: O botão principal de ação da Estação de Aprendizado (`.mission-play-btn` na `home()`) disparava a ação `onclick="startLearning()"`, mas a função global `startLearning` não estava declarada no `app.js`, gerando exceção não capturada e impedindo a inicialização do tutorial de gestos e das lições.
+- **Correção**:
+  - Implementada a função `startLearning()` com lógica progressiva:
+    - Se `!state.tutorialDone`: direciona para `go("tutorial")` (Treino de Gestos do Byte).
+    - Se `!state.level`: direciona para `go("profile")` (Seleção do Ritmo de Apoio).
+    - Se o primeiro módulo não estiver concluído (`!state.completed["computer-0"]`): abre diretamente `openModule("computer", 0)`.
+    - Caso contrário: localiza a próxima missão incompleta ou abre o Mapa de Aventuras (`go("modules")`).
+
+### 2. Eliminação do Erro 404 `/assets/images/topics/computer-monitor.png`
+- **Causa Raiz**: O valor padrão de `missionIcon` em `home()` apontava para um caminho inexistente (`assets/images/topics/computer-monitor.png`).
+- **Correção**:
+  - Substituído pelo caminho contextual real utilizando `topicPhoto("MONITOR")` (`assets/images/photos/monitor.jpg`) e `topicPhoto("ARRASTAR")` (`assets/images/photos/arrastar.jpg`) para a etapa de treino de gestos.
+  - Zero erros 404 no console do navegador.
+
+### 3. Remoção de 'ESPAÇO TRANQUILO E SEGURO' na Tela de Boas-Vindas
+- Removido o elemento visual `<span class="welcome-dialog-eyebrow">ESPAÇO TRANQUILO E SEGURO</span>` do balão de fala da tela de boas-vindas (`welcome()`), simplificando a interface e deixando o foco direto na saudação e autonomia do usuário.
+
+
 
