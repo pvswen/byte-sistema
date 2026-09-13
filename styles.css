@@ -329,9 +329,6 @@ input:focus-visible,
   animation: mascot-pop .5s ease-out;
 }
 
-.mascot-button.mascot-speaking .mascot {
-  animation: mascot-speak .32s ease-in-out infinite;
-}
 
 .mascot-bubble {
   width: min(100%, 280px);

@@ -1364,6 +1364,32 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
 ### 2. Ajuste Fino dos Chips de Metadados da Missão no Mobile
 - Em `interactions.css`, a disposição dos chips (`.mission-meta-chips`) em telas compactas (<480px) foi ajustada com `flex-wrap: wrap; justify-content: center; gap: 6px;` e `white-space: nowrap;`, organizando as 4 etapas (*Veja*, *Pratique*, *Jogo*, *Palavras*) sem cortes ou quebras deselegantes.
 
+---
+
+## Centralização do Mascote no Mobile e Refinamento da Animação de Fala — 13/09/2026
+
+### 1. Centralização Completa da Seção do Mascote na Tela de Início Mobile
+- **Diagnóstico**: Na tela inicial (`home()` em `app.js`), `.hero-station-top` usava `justify-content: space-between; flex-wrap: wrap;` sem diretiva de centralização em coluna para mobile. Em telas $\le 680$px, a saudação (`.hero-station-greeting`) quebrava em linha separada e `.hero-station-mascot-zone` (largura 260px) era posicionado à esquerda (`flex-start`), resultando em um deslocamento de 28px para a esquerda em relação ao centro da tela.
+- **Correções Aplicadas** (`interactions.css` sob `@media (max-width: 680px)`):
+  - `.hero-station-top`: `flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important;`.
+  - `.hero-station-greeting`: centralizado em coluna, com `margin: 0 auto` na pílula de cabeçalho (`.station-eyebrow`), no título e no parágrafo.
+  - `.hero-station-mascot-zone`: largura 100%, centralizado em flex coluna.
+  - `.home-mascot` e `.mascot`: centralizados com `margin: 0 auto !important; display: inline-flex !important;`.
+  - `.mascot-speech-container`, `.mascot-bubble` e `.mascot-listen-pill`: largura adaptativa centralizada rigorosamente no eixo horizontal (`diffFromViewportCenter = 0px`).
+  - No desktop (> 680px), o layout mantém-se lado a lado (*side-by-side*) sem regressões.
+
+### 2. Correção e Refinamento da Animação de Fala do Mascote
+- **Diagnóstico**:
+  - Havia um conflito direto entre `styles.css:332` (`.mascot-button.mascot-speaking .mascot { animation: mascot-speak .32s ... }`) e `interactions.css` (`.byte-character { animation: byte-speaking 0.35s ... }`), fazendo o container SVG e o corpo do mascote brigarem em eixos de escala e tempos assíncronos.
+  - A animação da boca usava um esticamento mecânico simples de 2 quadros alternados (`byte-talk-mouth 0.22s infinite alternate`), sem movimentação de língua e com aspecto artificial.
+- **Refinamentos Aplicados** (`interactions.css`, `styles.css` e `assets/images/characters/byte-mascot.svg`):
+  - **Eliminação de Conflito**: Removida a regra legada `mascot-speak .32s` de `styles.css`.
+  - **Ciclo Silábico Multifonema (`@keyframes byte-talk-mouth 0.46s`)**: Criada uma curva de fala realista simulando transições de vogais abertas (A, O) e consoantes/fechamento (T, M, E), com origem em `transform-origin: 50% 12%` para abertura orgânica em direção à mandíbula.
+  - **Animação da Língua (`@keyframes byte-tongue-talk 0.46s`)**: A classe `.byte-tongue` agora acompanha o movimento articulatório da cavidade bucal com elevação e recolhimento sincronizados.
+  - **Balanço Corporal e Twinkle de Antena Sincronizados (`@keyframes byte-speaking` e `@keyframes byte-antenna-talking`)**: Corpo balança suavemente e a antena pulsa em brilho azul no mesmo ciclo de 0.46s.
+  - **Retorno Limpo ao Sorriso em Repouso**: Ao cessar a fala, a boca falante é ocultada e o arco de sorriso estático volta instantaneamente.
+  - **Acessibilidade (`prefers-reduced-motion` e `.reduce-motion`)**: Animações desativadas com preservação de estado estático aberto suave para quem prefere movimento reduzido.
+
 
 
 

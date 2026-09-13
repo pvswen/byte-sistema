@@ -148,15 +148,33 @@ body.byte-is-speaking .byte-mouth-closed {
 body.byte-is-speaking .byte-mouth-speaking {
   display: block !important;
   transform-box: fill-box;
-  transform-origin: 50% 15%;
-  animation: byte-talk-mouth 0.22s ease-in-out infinite alternate;
+  transform-origin: 50% 12%;
+  animation: byte-talk-mouth 0.46s ease-in-out infinite;
+}
+
+.mascot-speaking .byte-tongue,
+body.byte-is-speaking .byte-tongue {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: byte-tongue-talk 0.46s ease-in-out infinite;
 }
 
 .mascot-button.mascot-speaking .byte-character,
 body.byte-is-speaking .mascot-button .byte-character,
 .welcome-mascot-avatar.mascot-speaking .byte-character,
-body.byte-is-speaking .welcome-mascot-avatar .byte-character {
-  animation: byte-speaking 0.35s ease-in-out infinite alternate;
+body.byte-is-speaking .welcome-mascot-avatar .byte-character,
+.welcome-mascot-pod.mascot-speaking .byte-character,
+body.byte-is-speaking .welcome-mascot-pod .byte-character {
+  animation: byte-speaking 0.46s ease-in-out infinite;
+}
+
+.mascot-button.mascot-speaking .byte-antenna-orb,
+body.byte-is-speaking .mascot-button .byte-antenna-orb,
+.welcome-mascot-avatar.mascot-speaking .byte-antenna-orb,
+body.byte-is-speaking .welcome-mascot-avatar .byte-antenna-orb,
+.welcome-mascot-pod.mascot-speaking .byte-antenna-orb,
+body.byte-is-speaking .welcome-mascot-pod .byte-antenna-orb {
+  animation: byte-antenna-talking 0.46s ease-in-out infinite;
 }
 
 /* 5. Natural Blinking and Antenna Twinkle */
@@ -249,20 +267,64 @@ body.byte-is-speaking .welcome-mascot-avatar .byte-character {
 }
 
 @keyframes byte-speaking {
-  0% {
-    transform: translateY(-3px) rotate(-1.8deg) scale(1.02, 0.98);
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
   }
-  100% {
-    transform: translateY(2px) rotate(1.8deg) scale(0.98, 1.02);
+  22% {
+    transform: translateY(-3.5px) rotate(-1.5deg) scale(1.015, 0.985);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(1.2deg) scale(0.985, 1.015);
+  }
+  76% {
+    transform: translateY(-2px) rotate(-0.6deg) scale(1.01, 0.99);
   }
 }
 
 @keyframes byte-talk-mouth {
-  0% {
-    transform: scaleY(0.25) scaleX(0.88);
+  0%, 100% {
+    transform: scaleY(0.22) scaleX(0.88);
   }
-  100% {
-    transform: scaleY(1.18) scaleX(1.04);
+  16% {
+    transform: scaleY(1.18) scaleX(1.06);
+  }
+  34% {
+    transform: scaleY(0.42) scaleX(0.92);
+  }
+  52% {
+    transform: scaleY(1.26) scaleX(1.02);
+  }
+  70% {
+    transform: scaleY(0.32) scaleX(0.86);
+  }
+  84% {
+    transform: scaleY(0.85) scaleX(1.04);
+  }
+}
+
+@keyframes byte-tongue-talk {
+  0%, 100% {
+    transform: scaleY(0.85) translateY(1px);
+  }
+  20% {
+    transform: scaleY(1.15) translateY(-1.5px);
+  }
+  52% {
+    transform: scaleY(1.22) translateY(-2px);
+  }
+  75% {
+    transform: scaleY(0.9) translateY(0.5px);
+  }
+}
+
+@keyframes byte-antenna-talking {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(96, 165, 250, 0.5));
+  }
+  50% {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.9));
   }
 }
 
@@ -301,11 +363,23 @@ body.reduce-motion .byte-mouth-speaking {
   animation: none !important;
   transform: scaleY(0.75) !important;
 }
+.reduce-motion .byte-tongue,
+body.reduce-motion .byte-tongue,
+.reduce-motion .byte-antenna-orb,
+body.reduce-motion .byte-antenna-orb {
+  animation: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .mascot-speaking .byte-mouth-speaking,
   body.byte-is-speaking .byte-mouth-speaking {
     animation: none !important;
     transform: scaleY(0.75) !important;
+  }
+  .mascot-speaking .byte-tongue,
+  body.byte-is-speaking .byte-tongue,
+  .mascot-button.mascot-speaking .byte-antenna-orb,
+  body.byte-is-speaking .mascot-button .byte-antenna-orb {
+    animation: none !important;
   }
 }
 @media (max-width: 600px) {
@@ -4369,6 +4443,85 @@ body.reduce-motion .byte-mouth-speaking {
 .waiting-icon {
   font-size: 1.2rem;
   color: #6844d7;
+}
+
+@media (max-width: 680px) {
+  .hero-station-top {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+  .hero-station-greeting {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .hero-station-greeting .station-eyebrow {
+    margin: 0 auto 8px auto !important;
+    align-self: center !important;
+  }
+  .hero-station-greeting h1 {
+    text-align: center !important;
+    width: 100% !important;
+    margin: 4px 0 8px 0 !important;
+  }
+  .hero-station-greeting p {
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+  }
+  .hero-station-mascot-zone {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 6px auto 0 auto !important;
+    position: relative !important;
+  }
+  .home-mascot {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    width: 180px !important;
+    height: 190px !important;
+  }
+  .home-mascot .mascot {
+    width: 170px !important;
+    height: 180px !important;
+    margin: 0 auto !important;
+  }
+  .mascot-speech-container {
+    width: 100% !important;
+    max-width: 320px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+  .mascot-bubble {
+    width: 100% !important;
+    max-width: 290px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  .mascot-listen-pill {
+    margin: 0 auto !important;
+    align-self: center !important;
+  }
 }
 
 @media (max-width: 600px) {

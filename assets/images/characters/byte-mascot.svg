@@ -6,13 +6,18 @@
     .byte-antenna-orb { transform-box: fill-box; transform-origin: center; animation: byte-antenna-glow 2.5s ease-in-out infinite; }
     .byte-mouth-speaking { display: none; }
     .mascot-speaking .byte-mouth-closed { display: none; }
-    .mascot-speaking .byte-mouth-speaking { display: block; transform-box: fill-box; transform-origin: 50% 15%; animation: byte-talk-mouth 0.22s ease-in-out infinite alternate; }
+    .mascot-speaking .byte-mouth-speaking { display: block; transform-box: fill-box; transform-origin: 50% 12%; animation: byte-talk-mouth 0.46s ease-in-out infinite; }
+    .mascot-speaking .byte-tongue { transform-box: fill-box; transform-origin: center bottom; animation: byte-tongue-talk 0.46s ease-in-out infinite; }
+    .mascot-speaking .byte-antenna-orb { animation: byte-antenna-talking 0.46s ease-in-out infinite; }
     @keyframes byte-blink { 0%, 88%, 96%, 100% { transform: scaleY(1); } 92% { transform: scaleY(0.08); } }
     @keyframes byte-antenna-glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-    @keyframes byte-talk-mouth { 0% { transform: scaleY(0.25) scaleX(0.88); } 100% { transform: scaleY(1.18) scaleX(1.04); } }
+    @keyframes byte-antenna-talking { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(96, 165, 250, 0.5)); } 50% { transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.9)); } }
+    @keyframes byte-talk-mouth { 0%, 100% { transform: scaleY(0.22) scaleX(0.88); } 16% { transform: scaleY(1.18) scaleX(1.06); } 34% { transform: scaleY(0.42) scaleX(0.92); } 52% { transform: scaleY(1.26) scaleX(1.02); } 70% { transform: scaleY(0.32) scaleX(0.86); } 84% { transform: scaleY(0.85) scaleX(1.04); } }
+    @keyframes byte-tongue-talk { 0%, 100% { transform: scaleY(0.85) translateY(1px); } 20% { transform: scaleY(1.15) translateY(-1.5px); } 52% { transform: scaleY(1.22) translateY(-2px); } 75% { transform: scaleY(0.9) translateY(0.5px); } }
     @media (prefers-reduced-motion: reduce) {
       .byte-eyes, .byte-antenna-orb { animation: none; }
       .mascot-speaking .byte-mouth-speaking { animation: none; transform: scaleY(0.75); }
+      .mascot-speaking .byte-tongue { animation: none; }
     }
   </style>
   <ellipse class="byte-shadow" cx="110" cy="234" rx="58" ry="9" fill="#1e3a8a" opacity="0.18"/>
