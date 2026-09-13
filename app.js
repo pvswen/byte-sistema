@@ -1003,6 +1003,8 @@ const state = {
   crosswordStartedAt: 0,
   timerHandle: null,
   selection: null,
+  touchCrosswordStart: null,
+  touchSelectedCard: null,
   lastMessage: "",
   lastMessageClass: "",
   finalTime: ""
@@ -1223,7 +1225,23 @@ function _synthReward(vol) {
   });
 }
 
+function triggerHaptic(kind) {
+  if (state.reduceMotion) return;
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try {
+      if (kind === "tap") {
+        navigator.vibrate(20);
+      } else if (kind === "success") {
+        navigator.vibrate([25, 35, 45]);
+      } else if (kind === "error") {
+        navigator.vibrate(35);
+      }
+    } catch (_) {}
+  }
+}
+
 function playSound(kind) {
+  triggerHaptic(kind === "reward" ? "success" : "tap");
   if (!state.sound) return;
   const vol = Math.max(0, Math.min(1, state.volume));
   const useWebAudio = !!(window.AudioContext || window.webkitAudioContext);
@@ -1598,8 +1616,10 @@ function syncVoiceSnapshot(snapshot) {
     page.classList.toggle("speech-locked", state.speaking);
     page.setAttribute("aria-busy", state.speaking ? "true" : "false");
   }
-  const mascotButton = document.querySelector(".mascot-button");
-  if (mascotButton) mascotButton.classList.toggle("mascot-speaking", value.active);
+  document.body.classList.toggle("byte-is-speaking", Boolean(value.active));
+  document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
+    el.classList.toggle("mascot-speaking", Boolean(value.active));
+  });
   if (voiceControlsBinding && typeof voiceControlsBinding.refresh === "function") voiceControlsBinding.refresh(value);
 }
 
@@ -1665,13 +1685,18 @@ function speakOnce(text, key, callbacks) {
 }
 
 function speakMascot(text, key) {
-  const button = document.querySelector(".mascot-button");
   const callbacks = {
     onStart: function () {
-      if (button) button.classList.add("mascot-speaking");
+      document.body.classList.add("byte-is-speaking");
+      document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (btn) {
+        btn.classList.add("mascot-speaking");
+      });
     },
     onEnd: function () {
-      if (button) button.classList.remove("mascot-speaking");
+      document.body.classList.remove("byte-is-speaking");
+      document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (btn) {
+        btn.classList.remove("mascot-speaking");
+      });
     }
   };
   return readVoiceContent("manual", text, key || "mascot-" + state.page, { force: true, onStart: callbacks.onStart, onEnd: callbacks.onEnd });
@@ -2770,8 +2795,9 @@ function gamePointerOverDrop(event) {
   const target = document.querySelector(".game-drop-zone");
   if (!target) return false;
   const rect = target.getBoundingClientRect();
-  return event.clientX >= rect.left && event.clientX <= rect.right &&
-    event.clientY >= rect.top && event.clientY <= rect.bottom;
+  const pad = 24;
+  return event.clientX >= (rect.left - pad) && event.clientX <= (rect.right + pad) &&
+    event.clientY >= (rect.top - pad) && event.clientY <= (rect.bottom + pad);
 }
 
 function updateGameInteraction(message, className) {
@@ -2782,6 +2808,77 @@ function updateGameInteraction(message, className) {
   }
   const target = document.querySelector(".game-drop-zone");
   if (target) target.classList.toggle("drop-hover", Boolean(state.gameDropOver));
+}
+
+function renderGameCardSelection() {
+  document.querySelectorAll(".game-choice").forEach(function (btn) {
+    const idx = Number(btn.dataset.gameIndex);
+    const isSelected = state.touchSelectedCard === idx;
+    btn.classList.toggle("touch-selected-card", isSelected);
+    let badge = btn.querySelector(".card-selected-badge");
+    if (isSelected && !badge) {
+      const span = document.createElement("span");
+      span.className = "card-selected-badge";
+      span.innerHTML = sym("check", "card-badge-icon");
+      btn.appendChild(span);
+    } else if (!isSelected && badge) {
+      badge.remove();
+    }
+  });
+
+  const dropZone = document.querySelector(".game-drop-zone");
+  if (dropZone) {
+    const hasSelection = state.touchSelectedCard !== null;
+    dropZone.classList.toggle("waiting-touch-drop", hasSelection);
+    const small = dropZone.querySelector("small");
+    if (small) {
+      if (hasSelection) {
+        small.textContent = "Toque aqui para encaixar o cartão!";
+        small.className = "drop-touch-callout";
+      } else {
+        small.textContent = "Solte aqui ou toque no cartão certo";
+        small.className = "";
+      }
+    }
+  }
+}
+
+let lastGameCardTapTime = 0;
+
+function handleGameCardTap(index) {
+  const now = Date.now();
+  if (now - lastGameCardTapTime < 80) return;
+  lastGameCardTapTime = now;
+
+  const gameData = currentModule().game;
+  const def = (gameData && gameData.data) || {};
+
+  if (def.type === "slot-puzzle") {
+    if (state.touchSelectedCard === index) {
+      state.touchSelectedCard = null;
+      triggerHaptic("tap");
+      gameChoose(index);
+      return;
+    }
+    state.touchSelectedCard = index;
+    triggerHaptic("tap");
+    const choices = def.choices || [];
+    const choiceName = (choices[index] && choices[index].name) || "cartão";
+    updateGameInteraction("Cartão " + choiceName + " selecionado! Toque no quadro acima para encaixar.", "ready");
+    renderGameCardSelection();
+    return;
+  }
+
+  triggerHaptic("tap");
+  gameChoose(index);
+}
+
+function confirmTouchDrop() {
+  if (state.touchSelectedCard === null || state.speaking) return;
+  const cardIndex = state.touchSelectedCard;
+  state.touchSelectedCard = null;
+  triggerHaptic("success");
+  gameChoose(cardIndex);
 }
 
 function startGameDrag(event, index) {
@@ -2862,8 +2959,12 @@ function finishGameDrag(event) {
   const overDrop = gamePointerOverDrop(event) || state.gameDropOver;
   const wasTap = !drag.moved;
   clearGameDrag();
-  if (overDrop || wasTap) {
+  if (overDrop) {
+    state.touchSelectedCard = null;
+    triggerHaptic("success");
     gameChoose(drag.index);
+  } else if (wasTap) {
+    handleGameCardTap(drag.index);
   } else {
     cancelGameDrag();
   }
@@ -3208,14 +3309,18 @@ function renderSimActionStage(def, isDone) {
 
 function renderSlotPuzzleStage(def, isDone) {
   const choices = def.choices || [];
-  const targetClass = isDone ? "target-done" : (state.gameDropOver ? "target-hover" : "");
+  const hasTouchSelected = state.touchSelectedCard !== null && Boolean(choices[state.touchSelectedCard]);
+  const targetHoverClass = state.gameDropOver ? "target-hover" : (hasTouchSelected ? "waiting-touch-drop" : "");
+  const targetClass = isDone ? "target-done" : targetHoverClass;
   const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
 
   return "<div class=\"slot-puzzle-stage\" onpointermove=\"moveGameDrag(event)\" onpointerup=\"finishGameDrag(event)\" onpointercancel=\"cancelGameDrag()\">" +
-    "<div class=\"game-drop-zone " + targetClass + "\" aria-label=\"" + esc(def.targetLabel) + "\">" +
+    "<div class=\"game-drop-zone " + targetClass + "\" onclick=\"confirmTouchDrop()\" aria-label=\"" + esc(def.targetLabel) + "\">" +
       (isDone ?
         sym("check_circle", "drop-zone-icon-done") + "<b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso!</small>" :
-        sym(def.targetIcon || "star", "drop-zone-icon") + "<b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small>") +
+        (hasTouchSelected ?
+          sym("touch_app", "drop-zone-icon-waiting") + "<b>" + esc(def.targetLabel) + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar o cartão!</small>" :
+          sym(def.targetIcon || "star", "drop-zone-icon") + "<b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small>")) +
     "</div>" +
     "<div class=\"game-cards drag-cards\" role=\"group\" aria-label=\"Opções para encaixar\">" +
       choices.map(function (choice, index) {
@@ -3224,14 +3329,17 @@ function renderSlotPuzzleStage(def, isDone) {
         const isTarget = Boolean(choice.correct);
         const cardPulse = (isTarget && state.gameHintActive) ? pulseClass : "";
         const draggingClass = (state.gameDragging && state.gameDragging.index === index) ? " game-dragging" : "";
+        const isSelected = state.touchSelectedCard === index;
+        const touchSelectedClass = isSelected ? " touch-selected-card" : "";
         const doneClass = (isDone && isTarget) ? " choice-done" : "";
 
-        return "<button class=\"game-choice" + cardPulse + draggingClass + doneClass + "\" data-game-index=\"" + index + "\" " +
-          action("gameChoose", [index]) +
+        return "<button class=\"game-choice" + cardPulse + draggingClass + touchSelectedClass + doneClass + "\" data-game-index=\"" + index + "\" " +
+          action("handleGameCardTap", [index]) +
           " onpointerdown=\"startGameDrag(event," + index + ")\" onpointerup=\"finishGameDrag(event)\" aria-label=\"Cartão " + letter + ": " + esc(choice.name) + "\">" +
           "<span class=\"answer-letter\">" + letter + "</span>" +
           iconHtml +
           "<b>" + esc(choice.name) + "</b>" +
+          (isSelected ? "<span class=\"card-selected-badge\">" + sym("check", "card-badge-icon") + "</span>" : "") +
         "</button>";
       }).join("") +
     "</div>" +
@@ -3604,6 +3712,10 @@ function crossword() {
           (isFinished ? "<span class=\"crossword-all-found-badge\">" + sym("celebration") + " Todas encontradas!</span>" : "<span class=\"words-remaining-tag\">Faltam " + (totalWords - foundCount) + "</span>") +
         "</div>" +
         "<p class=\"instruction crossword-instruction\">Encontre as palavras na grade. Deslize ou toque nas letras em linha reta. Se precisar, use a dica mágica!</p>" +
+        "<div id=\"crosswordTouchPreview\" class=\"crossword-touch-preview\" aria-live=\"polite\">" +
+          "<span class=\"preview-hint-icon\">" + sym("touch_app", "preview-icon") + "</span>" +
+          "<span class=\"preview-text\">Toque na 1ª letra e depois na última (ou deslize)</span>" +
+        "</div>" +
         "<div class=\"word-grid\" aria-label=\"Grade do caça-palavras\">" +
           state.puzzle.grid.map(function (row, rowIndex) {
             return row.map(function (letter, colIndex) {
@@ -3646,13 +3758,49 @@ function crossword() {
   );
 }
 
+function updateTouchPreview() {
+  const preview = document.getElementById("crosswordTouchPreview");
+  if (!preview) return;
+
+  if (state.selection && state.selection.cells && state.selection.cells.length > 1) {
+    const letters = state.selection.cells.map(function (c) {
+      return (state.puzzle && state.puzzle.grid[c.row] && state.puzzle.grid[c.row][c.col]) || "";
+    }).join(" · ");
+    preview.innerHTML = "<span class=\"preview-word-active\">" + esc(letters) + "</span>";
+    preview.classList.add("active");
+  } else if (state.touchCrosswordStart) {
+    const s = state.touchCrosswordStart;
+    const letter = (state.puzzle && state.puzzle.grid[s.row] && state.puzzle.grid[s.row][s.col]) || "";
+    preview.innerHTML = "<span class=\"preview-word-start\">Início: <b>" + esc(letter) + "</b></span> <span class=\"preview-hint-sub\">• Agora toque na última letra</span>";
+    preview.classList.add("active");
+  } else {
+    preview.innerHTML = "<span class=\"preview-hint-icon\">" + sym("touch_app", "preview-icon") + "</span> <span class=\"preview-text\">Toque na 1ª letra e depois na última (ou deslize o dedo)</span>";
+    preview.classList.remove("active");
+  }
+}
+
 function renderSelection() {
+  const dragging = Boolean(state.selection && state.selection.cells && state.selection.cells.length > 0);
+  const startCell = state.touchCrosswordStart;
+
   document.querySelectorAll(".puzzle-cell").forEach(function (cell) {
-    const selected = state.selection && state.selection.cells.some(function (item) {
-      return cellKey(item) === cell.dataset.row + "-" + cell.dataset.col;
+    const r = Number(cell.dataset.row);
+    const c = Number(cell.dataset.col);
+    const isSelected = dragging && state.selection.cells.some(function (item) {
+      return item.row === r && item.col === c;
     });
-    cell.classList.toggle("selected-cell", Boolean(selected));
+    const isStart = Boolean(startCell && startCell.row === r && startCell.col === c);
+
+    cell.classList.toggle("selected-cell", isSelected);
+    cell.classList.toggle("touch-start-cell", isStart);
+    if (isStart) {
+      cell.setAttribute("aria-pressed", "true");
+    } else {
+      cell.removeAttribute("aria-pressed");
+    }
   });
+
+  updateTouchPreview();
 }
 
 function startSelection(event, row, col) {
@@ -3660,6 +3808,7 @@ function startSelection(event, row, col) {
   event.preventDefault();
   state.selectionPointerId = event.pointerId == null ? null : event.pointerId;
   state.selectionPointerTarget = event.currentTarget || null;
+  state.selectionMoved = false;
   state.selection = { start: { row: row, col: col }, current: { row: row, col: col }, cells: [{ row: row, col: col }] };
   if (event.currentTarget && state.selectionPointerId !== null && event.currentTarget.setPointerCapture) {
     event.currentTarget.setPointerCapture(state.selectionPointerId);
@@ -3674,6 +3823,9 @@ function moveSelection(row, col) {
   state.selection.current = { row: row, col: col };
   state.selection.cells = lineCells(state.selection.start, state.selection.current);
   if (!state.selection.cells.length) state.selection.cells = [state.selection.start];
+  if (state.selection.cells.length > 1) {
+    state.selectionMoved = true;
+  }
   renderSelection();
 }
 
@@ -3686,15 +3838,51 @@ function releaseSelectionPointer() {
   state.selectionPointerTarget = null;
 }
 
-function finishSelection(event) {
-  if (!state.selection || state.speaking) return;
-  if (event) event.preventDefault();
-  const cells = state.selection.cells || [];
-  releaseSelectionPointer();
-  state.selection = null;
+function handleCrosswordCellTap(row, col) {
+  const letter = (state.puzzle && state.puzzle.grid[row] && state.puzzle.grid[row][col]) || "";
+  if (!state.touchCrosswordStart) {
+    state.touchCrosswordStart = { row: row, col: col };
+    state.lastMessage = "Letra " + letter + " selecionada. Toque na última letra da palavra.";
+    state.lastMessageClass = "hint";
+    triggerHaptic("tap");
+    playSound("select");
+    renderSelection();
+    updateCrosswordFeedback();
+    return;
+  }
+
+  const start = state.touchCrosswordStart;
+  if (start.row === row && start.col === col) {
+    state.touchCrosswordStart = null;
+    state.lastMessage = "Seleção cancelada. Toque na primeira letra de uma palavra.";
+    state.lastMessageClass = "hint";
+    triggerHaptic("tap");
+    playSound("select");
+    renderSelection();
+    updateCrosswordFeedback();
+    return;
+  }
+
+  const cells = lineCells(start, { row: row, col: col });
+  if (!cells.length) {
+    state.touchCrosswordStart = { row: row, col: col };
+    state.lastMessage = "Novo início: letra " + letter + ". Toque na última letra em linha reta.";
+    state.lastMessageClass = "hint";
+    triggerHaptic("tap");
+    playSound("select");
+    renderSelection();
+    updateCrosswordFeedback();
+    return;
+  }
+
+  state.touchCrosswordStart = null;
   renderSelection();
-  if (cells.length < 2) {
-    state.lastMessage = "Seleção incompleta. Deslize por pelo menos duas letras.";
+  evaluateCrosswordSelection(cells);
+}
+
+function evaluateCrosswordSelection(cells) {
+  if (!cells || cells.length < 2) {
+    state.lastMessage = "Seleção incompleta. Toque ou deslize por pelo menos duas letras.";
     state.lastMessageClass = "incomplete";
     updateCrosswordFeedback();
     speakOnce(state.lastMessage, "crossword-incomplete-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.round);
@@ -3713,9 +3901,10 @@ function finishSelection(event) {
     const wordLabel = crosswordLabels[match] || match.toLowerCase();
     const allWordsFound = state.foundWords.length === module.words.length;
     const foundText = allWordsFound ? "Muito bem! Você encontrou " + wordLabel + ". Todas as palavras foram encontradas. Clique em Concluir módulo." : "Muito bem! Você encontrou " + wordLabel + ".";
-    state.lastMessage = allWordsFound ? "Muito bem! Todas as palavras foram encontradas." : "Muito bem! Palavra encontrada.";
+    state.lastMessage = allWordsFound ? "Muito bem! Todas as palavras foram encontradas." : "Muito bem! Palavra encontrada: " + wordLabel + ".";
     state.lastMessageClass = "success";
     playSound("reward");
+    triggerHaptic("success");
     const selectionVersion = navigationVersion;
     window.setTimeout(function () {
       if (selectionVersion !== navigationVersion || state.page !== "crossword") return;
@@ -3726,9 +3915,28 @@ function finishSelection(event) {
     state.lastMessage = "Ainda não. Tente outra linha, coluna ou diagonal.";
     state.lastMessageClass = "incorrect";
     playSound("select");
+    triggerHaptic("error");
     updateCrosswordFeedback();
     speakOnce(state.lastMessage, "crossword-wrong-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.round);
   }
+}
+
+function finishSelection(event) {
+  if (!state.selection || state.speaking) return;
+  if (event) event.preventDefault();
+  const cells = state.selection.cells || [];
+  const start = state.selection.start;
+  const wasDrag = state.selectionMoved || cells.length >= 2;
+  releaseSelectionPointer();
+  state.selection = null;
+  renderSelection();
+
+  if (!wasDrag) {
+    handleCrosswordCellTap(start.row, start.col);
+    return;
+  }
+
+  evaluateCrosswordSelection(cells);
 }
 
 function updateCrosswordFeedback() {
@@ -3789,6 +3997,7 @@ function newRound() {
   state.puzzle = null;
   state.crosswordHintWord = "";
   state.selection = null;
+  state.touchCrosswordStart = null;
   state.selectionPointerId = null;
   state.selectionPointerTarget = null;
   state.crosswordStartedAt = Date.now();
@@ -4258,6 +4467,23 @@ function readPage(page) {
   return readCurrentVoice("automatic");
 }
 
+let touchSwipeStart = null;
+
+function setupLessonSwipe() {
+  const card = document.querySelector(".lesson-card");
+  if (!card) return;
+
+  card.addEventListener("pointerdown", function (event) {
+    if (event.isPrimary === false) return;
+    if (event.target.closest("button, a, input, select, textarea")) return;
+    touchSwipeStart = {
+      x: event.clientX,
+      y: event.clientY,
+      time: Date.now()
+    };
+  }, { passive: true });
+}
+
 function go(page, options) {
   navigationVersion += 1;
   stopTimer();
@@ -4266,6 +4492,8 @@ function go(page, options) {
   if (page === "modules" && !state.completed["computer-0"]) {
     return openModule("computer", 0);
   }
+  if (page !== "crossword") state.touchCrosswordStart = null;
+  if (page !== "game") state.touchSelectedCard = null;
   state.page = page;
   currentVoiceVisit = state.page + "-" + navigationVersion;
   voiceController.setContext(state.page, currentVoiceVisit);
@@ -4278,6 +4506,7 @@ function go(page, options) {
   syncModuleJourney();
   if (state.music) startBackgroundMusic();
   if (page === "crossword") startTimer();
+  if (page === "lesson") setupLessonSwipe();
   if (!options || !options.skipNarration) readPage(page);
 }
 
@@ -4291,6 +4520,22 @@ document.addEventListener("pointermove", function (event) {
   if (state.tutorialDragging) tutorialMoveDrag(event);
 });
 document.addEventListener("pointerup", function (event) {
+  if (touchSwipeStart) {
+    const deltaX = event.clientX - touchSwipeStart.x;
+    const deltaY = Math.abs(event.clientY - touchSwipeStart.y);
+    const deltaTime = Date.now() - touchSwipeStart.time;
+    touchSwipeStart = null;
+
+    if (Math.abs(deltaX) >= 45 && deltaY < 60 && deltaTime < 700) {
+      if (deltaX < 0) {
+        triggerHaptic("tap");
+        nextLesson();
+      } else if (deltaX > 0 && state.lessonIndex > 0) {
+        triggerHaptic("tap");
+        setLessonStep(state.lessonIndex - 1);
+      }
+    }
+  }
   if (state.selection) finishSelection(event);
   if (state.gameDragging) finishGameDrag(event);
   if (state.tutorialDragging) {
@@ -4298,6 +4543,7 @@ document.addEventListener("pointerup", function (event) {
   }
 });
 document.addEventListener("pointercancel", function () {
+  touchSwipeStart = null;
   if (state.selection) releaseSelectionPointer();
   state.selection = null;
   if (state.gameDragging) cancelGameDrag();

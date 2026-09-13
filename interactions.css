@@ -134,8 +134,28 @@
   animation: byte-shadow-jump 0.84s cubic-bezier(0.24, 0.8, 0.32, 1) forwards;
 }
 
-/* 4. Speaking Animation */
-.mascot-button.mascot-speaking .byte-character {
+/* 4. Speaking Animation & Mouth Movement */
+.byte-mouth-speaking {
+  display: none;
+}
+
+.mascot-speaking .byte-mouth-closed,
+body.byte-is-speaking .byte-mouth-closed {
+  display: none !important;
+}
+
+.mascot-speaking .byte-mouth-speaking,
+body.byte-is-speaking .byte-mouth-speaking {
+  display: block !important;
+  transform-box: fill-box;
+  transform-origin: 50% 15%;
+  animation: byte-talk-mouth 0.22s ease-in-out infinite alternate;
+}
+
+.mascot-button.mascot-speaking .byte-character,
+body.byte-is-speaking .mascot-button .byte-character,
+.welcome-mascot-avatar.mascot-speaking .byte-character,
+body.byte-is-speaking .welcome-mascot-avatar .byte-character {
   animation: byte-speaking 0.35s ease-in-out infinite alternate;
 }
 
@@ -237,6 +257,15 @@
   }
 }
 
+@keyframes byte-talk-mouth {
+  0% {
+    transform: scaleY(0.25) scaleX(0.88);
+  }
+  100% {
+    transform: scaleY(1.18) scaleX(1.04);
+  }
+}
+
 @keyframes byte-blink {
   0%, 88%, 96%, 100% {
     transform: scaleY(1);
@@ -249,7 +278,6 @@
 @keyframes byte-antenna-glow {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.5));
   }
   50% {
     transform: scale(1.18);
@@ -261,7 +289,25 @@
 .lesson-mascot .mascot { width: 125px; height: 145px; }
 .tutorial-heading .tutorial-mascot { width: 96px; height: 112px; flex: 0 0 96px; }
 .tutorial-mascot .mascot { width: 96px; height: 112px; }
-.reduce-motion .mascot-button *, .reduce-motion .mascot-button { animation: none !important; transition: none !important; }
+.reduce-motion .mascot-button *,
+.reduce-motion .mascot-button,
+.reduce-motion .welcome-mascot-avatar *,
+.reduce-motion .welcome-mascot-avatar {
+  animation: none !important;
+  transition: none !important;
+}
+.reduce-motion .byte-mouth-speaking,
+body.reduce-motion .byte-mouth-speaking {
+  animation: none !important;
+  transform: scaleY(0.75) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-speaking .byte-mouth-speaking,
+  body.byte-is-speaking .byte-mouth-speaking {
+    animation: none !important;
+    transform: scaleY(0.75) !important;
+  }
+}
 @media (max-width: 600px) {
   .module-journey.slim-journey {
     bottom: max(6px, env(safe-area-inset-bottom));
@@ -2638,6 +2684,59 @@
   color: #086b51;
 }
 
+.game-choice.touch-selected-card {
+  border-color: #7c3aed;
+  background: #f5f0ff;
+  box-shadow: 0 0 0 3px #7c3aed, 0 8px 20px rgba(124, 58, 237, 0.22);
+  transform: translateY(-2px);
+}
+
+.card-selected-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.game-drop-zone.waiting-touch-drop {
+  background: #f5f0ff;
+  border-color: #7c3aed;
+  border-style: dashed;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+  animation: pulse-drop-zone 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-drop-zone {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(124, 58, 237, 0.32);
+  }
+}
+
+.drop-touch-callout {
+  color: #6d28d9 !important;
+  font-weight: 800 !important;
+}
+
+.drop-zone-icon-waiting {
+  font-size: 2.3rem;
+  color: #7c3aed;
+  animation: bounce-subtle 1.2s ease-in-out infinite;
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 .game-choice .choice-icon {
   width: 50px;
   height: 50px;
@@ -2939,6 +3038,80 @@
   border-color: #f1b327;
   box-shadow: inset 0 0 0 2.5px #e5a415;
   animation: hint-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes touch-start-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8), 0 0 0 2px #d97706;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28), 0 0 0 3px #f59e0b;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 0 0 2px #d97706;
+  }
+}
+
+.puzzle-cell.touch-start-cell {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  font-weight: 900;
+  z-index: 4;
+  animation: touch-start-pulse 1.2s ease-in-out infinite;
+}
+
+.crossword-touch-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 540px;
+  min-height: 44px;
+  margin: 0 auto 10px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1.5px solid #e0d7f3;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(78, 44, 140, 0.07);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #4b367c;
+  transition: all 0.18s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.crossword-touch-preview.active {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+  transform: translateY(-1px);
+}
+
+.preview-word-active {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #b45309;
+}
+
+.preview-word-start {
+  font-size: 1.02rem;
+  color: #92400e;
+}
+
+.preview-hint-sub {
+  font-size: 0.88rem;
+  color: #78350f;
+  opacity: 0.9;
+}
+
+.preview-hint-icon {
+  display: inline-flex;
+  color: #7c3aed;
+  font-size: 1.2rem;
 }
 
 .word-bank-container {
@@ -5380,3 +5553,42 @@
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   Mobile Thumb Zone & Touch Ergonomics
+   ========================================================================== */
+@media (max-width: 600px) {
+  .lesson-actions,
+  .crossword-actions,
+  .activity-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    width: 100%;
+  }
+
+  .lesson-actions .primary,
+  .crossword-actions .primary,
+  .crossword-actions .secondary-button,
+  .crossword-actions .help,
+  .next-lesson-btn {
+    min-height: 52px;
+    width: 100%;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+
+  .lesson-card {
+    touch-action: pan-y;
+  }
+
+  .word-grid,
+  .slot-puzzle-stage {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+

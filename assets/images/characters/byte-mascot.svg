@@ -4,9 +4,16 @@
   <style>
     .byte-eyes { transform-box: fill-box; transform-origin: center; animation: byte-blink 2.5s ease-in-out infinite; }
     .byte-antenna-orb { transform-box: fill-box; transform-origin: center; animation: byte-antenna-glow 2.5s ease-in-out infinite; }
+    .byte-mouth-speaking { display: none; }
+    .mascot-speaking .byte-mouth-closed { display: none; }
+    .mascot-speaking .byte-mouth-speaking { display: block; transform-box: fill-box; transform-origin: 50% 15%; animation: byte-talk-mouth 0.22s ease-in-out infinite alternate; }
     @keyframes byte-blink { 0%, 88%, 96%, 100% { transform: scaleY(1); } 92% { transform: scaleY(0.08); } }
     @keyframes byte-antenna-glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-    @media (prefers-reduced-motion: reduce) { .byte-eyes, .byte-antenna-orb { animation: none; } }
+    @keyframes byte-talk-mouth { 0% { transform: scaleY(0.25) scaleX(0.88); } 100% { transform: scaleY(1.18) scaleX(1.04); } }
+    @media (prefers-reduced-motion: reduce) {
+      .byte-eyes, .byte-antenna-orb { animation: none; }
+      .mascot-speaking .byte-mouth-speaking { animation: none; transform: scaleY(0.75); }
+    }
   </style>
   <ellipse class="byte-shadow" cx="110" cy="234" rx="58" ry="9" fill="#1e3a8a" opacity="0.18"/>
   <g class="byte-character">
@@ -36,6 +43,13 @@
     </g>
     <circle class="byte-blush" cx="64" cy="130" r="8" fill="#93c5fd" opacity="0.75"/>
     <circle class="byte-blush" cx="156" cy="130" r="8" fill="#93c5fd" opacity="0.75"/>
-    <path class="byte-mouth" d="M94 130 Q110 148 126 130" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+    <g class="byte-mouth-group">
+      <path class="byte-mouth byte-mouth-closed" d="M94 130 Q110 148 126 130" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+      <g class="byte-mouth-speaking">
+        <path class="byte-mouth-cavity" d="M94 130 Q110 128 126 130 Q110 156 94 130 Z" fill="#0f172a"/>
+        <path class="byte-tongue" d="M102 147 Q110 142 118 147 Q110 156 102 147 Z" fill="#f43f5e"/>
+        <path class="byte-mouth-lip" d="M94 130 Q110 128 126 130 Q110 156 94 130 Z" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+    </g>
   </g>
 </svg>

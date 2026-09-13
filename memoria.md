@@ -1262,3 +1262,70 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
   - Redesenhado apresentando o **mascote Byte**: rosto do simpático robô-monitor azul, antena com orbe luminoso, tela clara de alto contraste, olhos expressivos com brilho, bochechas coradas e sorriso acolhedor.
   - Otimizado em 64x64 para máxima nitidez em abas de navegadores e atalhos móveis.
 
+---
+
+## Adaptação da Interface e Interações para Telas Sensíveis ao Toque (Touchscreens) — 12/09/2026
+
+### 1. Caça-Palavras com Seleção em Dois Toques (*Tap-to-Select*)
+- No mobile e em telas touchscreen, arrastar o dedo cobre a própria célula com a ponta do polegar (*finger occlusion*) e frequentemente dispara rolagem indevida do navegador.
+- Implementado modo de **toque no ponto inicial + toque no ponto final**:
+  - **Primeiro toque**: seleciona e destaca a célula inicial com animação pulsante âmbar (`.touch-start-cell`) e vibração háptica suave (`triggerHaptic("tap")`).
+  - **Segundo toque**: traça a linha vetorial reta (horizontal, vertical ou diagonal) até a célula de destino e valida a palavra automaticamente.
+  - **Barra de Pré-visualização Flutuante (`.crossword-touch-preview`)**: exibe a palavra em formação em tempo real com letras grandes e nítidas acima do tabuleiro, informando se a palavra selecionada é válida.
+  - O gesto clássico de deslizar/arrastar (`pointerdown` -> `pointermove` -> `pointerup`) permanece 100% ativo e preservado para quem prefere arrastar.
+
+### 2. Jogo de Associação por Toque Alternativo (*Tap-to-Pick & Tap-to-Place*)
+- Além do arrastar (`drag & drop`), crianças com coordenação motora fina em desenvolvimento podem:
+  - Tocar em um cartão de resposta para selecioná-lo (`.touch-selected-card`), exibindo um badge circular com checkmark roxo.
+  - A zona de encaixe (`.game-drop-zone.waiting-touch-drop`) passa a pulsar com contorno tracejado e ícone chamativo, orientando claramente: *"Toque aqui para encaixar o cartão selecionado!"*.
+  - Ao tocar na zona de destino, a resposta é validada com feedback auditivo e tátil imediato.
+  - Toque no mesmo cartão ou em outro cartão alterna a seleção com total previsibilidade.
+
+### 3. Navegação de Lições por Deslize Horizontal (*Swipe Gestures*)
+- No cartão de lição (`.lesson-card`):
+  - **Deslize para a esquerda (swipe left)**: avança para a próxima etapa da lição (`nextLesson()`).
+  - **Deslize para a direita (swipe right)**: volta para a etapa anterior (`setLessonStep(index - 1)`).
+  - Tolerância ergonômica calculada para prevenir disparos acidentais durante rolagem vertical: mínimo de 45px no eixo X, desvio máximo de 60px no eixo Y e tempo limite de 700ms, acompanhado de resposta háptica.
+
+### 4. Ergonomia Global de Toque e Zonas de Alcance (Thumb Zone & WCAG 2.5.5 / 2.5.8)
+- Configuração de `touch-action: manipulation` e `-webkit-tap-highlight-color: transparent` em todos os botões e alvos clicáveis, eliminando o atraso de 300ms (*tap delay*) em celulares.
+- Pseudo-elementos invisíveis de expansão de área de toque (`::after` de 48px × 48px) para botões compactos (voltar, alternador de voz, configurações, abas de etapas).
+- Ações primárias e secundárias organizadas na zona inferior de fácil alcance do polegar (*thumb zone*) no mobile com altura mínima de 52px e suporte a `env(safe-area-inset-bottom)`.
+- Prevenção de rolagem elástica acidental com `overscroll-behavior-y: contain`.
+
+---
+
+## Animação da Boca do Mascote Byte ao Falar — 12/09/2026
+
+### 1. Estrutura Vetorial do Rosto e Boca Dinâmica
+- No `#byte-mascot-template` (`index.html`) e no asset vetorial autônomo `assets/images/characters/byte-mascot.svg`, a boca foi estruturada com agrupamento semântico `<g class="byte-mouth-group">`:
+  - **Boca em Repouso (`.byte-mouth-closed`)**: Sorriso amigável e suave com traço escuro uniforme (`#0f172a`, espessura 4.5px).
+  - **Boca Falando (`.byte-mouth-speaking`)**:
+    - **Cavidade Bucal (`.byte-mouth-cavity`)**: Forma orgânica profunda preenchida em tom escuro (`#0f172a`).
+    - **Linguinha Dinâmica (`.byte-tongue`)**: Curva fofa e acolhedora em tom coral/rosa vibrante (`#f43f5e`).
+    - **Lábio Superior e Contorno (`.byte-mouth-lip`)**: Traço de acabamento de 3.5px arredondado.
+
+### 2. Mecânica de Movimento e Animação Fluida (`@keyframes byte-talk-mouth`)
+- **Estado de Repouso (Silêncio)**:
+  - `.byte-mouth-speaking { display: none; }`
+  - `.byte-mouth-closed` visível normalmente.
+- **Estado Ativo (Quando a Voz Fala)**:
+  - A classe `byte-is-speaking` é adicionada ao `document.body` e `.mascot-speaking` é aplicada a todos os elementos do mascote (`.mascot-button`, `.welcome-mascot-avatar`, `.welcome-mascot-pod`).
+  - `.byte-mouth-closed` é ocultada instantaneamente (`display: none !important`).
+  - `.byte-mouth-speaking` torna-se visível e executa `@keyframes byte-talk-mouth 0.22s ease-in-out infinite alternate`.
+  - **Origem e Ponto de Articulação**: `transform-box: fill-box; transform-origin: 50% 15%;`, fixando o lábio superior na posição de repouso enquanto a mandíbula e a língua se abrem e fecham em escala vertical (`scaleY(0.25)` a `scaleY(1.18)`), simulando a fala cartoonesca de forma limpa, simpática e rítmica.
+- **Término da Fala**:
+  - Assim que a fala é concluída ou interrompida (`value.active === false` / `cancelSpeech()`), a boca retorna instantaneamente ao sorriso acolhedor em repouso.
+
+### 3. Sincronização Global no Sistema de Áudio e Voz (`app.js`)
+- `syncVoiceSnapshot(value)` atualiza em tempo real o estado de fala:
+  - Alterna `document.body.classList.toggle("byte-is-speaking", Boolean(value.active))`.
+  - Percorre todos os botões e avatares do mascote (`querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod")`), garantindo que a boca se mova em qualquer tela: Boas-vindas, Início, Lições, Caça-palavras, Jogos e Progresso.
+  - As funções `speakMascot()`, `speak()`, `speakOnce()` e a narração automática operam em perfeita sintonia.
+
+### 4. Acessibilidade Sensorial e Redução de Movimento
+- Usuários com sensibilidade sensorial ou que ativam o modo de redução de movimento (`prefers-reduced-motion: reduce` ou `.reduce-motion` em `document.body`):
+  - A animação pulsante contínua é desativada (`animation: none !important`).
+  - A boca permanece suavemente aberta em escala estática confortável (`transform: scaleY(0.75) !important`), sinalizando que o Byte está falando sem nenhum piscar ou vibração visual desconfortável.
+
+
