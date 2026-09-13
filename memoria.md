@@ -1350,5 +1350,20 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
 ### 3. Remoção de 'ESPAÇO TRANQUILO E SEGURO' na Tela de Boas-Vindas
 - Removido o elemento visual `<span class="welcome-dialog-eyebrow">ESPAÇO TRANQUILO E SEGURO</span>` do balão de fala da tela de boas-vindas (`welcome()`), simplificando a interface e deixando o foco direto na saudação e autonomia do usuário.
 
+---
+
+## Correção do Botão Vazio de Voz na Barra Superior Mobile — 12/09/2026
+
+### 1. Diagnóstico do Botão Vazio (`[   ]`) ao Lado de Configurações
+- **Causa Raiz**: Na barra de navegação superior (`.nav`), o botão de alternância de voz (`.voice-toggle`) continha dois elementos `<span>`: o ícone vetorial (`<span class="sym">volume_off</span>`) e o rótulo textual (`<span>Voz desligada</span>`). Em telas menores que 760px, a regra CSS `@media (max-width: 760px) { .voice-toggle span { display: none; } }` ocultava indiscriminadamente **todos** os `span`, fazendo com que o ícone desaparecesse junto com o texto e deixando o botão como um quadrado branco vazio `[   ]`.
+- **Correção**:
+  - Em `app.js`, o rótulo textual recebeu a classe semântica `<span class="voice-label">`.
+  - Em `styles.css`, a regra mobile foi ajustada para ocultar exclusivamente o texto (`.voice-toggle .voice-label, .voice-toggle span:not(.sym) { display: none !important; }`) e garantir que o ícone permaneça perfeitamente centralizado e visível (`.voice-toggle .sym { display: inline-flex !important; font-size: 24px; }`).
+  - Adicionado destaque visual quando a voz está ativada (`.voice-toggle[aria-checked="true"]`).
+
+### 2. Ajuste Fino dos Chips de Metadados da Missão no Mobile
+- Em `interactions.css`, a disposição dos chips (`.mission-meta-chips`) em telas compactas (<480px) foi ajustada com `flex-wrap: wrap; justify-content: center; gap: 6px;` e `white-space: nowrap;`, organizando as 4 etapas (*Veja*, *Pratique*, *Jogo*, *Palavras*) sem cortes ou quebras deselegantes.
+
+
 
 

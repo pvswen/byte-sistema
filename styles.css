@@ -1724,8 +1724,22 @@ body.is-dragging { cursor: grabbing; }
   pointer-events: auto;
 }
 
+.voice-toggle[aria-checked="true"] {
+  background: #ede9fe;
+  border-color: #8b5cf6;
+  color: #6d28d9;
+}
+
 @media (max-width: 760px) {
-  .voice-toggle span { display: none; }
+  .voice-toggle .voice-label,
+  .voice-toggle span:not(.sym) {
+    display: none !important;
+  }
+  .voice-toggle .sym {
+    display: inline-flex !important;
+    font-size: 24px;
+    line-height: 1;
+  }
   .brand-logo { width: 116px; height: 50px; }
   .voice-toggle,
   .settings-button {
