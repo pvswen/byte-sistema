@@ -332,6 +332,13 @@
   .voice-mode-options {
     grid-template-columns: 1fr;
   }
+
+  .voice-control-button {
+    min-height: 42px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    touch-action: manipulation;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

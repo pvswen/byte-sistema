@@ -2583,6 +2583,47 @@ function setLessonStep(step) {
   go("lesson");
 }
 
+let lessonSwipeStart = null;
+let lastLessonSwipeTime = 0;
+
+function handleLessonPointerDown(event) {
+  if (state.speaking) return;
+  if (event.target && event.target.closest("button, a, input, select, textarea")) return;
+  event.preventDefault();
+  lessonSwipeStart = {
+    x: event.clientX || 0,
+    y: event.clientY || 0,
+    time: Date.now()
+  };
+}
+
+function handleLessonPointerUp(event) {
+  if (!lessonSwipeStart || state.speaking) return;
+  const endX = event.clientX || 0;
+  const endY = event.clientY || 0;
+  const deltaX = endX - lessonSwipeStart.x;
+  const deltaY = Math.abs(endY - lessonSwipeStart.y);
+  const deltaTime = Date.now() - lessonSwipeStart.time;
+  lessonSwipeStart = null;
+
+  if (Math.abs(deltaX) > 45 && deltaY < 65 && deltaTime < 800) {
+    if (event.preventDefault) event.preventDefault();
+    if (event.stopPropagation) event.stopPropagation();
+    lastLessonSwipeTime = Date.now();
+    if (deltaX < -45) {
+      triggerHaptic("tap");
+      nextLesson();
+    } else if (deltaX > 45 && state.lessonIndex > 0) {
+      triggerHaptic("tap");
+      setLessonStep(state.lessonIndex - 1);
+    }
+  }
+}
+
+function handleLessonPointerCancel() {
+  lessonSwipeStart = null;
+}
+
 function lessonPage() {
   const category = currentCategory();
   const module = currentModule();
@@ -2618,7 +2659,7 @@ function lessonPage() {
 
   return layout(
     "<section class=\"section activity lesson-section\">" +
-      "<div class=\"card lesson-card\">" +
+      "<div class=\"card lesson-card\" onpointerdown=\"handleLessonPointerDown(event)\" onpointerup=\"handleLessonPointerUp(event)\" onpointercancel=\"handleLessonPointerCancel()\">" +
         "<div class=\"activity-top\">" +
           backBtn +
           "<div class=\"lesson-stage-pill\">" +
@@ -2644,6 +2685,7 @@ function lessonPage() {
             "<span>" + esc(lesson.tag || ("Foto real: " + module.topic.name)) + "</span>" +
           "</div>" +
           "<span class=\"lesson-photo-stage-pill\">" + (state.lessonIndex + 1) + "/3 · " + esc(steps[state.lessonIndex].title) + "</span>" +
+          "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
         "</div>" +
 
         "<div class=\"lesson-copy lesson-copy-card\">" +

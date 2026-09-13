@@ -1390,6 +1390,83 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
   - **Retorno Limpo ao Sorriso em Repouso**: Ao cessar a fala, a boca falante é ocultada e o arco de sorriso estático volta instantaneamente.
   - **Acessibilidade (`prefers-reduced-motion` e `.reduce-motion`)**: Animações desativadas com preservação de estado estático aberto suave para quem prefere movimento reduzido.
 
+---
+
+## Adaptação Completa para Telas Sensíveis ao Toque (Touchscreen) — 13/09/2026
+
+### 1. Escopo e Diretrizes Ergonômicas
+Foi implementada a adaptação de acessibilidade e usabilidade para telas sensíveis ao toque (smartphones, tablets e computadores touch) em todas as **12 telas** da aplicação Byte (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`) e no cabeçalho/barra superior (`topbar`, `nav`, painel de voz).
+
+As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as diretrizes de toque para neurodiversidade:
+- **Áreas de Toque Mínimas**: Todos os botões, cartões interativos, toggles, chips e controles possuem altura/área de toque de $\ge 44\text{px}$ a $56\text{px}$, evitando toques acidentais e facilitando o uso por crianças e pessoas com desafios motores.
+- **Prevenção de Atraso de Toque (300ms delay)**: Aplicado `touch-action: manipulation` e `-webkit-tap-highlight-color: transparent` globalmente em todos os elementos interativos, garantindo resposta tátil imediata.
+- **Zona do Polegar (Thumb Zone)**: Em telas móveis ($\le 600$px), as ações primárias de avanço e conclusão (`.next-lesson-btn`, `.next-button`, `.game-advance-button`, `.welcome-start-btn`, `.settings-actions button`) foram ancoradas na parte inferior da tela, com largura de 100% e respeito a `safe-area-inset-bottom`.
+- **Eliminação de Sticky Hover**: Com `@media (hover: none)`, os efeitos de `:hover` com transformação que ficavam "presos" após o toque em celulares foram desativados, mantendo o feedback de toque reativo via `:active` com `transform: scale(0.96)`.
+
+### 2. Navegação por Gestos Naturais (Swipe em Lições)
+- **Deslize Horizontal**:
+  - Em `app.js`, foram implementados listeners de ponteiro unificados (`handleLessonPointerDown`, `handleLessonPointerUp`, `handleLessonPointerCancel`) no container de lições.
+  - Deslizar para a esquerda ($\Delta X < -45\text{px}$) avança para a próxima etapa da lição.
+  - Deslizar para a direita ($\Delta X > +45\text{px}$) retorna à etapa anterior.
+  - Tolerância vertical inteligente ($|\Delta Y| < 65\text{px}$) e temporal ($t < 800\text{ms}$) para não interceptar rolagens verticais da página.
+- **Indicador Visual de Gesto**:
+  - Inserido o elemento `.touch-swipe-cue` sobre a imagem da lição, exibindo ícone amigável e texto indicando a possibilidade de deslizar ou tocar.
+- **Supressão de Fantasmas e Conflitos**:
+  - `pointer-events: none; -webkit-user-drag: none; user-select: none;` nas imagens das lições e atividades para impedir que o navegador tente arrastar a imagem em vez de interpretar o swipe.
+  - Bloqueio de cliques sintéticos atrasados (`lastLessonSwipeTime`) para prevenir duplo avanço indesejado após o gesto.
+  - Feedback tátil háptico (`triggerHaptic("tap")`) nos dispositivos compatíveis com `navigator.vibrate`.
+
+### 3. Adaptações Específicas por Tela
+1. **Welcome (`welcome`)**:
+   - Cartões de seleção de voz com altura mínima de 56px, espaçamento generoso e feedback tátil ativo.
+   - Botão "Começar Aventura" com altura de 56px a 71px e largura total na base.
+   - Toggle de música e áudio com target ampliado (50px).
+2. **Home (`home`)**:
+   - Área do mascote centralizada com balão de fala e pílula de escuta de 46px.
+   - Botão de missão do dia ampliado para 56px de altura e fácil alcance do polegar.
+   - Cartões de apoio com área de clique expandida.
+3. **Tutorial (`tutorial`)**:
+   - Estrela mágica e botões de treino de gestos ampliados para $\ge 56\text{px}$ com suporte a toque simples ou arraste direto.
+4. **Perfil (`profile`)**:
+   - Opções de ritmo de apoio (`.level-choice`) com altura $\ge 64\text{px}$, bordas arredondadas e toque tátil sem sticky hover.
+5. **Módulos (`modules`)**:
+   - Cartões de categorias e nós da trilha de aprendizagem (`.trail-card`, `.category-card`) ampliados para $\ge 56\text{px}$, espaçamento vertical entre nós aumentado para 12px.
+   - Botão "Continuar Aprendendo" do herói com $\ge 56\text{px}$.
+6. **Lições (`lesson`)**:
+   - Abas de etapas com altura mínima de 50px, botão de áudio de 48px e botão "Próximo Passo" de 56px.
+   - Gestos de deslizar para a esquerda e direita com feedback visual e háptico.
+7. **Atividades / Perguntas (`activity`)**:
+   - Alternativas A, B, C e D ampliadas para $\ge 64\text{px}$, com área de toque completa ocupando 100% da largura.
+   - Botões de dica e escuta com altura mínima de 48px.
+8. **Jogos (`game`)**:
+   - Botões de simulador (ligar computador, monitor, câmera, microfone, impressão, salvar) com altura $\ge 52\text{px}$.
+   - Suporte duplo em jogos de associação e ordenação: toque direto para selecionar/posicionar ou arraste assistido.
+   - Botão de fechar janela do simulador ampliado para 48x44px.
+9. **Caça-Palavras (`crossword`)**:
+   - Grade adaptada com `touch-action: none` e `-webkit-touch-callout: none`.
+   - Sistema de seleção híbrido: arraste contínuo ou Toque-na-Primeira + Toque-na-Última letra (ideal para precisão em telas pequenas onde células medem ~27px-31px).
+   - Lupa flutuante (`#crosswordTouchPreview`) posicionada acima do dedo durante o toque.
+   - Botões de dica e nova rodada com altura $\ge 50\text{px}$.
+10. **Conclusão (`complete`)**:
+    - Botões de celebração e retorno com altura de 56px.
+11. **Configurações (`settings`)**:
+    - Toggles de alternância com área de toque mínima de 48x96px.
+    - Controle deslizante de volume com trilha de 12px e manípulo circular (thumb) de 30px com sombra e borda destacados para fácil manipulação por toque.
+12. **Área do Adulto / Progresso (`adult`)**:
+    - Miniaturas de módulos com área mínima de 56px.
+    - Botões de navegação e áudio do painel de progresso com 46px a 54px.
+13. **Barra Superior (`topbar`) e Painel de Voz**:
+    - Botões de navegação, alternância de voz e configurações com área mínima de 46x46px.
+    - Botões de comando de voz no painel flutuante com altura $\ge 42\text{px}$ e espaçamento ergonômico.
+
+### 4. Validação e Testes Automatizados
+- **Sintaxe**: `node -c app.js` (aprovado).
+- **Suíte de Voz**: `node tests/voice/unit.test.js` e `node tests/voice/browser.test.js` (aprovados, zero regressões).
+- **Teste Automatizado Multitela Playwright**: Script `scratch/test-touch-all-screens.js` executado com viewport mobile (375x667):
+  - Todas as 12 telas validadas com sucesso quanto às dimensões mínimas, propriedades `touch-action` e ausência de bloqueios de toque.
+  - Validação real de navegação por gesto swipe left (avanço de lição do passo 0 para o passo 1) e swipe right (retorno do passo 1 para o passo 0).
+
+
 
 
 

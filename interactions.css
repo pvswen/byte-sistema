@@ -5721,16 +5721,361 @@ body.reduce-motion .byte-antenna-orb {
 }
 
 /* ==========================================================================
-   Mobile Thumb Zone & Touch Ergonomics
+   Comprehensive Touchscreen Ergonomics across All 12 Screens
    ========================================================================== */
+
+/* 1. Global Touch Reset & Hit-Slop */
+button,
+[role="button"],
+[role="tab"],
+[role="switch"],
+.toggle,
+.level-choice,
+.category-card,
+.trail-card,
+.progress-mod-thumb,
+.hero-play-btn,
+.sequence-choice,
+.voice-option-card,
+.game-choice {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 2. Visual Cue for Swipe Navigation on Lessons */
+.touch-swipe-cue {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .touch-swipe-cue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 8px auto 0;
+    padding: 4px 14px;
+    background: rgba(39, 28, 69, 0.75);
+    color: #ffffff;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .touch-swipe-cue .swipe-cue-icon {
+    font-size: 0.95rem;
+    color: #93c5fd;
+  }
+}
+
+/* 3. Screen 1: Welcome Screen (Boas-vindas) */
+.voice-option-card {
+  min-height: 64px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.welcome-bubble-listen-btn {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.welcome-start-btn {
+  min-height: 58px;
+  touch-action: manipulation;
+}
+
+.welcome-music-row .toggle {
+  min-height: 48px;
+  min-width: 110px;
+}
+
+/* 4. Screen 2: Home Screen (Início) */
+.hero-play-btn,
+.mission-play-btn {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+.support-button,
+.home-support-card {
+  min-height: 54px;
+  touch-action: manipulation;
+}
+
+.trophy-map-btn {
+  min-height: 50px;
+  touch-action: manipulation;
+}
+
+.mascot-listen-pill {
+  min-height: 46px;
+  touch-action: manipulation;
+}
+
+/* 5. Screen 3: Tutorial (Treino de Gestos) */
+.magic-touch-btn {
+  min-height: 68px;
+  touch-action: manipulation;
+}
+
+.drag-star {
+  min-width: 68px;
+  min-height: 68px;
+  touch-action: none;
+}
+
+.drag-target {
+  min-height: 100px;
+  touch-action: none;
+}
+
+.advance-practice-btn {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+/* 6. Screen 4: Profile (Perfil de Apoio) */
+.level-choice {
+  min-height: 70px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* 7. Screen 5: Modules (Mapa de Aventuras) */
+.category-card {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+.trail-card {
+  min-height: 72px;
+  touch-action: manipulation;
+}
+
+.trail-node {
+  margin-bottom: 12px;
+}
+
+.lesson-card {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+.lesson-photo-img,
+.activity-photo-img,
+.lesson-photo-frame img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.lesson-step-tab {
+  min-height: 50px;
+  touch-action: manipulation;
+}
+
+.lesson-audio-actions .listen-button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.next-lesson-btn {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+/* 9. Screen 7: Activity (Perguntas) */
+.answer-option {
+  min-height: 64px;
+  touch-action: manipulation;
+}
+
+.question-actions .help,
+.question-actions .listen-button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.next-step-actions .next-button {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+/* 10. Screen 8: Game (Jogos) */
+.game-card {
+  overscroll-behavior-y: contain;
+}
+
+.sim-power-btn,
+.sim-cpu-power-btn,
+.camera-shutter-btn,
+.mic-toggle-btn,
+.print-action-btn,
+.start-action-btn,
+.blank-doc-btn,
+.save-floppy-btn,
+.grow-font-btn,
+.backspace-key-btn,
+.bold-toggle-btn {
+  min-height: 52px;
+  touch-action: manipulation;
+}
+
+.key-star {
+  min-height: 56px;
+  min-width: 90px;
+  touch-action: manipulation;
+}
+
+.magic-bubble-btn {
+  min-height: 72px;
+  touch-action: manipulation;
+}
+
+.cursor-line-target {
+  min-height: 54px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.target-letter {
+  min-height: 56px;
+  min-width: 56px;
+  touch-action: manipulation;
+}
+
+.color-choice-btn,
+.color-chip-btn {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.slide-title-slot {
+  min-height: 64px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.win-btn.close {
+  min-width: 48px;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.sequence-choice {
+  min-height: 54px;
+  touch-action: manipulation;
+}
+
+.game-choice {
+  min-height: 68px;
+  touch-action: manipulation;
+}
+
+.game-advance-button {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+.game-controls-bar button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+/* 11. Screen 9: Crossword (Caça-Palavras) */
+.crossword-card {
+  overscroll-behavior-y: contain;
+}
+
+.puzzle-cell {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.crossword-actions button {
+  min-height: 50px;
+  touch-action: manipulation;
+}
+
+/* 12. Screen 10: Complete (Conclusão) */
+.completion-card .primary,
+.hero-unlock-button {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+/* 13. Screen 11: Settings (Configurações) */
+.settings-section-card .toggle {
+  min-height: 48px;
+  min-width: 96px;
+  touch-action: manipulation;
+}
+
+.settings-actions button {
+  min-height: 52px;
+  touch-action: manipulation;
+}
+
+/* 14. Screen 12: Adult / Progress Dashboard */
+.progress-mod-thumb {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+
+.progress-listen-btn {
+  min-height: 46px;
+  touch-action: manipulation;
+}
+
+.progress-nav-btn,
+.progress-home-btn {
+  min-height: 54px;
+  touch-action: manipulation;
+}
+
+/* 15. Header / Topbar on Mobile / Touch */
+.brand {
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+
+.nav button,
+.voice-toggle,
+.settings-button {
+  min-height: 46px;
+  min-width: 46px;
+  touch-action: manipulation;
+}
+
+/* 16. Mobile Thumb Zone & Touch Ergonomics */
 @media (max-width: 600px) {
   .lesson-actions,
   .crossword-actions,
-  .activity-bottom {
+  .activity-bottom,
+  .next-step-actions,
+  .game-solved-actions,
+  .settings-actions,
+  .welcome-bottom-action {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 14px));
     width: 100%;
   }
 
@@ -5738,11 +6083,17 @@ body.reduce-motion .byte-antenna-orb {
   .crossword-actions .primary,
   .crossword-actions .secondary-button,
   .crossword-actions .help,
-  .next-lesson-btn {
-    min-height: 52px;
+  .next-lesson-btn,
+  .next-step-actions .next-button,
+  .game-advance-button,
+  .welcome-start-btn,
+  .settings-actions .primary,
+  .settings-actions .secondary-button {
+    min-height: 54px;
     width: 100%;
     justify-content: center;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
+    touch-action: manipulation;
   }
 
   .lesson-card {
@@ -5750,7 +6101,8 @@ body.reduce-motion .byte-antenna-orb {
   }
 
   .word-grid,
-  .slot-puzzle-stage {
+  .slot-puzzle-stage,
+  .drag-demo-assisted {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
