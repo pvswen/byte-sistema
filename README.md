@@ -7,6 +7,7 @@ Plataforma infantil local para introdução ao uso do computador e aos aplicativ
 - index.html: ponto de entrada da aplicação.
 - styles.css: identidade visual, acessibilidade sensorial e responsividade.
 - interactions.css: ícones SVG, mascote interativo e trilha de progresso.
+- mobile.css: navegação inferior, botões com rótulos, conforto sensorial e ajustes finais de responsividade.
 - app.js: dados das categorias, etapas teóricas, perguntas, mini-jogos, progresso e caça-palavras.
 - assets/images/characters/: mascote Byte.
 - assets/images/topics/: SVGs transparentes relacionados aos temas dos módulos.
@@ -43,3 +44,14 @@ Todo o conteúdo roda localmente, sem scraping, URLs externas de imagens ou cham
 - O SVG do mascote é local; sua versão inline em index.html permite que as opções de conforto controlem olhos e braço. Ao alterar o desenho, mantenha o template e o arquivo SVG sincronizados.
 
 Os resultados das verificações estão em memoria.md e validation/results.json. A aplicação pode ser aberta pelo index.html ou servida por um servidor HTTP local.
+
+## Navegação e conforto no celular
+
+- Barra inferior com Início, Atividades, Progresso e Ajustes, ícones acompanhados de texto e indicação da tela atual.
+- Retomar atividade preserva a etapa e as respostas durante a visita. Recarregar ou fechar a página encerra essa sessão; conclusões e preferências continuam salvas localmente.
+- Menos estímulos reduz movimento, desliga música, efeitos e vibração e mantém a voz sob comando (ou desligada, se essa já era a escolha). Restaurar preferências recupera as escolhas anteriores.
+- Vibração e navegação por deslize começam desligadas e podem ser ativadas em Ajustes. As lições sempre oferecem botões de etapa.
+- Alterar os controles de conforto preserva foco e posição de rolagem. A preferência do sistema por movimento reduzido também é respeitada.
+- A fonte de ícones é local, sem dependência de conexão com o Google Fonts.
+
+Validação: `node tests/voice/unit.test.js`, `node tests/voice/browser.test.js` e `node tests/mobile/browser.test.js`. Os testes de navegador usam Playwright e Microsoft Edge; os caminhos podem ser definidos por `BYTE_PLAYWRIGHT` e `BYTE_BROWSER`. O relatório mobile fica em `validation/mobile-report.json`.

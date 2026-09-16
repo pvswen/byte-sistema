@@ -6110,3 +6110,106 @@ button,
   }
 }
 
+/* ==========================================================================
+   Centered Mascot Companion Pods across all screens
+   ========================================================================== */
+.profile-mascot-zone,
+.modules-mascot-zone,
+.completion-mascot-zone,
+.settings-mascot-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto 20px auto;
+  gap: 12px;
+  width: 100%;
+}
+
+.profile-mascot-zone .profile-mascot,
+.modules-mascot-zone .modules-mascot,
+.completion-mascot-zone .completion-mascot,
+.settings-mascot-zone .settings-mascot {
+  width: 88px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.completion-mascot-zone .completion-mascot {
+  width: 120px;
+  height: 136px;
+}
+
+.profile-speech-bubble,
+.modules-speech-bubble,
+.completion-speech-bubble,
+.settings-speech-bubble {
+  position: relative;
+  background: #f8f6ff;
+  border: 2px solid #ded4f2;
+  border-radius: 20px;
+  padding: 12px 18px;
+  color: #3b2866;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-align: center;
+  width: min(100%, 380px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(104, 68, 215, 0.08);
+}
+
+.profile-speech-bubble::before,
+.modules-speech-bubble::before,
+.completion-speech-bubble::before,
+.settings-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #ded4f2;
+}
+
+.completion-badges-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px auto;
+}
+
+.completion-badges-row .completion-trophy {
+  font-size: 48px;
+  color: #f59e0b;
+}
+
+.completion-badges-row .completion-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.activity-mascot,
+.game-mascot,
+.crossword-mascot {
+  width: 68px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+

@@ -1466,6 +1466,37 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
   - Todas as 12 telas validadas com sucesso quanto às dimensões mínimas, propriedades `touch-action` e ausência de bloqueios de toque.
   - Validação real de navegação por gesto swipe left (avanço de lição do passo 0 para o passo 1) e swipe right (retorno do passo 1 para o passo 0).
 
+---
+
+## Otimização e Redefinição Completa da Interface Mobile — 16/09/2026
+
+### 1. Centralização Absoluta do Mascote Byte no Mobile
+- **Diretriz Mandatória**: O mascote Byte passou a atuar como guia e companheiro central de toda a experiência mobile, ficando **rigorosamente centralizado no eixo horizontal da tela ($\Delta X = 0\text{px}$)** em todas as 12 telas da aplicação (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`).
+- **Eliminação de Desvios e Alinhamentos Laterais**:
+  - Nas telas onde o mascote ficava lateralizado no cabeçalho (como `lessonPage` e `tutorial`), o layout mobile foi convertido para coluna única com o mascote no topo central (`order: -1`), seguido pelo título e pelas instruções centralizadas.
+  - Adicionado o mascote Byte interativo comemorativo na tela de conclusão de missão (`complete`), com balão de parabéns, pílula de áudio e troféus em linha simétrica.
+  - Adicionados pods de acompanhamento acolhedores com mascote interativo e balão de fala centralizado nas telas `profile`, `modules` e `settings`.
+  - Nas atividades (`activity`), desafios lúdicos (`game`) e caça-palavras (`crossword`), o cabeçalho agora centraliza o mascote acima dos enunciados.
+- **Balões de Fala e Pílulas de Áudio Simétricas**:
+  - Todos os balões de fala do mascote possuem cauda centralizada (`left: 50%; transform: translateX(-50%)`), largura delimitada a `min(100%, 380px)` e botão "Ouvir o Byte" perfeitamente alinhado ao centro.
+
+### 2. Redefinição Visual e Ergonômica Mobile-First
+- **Fluxo em Coluna Única (Single-Column)**: Todos os grids e seções foram reestruturados para fluxo vertical fluido em telas de 320px a 768px, prevenindo qualquer esmagamento de botões ou cartões.
+- **Zona do Polegar (Thumb Zone)**: Ações principais de avanço (`.primary`, `.next-button`, `.game-advance-button`, `.welcome-start-btn`, `.settings-actions button`) ocupam 100% da largura na base com altura de $52\text{px}$ a $56\text{px}$ e respeito a `safe-area-inset-bottom`.
+- **Barra de Navegação Mobile**: `.nav.app-navigation` organizada em grid de 4 colunas com alvos de toque de 48px na base da tela.
+- **Escala Tipográfica Fluida**: Uso de `clamp()` em títulos `h1` e `h2`, eliminando quebras indesejadas de palavras.
+- **Zero Rolagem Horizontal**: `overflow-x: clip !important; max-width: 100vw !important;` garantindo ausência total de overflow horizontal.
+
+### 3. Validação Automatizada Multicelular sem Erros
+- **Playwright Matriz Multicelular (`scratch/verify-mobile-redefinition.js`)**:
+  - Testado em 5 viewports mobile reais: 320px (iPhone SE), 360px (Galaxy Compact), 375px (iPhone Padrão), 390px (iPhone 13/14), 412px (Android Moderno).
+  - Em todas as 12 telas e em todos os 5 viewports:
+    - Centralização do Mascote: $\Delta X = 0\text{px}$ (exatamente na metade da tela).
+    - Rolagem Horizontal: Zero overflow (`scrollWidth <= innerWidth`).
+- **Suíte de Toque Multitela (`scratch/test-touch-all-screens.js`)**: Aprovado com 100% de conformidade de alvos de toque ($\ge 44\text{px}$ a $56\text{px}$) e gestos de swipe.
+- **Suíte de Voz e Sintaxe**: `node -c app.js`, `unit.test.js` e `browser.test.js` 100% aprovados.
+
+
 
 
 

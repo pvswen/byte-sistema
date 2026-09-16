@@ -2346,7 +2346,45 @@ function advanceTutorial() {
 
 function profile() {
   const current = state.level;
-  return layout("<section class=\"section narrow\"><div class=\"card\"><span class=\"eyebrow\">PERFIL DE APOIO</span><h1>Escolha o ritmo que combina com você</h1><p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p><div class=\"level-list\"><button class=\"level-choice " + (current === 1 ? "chosen" : "") + "\" " + action("chooseLevel", [1]) + ">" + sym("cruelty_free", "profile-icon") + "<span><b>Mais autonomia</b><small>Desafios um pouco maiores e menos repetição.</small></span>" + uiIcon("nextDark", "profile-choice-icon") + "</button><button class=\"level-choice " + (current === 2 ? "chosen" : "") + "\" " + action("chooseLevel", [2]) + ">" + sym("volunteer_activism", "profile-icon") + "<span><b>Mais apoio</b><small>Instruções divididas, repetição e pistas visuais.</small></span>" + uiIcon("nextDark", "profile-choice-icon") + "</button><button class=\"level-choice " + (current === 3 ? "chosen" : "") + "\" " + action("chooseLevel", [3]) + ">" + sym("hourglass_bottom", "profile-icon") + "<span><b>Uma ação por vez</b><small>Máxima simplicidade, apoio visual e tempo sem limite.</small></span>" + uiIcon("nextDark", "profile-choice-icon") + "</button></div><p class=\"profile-note\">Você pode trocar esse perfil em Configurações.</p></div></section>");
+  const mascotSpeech = "Escolha o ritmo que deixa você mais confortável para aprender no seu tempo!";
+  const mascotHeader = "<div class=\"profile-mascot-zone\">" +
+    mascotButton("profile-mascot") +
+    "<div class=\"profile-speech-bubble\" id=\"mascotBubble\">" +
+      "<b>" + esc(mascotSpeech) + "</b>" +
+      "<button class=\"mascot-listen-pill\" " + action("speak", [mascotSpeech]) + " aria-label=\"Ouvir dica do Byte\">" +
+        sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
+      "</button>" +
+    "</div>" +
+  "</div>";
+
+  return layout(
+    "<section class=\"section narrow\">" +
+      "<div class=\"card profile-card\">" +
+        "<span class=\"eyebrow\">PERFIL DE APOIO</span>" +
+        mascotHeader +
+        "<h1>Escolha o ritmo que combina com você</h1>" +
+        "<p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p>" +
+        "<div class=\"level-list\">" +
+          "<button class=\"level-choice " + (current === 1 ? "chosen" : "") + "\" " + action("chooseLevel", [1]) + ">" +
+            sym("cruelty_free", "profile-icon") +
+            "<span><b>Mais autonomia</b><small>Desafios um pouco maiores e menos repetição.</small></span>" +
+            uiIcon("nextDark", "profile-choice-icon") +
+          "</button>" +
+          "<button class=\"level-choice " + (current === 2 ? "chosen" : "") + "\" " + action("chooseLevel", [2]) + ">" +
+            sym("volunteer_activism", "profile-icon") +
+            "<span><b>Mais apoio</b><small>Instruções divididas, repetição e pistas visuais.</small></span>" +
+            uiIcon("nextDark", "profile-choice-icon") +
+          "</button>" +
+          "<button class=\"level-choice " + (current === 3 ? "chosen" : "") + "\" " + action("chooseLevel", [3]) + ">" +
+            sym("hourglass_bottom", "profile-icon") +
+            "<span><b>Uma ação por vez</b><small>Máxima simplicidade, apoio visual e tempo sem limite.</small></span>" +
+            uiIcon("nextDark", "profile-choice-icon") +
+          "</button>" +
+        "</div>" +
+        "<p class=\"profile-note\">Você pode trocar esse perfil em Configurações.</p>" +
+      "</div>" +
+    "</section>"
+  );
 }
 
 function chooseLevel(level) {
@@ -2385,9 +2423,21 @@ function modulesPage() {
   const overallPct = Math.round((completedCount / totalModules) * 100);
   const catPct = Math.round((completedCategory / category.modules.length) * 100);
 
+  const mascotSpeech = "Para onde vamos agora? Escolha sua próxima aventura ou explore qualquer fase da trilha!";
+  const mascotHeader = "<div class=\"modules-mascot-zone\">" +
+    mascotButton("modules-mascot") +
+    "<div class=\"modules-speech-bubble\" id=\"mascotBubble\">" +
+      "<b>" + esc(mascotSpeech) + "</b>" +
+      "<button class=\"mascot-listen-pill\" " + action("speak", [mascotSpeech]) + " aria-label=\"Ouvir dica do Byte\">" +
+        sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
+      "</button>" +
+    "</div>" +
+  "</div>";
+
   const headHtml = "<div class=\"module-picker-head\">" +
     "<div class=\"picker-title-group\">" +
       "<span class=\"eyebrow\">" + sym("explore", "inline-icon") + " MAPA DE AVENTURAS</span>" +
+      mascotHeader +
       "<h1>Escolha sua próxima aventura</h1>" +
       "<p>Explore com calma e no seu próprio ritmo. Siga a missão recomendada em destaque ou escolha qualquer fase da trilha abaixo.</p>" +
     "</div>" +
@@ -2758,6 +2808,7 @@ function activity() {
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
             "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
           "</div>" +
+          mascotButton("activity-mascot") +
         "</div>" +
         "<div class=\"question-mini-track\" role=\"progressbar\" aria-label=\"Progresso das perguntas\" aria-valuemin=\"1\" aria-valuemax=\"" + totalNum + "\" aria-valuenow=\"" + currentNum + "\">" +
           "<span style=\"width:" + qPercent + "%\"></span>" +
@@ -3513,6 +3564,7 @@ function game() {
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · DESAFIO LÚDICO</span>" +
             "<h1>" + esc(gameData.title) + "</h1>" +
           "</div>" +
+          mascotButton("game-mascot") +
         "</div>" +
 
         "<div class=\"game-prompt-container\">" +
@@ -3768,12 +3820,13 @@ function crossword() {
             "<span>Tempo: <strong id=\"timer\">" + formatTime(elapsedTime()) + "</strong></span>" +
           "</div>" +
         "</div>" +
-        "<div class=\"question-header-banner\">" +
+        "<div class=\"question-header-banner crossword-header-banner\">" +
           "<img class=\"module-badge image-badge\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
           "<div class=\"question-header-text\">" +
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · MÓDULO " + String(state.moduleIndex + 1).padStart(2, "0") + "</span>" +
             "<h1>Caça-palavras Divertido</h1>" +
           "</div>" +
+          mascotButton("crossword-mascot") +
         "</div>" +
         "<div class=\"crossword-status-bar\">" +
           "<div class=\"words-counter-pill\">" +
@@ -4100,7 +4153,34 @@ function complete() {
     actionBtn = "<button class=\"primary full\" " + action("go", ["modules"]) + ">" + sym("arrow_back", "action-icon") + " <span>Voltar ao Mapa de Aventuras</span></button>";
   }
 
-  return layout("<section class=\"section narrow\"><div class=\"card completion-card\"><span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" + sym("emoji_events", "completion-trophy") + "<img class=\"completion-icon\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\"><h1>Parabéns!</h1><p>Você completou <b>" + esc(module.title) + "</b>.</p><p class=\"completion-time\">Tempo tranquilo do caça-palavras: <strong>" + esc(state.finalTime || "00:00") + "</strong></p>" + unlockCard + actionBtn + "</div></section>");
+  const congratsSpeech = "Sensacional! Você completou " + module.title + "! Parabéns pelo seu aprendizado!";
+  const mascotCelebration = "<div class=\"completion-mascot-zone\">" +
+    mascotButton("completion-mascot") +
+    "<div class=\"completion-speech-bubble\" id=\"mascotBubble\">" +
+      "<b>" + esc(congratsSpeech) + "</b>" +
+      "<button class=\"mascot-listen-pill\" " + action("speak", [congratsSpeech]) + " aria-label=\"Ouvir parabéns do Byte\">" +
+        sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
+      "</button>" +
+    "</div>" +
+  "</div>";
+
+  return layout(
+    "<section class=\"section narrow\">" +
+      "<div class=\"card completion-card\">" +
+        "<span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" +
+        mascotCelebration +
+        "<div class=\"completion-badges-row\">" +
+          sym("emoji_events", "completion-trophy") +
+          "<img class=\"completion-icon\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+        "</div>" +
+        "<h1>Parabéns!</h1>" +
+        "<p>Você completou <b>" + esc(module.title) + "</b>.</p>" +
+        "<p class=\"completion-time\">Tempo tranquilo do caça-palavras: <strong>" + esc(state.finalTime || "00:00") + "</strong></p>" +
+        unlockCard +
+        actionBtn +
+      "</div>" +
+    "</section>"
+  );
 }
 
 function settings() {
@@ -4160,10 +4240,22 @@ function settings() {
       "<button class=\"secondary-button\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button>" +
       "<button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button>" +
     "</div>";
+  const mascotSpeech = "Aqui você ajusta o som, a voz e o conforto visual para usar o Byte no seu ritmo!";
+  const mascotHeader = "<div class=\"settings-mascot-zone\">" +
+    mascotButton("settings-mascot") +
+    "<div class=\"settings-speech-bubble\" id=\"mascotBubble\">" +
+      "<b>" + esc(mascotSpeech) + "</b>" +
+      "<button class=\"mascot-listen-pill\" " + action("speak", [mascotSpeech]) + " aria-label=\"Ouvir dica do Byte\">" +
+        sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
+      "</button>" +
+    "</div>" +
+  "</div>";
+
   return layout(
     "<section class=\"section narrow\">" +
       "<div class=\"settings-page-header\">" +
         "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
+        mascotHeader +
         "<h1>Configuracoes</h1>" +
         "<p>Escolha o que deixa a experiencia mais confortavel para voce.</p>" +
       "</div>" +

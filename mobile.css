@@ -1,0 +1,1076 @@
+/* Clear labels, predictable navigation and optional sensory comfort. */
+:root {
+  --app-nav-height: 92px;
+}
+
+.topbar {
+  flex-wrap: wrap;
+}
+
+.header-comfort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#main-content h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.nav.app-navigation .nav-destination {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  min-width: 0;
+  border: 2px solid transparent;
+  white-space: normal;
+}
+
+.nav.app-navigation .nav-destination[aria-current="page"] {
+  border-color: #6844d7;
+  color: #42238d;
+  background: #eee8ff;
+}
+
+.comfort-shortcut,
+.session-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid #c8d6d0;
+  border-radius: 14px;
+  background: #f0f8f4;
+  color: #245646;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.comfort-shortcut[aria-pressed="true"] {
+  border-color: #087456;
+  background: #e4f7ed;
+  color: #07553f;
+}
+
+.session-return {
+  display: flex;
+  width: min(100%, 820px);
+  margin: 0 auto 18px;
+  border-color: #bba8e6;
+  background: #f4efff;
+  color: #42238d;
+  text-align: left;
+}
+
+.session-return small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.lesson-touch-tip {
+  margin: 14px 0 0;
+  color: #58637a;
+  font-size: .95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.lesson-actions .previous-lesson-btn,
+.lesson-actions .next-lesson-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  white-space: normal;
+}
+
+.previous-lesson-btn:disabled {
+  cursor: default;
+  opacity: .65;
+  box-shadow: none;
+}
+
+/* Earlier styles hide this essential label using !important. */
+@media (max-width: 760px) {
+  .topbar .voice-toggle .voice-label {
+    display: inline !important;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  html:has(.has-app-navigation) {
+    scroll-padding-bottom: calc(var(--app-nav-height) + 20px);
+  }
+
+  .shell {
+    padding: max(12px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right)) 28px
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .shell.has-app-navigation,
+  .shell.has-app-navigation:has(.has-journey) {
+    padding-bottom: calc(var(--app-nav-height) + 24px);
+  }
+
+  .shell:has(.has-journey) {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .shell .topbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 48px;
+    margin-bottom: 16px;
+  }
+
+  .topbar .brand {
+    flex: 1 1 88px;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .topbar .brand-logo {
+    width: 100px;
+    height: 44px;
+  }
+
+  .topbar .voice-toggle,
+  .topbar .comfort-shortcut {
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+    padding: 8px 10px;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .header-comfort {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .hero-station-card {
+    padding: 18px 16px;
+  }
+
+  /* These declarations replace legacy mobile !important sizing rules. */
+  .hero-station-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .hero-station-greeting .station-eyebrow {
+    font-size: .7rem;
+    line-height: 1.4;
+    padding: 4px 8px;
+  }
+
+  .hero-station-greeting h1 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .hero-station-greeting p {
+    font-size: .95rem;
+    line-height: 1.45;
+  }
+
+  .hero-station-mascot-zone {
+    flex-direction: row !important;
+    gap: 10px;
+    margin: 0 !important;
+  }
+
+  .hero-station-mascot-zone .home-mascot {
+    flex: 0 0 84px;
+    width: 84px !important;
+    height: 96px !important;
+    margin: 0 !important;
+  }
+
+  .hero-station-mascot-zone .home-mascot .mascot {
+    width: 84px !important;
+    height: 96px !important;
+  }
+
+  .hero-station-mascot-zone .mascot-speech-container {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none !important;
+    gap: 8px;
+  }
+
+  .hero-station-mascot-zone .mascot-bubble {
+    padding: 8px 10px;
+    font-size: .875rem;
+    line-height: 1.4;
+    box-shadow: none;
+  }
+
+  .hero-station-mascot-zone .mascot-listen-pill {
+    min-height: 48px;
+    max-width: 100%;
+    padding: 8px 10px;
+    white-space: normal;
+    font-size: .875rem;
+  }
+
+  .trophy-summary-bar {
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  .trophy-summary-left b {
+    font-size: .95rem;
+  }
+
+  .trophy-summary-left small {
+    font-size: .85rem;
+  }
+
+  .mission-focus-card {
+    min-height: 0;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+  }
+
+  .mission-focus-badge {
+    max-width: 100%;
+    padding: 5px 10px;
+    font-size: .75rem;
+    margin-bottom: 12px;
+  }
+
+  .mission-focus-body {
+    display: flow-root;
+    min-height: 0;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+
+  .mission-focus-visual {
+    float: left;
+    width: 64px;
+    height: 64px;
+    margin: 0 12px 8px 0;
+    border-radius: 14px;
+  }
+
+  .mission-focus-visual img {
+    border-radius: 10px;
+  }
+
+  .mission-focus-info {
+    flex: initial;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .mission-category-tag {
+    font-size: .75rem;
+  }
+
+  .mission-focus-info h2 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .mission-focus-info p {
+    font-size: .95rem;
+    margin-bottom: 10px;
+  }
+
+  .mission-meta-chips {
+    clear: both;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .mission-meta-chips span {
+    padding: 4px 8px;
+    white-space: normal;
+  }
+
+  .mission-focus-actions {
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  .mission-focus-actions .mission-play-btn {
+    min-height: 56px;
+    font-size: 1.05rem !important;
+    padding: 12px 14px !important;
+    gap: 8px !important;
+  }
+
+  .home-support-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .home-support-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .nav.app-navigation {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 8px max(6px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(6px, env(safe-area-inset-left));
+    background: #fff;
+    border: 0;
+    border-top: 2px solid #d8d2e7;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -3px 12px #25314d0d;
+  }
+
+  .nav.app-navigation .nav-destination {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 60px;
+    padding: 6px 3px;
+    border-radius: 12px;
+    font-size: .8rem;
+    line-height: 1.3;
+    color: #47536b;
+  }
+
+  .nav.app-navigation .nav-destination[aria-current="page"] {
+    color: #42238d;
+  }
+
+  .app-navigation .nav-label {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .app-navigation .sym.nav-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 25px;
+  }
+
+  .nav.app-navigation .nav-destination:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .has-journey {
+    flex: initial;
+    min-height: auto;
+    gap: 20px;
+  }
+
+  .has-journey > .section {
+    flex: initial;
+    min-height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .has-journey .module-journey.slim-journey {
+    position: static;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: none;
+  }
+
+  .journey-compact-body {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .journey-macro-steps {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-basis: 100%;
+  }
+
+  .macro-step-pill {
+    min-height: 48px;
+    min-width: 0;
+    flex: 1 1 120px;
+    padding: 8px 10px;
+    font-size: .9rem;
+  }
+
+  .macro-step-pill .step-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .macro-step-pill::after,
+  .voice-control-button::after {
+    content: none;
+  }
+
+  .voice-panel {
+    position: static;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 18px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .voice-panel-left {
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+
+  .voice-panel-info {
+    display: grid;
+    gap: 4px;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  .voice-panel-status,
+  .voice-panel-notice {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .voice-panel-status { font-size: .95rem; }
+  .voice-panel-notice { font-size: .875rem; color: #58637a; }
+
+  .voice-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .voice-panel-actions .voice-control-button {
+    flex: 1 1 100px;
+    min-height: 48px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: .95rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .voice-panel.is-speaking .voice-panel-indicator {
+    animation: none;
+  }
+
+  .voice-panel .voice-repeat-button:disabled,
+  .voice-panel .voice-stop-button:disabled {
+    display: none;
+  }
+
+  .voice-panel:not(.is-speaking):not(.is-unavailable) {
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .voice-panel:not(.is-speaking):not(.is-unavailable) .voice-panel-left {
+    flex: 1 1 140px;
+    align-items: center;
+  }
+
+  .voice-panel:not(.is-speaking):not(.is-unavailable) .voice-panel-actions {
+    flex: 1 1 100px;
+  }
+
+  .voice-panel:not(.is-speaking):not(.is-unavailable) .voice-panel-notice {
+    display: none;
+  }
+
+  .lesson-stepper {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .lesson-stepper .lesson-step-tab {
+    min-height: 48px;
+    min-width: 0;
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .lesson-stepper .step-badge {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .lesson-stepper .step-info {
+    display: flex;
+    min-width: 0;
+  }
+
+  .lesson-stepper .step-title {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .lesson-stepper .step-desc {
+    display: none;
+  }
+
+  .lesson-card .lesson-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+    padding-bottom: 0;
+  }
+
+  .lesson-actions .previous-lesson-btn,
+  .lesson-actions .next-lesson-btn {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .lesson-actions .next-lesson-btn:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .lesson-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 12px;
+    margin-bottom: 16px;
+    width: 100% !important;
+  }
+
+  .lesson-header .lesson-header-text {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .lesson-header .lesson-header-mascot,
+  .lesson-header .lesson-header-mascot .mascot {
+    width: 76px;
+    height: 90px;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .lesson-header .lesson-header-mascot {
+    flex: 0 0 auto !important;
+    order: -1;
+  }
+
+  .lesson-header-text,
+  .section,
+  .card,
+  .session-return,
+  .hero-adv-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .overall-progress-card {
+    min-width: 0;
+  }
+
+  .lesson-section .lesson-card,
+  .module-picker .map-card,
+  body[data-density="low"] .card {
+    padding: 20px 16px;
+  }
+
+  .card,
+  .section,
+  .crossword-card {
+    overscroll-behavior-y: auto;
+  }
+
+  .question-header .back-link,
+  .trail-action-btn,
+  .progress-listen-btn {
+    min-height: 48px;
+  }
+
+  .shell button:active:not(:disabled):not(.dragging):not(.game-dragging) {
+    transform: none;
+    filter: brightness(.95);
+    transition: filter 80ms ease;
+  }
+
+  .app-navigation,
+  .app-navigation *,
+  .comfort-shortcut,
+  .session-return {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .lesson-card .lesson-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   COMPLETE MOBILE REDEFINITION & UNIVERSAL MASCOT CENTERING (<= 768px)
+   The mascot MUST always be strictly centered in the viewport.
+   Single-column, thumb-zone actions, fluid typography, zero overflow.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. Global Viewport & Container Reset */
+  html, body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
+
+  .shell {
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+    box-sizing: border-box !important;
+  }
+
+  .section {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 20px 16px !important;
+    border-radius: 22px !important;
+  }
+
+  /* 2. Fluid Mobile Typography */
+  h1 {
+    font-size: clamp(1.25rem, 5vw, 1.65rem) !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  h2 {
+    font-size: clamp(1.1rem, 4.2vw, 1.35rem) !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  p.instruction {
+    font-size: 1.05rem !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+  }
+
+  .eyebrow {
+    display: inline-block !important;
+    text-align: center !important;
+    margin: 0 auto 8px auto !important;
+    width: 100% !important;
+  }
+
+  /* 3. UNIVERSAL MASCOT CENTERING: Strict Viewport Centering */
+  .hero-station-mascot-zone,
+  .welcome-hero-zone,
+  .welcome-mascot-pod,
+  .tutorial-header-modern,
+  .lesson-header,
+  .profile-mascot-zone,
+  .modules-mascot-zone,
+  .completion-mascot-zone,
+  .settings-mascot-zone,
+  .progress-hero-banner,
+  .progress-hero-mascot,
+  .question-header-banner,
+  .game-header-banner,
+  .crossword-header-banner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .mascot-button,
+  .home-mascot,
+  .welcome-mascot-avatar,
+  .tutorial-mascot,
+  .lesson-header-mascot,
+  .profile-mascot,
+  .modules-mascot,
+  .activity-mascot,
+  .game-mascot,
+  .crossword-mascot,
+  .completion-mascot,
+  .settings-mascot,
+  .progress-mascot-btn,
+  .mascot {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .mascot-button .mascot {
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  /* Mascot Speech Bubbles & Listen Pills strictly centered */
+  .mascot-speech-container,
+  .mascot-bubble,
+  .welcome-dialog-bubble,
+  .profile-speech-bubble,
+  .modules-speech-bubble,
+  .completion-speech-bubble,
+  .settings-speech-bubble,
+  .progress-speech-bubble,
+  .mascot-listen-pill,
+  .welcome-bubble-listen-btn,
+  .progress-listen-btn {
+    width: min(100%, 380px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .dialog-bubble-tail {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  /* 4. Screen-specific Mobile Refinements */
+  /* Screen 1: Welcome */
+  .welcome-hero-zone {
+    gap: 16px !important;
+  }
+  .welcome-routine-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .voice-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Screen 3: Tutorial */
+  .tutorial-header-modern {
+    gap: 12px !important;
+  }
+  .tutorial-mascot {
+    width: 80px !important;
+    height: 94px !important;
+  }
+  .tutorial-header-text {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* Screen 4: Profile */
+  .level-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .level-choice {
+    width: 100% !important;
+    min-height: 64px !important;
+    padding: 14px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Screen 5: Modules (Mapa de Aventuras) */
+  .module-picker-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+  .picker-title-group {
+    text-align: center !important;
+    width: 100% !important;
+  }
+  .overall-progress-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .category-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .hero-adventure-card {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 18px 14px !important;
+  }
+  .hero-adv-info {
+    text-align: center !important;
+    width: 100% !important;
+  }
+  .hero-adv-meta {
+    justify-content: center !important;
+  }
+  .hero-adv-action,
+  .hero-play-btn {
+    width: 100% !important;
+  }
+
+  /* Screen 6: Lesson */
+  .lesson-header {
+    gap: 12px !important;
+  }
+  .lesson-header-mascot {
+    width: 76px !important;
+    height: 90px !important;
+    order: -1 !important;
+  }
+  .lesson-header-text {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .lesson-photo-frame {
+    width: 100% !important;
+    margin: 14px auto !important;
+  }
+
+  /* Screen 7, 8, 9: Activity, Game, Crossword Headers */
+  .question-header-banner,
+  .game-header-banner,
+  .crossword-header-banner {
+    gap: 10px !important;
+  }
+  .activity-mascot,
+  .game-mascot,
+  .crossword-mascot {
+    width: 74px !important;
+    height: 86px !important;
+    order: -1 !important;
+  }
+  .question-header-text {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .question-header-banner .module-badge,
+  .question-header-banner .image-badge {
+    display: none !important;
+  }
+  .quiz-options {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .answer-option {
+    width: 100% !important;
+    min-height: 64px !important;
+  }
+
+  /* Screen 10: Complete */
+  .completion-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .completion-mascot-zone {
+    margin: 10px auto 16px auto !important;
+  }
+
+  /* Screen 11: Settings */
+  .settings-page-header {
+    text-align: center !important;
+    width: 100% !important;
+  }
+  .setting-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+  .setting-row .toggle {
+    margin: 0 auto !important;
+    width: min(100%, 200px) !important;
+  }
+  .setting-row input[type="range"] {
+    width: 100% !important;
+  }
+
+  /* Screen 12: Adult / Progress */
+  .progress-hero-banner {
+    padding: 20px 16px !important;
+    gap: 14px !important;
+  }
+  .progress-hero-mascot {
+    order: -1 !important;
+    width: 100% !important;
+  }
+  .progress-hero-mascot .mascot-button {
+    width: 88px !important;
+    height: 102px !important;
+    margin: 0 auto !important;
+  }
+  .progress-metrics-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* 5. Mobile Thumb Zone: Action Buttons Docked & Spaced */
+  .welcome-bottom-action,
+  .settings-actions,
+  .lesson-actions,
+  .activity-bottom,
+  .question-actions,
+  .crossword-actions,
+  .game-solved-actions,
+  .tutorial-actions-modern,
+  .next-step-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+  }
+
+  .primary,
+  .secondary-button,
+  .next-button,
+  .welcome-start-btn,
+  .game-advance-button,
+  .next-lesson-btn,
+  .hero-unlock-button,
+  .hint-btn,
+  .listen-button {
+    min-height: 52px !important;
+    touch-action: manipulation !important;
+    border-radius: 18px !important;
+  }
+
+  /* 6. Navigation Bar on Mobile */
+  .app-navigation {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 4px !important;
+    padding: 6px !important;
+    border-radius: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .app-navigation .nav-destination {
+    min-height: 48px !important;
+    padding: 8px 4px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+
+/* Override legacy animation rules (including their !important declarations).
+   Keep layout transforms intact; only interactive transforms are suppressed. */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after,
+html:has(body.reduce-motion) {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+body.reduce-motion button:hover:not(.dragging):not(.game-dragging),
+body.reduce-motion button:active:not(.dragging):not(.game-dragging),
+body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  button:hover:not(.dragging):not(.game-dragging),
+  button:active:not(.dragging):not(.game-dragging),
+  button:focus-visible:not(.dragging):not(.game-dragging) {
+    transform: none !important;
+  }
+}
