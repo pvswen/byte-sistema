@@ -438,10 +438,7 @@ body.reduce-motion .byte-antenna-orb {
   .has-journey > .section { overflow: visible; }
 }
 
-.nav { flex-wrap: wrap; }
-
-
-@media (max-width:520px) { .nav { display:flex; flex-wrap:wrap; } .nav > button:not(.voice-toggle):not(.settings-button) { flex:1 0 auto; } }
+/* Clean navigation flow handled by mobile.css and styles.css */
 
 .card h1, .hero h1 { overflow-wrap: anywhere; hyphens: auto; }
 

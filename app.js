@@ -25,14 +25,47 @@ const asset = {
     powerpoint: "assets/images/logos/powerpoint-365.svg",
     excel: "assets/images/logos/excel-365.svg"
   },
+  context: {
+    windows: "assets/images/context/windows-11-logo.png",
+    word: "assets/images/context/word-logo.png",
+    excel: "assets/images/context/excel-logo.png",
+    powerpoint: "assets/images/context/powerpoint-logo.png",
+    computerParts: "assets/images/context/computer-parts.png",
+    monitor: "assets/images/context/monitor-hd.svg",
+    cpu: "assets/images/context/cpu-tower.svg",
+    mouse: "assets/images/context/mouse-optical.png",
+    mouseSvg: "assets/images/context/mouse-optical.svg",
+    keyboard: "assets/images/context/keyboard-mech.svg",
+    headphones: "assets/images/context/headphones-hd.png",
+    headphonesSvg: "assets/images/context/headphones-hd.svg",
+    webcam: "assets/images/context/webcam-hd.svg",
+    microphone: "assets/images/context/mic-studio.svg",
+    printer: "assets/images/context/printer-color.svg",
+    usb: "assets/images/context/usb-drive.svg",
+    soundWave: "assets/images/context/sound-wave.svg",
+    musicNote: "assets/images/context/music-note.svg",
+    magicWand: "assets/images/context/magic-wand.svg",
+    starTrophy: "assets/images/context/star-trophy.svg",
+    comfortHeart: "assets/images/context/comfort-heart.svg",
+    turtle: "assets/images/context/turtle-slow.svg",
+    rabbit: "assets/images/context/rabbit-fast.svg",
+    byteNormal: "assets/images/context/byte-normal.svg"
+  },
+  pecs: {
+    click: "assets/images/pecs/pecs-click.svg",
+    drag: "assets/images/pecs/pecs-drag.svg",
+    keyboard: "assets/images/pecs/pecs-keyboard.svg",
+    listen: "assets/images/pecs/pecs-listen.svg",
+    screen: "assets/images/pecs/pecs-screen.svg"
+  },
   topics: {
     desktop: "assets/images/topics/desktop.svg",
-    mouse: "assets/images/topics/mouse.svg",
-    keyboard: "assets/images/topics/keyboard.svg",
+    mouse: "assets/images/context/mouse-optical.png",
+    keyboard: "assets/images/context/keyboard-mech.svg",
     folder: "assets/images/topics/folder.svg",
     file: "assets/images/topics/file.svg",
     taskbar: "assets/images/topics/taskbar.svg",
-    start: "assets/images/topics/start.svg",
+    start: "assets/images/context/windows-11-logo.png",
     window: "assets/images/topics/window.svg",
     power: "assets/images/topics/power.svg",
     text: "assets/images/topics/text.svg",
@@ -40,11 +73,11 @@ const asset = {
     slide: "assets/images/topics/slide.svg",
     image: "assets/images/topics/image.svg",
     table: "assets/images/topics/table.svg",
-    headphones: "assets/images/topics/headphones.svg",
-    webcam: "assets/images/topics/webcam.svg",
-    microphone: "assets/images/topics/microphone.svg",
-    printer: "assets/images/topics/printer.svg",
-    usb: "assets/images/topics/usb.svg"
+    headphones: "assets/images/context/headphones-hd.png",
+    webcam: "assets/images/context/webcam-hd.svg",
+    microphone: "assets/images/context/mic-studio.svg",
+    printer: "assets/images/context/printer-color.svg",
+    usb: "assets/images/context/usb-drive.svg"
   }
 };
 
@@ -883,6 +916,83 @@ const mascotMessages = [
   "Cada pequena tentativa conta!"
 ];
 let mascotMessageIndex = 0;
+
+const mascotScreenMessages = {
+  welcome: [
+    "Olá! Eu sou o Byte! Seja muito bem-vindo ao nosso cantinho de aprender informática brincando!",
+    "Aqui não há pressa e nem relógio correndo. Toque no botão verde lá embaixo quando quiser começar!",
+    "Você pode tocar em mim sempre que quiser uma palavra amiga ou uma dica carinhosa!"
+  ],
+  home: [
+    "Olá de novo! Que alegria ver você aqui. Qual missão vamos explorar juntos hoje?",
+    "Olhe o card da missão em destaque ou escolha sua aventura favorita para aprender!",
+    "Lembre-se: no Byte, cada pequena tentativa é uma grande vitória!"
+  ],
+  profile: [
+    "Aqui você escolhe como prefere aprender: com mais calma ou no ritmo padrão.",
+    "Isso não é uma prova nem avaliação! Você pode trocar o ritmo nas configurações sempre que quiser.",
+    "No ritmo calmo, nós temos mais pausas e sons suaves para o seu conforto."
+  ],
+  tutorial: [
+    "Vamos praticar os movimentos juntos! Toque no botão colorido para sentir como é fácil.",
+    "Arraste a estrelinha com carinho até o quadro. Solte com calma quando ela estiver no lugar!",
+    "Quando terminar cada passo, é só tocar no botão verde de avançar para continuarmos a jornada!"
+  ],
+  modules: [
+    "Bem-vindo ao Mapa de Aventuras! Aqui você encontra todas as etapas do computador.",
+    "Você pode escolher qualquer categoria e rever as missões que já completou quando quiser!",
+    "As missões com estrelinhas douradas mostram tudo o que você já conquistou com o Byte!"
+  ],
+  lesson: [
+    "Veja com calma a imagem e leia o texto. Cada parte do computador tem uma função muito especial!",
+    "Se cansar de ler, toque no botão Ouvir que eu leio todo o texto para você com carinho.",
+    "Depois de observar bem esta etapa, toque em Próxima lição para continuarmos!"
+  ],
+  activity: [
+    "Leia a perguntinha com calma. Olhe para a foto antes de escolher a resposta!",
+    "Se tiver dúvida, toque no botão de Ver Dica Mágica que eu te ajudo na hora!",
+    "Tudo bem tentar de novo se errar! Aqui não existe pressão e você pode tentar até acertar."
+  ],
+  game: [
+    "Hora da diversão! Encaixe os cartões certos no quadro de resposta para vencer o desafio.",
+    "Olhe a foto e o texto com carinho. Você pode arrastar com o dedo ou tocar para selecionar!",
+    "Muito bem! Encaixar as peças exercita sua memória e coordenação!"
+  ],
+  crossword: [
+    "Encontre as palavras escondidas na grade! Elas podem estar deitadas ou em pé.",
+    "Você pode arrastar o dedo pelas letras ou tocar na primeira e na última letrinha da palavra.",
+    "Dê uma olhadinha na lista ao lado para ver quais palavras ainda faltam encontrar!"
+  ],
+  complete: [
+    "Viva! Que orgulho de você! Você completou esta missão com muita dedicação e carinho!",
+    "Olhe só o seu troféu brilhando! Você provou que com calma a gente aprende tudo!",
+    "Toque para ir ao Mapa de Aventuras ou voltar para a página inicial!"
+  ],
+  settings: [
+    "Nesta tela você personaliza o Byte do seu jeitinho: sons, música de fundo, voz e movimento.",
+    "Se preferir um ambiente ainda mais calmo, experimente ativar a opção Menos Estímulos.",
+    "Você também pode ajustar o volume e a velocidade da minha voz aqui!"
+  ],
+  adult: [
+    "Este é o seu painel de conquistas! Aqui você vê todas as aventuras completadas e medalhas ganhas.",
+    "Cada estrelinha representa seu esforço e perseverança no aprendizado de informática.",
+    "Acompanhe o seu progresso com alegria! O mais importante é o prazer de aprender no seu tempo."
+  ]
+};
+
+const mascotScreenIndices = {};
+
+function getMascotMessageForScreen(screen, increment) {
+  const currentScreen = screen || state.page || "home";
+  const list = mascotScreenMessages[currentScreen] || mascotMessages;
+  if (mascotScreenIndices[currentScreen] === undefined) {
+    mascotScreenIndices[currentScreen] = 0;
+  }
+  if (increment) {
+    mascotScreenIndices[currentScreen] = (mascotScreenIndices[currentScreen] + 1) % list.length;
+  }
+  return list[mascotScreenIndices[currentScreen] % list.length];
+}
 let navigationVersion = 0;
 const voiceRates = [0.85, 1.08, 1.30];
 
@@ -988,6 +1098,10 @@ const state = {
   visualDensity: savedSettings.visualDensity || "normal",
   responseTime: savedSettings.responseTime || "calm",
   voiceRate: normalizeVoiceRate(savedSettings.voiceRate),
+  haptics: savedSettings.haptics === true,
+  lessonSwipe: savedSettings.lessonSwipe === true,
+  comfortBefore: readStoredObject("byte-comfort-before", null),
+  activeModulePage: null,
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -1151,8 +1265,15 @@ function saveSettings() {
     voiceVolume: voice.volume,
     reduceMotion: state.reduceMotion,
     visualDensity: state.visualDensity,
-    responseTime: state.responseTime
+    responseTime: state.responseTime,
+    haptics: state.haptics,
+    lessonSwipe: state.lessonSwipe
   }));
+  if (state.comfortBefore) {
+    localStorage.setItem("byte-comfort-before", JSON.stringify(state.comfortBefore));
+  } else {
+    localStorage.removeItem("byte-comfort-before");
+  }
 }
 
 function voiceRateLabel(rate) {
@@ -1226,7 +1347,7 @@ function _synthReward(vol) {
 }
 
 function triggerHaptic(kind) {
-  if (state.reduceMotion) return;
+  if (!state.haptics || state.reduceMotion) return;
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     try {
       if (kind === "tap") {
@@ -1729,14 +1850,85 @@ function startTimer() {
 function layout(content) {
   const inModule = ["lesson", "activity", "game", "crossword", "complete"].includes(state.page);
   const voiceMode = voicePreferences ? voicePreferences.get().mode : (state.narration ? "automatic" : "off");
-  const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up");
+  const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up", "nav-icon");
   const voiceLabel = voiceMode === "off" ? "Voz desligada" : voiceMode === "manual" ? "Voz manual" : "Voz automática";
   const isFirstModuleUnlocked = Boolean(state.completed["computer-0"]);
   const modulesAction = !isFirstModuleUnlocked ? action("openModule", ["computer", 0]) : action("go", ["modules"]);
   const modulesLabel = !isFirstModuleUnlocked ? "1ª Aventura" : "Atividades";
-  const navigation = state.page === "welcome" ? "" : "<button " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" + sym("menu_book", "nav-icon") + " " + modulesLabel + "</button><button " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">" + sym("insights", "nav-icon") + " Progresso</button><button class=\"voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" + voiceIcon + "<span class=\"voice-label\">" + voiceLabel + "</span></button><button class=\"settings-button\" " + action("go", ["settings"]) + " aria-label=\"Abrir configurações\">" + sym("settings") + "</button>";
+  const navigation = state.page === "welcome" ? "" :
+    "<button class=\"nav-destination\" data-destination=\"modules\" " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" +
+      sym("menu_book", "nav-icon") +
+      "<span class=\"nav-label\">" + modulesLabel + "</span>" +
+    "</button>" +
+    "<button class=\"nav-destination\" data-destination=\"adult\" " + action("go", ["adult"]) + "" + (state.page === "adult" ? " aria-current=\"page\"" : "") + ">" +
+      sym("insights", "nav-icon") +
+      "<span class=\"nav-label\">Progresso</span>" +
+    "</button>" +
+    "<button class=\"nav-destination voice-toggle\" data-destination=\"voice\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
+      voiceIcon +
+      "<span class=\"nav-label voice-label\"><span class=\"voice-label-full\">" + voiceLabel + "</span><span class=\"voice-label-short\">Voz</span></span>" +
+    "</button>" +
+    "<button class=\"nav-destination settings-button\" data-destination=\"settings\" " + action("go", ["settings"]) + "" + (state.page === "settings" ? " aria-current=\"page\"" : "") + " aria-label=\"Abrir configurações\">" +
+      sym("settings", "nav-icon") +
+      "<span class=\"nav-label\">Ajustes</span>" +
+    "</button>";
   const voicePanel = state.page === "welcome" ? "" : (window.ByteVoice.controls ? window.ByteVoice.controls.panelHTML() : "");
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
+  const sessionReturnHtml = (state.activeModulePage && !inModule && (state.page === "settings" || state.page === "adult" || state.page === "home" || state.page === "modules")) ?
+    ("<button class=\"session-return\" " + action("resumeSession", []) + " aria-label=\"Retomar missão atual\">" +
+      sym("play_arrow", "session-icon") +
+      "<span>Retomar missão: <b>" + esc(currentModule().title) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : state.activeModulePage === "game" ? "Jogo" : "Caça-palavras") + ")</small></span>" +
+    "</button>") : "";
+  const comfortShortcut = state.page === "welcome" ? "" :
+    ("<button class=\"comfort-shortcut\" role=\"button\" aria-pressed=\"" + Boolean(state.comfortBefore) + "\" " + action("toggleComfort", []) + " aria-label=\"Menos estímulos\">" +
+      sym("spa", "comfort-icon") +
+      "<span>Menos estímulos</span>" +
+    "</button>");
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell" + (state.page !== "welcome" ? " has-app-navigation" : "") + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button>" + comfortShortcut + "<nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + sessionReturnHtml + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
+}
+
+function resumeSession() {
+  if (state.activeModulePage) {
+    go(state.activeModulePage);
+  }
+}
+
+function toggleComfort() {
+  if (state.comfortBefore) {
+    const prev = state.comfortBefore;
+    state.comfortBefore = null;
+    state.reduceMotion = prev.reduceMotion;
+    state.visualDensity = prev.visualDensity;
+    state.sound = prev.sound;
+    state.music = prev.music;
+    state.haptics = prev.haptics;
+    if (prev.voiceMode) {
+      voiceController.configure({ mode: prev.voiceMode });
+      state.voiceMode = prev.voiceMode;
+      state.narration = prev.voiceMode !== "off";
+    }
+  } else {
+    state.comfortBefore = {
+      reduceMotion: state.reduceMotion,
+      visualDensity: state.visualDensity,
+      sound: state.sound,
+      music: state.music,
+      haptics: state.haptics,
+      voiceMode: voicePreferences.get().mode
+    };
+    state.reduceMotion = true;
+    state.visualDensity = "low";
+    state.sound = false;
+    state.music = false;
+    state.haptics = false;
+    const currentMode = voicePreferences.get().mode;
+    if (currentMode !== "off") {
+      voiceController.configure({ mode: "manual" });
+      state.voiceMode = "manual";
+      state.narration = true;
+    }
+  }
+  saveSettings();
+  go(state.page, { preserveScroll: true, skipNarration: true });
 }
 
 function mascotButton(className) {
@@ -1823,7 +2015,7 @@ function home() {
     }
   }
 
-  const bubbleMessage = mascotMessages[mascotMessageIndex] || "Olá! Toque em mim para ouvir uma dica.";
+  const bubbleMessage = getMascotMessageForScreen("home", false);
 
   return layout(
     "<section class=\"hero-station-section\">" +
@@ -1927,7 +2119,7 @@ function home() {
 
 function welcome() {
   const mascot = document.getElementById("byte-mascot-template").innerHTML;
-  const greetingText = "Oi, amigo! Eu sou o Byte! Aqui você aprende informática brincando, no seu próprio ritmo. Não existe relógio correndo e você pode tentar quantas vezes quiser!";
+  const greetingText = getMascotMessageForScreen("welcome", false);
   const musicActive = Boolean(state.music);
 
   return layout(
@@ -1937,14 +2129,14 @@ function welcome() {
         /* Hero Zone com Mascote e Balão de Acolhimento */
         "<div class=\"welcome-hero-zone\">" +
           "<div class=\"welcome-mascot-pod\">" +
-            "<div class=\"welcome-mascot-avatar\" aria-hidden=\"true\">" + mascot + "</div>" +
+            mascotButton("welcome-mascot-avatar") +
             "<span class=\"welcome-mascot-tag\">" + sym("verified", "tag-icon") + " Seu amigo Byte</span>" +
           "</div>" +
           "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
             "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
             "<h1>Olá! Bem-vindo ao Byte!</h1>" +
-            "<p class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
-            "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speak", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +
+            "<p id=\"mascotBubble\" class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
+            "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speakMascot", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +
               sym("volume_up", "btn-icon") + " <span>Ouvir o Byte falar</span>" +
             "</button>" +
           "</div>" +
@@ -2050,13 +2242,29 @@ function finishWelcome(enabled) {
 }
 
 function mascotInteract() {
-  const bubble = document.getElementById("mascotBubble");
+  let bubble = document.getElementById("mascotBubble") || document.querySelector(".welcome-dialog-text");
   const button = document.querySelector(".mascot-button");
-  if (!button || state.speaking) return;
-  mascotMessageIndex = (mascotMessageIndex + 1) % mascotMessages.length;
-  const message = mascotMessages[mascotMessageIndex];
-  if (bubble) {
-    bubble.textContent = message;
+  if (!button) return;
+  if (state.speaking && window.voiceController && typeof window.voiceController.stop === "function") {
+    window.voiceController.stop();
+  }
+  const message = getMascotMessageForScreen(state.page, true);
+  if (!bubble) {
+    bubble = document.createElement("div");
+    bubble.id = "mascotBubble";
+    bubble.className = "mascot-bubble mascot-bubble-change mascot-floating-bubble";
+    bubble.setAttribute("aria-live", "polite");
+    bubble.innerHTML = esc(message);
+    if (button.parentElement) {
+      button.parentElement.classList.add("has-floating-bubble");
+      button.parentElement.appendChild(bubble);
+    } else {
+      button.insertAdjacentElement("afterend", bubble);
+    }
+  } else {
+    const bold = bubble.querySelector("b");
+    if (bold) bold.textContent = message;
+    else bubble.textContent = message;
     bubble.classList.remove("mascot-bubble-change");
     void bubble.offsetWidth;
     bubble.classList.add("mascot-bubble-change");
@@ -2346,7 +2554,7 @@ function advanceTutorial() {
 
 function profile() {
   const current = state.level;
-  const mascotSpeech = "Escolha o ritmo que deixa você mais confortável para aprender no seu tempo!";
+  const mascotSpeech = getMascotMessageForScreen("profile", false);
   const mascotHeader = "<div class=\"profile-mascot-zone\">" +
     mascotButton("profile-mascot") +
     "<div class=\"profile-speech-bubble\" id=\"mascotBubble\">" +
@@ -2423,7 +2631,7 @@ function modulesPage() {
   const overallPct = Math.round((completedCount / totalModules) * 100);
   const catPct = Math.round((completedCategory / category.modules.length) * 100);
 
-  const mascotSpeech = "Para onde vamos agora? Escolha sua próxima aventura ou explore qualquer fase da trilha!";
+  const mascotSpeech = getMascotMessageForScreen("modules", false);
   const mascotHeader = "<div class=\"modules-mascot-zone\">" +
     mascotButton("modules-mascot") +
     "<div class=\"modules-speech-bubble\" id=\"mascotBubble\">" +
@@ -2595,7 +2803,7 @@ function modulesPage() {
 function setCategory(key) {
   state.activeCategory = key;
   state.moduleIndex = 0;
-  go("modules");
+  go("modules", { preserveScroll: true });
 }
 
 function openModule(categoryKey, index) {
@@ -2623,6 +2831,7 @@ function openModule(categoryKey, index) {
   state.round = 0;
   state.crosswordStartedAt = 0;
   state.lastMessage = "";
+  state.activeModulePage = "lesson";
   go("lesson");
 }
 
@@ -2630,14 +2839,16 @@ function setLessonStep(step) {
   if (state.speaking) return;
   const num = Math.max(0, Math.min(2, parseInt(step, 10) || 0));
   state.lessonIndex = num;
-  go("lesson");
+  go("lesson", { preserveScroll: true });
 }
 
 let lessonSwipeStart = null;
 let lastLessonSwipeTime = 0;
 
 function handleLessonPointerDown(event) {
-  if (state.speaking) return;
+  if (state.speaking || !state.lessonSwipe) return;
+  if (event.isPrimary === false) return;
+  if (event.pointerType === "mouse") return;
   if (event.target && event.target.closest("button, a, input, select, textarea")) return;
   event.preventDefault();
   lessonSwipeStart = {
@@ -2648,13 +2859,17 @@ function handleLessonPointerDown(event) {
 }
 
 function handleLessonPointerUp(event) {
-  if (!lessonSwipeStart || state.speaking) return;
+  if (!lessonSwipeStart || state.speaking || !state.lessonSwipe) return;
+  if (event.isPrimary === false) return;
+  if (event.pointerType === "mouse") return;
   const endX = event.clientX || 0;
   const endY = event.clientY || 0;
   const deltaX = endX - lessonSwipeStart.x;
   const deltaY = Math.abs(endY - lessonSwipeStart.y);
   const deltaTime = Date.now() - lessonSwipeStart.time;
   lessonSwipeStart = null;
+
+  if (Date.now() - lastLessonSwipeTime < 500) return;
 
   if (Math.abs(deltaX) > 45 && deltaY < 65 && deltaTime < 800) {
     if (event.preventDefault) event.preventDefault();
@@ -2756,6 +2971,10 @@ function lessonPage() {
         "</div>" +
 
         "<div class=\"lesson-actions\">" +
+          (state.lessonIndex > 0 ?
+            "<button class=\"secondary-button previous-lesson-btn\" " + action("setLessonStep", [state.lessonIndex - 1]) + " aria-label=\"Voltar para etapa anterior\">" +
+              sym("arrow_back", "control-icon") + " <span>Etapa anterior</span>" +
+            "</button>" : "") +
           "<button class=\"primary next-lesson-btn\" " + action("nextLesson", []) + ">" +
             forwardAction +
           "</button>" +
@@ -2792,8 +3011,18 @@ function activity() {
   const questionTopicName = item.topicName || module.topic.name;
   const pastelClasses = ["pastel-purple", "pastel-mint", "pastel-amber", "pastel-rose"];
 
+  const qDotsHtml = "<div class=\"question-dots-track\" role=\"group\" aria-label=\"Progresso das perguntas\">" +
+    Array.from({ length: totalNum }).map(function (_, i) {
+      const isDone = state.questionsCompleted.includes(i);
+      const isCurrent = i === state.questionIndex;
+      return "<span class=\"q-dot dot-star" + (isDone ? " done is-done" : "") + (isCurrent ? " current is-current" : "") + "\" aria-label=\"Pergunta " + (i + 1) + (isDone ? ", concluída" : "") + "\">" +
+        (isDone ? sym("star", "q-dot-star") : "<span>" + (i + 1) + "</span>") +
+      "</span>";
+    }).join("") +
+  "</div>";
+
   return layout(
-    "<section class=\"section activity\">" +
+    "<section class=\"section activity question-section\">" +
       "<div class=\"card activity-card question-card\">" +
         "<div class=\"question-nav-bar\">" +
           backButton(backLabel, backTarget) +
@@ -2810,14 +3039,12 @@ function activity() {
           "</div>" +
           mascotButton("activity-mascot") +
         "</div>" +
-        "<div class=\"question-mini-track\" role=\"progressbar\" aria-label=\"Progresso das perguntas\" aria-valuemin=\"1\" aria-valuemax=\"" + totalNum + "\" aria-valuenow=\"" + currentNum + "\">" +
-          "<span style=\"width:" + qPercent + "%\"></span>" +
-        "</div>" +
+        qDotsHtml +
         "<div class=\"question-visual-frame activity-photo-frame\">" +
           "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
           "<div class=\"activity-photo-tag\">" +
             sym("photo_camera", "badge-camera-icon") +
-            "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem com atenção e responda</span>" +
+            "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem e responda</span>" +
           "</div>" +
         "</div>" +
         "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
@@ -2826,14 +3053,21 @@ function activity() {
             const isCorrect = answered && option === item.answer;
             const letter = String.fromCharCode(65 + index);
             const pastelClass = pastelClasses[index % pastelClasses.length];
-            return "<button class=\"answer-option " + pastelClass + (isCorrect ? " correct" : "") + "\" " +
-              (answered ? "disabled " : "") +
-              action("answer", [encodeURIComponent(option), "this"]) +
-              " aria-label=\"Opção " + letter + ": " + esc(option) + "\">" +
-                "<span class=\"answer-letter " + pastelClass + "\">" + letter + "</span>" +
-                "<span class=\"answer-text\">" + esc(option) + "</span>" +
-                (isCorrect ? sym("check_circle", "answer-check-icon") : "") +
-              "</button>";
+            return "<div class=\"answer-option-row\">" +
+              "<button class=\"answer-option " + pastelClass + (isCorrect ? " correct" : "") + "\" " +
+                (answered ? "disabled " : "") +
+                action("answer", [encodeURIComponent(option), "this"]) +
+                " aria-label=\"Opção " + letter + ": " + esc(option) + "\">" +
+                  "<span class=\"answer-letter " + pastelClass + "\">" + letter + "</span>" +
+                  "<span class=\"answer-text\">" + esc(option) + "</span>" +
+                  (isCorrect ? sym("check_circle", "answer-check-icon") : "") +
+              "</button>" +
+              "<button type=\"button\" class=\"answer-speaker-btn " + pastelClass + "\" " +
+                action("speakOption", [letter, encodeURIComponent(option)]) +
+                " aria-label=\"Ouvir opção " + letter + "\">" +
+                sym("volume_up", "speaker-icon") +
+              "</button>" +
+            "</div>";
           }).join("") +
         "</div>" +
         "<div id=\"feedback\" class=\"feedback" + (answered ? " success" : "") + "\" aria-live=\"polite\">" +
@@ -2841,7 +3075,7 @@ function activity() {
         "</div>" +
         "<div class=\"question-actions\">" +
           "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
-            sym("lightbulb", "control-icon") + helpText +
+            "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"btn-wand-icon\"> " + helpText +
           "</button>" +
           "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
             sym("hearing", "control-icon") + "Ouvir pergunta" +
@@ -2855,19 +3089,41 @@ function activity() {
   );
 }
 
+function speakOption(letter, encoded) {
+  if (state.speaking && window.voiceController && typeof window.voiceController.stop === "function") {
+    window.voiceController.stop();
+  }
+  const text = decodeURIComponent(encoded);
+  playSound("select");
+  speakOnce("Opção " + letter + ". " + text, "opt-" + letter + "-" + state.questionIndex);
+}
+
 function showHint(encoded) {
-  if (state.speaking) return;
+  if (state.speaking && window.voiceController && typeof window.voiceController.stop === "function") {
+    window.voiceController.stop();
+  }
   const feedback = document.getElementById("feedback");
   if (!feedback) return;
-  const hintText = "Dica mágica: " + decodeURIComponent(encoded);
-  feedback.innerHTML = sym("lightbulb", "feedback-icon") + "<span>" + esc(hintText) + "</span>";
-  feedback.className = "feedback hint";
+  const hintText = decodeURIComponent(encoded);
+  feedback.innerHTML = "<div class=\"hint-spotlight-card\">" +
+    "<div class=\"hint-spotlight-header\">" +
+      "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"hint-wand-img\">" +
+      "<strong>Dica Mágica do Byte</strong>" +
+    "</div>" +
+    "<p class=\"hint-spotlight-text\">" + esc(hintText) + "</p>" +
+    "<button class=\"hint-listen-pill\" " + action("speak", ["Dica mágica: " + hintText]) + " aria-label=\"Ouvir dica mágica\">" +
+      sym("hearing", "listen-icon") + " <span>Ouvir dica mágica</span>" +
+    "</button>" +
+  "</div>";
+  feedback.className = "feedback hint has-spotlight";
   playSound("select");
-  speakOnce(hintText, "question-hint-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.questionIndex);
+  speakOnce("Dica mágica: " + hintText, "question-hint-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.questionIndex);
 }
 
 function answer(encoded, element) {
-  if (state.speaking) return;
+  if (state.speaking) {
+    cancelSpeech("answer");
+  }
   const option = decodeURIComponent(encoded);
   const item = currentModule().questions[state.questionIndex];
   const feedback = document.getElementById("feedback");
@@ -2882,7 +3138,10 @@ function answer(encoded, element) {
     }
     const help = document.getElementById("helpButton");
     if (help) help.hidden = true;
-    const successText = sym("thumb_up", "feedback-icon") + "<span>Muito bem! Você encontrou a resposta certa.</span>";
+    const successText = "<div class=\"answer-success-badge\">" +
+      sym("thumb_up", "feedback-icon") +
+      "<b>Muito bem! Você encontrou a resposta certa!</b>" +
+    "</div>";
     feedback.innerHTML = successText;
     feedback.className = "feedback success";
     playSound("reward");
@@ -2893,12 +3152,12 @@ function answer(encoded, element) {
     }, state.reduceMotion ? 0 : delay);
   } else {
     element.classList.add("wrong");
-    const wrongText = sym("replay", "feedback-icon") + "<span>Tudo bem tentar de novo! Observe a imagem e escolha outra opção com calma.</span>";
+    const wrongText = sym("replay", "feedback-icon") + "<span>Tudo bem tentar de novo! Observe a foto com carinho e escolha outra opção com calma.</span>";
     feedback.innerHTML = wrongText;
     feedback.className = "feedback gentle-error";
     playSound("select");
-    speakOnce("Tudo bem tentar de novo! Observe a imagem e escolha outra opção com calma.", "question-wrong-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.questionIndex);
-    window.setTimeout(function () { element.classList.remove("wrong"); }, state.reduceMotion ? 0 : 420);
+    speakOnce("Tudo bem tentar de novo! Observe a foto com carinho e escolha outra opção com calma.", "question-wrong-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.questionIndex);
+    window.setTimeout(function () { element.classList.remove("wrong"); }, state.reduceMotion ? 0 : 500);
   }
 }
 
@@ -2952,15 +3211,15 @@ function renderGameCardSelection() {
   if (dropZone) {
     const hasSelection = state.touchSelectedCard !== null;
     dropZone.classList.toggle("waiting-touch-drop", hasSelection);
-    const small = dropZone.querySelector("small");
-    if (small) {
-      if (hasSelection) {
-        small.textContent = "Toque aqui para encaixar o cartão!";
-        small.className = "drop-touch-callout";
-      } else {
-        small.textContent = "Solte aqui ou toque no cartão certo";
-        small.className = "";
-      }
+    const gameData = currentModule().game;
+    const def = (gameData && gameData.data) || {};
+    const choices = def.choices || [];
+    const selectedCard = hasSelection ? choices[state.touchSelectedCard] : null;
+
+    if (hasSelection) {
+      dropZone.innerHTML = "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>";
+    } else {
+      dropZone.innerHTML = "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.svg\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.svg'\"> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small>Solte aqui ou toque no cartão certo</small></div>";
     }
   }
 }
@@ -3100,8 +3359,8 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage monitor-sim-stage\">" +
       "<div class=\"monitor-sim-frame" + (isDone ? " screen-on" : " screen-off") + "\">" +
         (isDone ?
-          "<div class=\"screen-celebration\"><img class=\"screen-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte sorrindo\"><div class=\"screen-stars\">" + sym("star") + "</div><b>Olá, Explorador!</b></div>" :
-          "<div class=\"screen-standby\">" + sym("power_settings_new", "standby-icon") + "<span>Tela desligada</span><small>Toque no botão abaixo para ligar</small></div>") +
+          "<div class=\"screen-celebration\"><img class=\"screen-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte sorrindo\"><img class=\"screen-trophy-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"><b>Olá, Explorador! Tela Ligada!</b></div>" :
+          "<div class=\"screen-standby\"><img class=\"screen-device-icon\" src=\"assets/images/context/monitor-hd.svg\" alt=\"\"><span>Tela desligada</span><small>Toque no botão de energia abaixo</small></div>") +
         "<div class=\"monitor-bezel\"><button class=\"sim-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["monitor-power"]) + " aria-label=\"Ligar monitor\">" +
           sym("power_settings_new") + " <span>" + (isDone ? "Monitor Ligado!" : "Ligar Monitor") + "</span>" +
         "</button></div>" +
@@ -3113,6 +3372,7 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "power-cpu") {
     return "<div class=\"sim-stage cpu-sim-stage\">" +
       "<div class=\"cpu-sim-frame" + (isDone ? " cpu-on" : "") + "\">" +
+        "<div class=\"cpu-visual-header\"><img class=\"cpu-device-icon\" src=\"assets/images/context/cpu-tower.svg\" alt=\"\"></div>" +
         "<div class=\"cpu-vent\"><span class=\"cpu-led" + (isDone ? " led-green" : " led-off") + "\"></span></div>" +
         "<button class=\"sim-cpu-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["power-cpu"]) + " aria-label=\"Ligar computador\">" +
           sym("power_settings_new", "power-glyph") +
@@ -3125,6 +3385,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "press-key") {
     return "<div class=\"sim-stage keyboard-sim-stage\">" +
+      "<div class=\"keyboard-device-header\"><img class=\"keyboard-device-img\" src=\"assets/images/context/keyboard-mech.svg\" alt=\"\"></div>" +
       "<div class=\"sim-screen-preview\">" +
         "<span>Texto na tela: </span>" +
         "<strong class=\"typed-result\">" + (isDone ? "★ ESTRELA MÁGICA ★" : "...") + "</strong>" +
@@ -3146,17 +3407,18 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage click-sim-stage\">" +
       "<button class=\"magic-bubble-btn" + (isDone ? " bubble-popped" : "") + pulseClass + "\" " + action("gameAction", ["magic-click"]) + " aria-label=\"Clique no botão do Byte\">" +
         (isDone ?
-          sym("celebration", "bubble-icon-done") + "<b>Clique Perfeito!</b>" :
-          sym("touch_app", "bubble-icon") + "<b>Toque aqui no Byte!</b><small>Dê 1 clique suave</small>") +
+          "<img class=\"bubble-pecs-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"><b>Clique Perfeito! Parabéns!</b>" :
+          "<img class=\"bubble-pecs-img\" src=\"assets/images/pecs/pecs-click.svg\" alt=\"\"><b>Toque aqui no Byte!</b><small>Dê 1 clique suave</small>") +
       "</button>" +
     "</div>";
   }
 
   if (actionType === "webcam-snap") {
     return "<div class=\"sim-stage camera-sim-stage\">" +
+      "<div class=\"webcam-device-top\"><img class=\"webcam-top-img\" src=\"assets/images/context/webcam-hd.svg\" alt=\"\"></div>" +
       "<div class=\"webcam-viewfinder" + (isDone ? " photo-taken" : "") + "\">" +
         "<img class=\"webcam-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte acenando\">" +
-        (isDone ? "<div class=\"photo-flash\">" + sym("camera_alt") + " <span>Foto Tirada com Sucesso!</span></div>" : "") +
+        (isDone ? "<div class=\"photo-flash\"><img class=\"flash-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <span>Foto Revelada! Ficou linda!</span></div>" : "") +
       "</div>" +
       "<button class=\"camera-shutter-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["webcam-snap"]) + ">" +
         sym("photo_camera") + " <span>" + (isDone ? "Foto Salva!" : "Tirar Foto do Byte") + "</span>" +
@@ -3166,8 +3428,9 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "mic-talk") {
     return "<div class=\"sim-stage mic-sim-stage\">" +
+      "<div class=\"mic-device-top\"><img class=\"mic-top-img\" src=\"assets/images/context/mic-studio.svg\" alt=\"\"></div>" +
       "<div class=\"mic-sound-zone" + (isDone ? " sound-active" : "") + "\">" +
-        "<div class=\"sound-wave wave-1\"></div><div class=\"sound-wave wave-2\"></div><div class=\"sound-wave wave-3\"></div>" +
+        "<div class=\"sound-wave wave-1\"></div><div class=\"sound-wave wave-2\"></div><div class=\"sound-wave wave-3\"></div><div class=\"sound-wave wave-4\"></div><div class=\"sound-wave wave-5\"></div>" +
       "</div>" +
       "<button class=\"mic-toggle-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["mic-talk"]) + ">" +
         sym("mic") + " <span>" + (isDone ? "Microfone Ativado!" : "Ativar Microfone") + "</span>" +
@@ -3178,9 +3441,10 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "print-page") {
     return "<div class=\"sim-stage printer-sim-stage\">" +
       "<div class=\"printer-device\">" +
+        "<div class=\"printer-device-header\"><img class=\"printer-top-img\" src=\"assets/images/context/printer-color.svg\" alt=\"\"></div>" +
         "<div class=\"printer-slot\">" +
           "<div class=\"printer-sheet" + (isDone ? " sheet-out" : "") + "\">" +
-            sym("star", "sheet-icon") + " <b>Desenho do Byte</b>" +
+            "<img class=\"sheet-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Desenho do Byte Impresso!</b>" +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -3193,7 +3457,7 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "pick-wallpaper") {
     return "<div class=\"sim-stage wallpaper-sim-stage\">" +
       "<div class=\"desktop-preview-box" + (isDone ? " wallpaper-changed" : "") + "\" id=\"desktopPreview\">" +
-        "<div class=\"preview-taskbar\">" + sym("window") + "</div>" +
+        "<div class=\"preview-taskbar\"><img class=\"win-taskbar-logo\" src=\"assets/images/context/windows-11-logo.png\" alt=\"Windows\"></div>" +
         "<b>" + (isDone ? "Papel de Parede Novo!" : "Escolha a cor do fundo:") + "</b>" +
       "</div>" +
       "<div class=\"color-options-row\">" +
@@ -3225,13 +3489,13 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage start-sim-stage\">" +
       (isDone ?
         "<div class=\"start-menu-open-box\">" +
-          "<div class=\"start-menu-header\">" + sym("window") + " <b>Menu Iniciar Aberto!</b></div>" +
+          "<div class=\"start-menu-header\"><img class=\"win-menu-logo\" src=\"assets/images/context/windows-11-logo.png\" alt=\"Windows\"> <b>Menu Iniciar Aberto!</b></div>" +
           "<div class=\"start-menu-apps\"><span>" + sym("apps") + " Word</span><span>" + sym("apps") + " Desenho</span><span>" + sym("apps") + " Jogos</span></div>" +
         "</div>" :
         "<div class=\"start-prompt-box\">" +
           "<p>Toque no botão com o símbolo do Windows para abrir o Iniciar:</p>" +
           "<button class=\"start-action-btn" + pulseClass + "\" " + action("gameAction", ["open-start"]) + ">" +
-            sym("window", "win-logo-btn") + " <b>Iniciar</b>" +
+            "<img class=\"win-logo-btn\" src=\"assets/images/context/windows-11-logo.png\" alt=\"\"> <b>Iniciar</b>" +
           "</button>" +
         "</div>") +
     "</div>";
@@ -3239,6 +3503,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "word-open-blank") {
     return "<div class=\"sim-stage blank-doc-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       (isDone ?
         "<div class=\"doc-opened-box\">" + sym("description", "doc-opened-icon") + " <b>Folha em Branco Aberta!</b><small>Pronta para você escrever histórias.</small></div>" :
         "<button class=\"blank-doc-btn" + pulseClass + "\" " + action("gameAction", ["word-open-blank"]) + ">" +
@@ -3249,6 +3514,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "place-cursor") {
     return "<div class=\"sim-stage cursor-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-sheet-sim\">" +
         "<p>Aqui vai o texto da sua história:</p>" +
         "<div class=\"cursor-line-target" + (isDone ? " cursor-placed" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["place-cursor"])) + ">" +
@@ -3260,6 +3526,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "type-letter") {
     return "<div class=\"sim-stage type-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-typed-box\">" +
         "<span>Palavra na folha: </span>" +
         "<strong class=\"typed-word\">" + (isDone ? "B Y T E" : "B Y T _") + "</strong>" +
@@ -3276,6 +3543,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "key-backspace") {
     return "<div class=\"sim-stage backspace-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-typed-box\">" +
         "<span>Texto na tela: </span>" +
         "<strong class=\"typed-word\">" + (isDone ? "BYTE" : "BYTE<span class=\"err-letter\">X</span>") + "</strong>" +
@@ -3288,6 +3556,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "toggle-bold") {
     return "<div class=\"sim-stage bold-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"bold-preview-text" + (isDone ? " text-is-bold" : "") + "\">" +
         "<b>B Y T E</b>" +
       "</div>" +
@@ -3299,6 +3568,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "color-word") {
     return "<div class=\"sim-stage color-word-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"color-preview-text" + (isDone ? " word-colored" : "") + "\">" +
         "<b>B Y T E</b>" +
       "</div>" +
@@ -3312,6 +3582,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "grow-font") {
     return "<div class=\"sim-stage font-size-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"font-preview-text" + (isDone ? " text-huge" : " text-small") + "\">" +
         "<b>BYTE</b>" +
       "</div>" +
@@ -3323,8 +3594,9 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "save-doc" || actionType === "save-file") {
     return "<div class=\"sim-stage save-doc-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       (isDone ?
-        "<div class=\"save-success-box\">" + sym("check_circle", "save-check-icon") + " <b>Documento Salvo com Sucesso!</b><small>Guardado em segurança no computador.</small></div>" :
+        "<div class=\"save-success-box\"><img class=\"save-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Documento Salvo com Sucesso!</b><small>Guardado em segurança no computador.</small></div>" :
         "<button class=\"save-floppy-btn" + pulseClass + "\" " + action("gameAction", ["save-doc"]) + ">" +
           sym("save", "floppy-icon") + " <b>Salvar Documento</b><small>Toque no disquete azul para guardar</small>" +
         "</button>") +
@@ -3333,6 +3605,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "add-slide-title") {
     return "<div class=\"sim-stage slide-title-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-canvas-sim\">" +
         "<div class=\"slide-title-slot" + (isDone ? " title-filled" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["add-slide-title"])) + ">" +
           (isDone ? "<h1>MINHA AVENTURA COM O BYTE</h1>" : "<span>" + sym("edit") + " Toque aqui para adicionar o Título</span>") +
@@ -3344,6 +3617,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "new-slide-btn") {
     return "<div class=\"sim-stage new-slide-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slides-deck-sim\">" +
         "<div class=\"slide-mini\"><b>Slide 1</b></div>" +
         (isDone ? "<div class=\"slide-mini slide-added\"><b>Slide 2 ★</b></div>" : "") +
@@ -3356,6 +3630,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pick-slide-theme") {
     return "<div class=\"sim-stage theme-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-theme-preview" + (isDone ? " theme-applied" : "") + "\">" +
         "<b>" + (isDone ? "Tema Aplicado!" : "Escolha o tema da apresentação:") + "</b>" +
       "</div>" +
@@ -3368,6 +3643,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pass-slide-forward") {
     return "<div class=\"sim-stage pass-slide-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-display-box\">" +
         "<b>" + (isDone ? "Slide 2: A Grande Descoberta! ⭐" : "Slide 1: Início") + "</b>" +
       "</div>" +
@@ -3379,8 +3655,9 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "start-presentation") {
     return "<div class=\"sim-stage fullscreen-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       (isDone ?
-        "<div class=\"fullscreen-mode-box\">" + sym("movie", "cinema-icon") + " <b>Apresentação em Tela Cheia Ativada!</b><small>Como no cinema!</small></div>" :
+        "<div class=\"fullscreen-mode-box\"><img class=\"cinema-trophy-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Apresentação em Tela Cheia Ativada!</b><small>Como no cinema!</small></div>" :
         "<button class=\"start-present-btn" + pulseClass + "\" " + action("gameAction", ["start-presentation"]) + ">" +
           sym("play_circle", "play-present-icon") + " <b>Apresentar em Tela Cheia</b><small>Toque para iniciar o show de slides</small>" +
         "</button>") +
@@ -3389,6 +3666,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "select-star-cell" || actionType === "click-green-cell") {
     return "<div class=\"sim-stage sheet-cell-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"mini-sheet-grid\">" +
         "<div class=\"sheet-header-cell\">A</div><div class=\"sheet-header-cell\">B</div>" +
         "<div class=\"sheet-grid-cell normal\">10</div>" +
@@ -3401,6 +3679,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pick-count-3") {
     return "<div class=\"sim-stage count-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"count-stars-box\">" +
         sym("star", "star-gold") + sym("star", "star-gold") + sym("star", "star-gold") +
       "</div>" +
@@ -3414,6 +3693,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "sum-result-4") {
     return "<div class=\"sim-stage sum-sim-stage\">" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"sum-formula-box\">" +
         "<span>🍎🍎 (2) + 🍎🍎 (2) = </span>" +
         "<strong class=\"sum-result-box\">" + (isDone ? "4" : "?") + "</strong>" +
@@ -3435,19 +3715,20 @@ function renderSlotPuzzleStage(def, isDone) {
   const targetHoverClass = state.gameDropOver ? "target-hover" : (hasTouchSelected ? "waiting-touch-drop" : "");
   const targetClass = isDone ? "target-done" : targetHoverClass;
   const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
+  const selectedCard = hasTouchSelected ? choices[state.touchSelectedCard] : null;
 
   return "<div class=\"slot-puzzle-stage\" onpointermove=\"moveGameDrag(event)\" onpointerup=\"finishGameDrag(event)\" onpointercancel=\"cancelGameDrag()\">" +
     "<div class=\"game-drop-zone " + targetClass + "\" onclick=\"confirmTouchDrop()\" aria-label=\"" + esc(def.targetLabel) + "\">" +
       (isDone ?
-        sym("check_circle", "drop-zone-icon-done") + "<b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso!</small>" :
+        "<div class=\"drop-done-banner\"><img class=\"drop-celebration-star\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso! Muito bem!</small></div>" :
         (hasTouchSelected ?
-          sym("touch_app", "drop-zone-icon-waiting") + "<b>" + esc(def.targetLabel) + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar o cartão!</small>" :
-          sym(def.targetIcon || "star", "drop-zone-icon") + "<b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small>")) +
+          "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel) + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>" :
+          "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.svg\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.svg'\"> <b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small></div>")) +
     "</div>" +
     "<div class=\"game-cards drag-cards\" role=\"group\" aria-label=\"Opções para encaixar\">" +
       choices.map(function (choice, index) {
         const letter = String.fromCharCode(65 + index);
-        const iconHtml = choice.icon ? "<img class=\"choice-icon\" src=\"" + choice.icon + "\" alt=\"\">" : (choice.symIcon ? sym(choice.symIcon, "choice-sym-icon") : "");
+        const iconHtml = choice.icon ? "<img class=\"choice-icon\" src=\"" + choice.icon + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" : (choice.symIcon ? sym(choice.symIcon, "choice-sym-icon") : "");
         const isTarget = Boolean(choice.correct);
         const cardPulse = (isTarget && state.gameHintActive) ? pulseClass : "";
         const draggingClass = (state.gameDragging && state.gameDragging.index === index) ? " game-dragging" : "";
@@ -4153,7 +4434,7 @@ function complete() {
     actionBtn = "<button class=\"primary full\" " + action("go", ["modules"]) + ">" + sym("arrow_back", "action-icon") + " <span>Voltar ao Mapa de Aventuras</span></button>";
   }
 
-  const congratsSpeech = "Sensacional! Você completou " + module.title + "! Parabéns pelo seu aprendizado!";
+  const congratsSpeech = getMascotMessageForScreen("complete", false);
   const mascotCelebration = "<div class=\"completion-mascot-zone\">" +
     mascotButton("completion-mascot") +
     "<div class=\"completion-speech-bubble\" id=\"mascotBubble\">" +
@@ -4184,63 +4465,124 @@ function complete() {
 }
 
 function settings() {
+  const currentRate = normalizeVoiceRate(voicePreferences ? voicePreferences.get().rate : (state.voiceRate || 1.08));
   const voiceSettings = window.ByteVoice && window.ByteVoice.controls ? window.ByteVoice.controls.settingsHTML(voiceController.getSnapshot()) : "";
+
+  const comfortHero =
+    "<div class=\"settings-comfort-hero\">" +
+      "<div class=\"comfort-hero-content\">" +
+        "<img src=\"assets/images/context/comfort-heart.svg\" alt=\"\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.svg'\">" +
+        "<div class=\"comfort-hero-text\">" +
+          "<h3>Modo Super Tranquilo</h3>" +
+          "<p>Configura o Byte com sons mínimos, voz pausada, movimento suave e mais espaço visual em um único clique.</p>" +
+        "</div>" +
+      "</div>" +
+      "<button id=\"super-calm-btn\" class=\"primary comfort-preset-btn\" " + action("applySuperCalmMode", []) + " aria-label=\"Ativar Modo Super Tranquilo\">" +
+        sym("volunteer_activism", "action-icon") + " <span>Ativar Modo Tranquilo</span>" +
+      "</button>" +
+    "</div>";
+
   const soundCard =
     "<div class=\"settings-section-card settings-card-sound\">" +
       "<div class=\"settings-section-header\">" +
-        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">music_note</span>" +
-        "<div><h2>Som e Musica</h2><p>Sons de interacao e melodia de fundo.</p></div>" +
+        "<img src=\"assets/images/context/sound-wave.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/volume-on.svg'\">" +
+        "<div><h2>Som e Áudio Amigável</h2><p>Sons de interação, melodia calma e resposta tátil.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<span><b>Sons suaves</b><small>Feedback sonoro ao tocar botoes. Desligados por padrao.</small></span>" +
-        "<button class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button>" +
+        "<span><b>Sons suaves</b><small>Feedback sonoro ao tocar botões. Desligados por padrão.</small></span>" +
+        "<button id=\"sound-toggle\" class=\"toggle " + (state.sound ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.sound + "\" aria-label=\"Sons suaves\" " + action("toggleSound", []) + ">" + (state.sound ? "Ligados" : "Desligados") + "</button>" +
+      "</div>" +
+      "<div class=\"settings-preview-row\">" +
+        "<button class=\"secondary-button preview-btn\" " + action("previewSounds", []) + " aria-label=\"Testar sons de clique e vitória\">" +
+          "<span class=\"sym action-icon\">hearing</span> <span>Testar sons agora</span>" +
+          "<span class=\"preview-wave-bars\" aria-hidden=\"true\"><span class=\"wbar w1\"></span><span class=\"wbar w2\"></span><span class=\"wbar w3\"></span></span>" +
+        "</button>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<span><b>Musica de fundo</b><small>Melodia instrumental variada e calma. Desligada por padrao.</small></span>" +
-        "<button class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button>" +
+        "<span><b>Música de fundo</b><small>Melodia instrumental variada e calma. Desligada por padrão.</small></span>" +
+        "<button id=\"music-toggle\" class=\"toggle " + (state.music ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.music + "\" aria-label=\"Música de fundo\" " + action("toggleMusic", []) + ">" + (state.music ? "Ligada" : "Desligada") + "</button>" +
+      "</div>" +
+      "<div class=\"settings-preview-row\">" +
+        "<button class=\"secondary-button preview-btn\" " + action("testCalmMusic", []) + " aria-label=\"Testar melodia calma\">" +
+          sym("music_note", "action-icon") + " <span>" + (state.music ? "Pausar melodia" : "Ouvir trecho da melodia") + "</span>" +
+        "</button>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<label for=\"volume\"><b>Volume geral</b><small>" + Math.round(state.volume * 100) + "%</small></label>" +
-        "<input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\">" +
+        "<span><b>Resposta tátil</b><small>Vibração suave ao tocar nos botões (em celulares compatíveis).</small></span>" +
+        "<button id=\"haptics-toggle\" class=\"toggle " + (state.haptics ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.haptics + "\" aria-label=\"Resposta tátil\" " + action("toggleHaptics", []) + ">" + (state.haptics ? "Ligada" : "Desligada") + "</button>" +
       "</div>" +
-      "<button class=\"secondary-button\" " + action("previewSounds", []) + ">" +
-        "<span class=\"sym action-icon\">hearing</span> <span>Testar sons agora</span>" +
-      "</button>" +
+      "<div class=\"setting-row volume-row\">" +
+        "<label for=\"volume\"><b>Volume geral</b><small class=\"volume-badge\">" + Math.round(state.volume * 100) + "%</small></label>" +
+        "<input id=\"volume\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"" + state.volume + "\" oninput=\"setVolume(this.value)\" aria-label=\"Volume geral\">" +
+      "</div>" +
     "</div>";
+
   const voiceCard =
     "<div class=\"settings-section-card settings-card-voice\">" +
       "<div class=\"settings-section-header\">" +
-        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">record_voice_over</span>" +
-        "<div><h2>Voz e Leitura</h2><p>O Byte pode ler as instrucoes em voz alta.</p></div>" +
+        "<img src=\"assets/images/context/byte-normal.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/characters/byte-mascot.svg'\">" +
+        "<div><h2>Voz e Leitura do Byte</h2><p>Escolha o ritmo da fala do Byte e teste em tempo real.</p></div>" +
+      "</div>" +
+      "<div class=\"voice-speed-block\">" +
+        "<span class=\"setting-sublabel\"><b>Ritmo da Fala do Mascote</b>:</span>" +
+        "<div class=\"voice-speed-grid\" role=\"group\" aria-label=\"Velocidade da fala\">" +
+          "<button type=\"button\" class=\"voice-speed-card" + (currentRate <= 0.9 ? " active" : "") + "\" " + action("setVoiceRateDirect", [0.85]) + " aria-label=\"Ritmo Tartaruga: Calmo e Pausado\">" +
+            "<img src=\"assets/images/context/turtle-slow.svg\" alt=\"\" class=\"speed-card-img\">" +
+            "<strong>Tartaruga</strong>" +
+            "<small>Calmo · 0.85×</small>" +
+          "</button>" +
+          "<button type=\"button\" class=\"voice-speed-card" + (currentRate > 0.9 && currentRate <= 1.15 ? " active" : "") + "\" " + action("setVoiceRateDirect", [1.08]) + " aria-label=\"Ritmo Byte: Padrão Confortável\">" +
+            "<img src=\"assets/images/context/byte-normal.svg\" alt=\"\" class=\"speed-card-img\">" +
+            "<strong>Byte Amigo</strong>" +
+            "<small>Padrão · 1.08×</small>" +
+          "</button>" +
+          "<button type=\"button\" class=\"voice-speed-card" + (currentRate > 1.15 ? " active" : "") + "\" " + action("setVoiceRateDirect", [1.3]) + " aria-label=\"Ritmo Coelho: Ágil e Animado\">" +
+            "<img src=\"assets/images/context/rabbit-fast.svg\" alt=\"\" class=\"speed-card-img\">" +
+            "<strong>Coelho</strong>" +
+            "<small>Ágil · 1.30×</small>" +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      "<div class=\"voice-live-test-box\">" +
+        "<button type=\"button\" class=\"secondary-button test-mascot-voice-btn\" " + action("testMascotVoice", []) + " aria-label=\"Testar voz do Byte\">" +
+          sym("record_voice_over", "action-icon") + " <span>Ouvir o Byte falar agora</span>" +
+        "</button>" +
       "</div>" +
       voiceSettings +
     "</div>";
+
   const visualCard =
     "<div class=\"settings-section-card settings-card-visual\">" +
       "<div class=\"settings-section-header\">" +
-        "<span class=\"sym settings-section-icon\" aria-hidden=\"true\">visibility</span>" +
-        "<div><h2>Visual e Conforto</h2><p>Ajuste o ritmo e o espaco visual.</p></div>" +
+        "<img src=\"assets/images/context/comfort-heart.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.svg'\">" +
+        "<div><h2>Visual e Conforto Sensorial</h2><p>Ajuste movimento, espaço e tempo para evitar sobrecarga.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<span><b>Movimento</b><small>Transicoes calmas e sem efeitos rapidos.</small></span>" +
-        "<button class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button>" +
+        "<span><b>Movimento</b><small>Transições calmas e sem efeitos rápidos ou saltos bruscos.</small></span>" +
+        "<button id=\"motion-toggle\" class=\"toggle " + (state.reduceMotion ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.reduceMotion + "\" aria-label=\"Movimento\" " + action("toggleMotion", []) + ">" + (state.reduceMotion ? "Mais calmo" : "Normal") + "</button>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<span><b>Espaco visual</b><small>Mais espaco ajuda a separar os botoes.</small></span>" +
-        "<button class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaco" : "Padrao") + "</button>" +
+        "<span><b>Espaço visual</b><small>Mais espaço ajuda a separar os botões e evita toques acidentais.</small></span>" +
+        "<button id=\"density-toggle\" class=\"toggle " + (state.visualDensity === "low" ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + (state.visualDensity === "low") + "\" aria-label=\"Espaço visual\" " + action("toggleDensity", []) + ">" + (state.visualDensity === "low" ? "Mais espaço" : "Padrão") + "</button>" +
       "</div>" +
       "<div class=\"setting-row\">" +
-        "<span><b>Tempo de resposta</b><small>Nunca existe contagem regressiva.</small></span>" +
-        "<button class=\"toggle on\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button>" +
+        "<span><b>Tempo de resposta</b><small>Sem pressão: nunca existe contagem regressiva no Byte.</small></span>" +
+        "<button id=\"response-toggle\" class=\"toggle on\" role=\"switch\" aria-checked=\"true\" aria-label=\"Tempo de resposta\" " + action("toggleResponse", []) + ">" + (state.responseTime === "calm" ? "Pausa maior" : "Pausa curta") + "</button>" +
+      "</div>" +
+      "<div class=\"setting-row\">" +
+        "<span><b>Deslizar lições</b><small>Permite mudar de etapa arrastando o dedo na tela.</small></span>" +
+        "<button id=\"lesson-swipe-toggle\" class=\"toggle " + (state.lessonSwipe ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + state.lessonSwipe + "\" aria-label=\"Deslizar lições\" " + action("toggleLessonSwipe", []) + ">" + (state.lessonSwipe ? "Ligado" : "Desligado") + "</button>" +
       "</div>" +
     "</div>";
+
   const actionsBlock =
     "<div class=\"settings-actions\">" +
       "<button class=\"secondary-button\" " + action("go", ["profile"]) + ">" + sym("volunteer_activism", "action-icon") + " <span>Trocar perfil de apoio</span></button>" +
       "<button class=\"secondary-button\" " + action("go", ["tutorial"]) + ">" + sym("touch_app", "action-icon") + " <span>Rever tutorial inicial</span></button>" +
       "<button class=\"primary full\" " + action("go", ["home"]) + ">" + sym("check_circle", "action-icon") + " <span>Pronto</span></button>" +
     "</div>";
-  const mascotSpeech = "Aqui você ajusta o som, a voz e o conforto visual para usar o Byte no seu ritmo!";
+
+  const mascotSpeech = getMascotMessageForScreen("settings", false);
   const mascotHeader = "<div class=\"settings-mascot-zone\">" +
     mascotButton("settings-mascot") +
     "<div class=\"settings-speech-bubble\" id=\"mascotBubble\">" +
@@ -4252,21 +4594,21 @@ function settings() {
   "</div>";
 
   return layout(
-    "<section class=\"section narrow\">" +
+    "<section class=\"section narrow settings-section\">" +
       "<div class=\"settings-page-header\">" +
         "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
         mascotHeader +
-        "<h1>Configuracoes</h1>" +
-        "<p>Escolha o que deixa a experiencia mais confortavel para voce.</p>" +
+        "<h1>Configurações</h1>" +
+        "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
       "</div>" +
-      soundCard + voiceCard + visualCard + actionsBlock +
+      comfortHero + soundCard + voiceCard + visualCard + actionsBlock +
     "</section>"
   );
 }
 function toggleSound() {
   state.sound = !state.sound;
   saveSettings();
-  go("settings");
+  go("settings", { preserveScroll: true });
 }
 
 function toggleMusic() {
@@ -4274,7 +4616,19 @@ function toggleMusic() {
   saveSettings();
   if (state.music) startBackgroundMusic();
   else stopBackgroundMusic();
-  go("settings", { skipNarration: true });
+  go("settings", { skipNarration: true, preserveScroll: true });
+}
+
+function toggleHaptics() {
+  state.haptics = !state.haptics;
+  saveSettings();
+  go("settings", { preserveScroll: true });
+}
+
+function toggleLessonSwipe() {
+  state.lessonSwipe = !state.lessonSwipe;
+  saveSettings();
+  go("settings", { preserveScroll: true });
 }
 
 function setVolume(value) {
@@ -4296,6 +4650,72 @@ function previewSounds() {
   }, 400);
 }
 
+function testCalmMusic() {
+  if (state.music) {
+    stopBackgroundMusic();
+    state.music = false;
+    saveSettings();
+    go("settings", { skipNarration: true, preserveScroll: true });
+    return;
+  }
+  startBackgroundMusic();
+  state.music = true;
+  saveSettings();
+  go("settings", { skipNarration: true, preserveScroll: true });
+  setTimeout(function () {
+    if (state.page === "settings" && state.music) {
+      stopBackgroundMusic();
+      state.music = false;
+      saveSettings();
+      go("settings", { skipNarration: true, preserveScroll: true });
+    }
+  }, 6000);
+}
+
+function applySuperCalmMode() {
+  state.sound = true;
+  state.music = false;
+  state.volume = 0.55;
+  state.reduceMotion = true;
+  state.visualDensity = "low";
+  state.responseTime = "calm";
+  state.haptics = true;
+  if (typeof voicePreferences !== "undefined" && voicePreferences && typeof voicePreferences.set === "function") {
+    voicePreferences.set({ rate: 0.85, mode: "manual", volume: 0.75 });
+  }
+  if (window.voiceController) {
+    voiceController.configure({ rate: 0.85, mode: "manual", volume: 0.75 });
+  }
+  state.voiceMode = "manual";
+  state.narration = true;
+  state.voiceRate = 0.85;
+  saveSettings();
+  updateMusicVolume();
+  playSound("reward");
+  go("settings", { skipNarration: true, preserveScroll: true });
+  speakMascot("Modo super tranquilo ativado com carinho! Tudo ajustado no seu ritmo calmo.");
+}
+
+function setVoiceRateDirect(rate) {
+  const r = Number(rate);
+  if (typeof voicePreferences !== "undefined" && voicePreferences && typeof voicePreferences.set === "function") {
+    voicePreferences.set({ rate: r });
+  }
+  if (window.voiceController) {
+    voiceController.configure({ rate: r });
+  }
+  state.voiceRate = r;
+  saveSettings();
+  playSound("select");
+  go("settings", { skipNarration: true, preserveScroll: true });
+  const label = r <= 0.9 ? "calmo como uma tartaruga" : r <= 1.15 ? "padrão do Byte" : "ágil como um coelho";
+  speakMascot("Velocidade ajustada: ritmo " + label + ".");
+}
+
+function testMascotVoice() {
+  speakMascot("Olá, amigo! Eu sou o Byte e estou muito feliz de aprender com você no seu próprio ritmo!");
+}
+
 function toggleNarration() {
   const nextMode = voicePreferences.get().mode === "off" ? "manual" : "off";
   voiceController.configure({ mode: nextMode });
@@ -4303,7 +4723,7 @@ function toggleNarration() {
   state.narration = nextMode !== "off";
   cancelSpeech("voice-mode");
   saveSettings();
-  go(state.page, { skipNarration: true });
+  go(state.page, { skipNarration: true, preserveScroll: true });
   if (state.narration) readVoiceContent("manual", "Voz ligada no modo manual. Toque em Ouvir quando quiser escutar.", "voice-mode-enabled", { force: true });
 }
 
@@ -4315,26 +4735,26 @@ function changeVoiceRate(direction) {
   state.voiceRate = voiceRates[nextIndex];
   saveSettings();
   cancelSpeech("voice-rate");
-  go("settings", { skipNarration: true });
+  go("settings", { skipNarration: true, preserveScroll: true });
   readVoiceContent("manual", "Velocidade da voz: " + voiceRateLabel(state.voiceRate) + ".", "voice-rate-" + state.voiceRate, { force: true });
 }
 
 function toggleMotion() {
   state.reduceMotion = !state.reduceMotion;
   saveSettings();
-  go("settings");
+  go("settings", { preserveScroll: true });
 }
 
 function toggleDensity() {
   state.visualDensity = state.visualDensity === "low" ? "normal" : "low";
   saveSettings();
-  go("settings");
+  go("settings", { preserveScroll: true });
 }
 
 function toggleResponse() {
   state.responseTime = state.responseTime === "calm" ? "short" : "calm";
   saveSettings();
-  go("settings");
+  go("settings", { preserveScroll: true });
 }
 
 function adult() {
@@ -4358,7 +4778,7 @@ function adult() {
       "<span class=\"eyebrow\">" + sym("insights", "inline-icon") + " CENTRAL DE CONQUISTAS</span>" +
       "<h1>Seu Progresso e Medalhas</h1>" +
       "<p>Uma visão calma, clara e alegre de tudo o que você já conquistou na informática com o Byte!</p>" +
-      "<div class=\"progress-speech-bubble\">" +
+      "<div class=\"progress-speech-bubble\" id=\"mascotBubble\">" +
         "<b>" + esc(mascotMessage) + "</b>" +
         "<button class=\"mascot-listen-pill progress-listen-btn\" " + action("speak", [mascotMessage]) + " aria-label=\"Ouvir mensagem do Byte\">" +
           sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
@@ -4538,16 +4958,37 @@ function voicePageContent(page) {
   const category = currentCategory();
   const module = currentModule();
   const scope = state.activeCategory + "-" + state.moduleIndex;
-  if (page === "welcome") return null;
-  if (page === "home") return { id: "page-home", text: "Oi! Eu sou o Byte. Escolha como começar e avance no seu próprio ritmo. Você pode tocar em mim quando quiser ouvir uma dica." };
-  if (page === "profile") return { id: "page-profile", text: "Escolha o ritmo que combina com você. Isso não é uma avaliação. A opção escolhida pode ser alterada nas configurações." };
-  if (page === "modules") return { id: "page-modules-" + category.key, text: "Escolha sua próxima aventura. O card em destaque mostra o seu próximo passo. Você também pode explorar as fases da trilha e rever uma missão quando quiser." };
+  if (page === "welcome") {
+    return {
+      id: "page-welcome",
+      text: "Boas-vindas ao Byte. Aprenda informática no seu próprio ritmo, com fotos reais, atividades visuais e acolhimento. Veja o passo a passo na tela e toque em Começar a aprender para iniciar."
+    };
+  }
+  if (page === "home") {
+    return {
+      id: "page-home",
+      text: "Tela inicial do Byte. Escolha uma missão para começar e avance no seu próprio ritmo. Você pode tocar no Byte a qualquer momento para ouvir uma dica amiga."
+    };
+  }
+  if (page === "profile") {
+    return {
+      id: "page-profile",
+      text: "Perfil de apoio. Escolha o ritmo que combina melhor com você: mais calmo ou padrão. Isso não é uma avaliação e a opção escolhida pode ser alterada nas configurações sempre que desejar."
+    };
+  }
+  if (page === "modules") {
+    return {
+      id: "page-modules-" + category.key,
+      text: "Mapa de Aventuras. Navegue pelas categorias: Computador, Teclado, Mouse e Internet. O card em destaque mostra o seu próximo passo. Você também pode explorar as fases da trilha e rever uma missão quando quiser."
+    };
+  }
   if (page === "tutorial") {
-    return { id: "tutorial-step-" + state.tutorialStep, text: [
-      "Tutorial inicial. Vamos praticar o toque. Clique uma vez no botão colorido. Não é preciso clicar muitas vezes.",
-      "Tutorial inicial. Pratique o arraste com calma. Segure a estrela, leve-a até o quadro e solte quando ela estiver sobre a mesa.",
-      "Tutorial inicial. Este é o botão de avançar. Toque nele quando terminar a etapa e estiver pronto para continuar."
-    ][state.tutorialStep] };
+    const stepTexts = [
+      "Tutorial inicial, passo 1 de 3: Praticar o toque. Toque uma vez no botão colorido do Byte para praticar. Não é preciso tocar muitas vezes.",
+      "Tutorial inicial, passo 2 de 3: Praticar o encaixe. Segure a estrela com carinho, leve até o quadro e solte quando ela estiver no lugar.",
+      "Tutorial inicial, passo 3 de 3: Avançar. Este é o botão de avançar. Toque nele quando terminar a etapa e estiver pronto para continuar."
+    ];
+    return { id: "tutorial-step-" + state.tutorialStep, text: stepTexts[state.tutorialStep] || stepTexts[0] };
   }
   if (page === "lesson") {
     const lesson = module.lessons[state.lessonIndex];
@@ -4562,26 +5003,26 @@ function voicePageContent(page) {
     return { id: "question-" + scope + "-" + state.questionIndex, blocks: [
       { id: "question-title", text: "Pergunta " + (state.questionIndex + 1) + " de " + module.questions.length + "." },
       { id: "question-text", text: item.text },
-      { id: "question-topic", text: "Observe a imagem relacionada a " + (item.topicName || module.topic.name) + " antes de escolher uma alternativa." }
+      { id: "question-topic", text: "Observe a imagem relacionada a " + (item.topicName || module.topic.name) + " antes de escolher uma alternativa. Você também pode pedir para ouvir as alternativas ou pedir uma dica mágica." }
     ] };
   }
-  if (page === "game") return { id: "game-" + scope, text: module.game.title + ". " + (module.game.audioText || module.game.text) };
+  if (page === "game") return { id: "game-" + scope, text: "Jogo de encaixe: " + module.game.title + ". " + (module.game.audioText || module.game.text) + " Encaixe os cartões certos no quadro arrastando ou tocando." };
   if (page === "crossword") {
-    return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Clique e arraste em linha reta, coluna ou diagonal. As palavras aparecem na lista; não é necessário ler todas as células." };
+    return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras escondidas. Clique e arraste em linha reta na horizontal ou vertical. As palavras aparecem na lista lateral para você acompanhar." };
   }
   if (page === "complete") {
     const isFirstModuleUnlock = state.activeCategory === "computer" && state.moduleIndex === 0;
     if (isFirstModuleUnlock) {
-      return { id: "complete-first-module", text: "Parabéns! Você concluiu sua primeira missão e desbloqueou o Mapa de Aventuras. Agora você pode explorar todas as atividades." };
+      return { id: "complete-first-module", text: "Parabéns! Você concluiu sua primeira missão e desbloqueou o Mapa de Aventuras. Agora você pode explorar todas as atividades no seu ritmo!" };
     }
-    return { id: "complete-" + scope, text: "Parabéns! Você concluiu " + module.title + ". O tempo do caça-palavras foi " + (state.finalTime || "zero minutos") + "." };
+    return { id: "complete-" + scope, text: "Parabéns! Você concluiu com sucesso " + module.title + "! Você ganhou uma medalha de ouro. O tempo do caça-palavras foi " + (state.finalTime || "zero minutos") + "." };
   }
   if (page === "settings") {
-    return { id: "page-settings", text: "Configurações. Aqui você pode escolher entre leitura automática, leitura manual ou leitura desligada. Também pode testar a voz, ajustar o volume da fala e escolher uma velocidade confortável. Música, sons, movimento e espaço visual ficam nesta mesma tela." };
+    return { id: "page-settings", text: "Configurações do Byte. Escolha entre leitura automática, leitura manual ou leitura desligada. Você também pode testar a voz, ajustar o volume da fala, regular a velocidade e personalizar sons, música, resposta tátil, movimento e espaço visual." };
   }
   if (page === "adult") {
     const completedCount = Object.keys(state.completed).length;
-    let speech = "Seu progresso no Byte. Você concluiu " + completedCount + " de " + totalModules + " aventuras. ";
+    let speech = "Painel de conquistas e progresso. Você concluiu " + completedCount + " de " + totalModules + " aventuras. ";
     if (completedCount === 0) speech += "Escolha sua primeira missão para começar!";
     else if (completedCount >= totalModules) speech += "Parabéns, você completou todas as " + totalModules + " missões do Byte!";
     else speech += "Continue aprendendo com calma e no seu próprio ritmo.";
@@ -4647,6 +5088,81 @@ function setupLessonSwipe() {
   }, { passive: true });
 }
 
+let lastInteractedElement = null;
+let lastInteractedTime = 0;
+
+function captureElementSignature(el) {
+  if (!el || !el.getAttribute) return null;
+  if (el.id) {
+    return { type: "id", value: el.id, selector: "#" + el.id };
+  }
+  if (el.hasAttribute("data-voice-action")) {
+    return { type: "voice-action", selector: '[data-voice-action="' + el.getAttribute("data-voice-action") + '"]' };
+  }
+  if (el.hasAttribute("data-voice-setting")) {
+    return { type: "voice-setting", selector: '[data-voice-setting="' + el.getAttribute("data-voice-setting") + '"]' };
+  }
+  if (el.hasAttribute("data-voice-mode")) {
+    return { type: "voice-mode", selector: '[data-voice-mode="' + el.getAttribute("data-voice-mode") + '"]' };
+  }
+  if (el.hasAttribute("data-destination")) {
+    return { type: "destination", selector: '[data-destination="' + el.getAttribute("data-destination") + '"]' };
+  }
+  if (el.hasAttribute("data-game-index")) {
+    return { type: "game-index", selector: '[data-game-index="' + el.getAttribute("data-game-index") + '"]' };
+  }
+  const role = el.getAttribute("role");
+  const ariaLabel = el.getAttribute("aria-label");
+  if (role && ariaLabel) {
+    return { type: "role-label", selector: '[' + 'role="' + role + '"][aria-label="' + ariaLabel.replace(/"/g, '\\"') + '"]' };
+  }
+  const onclick = el.getAttribute("onclick");
+  if (onclick) {
+    return { type: "onclick", onclick: onclick, tagName: el.tagName.toLowerCase() };
+  }
+  if (el.className && typeof el.className === "string") {
+    const classes = el.className.trim().split(/\s+/).filter(Boolean);
+    if (classes.length) {
+      const firstClass = classes[0];
+      const allWithClass = Array.from(document.querySelectorAll("." + firstClass));
+      const index = allWithClass.indexOf(el);
+      return { type: "class-index", className: firstClass, index: Math.max(0, index) };
+    }
+  }
+  return null;
+}
+
+function restoreElementFocus(sig) {
+  if (!sig) return false;
+  let target = null;
+  try {
+    if (sig.selector) {
+      target = document.querySelector(sig.selector);
+    } else if (sig.type === "onclick") {
+      target = document.querySelector(sig.tagName + '[onclick="' + sig.onclick.replace(/"/g, '\\"') + '"]') ||
+               Array.from(document.querySelectorAll(sig.tagName)).find(function (btn) {
+                 return btn.getAttribute("onclick") === sig.onclick;
+               });
+    } else if (sig.type === "class-index") {
+      const elements = document.querySelectorAll("." + sig.className);
+      target = elements[sig.index] || elements[0];
+    }
+  } catch (_) {}
+
+  if (target && typeof target.focus === "function") {
+    try {
+      target.focus({ preventScroll: true });
+      return true;
+    } catch (_) {
+      try {
+        target.focus();
+        return true;
+      } catch (_) {}
+    }
+  }
+  return false;
+}
+
 function go(page, options) {
   navigationVersion += 1;
   stopTimer();
@@ -4657,7 +5173,29 @@ function go(page, options) {
   }
   if (page !== "crossword") state.touchCrosswordStart = null;
   if (page !== "game") state.touchSelectedCard = null;
+
+  const prevPage = state.page;
+  const isSamePage = (page === prevPage);
+  const shouldPreserveScroll = Boolean(options && options.preserveScroll) || isSamePage;
+  const savedScrollX = window.scrollX || window.pageXOffset || 0;
+  const savedScrollY = window.scrollY || window.pageYOffset || 0;
+
+  let elementToFocus = null;
+  const active = document.activeElement;
+  if (active && active !== document.body && document.getElementById("app") && document.getElementById("app").contains(active)) {
+    elementToFocus = active;
+  } else if (lastInteractedElement && (Date.now() - lastInteractedTime < 1500)) {
+    elementToFocus = lastInteractedElement;
+  }
+  const focusSignature = captureElementSignature(elementToFocus);
+
   state.page = page;
+  if (["lesson", "activity", "game", "crossword"].includes(page)) {
+    state.activeModulePage = page;
+  } else if (page === "complete") {
+    state.activeModulePage = null;
+  }
+
   currentVoiceVisit = state.page + "-" + navigationVersion;
   voiceController.setContext(state.page, currentVoiceVisit);
   const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
@@ -4665,7 +5203,24 @@ function go(page, options) {
   initializeVoiceControls();
   document.body.classList.toggle("reduce-motion", state.reduceMotion);
   document.body.dataset.density = state.visualDensity;
-  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (shouldPreserveScroll) {
+    window.scrollTo({ left: savedScrollX, top: savedScrollY, behavior: "instant" });
+    restoreElementFocus(focusSignature);
+    requestAnimationFrame(function () {
+      window.scrollTo({ left: savedScrollX, top: savedScrollY, behavior: "instant" });
+      restoreElementFocus(focusSignature);
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const main = document.getElementById("main-content");
+    if (main && typeof main.focus === "function") {
+      try {
+        main.focus({ preventScroll: true });
+      } catch (_) {}
+    }
+  }
+
   syncModuleJourney();
   if (state.music) startBackgroundMusic();
   if (page === "crossword") startTimer();
@@ -4690,12 +5245,14 @@ document.addEventListener("pointerup", function (event) {
     touchSwipeStart = null;
 
     if (Math.abs(deltaX) >= 45 && deltaY < 60 && deltaTime < 700) {
-      if (deltaX < 0) {
-        triggerHaptic("tap");
-        nextLesson();
-      } else if (deltaX > 0 && state.lessonIndex > 0) {
-        triggerHaptic("tap");
-        setLessonStep(state.lessonIndex - 1);
+      if (state.lessonSwipe) {
+        if (deltaX < 0) {
+          triggerHaptic("tap");
+          nextLesson();
+        } else if (deltaX > 0 && state.lessonIndex > 0) {
+          triggerHaptic("tap");
+          setLessonStep(state.lessonIndex - 1);
+        }
       }
     }
   }
@@ -4722,12 +5279,26 @@ function showSpeechWaitFeedback() {
 }
 
 function isVoiceControl(element) {
-  return Boolean(element && (element.closest("[data-voice-control]") || element.closest(".voice-toggle")));
+  return Boolean(element && (
+    element.closest("[data-voice-control]") ||
+    element.closest(".voice-toggle") ||
+    element.closest(".answer-speaker-btn") ||
+    element.closest(".answer-option") ||
+    element.closest(".mascot-listen-pill") ||
+    element.closest(".hint-listen-pill") ||
+    element.closest(".hint-btn") ||
+    element.closest(".listen-button") ||
+    element.closest("#helpButton")
+  ));
 }
 
 document.addEventListener("pointerdown", function (event) {
+  const interactive = event.target.closest("button, [role='button'], [role='switch'], input, select, a");
+  if (interactive) {
+    lastInteractedElement = interactive;
+    lastInteractedTime = Date.now();
+  }
   if (!state.speaking) return;
-  const interactive = event.target.closest("button, input, select, textarea");
   if (!interactive || isVoiceControl(interactive)) return;
   event.preventDefault();
   event.stopPropagation();
@@ -4755,6 +5326,13 @@ window.addEventListener("pagehide", function () {
   cancelSpeech("pagehide");
 });
 document.addEventListener("keydown", function (event) {
+  if (event.key === " " || event.key === "Enter") {
+    const interactive = event.target.closest("button, [role='button'], [role='switch'], input, select, a");
+    if (interactive) {
+      lastInteractedElement = interactive;
+      lastInteractedTime = Date.now();
+    }
+  }
   if (event.key !== "Escape" || !state.speaking) return;
   const target = event.target;
   if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;

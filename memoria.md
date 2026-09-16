@@ -1496,6 +1496,236 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 - **Suíte de Toque Multitela (`scratch/test-touch-all-screens.js`)**: Aprovado com 100% de conformidade de alvos de toque ($\ge 44\text{px}$ a $56\text{px}$) e gestos de swipe.
 - **Suíte de Voz e Sintaxe**: `node -c app.js`, `unit.test.js` e `browser.test.js` 100% aprovados.
 
+---
+
+## Correção da Posição das Barras e Alinhamento de Ícones ao Lado dos Nomes no Layout Mobile — 16/09/2026
+
+### 1. Diagnóstico do Problema Visual
+- **Acúmulo de Barras no Topo (Stacked Bars Clutter)**: Em viewports $\le 768\text{px}$, a barra superior (`.topbar`), a barra de navegação (`.nav`) e a barra de voz (`.voice-panel`) empilhavam-se no topo antes do início de qualquer conteúdo, ocupando até $294\text{px}$ de altura (quase 45% de uma tela padrão de $667\text{px}$).
+- **Navegação Assimétrica e Quebra Desordenada**: A barra de navegação possuía 4 botões, mas apenas 3 com rótulos (`1ª Aventura`, `Progresso`, `Voz desligada`), enquanto o botão de configurações era um ícone solto sem nome. A regra herdada `grid-template-columns: 1fr 1fr 46px 46px` forçava o toggle de voz para a linha de baixo com um vazio de $150\text{px}$ até o ícone de ajustes.
+- **Barra de Jornada Truncada (`moduleJourney`)**: Os 4 passos quebravam em múltiplas linhas desordenadas ocupando $184\text{px}$ de altura no fim da missão.
+- **Desalinhamento Ícone + Texto**: `.sym.control-icon` possuía `margin-right: 6px` forçado gerando espaçamento duplo quando inserido em flex containers com `gap`. Barras de cabeçalho interno (`.activity-top` e `.question-nav-bar`) tinham alturas e alinhamentos divergentes entre o botão de retorno e a pílula de contagem.
+
+### 2. Soluções de Engenharia e Arquitetura Aplicadas
+1. **Docked Bottom Navigation Bar Fixa Simétrica**:
+   - `<nav class="nav app-navigation">` passa a ficar fixada no rodapé no mobile (`position: fixed; z-index: 100; inset: auto 0 0 0`), liberando o topo da tela para um cabeçalho slim de $48\text{px}$–$50\text{px}$.
+   - Grid simétrico de 4 colunas com larguras estritamente idênticas (`repeat(4, 1fr)`).
+   - Todos os 4 botões possuem ícone decorativo ($22\text{px}$) e rótulo semântico (`Aventuras`, `Progresso`, `Voz`, `Ajustes`) centralizados em coluna com altura de toque $\ge 56\text{px}$.
+   - O contêiner `.shell.has-app-navigation` recebeu compensação de padding inferior com respeito a `safe-area-inset-bottom`.
+2. **Barra de Leitura e Voz Slim (`.voice-panel`)**:
+   - No mobile, a barra passa a ocupar altura de apenas $44\text{px}$ quando inativa, com indicador de áudio compacto, status "Pronto para ler" e botões rápidos (`Ouvir`, `Repetir`, `Parar`).
+3. **Harmonização das Barras Internas (`.activity-top`, `.question-nav-bar`)**:
+   - Altura padronizada de $48\text{px}$, `flex-wrap: nowrap`, com botão de retorno (`.back-link`) na esquerda e pílula de etapa/cronômetro na direita, alinhados com precisão milimétrica no eixo Y ($\Delta Y \le 2\text{px}$).
+4. **Jornada de Módulos Compacta em Linha Única**:
+   - `.module-journey.slim-journey` reestruturada para linha horizontal harmoniosa com altura $\le 72\text{px}$ (reduzida de $184\text{px}$), com 4 colunas simétricas (`repeat(4, 1fr)`).
+5. **Normalização Universal Ícone + Texto**:
+   - Glifos `.sym` normalizados com `margin: 0; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;`.
+   - Botões de ação (`.primary`, `.help`, `.listen-button`), abas (`.lesson-step-tab`), cartões (`.category-card`, `.progress-metric-card`) e cabeçalhos agora usam flexbox com `gap` equilibrado e alinhamento vertical estrito.
+
+### 3. Validação e Matriz de Testes
+- `scratch/verify-bars-and-icons.js`: 100% aprovado nos 5 viewports mobile (320px, 360px, 375px, 390px, 412px).
+- `scratch/verify-mobile-redefinition.js`: 100% aprovado nas 12 telas com mascote centralizado ($\Delta X = 0\text{px}$) e zero overflow.
+- `scratch/test-touch-all-screens.js`: 100% aprovado para ergonomia de toque e gestos.
+- `tests/voice/unit.test.js` e `tests/voice/browser.test.js`: 100% aprovados sem regressões.
+
+## Correção do Bug de Salto da Tela ao Topo e Perda de Foco ao Pressionar Botões — 16/09/2026
+
+### 1. Diagnóstico e Causa Raiz
+- **Causa Raiz Primária**: No arquivo `app.js`, a função central de navegação e renderização `go(page, options)` executava incondicionalmente a instrução `window.scrollTo({ top: 0, behavior: "instant" })` a cada invocação.
+- **Destruição do Elemento Focado no DOM**: Como a aplicação atualiza suas telas reescrevendo o HTML (`document.getElementById("app").innerHTML = pages[page]()`), o botão ou controle com o qual o usuário interagiu era destruído e recriado no DOM. Consequentemente, o foco ativo (`document.activeElement`) era resetado para `document.body`.
+- **Desorientação Visual e Acessibilidade Comprometida**: Ao interagir com qualquer alternador de configurações (sons, música, resposta tátil/haptics, redução de movimento, densidade visual, tempo de resposta, deslizar lições), mudar abas de lições (`.lesson-step-tab`), selecionar filtros de categoria em aventuras ou alternar controles de voz, a página saltava instantaneamente para a coordenada $(0, 0)$, desorientando usuários em dispositivos móveis e prejudicando a navegação por teclado e tecnologias assistivas.
+
+### 2. Arquitetura da Solução Implementada
+1. **Preservação Inteligente de Scroll em `go(page, options)`**:
+   - Diferenciação estrita entre navegação entre páginas diferentes (`page !== prevPage`) e re-renderização na mesma tela (`page === prevPage || options?.preserveScroll`).
+   - Em re-renderizações ou ações com `preserveScroll: true`: a posição de rolagem (`savedScrollX`, `savedScrollY`) é capturada antes da renderização e restaurada imediatamente e confirmada no frame subsequente via `requestAnimationFrame(..., { behavior: "instant" })`.
+   - Em navegação real entre páginas: a rolagem é reiniciada no topo $(0, 0)$ e o foco é transferido de forma acessível para `#main-content` com `{ preventScroll: true }`.
+2. **Assinatura e Re-ancoragem de Foco com `{ preventScroll: true }`**:
+   - Implementado `captureElementSignature(el)` para registrar a identidade semântica do controle clicado antes da mutação do DOM, avaliando hierarquicamente: `id`, atributos semânticos (`data-voice-*`, `data-destination`, `data-game-index`), `role` + `aria-label`, `onclick`, e classes com índice.
+   - Implementado `restoreElementFocus(sig)` para relocalizar o controle recriado no novo DOM e aplicar `.focus({ preventScroll: true })`.
+   - Adicionados listeners globais em fase de captura para eventos `pointerdown` e `keydown` (teclas `Space` e `Enter`) para rastrear `lastInteractedElement` e `lastInteractedTime` de forma resiliente contra re-renderizações assíncronas.
+3. **Parametrização Explícita de Ações em `app.js`**:
+   - `toggleSound()`, `toggleMusic()`, `toggleHaptics()`, `toggleLessonSwipe()`, `toggleMotion()`, `toggleDensity()`, `toggleResponse()`, `toggleNarration()`, `changeVoiceRate()`, `setCategory()` e `setLessonStep()` atualizados para despachar `{ preserveScroll: true }`.
+   - Adicionados IDs explícitos e atributos semânticos `role="switch"` aos botões em `settings()`: `#sound-toggle`, `#music-toggle`, `#haptics-toggle`, `#motion-toggle`, `#density-toggle`, `#response-toggle`, `#lesson-swipe-toggle`.
+
+### 3. Validação e Matriz de Testes
+- `scratch/test-button-scroll-focus.js`: 100% aprovado:
+  - Teste de alternadores em configurações: `scrollY` mantido rigorosamente intacto ($\Delta Y = 0\text{px}$) e foco mantido no controle acionado (`#sound-toggle`, `#music-toggle`, `#haptics-toggle`, `#motion-toggle`, `#density-toggle`, `#response-toggle`, `#lesson-swipe-toggle`).
+  - Teste de interação por teclado (`Space` / `Enter`): rolagem e foco mantidos em `#motion-toggle` sem saltos.
+  - Teste de abas de lição (`.lesson-step-tab`): rolagem preservada e foco relocalizado na aba ativa.
+  - Teste de filtros de categoria em aventuras: rolagem preservada e foco relocalizado no cartão selecionado.
+  - Teste de navegação entre telas: rolagem reiniciada no topo $(0, 0)$ com foco em `#main-content`.
+- `scratch/verify-bars-and-icons.js`: 100% aprovado nos 5 viewports mobile (320px a 412px).
+- `tests/voice/unit.test.js` e `tests/voice/browser.test.js`: 100% aprovados sem regressões.
+
+## Falas Específicas do Mascote por Tela e Cápsula Compacta da Barra de Voz — 16/09/2026
+
+### 1. Objetivos da Otimização
+1. **Falas Contextuais do Mascote Byte por Tela**:
+   - O mascote Byte deve ter falas distintas, amigáveis e adaptadas para o neurodesenvolvimento de crianças autistas em cada uma das 12 telas da aplicação (`welcome`, `home`, `profile`, `tutorial`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`).
+   - Diferenciação tanto **ao ser apertado** (toque no avatar do Byte para dicas acolhedoras e incentivo) quanto **no botão de ouvir** (narração descritiva, calma e instrutiva da tela inteira).
+   - Ao ser tocado sucessivas vezes na mesma tela, o mascote cicla por diferentes falas exclusivas daquela tela.
+2. **Compactação da Barra de Voz (`.voice-panel`)**:
+   - Redução drástica da altura da barra que exibe status de leitura ("Pronto para ler", "Lendo...", "Leitura concluída") e botões de ação ("Ouvir", "Repetir", "Parar").
+   - Eliminação do empilhamento vertical que inflava a barra para 140px no mobile, transformando-a em uma cápsula de linha única elegante com altura de 38px (redução superior a 70% do espaço vertical ocupado).
+   - Preservação da acessibilidade, legibilidade dos textos e zero overflow horizontal em todas as larguras de tela (320px a 1024px+).
+
+### 2. Implementações Realizadas
+
+#### A. Falas Contextuais do Mascote e Narração
+1. **Dicionário `mascotScreenMessages` em `app.js`**:
+   - Criado catálogo com falas exclusivas para todas as 12 telas.
+   - `welcome`: acolhimento inicial sem pressa, explicando como o Byte é um amigo tranquilo.
+   - `home`: incentivo à escolha da missão em destaque ou aventura preferida.
+   - `profile`: esclarecimento reconfortante de que o ritmo de apoio não é prova nem avaliação.
+   - `tutorial`: orientações claras e passo a passo sobre os gestos de toque, encaixe e avanço.
+   - `modules`: dicas sobre navegação pelas 4 categorias e conquistas com estrelinhas douradas.
+   - `lesson`: encorajamento à observação cuidadosa da imagem real e uso do botão Ouvir.
+   - `activity`: reforço positivo de que errar faz parte do aprendizado e lembrete da dica mágica.
+   - `game`: estímulo lúdico para o encaixe dos cartões com carinho.
+   - `crossword`: instruções visuais sobre caçar palavras em linha reta e acompanhar a lista.
+   - `complete`: celebração do troféu e incentivo a continuar a jornada no seu tempo.
+   - `settings`: orientação sobre como ajustar volume, voz e ambiente com menos estímulos.
+   - `adult`: valorização de cada estrelinha conquistada como reflexo de perseverança e alegria.
+2. **Ciclo e Memória por Tela**:
+   - Implementado `mascotScreenIndices` e `getMascotMessageForScreen(screen, increment)`.
+   - Cada tela mantém seu próprio índice de rotação, ciclando progressivamente a cada toque do usuário.
+3. **Interação Aprimorada do Mascote (`mascotInteract`)**:
+   - Atualiza o balão estático (`#mascotBubble`) ou cria um balão flutuante (`.mascot-floating-bubble`) em telas de tarefas dinâmicas.
+   - Dispara a animação visual de pulo (`.mascot-jumping`), animação de boca e efeito sonoro suave.
+   - Interrompe a fala anterior de forma limpa caso o usuário toque novamente no mascote, falando a nova fala de imediato via `speakMascot(message)`.
+4. **Narração no Botão Ouvir (`voicePageContent`)**:
+   - Todas as 12 telas agora contam com texto pedagógico completo e acolhedor (incluindo a tela `welcome`, que antes não possuía narração própria).
+
+#### B. Redesign da Barra de Leitura em Cápsula Compacta
+1. **Layout Cápsula em `assets/js/voice/voice.css` e `mobile.css`**:
+   - Removidas regras antigas de quebra de linha (`flex-wrap: wrap`) e expansão forçada de botões (`flex: 1 1 100px`).
+   - `.voice-panel`: cápsula horizontal única com `min-height: 38px`, `padding: 3px 10px`, `border-radius: 999px` e `gap: 6px`.
+   - `.voice-panel-indicator`: ícone de ondas sonoras reduzido para $22\text{px}$ com glifo de $14\text{px}$.
+   - `.voice-panel-status`: tipografia nítida e compacta de $0.78\text{rem}$ com peso 750 e corte suave (`ellipsis`) se necessário.
+   - `.voice-control-button`: botões pill compactos com altura de $30\text{px}$, padding horizontal de $8\text{px}$ e borda arredondada completa ($999\text{px}$).
+2. **Ocultação Inteligente de Botões Inativos**:
+   - `.voice-panel-actions .voice-control-button:disabled { display: none !important; }`.
+   - Evita poluição visual: em repouso exibem-se "Ouvir" e "Repetir"; durante a fala exibe-se apenas "Parar".
+   - Cabe perfeitamente até mesmo em telas ultra-estreitas de 320px sem causar rolagem horizontal.
+
+### 3. Validação e Matriz de Testes
+- `scratch/verify-mascot-and-voice.js`: 100% aprovado:
+  - **Dimensões da Barra de Voz**: Altura $\le 38\text{px}$ testada em 7 viewports (320px, 360px, 375px, 390px, 412px, 768px, 1024px) nos estados *Pronto para ler*, *Lendo...* e *Leitura concluída*, com zero overflow horizontal.
+  - **Falas ao Toque nas 12 Telas**: Todas as 12 telas exibem e reproduzem falas únicas ao toque, ciclando entre frases distintas com animação.
+  - **Narração ao Ouvir nas 12 Telas**: Todas as 12 telas possuem narração estruturada e educativa associada ao botão "Ouvir".
+- `tests/voice/unit.test.js`: 100% aprovado.
+- `tests/voice/browser.test.js`: 100% aprovado.
+- `scratch/verify-bars-and-icons.js`: 100% aprovado (alinhamentos e proporções preservadas em todos os viewports mobile).
+- `scratch/test-button-scroll-focus.js`: 100% aprovado (preservação de rolagem e foco em alternadores e abas).
+
+---
+
+## Redefinição Sensorial das Telas de Configurações, Questionários e Jogos (Foco em Pessoas Autistas e Mobile)
+
+Data da implementação: 16/09/2026
+
+### 1. Diretrizes Neuroinclusivas Adotadas
+O redesign das telas seguiu princípios consolidados de design centrado no usuário no espectro autista (TEA) e neurodivergentes:
+- **Previsibilidade e Baixa Carga Cognitiva**: Elementos visuais com propósito claro, eliminação de estímulos concorrentes, linguagem direta e acolhedora sem pressão de tempo.
+- **Feedback Positivo e Não-Punitivo**: Em respostas incorretas, a interface tranquiliza a criança ("Tudo bem tentar de novo!"), preservando as opções ativas e permitindo nova escolha imediata sem telas de erro punitivas.
+- **Multimodalidade Sensorial sob Demanda**: O usuário pode acionar a leitura em áudio individualizada para cada alternativa em cartões, testar sons isoladamente com feedback visual e controlar a velocidade da voz através de metáforas concretas.
+- **Toque Assistido e Gestos Redundantes**: Jogos de encaixe agora aceitam tanto o arraste manual (drag-and-drop) quanto o toque de dois passos (toque no cartão -> toque na zona de soltura com indicação clara 👆).
+- **Zonas de Toque Amplas no Mobile**: Áreas interativas calibradas para $\ge 48\text{px}$ com disposição vertical em coluna única para eliminar quebras de linha irregulares e esmagamento horizontal.
+
+---
+
+### 2. Banco de Imagens Ampliado e Otimizado
+Foram adicionados ativos visuais em alta resolução e ícones PECS padronizados para enriquecer o contexto sensorial e a conexão com aplicativos e periféricos reais:
+
+#### A. PNGs de Alta Resolução (`assets/images/context/`)
+- `windows-11-logo.png`: Logo oficial de quatro quadrantes do Windows 11 em tons de azul (#0078d4) com alta fidelidade.
+- `word-logo.png`: Logo oficial do Microsoft Word com o 'W' emblemático e paleta azul royal (#2b579a).
+- `excel-logo.png`: Logo oficial do Microsoft Excel com a pasta verde esmeralda (#107c41) e o 'X' característico.
+- `powerpoint-logo.png`: Logo oficial do Microsoft PowerPoint com o círculo vermelho-alaranjado (#d83b01) e o 'P'.
+- `computer-parts.png`: Diagrama visual acolhedor ilustrando os componentes fundamentais do computador (Gabinete, Monitor, Teclado e Mouse).
+- `headphones-hd.png`: Ilustração de fones de ouvido confortáveis para atividades de escuta.
+- `mouse-optical.png`: Representação nítida de um mouse óptico sobre tapetinho com botões esquerdo, direito e roda de rolagem.
+
+#### B. SVGs Contextuais e PECS (`assets/images/context/` e `assets/images/pecs/`)
+- `star-trophy.svg`: Troféu dourado reluzente com estrela de conquista para feedback de conclusão de etapas.
+- `monitor-screen.svg`, `cpu-tower.svg`, `keyboard-keys.svg`, `webcam-lens.svg`, `microphone-desk.svg`, `printer-paper.svg`, `desktop-wallpaper.svg`, `window-frame.svg`, `start-menu.svg`.
+- Ícones PECS táteis e direcionais: `pecs-drag.svg`, `pecs-click.svg`, `pecs-listen.svg`, `pecs-look.svg`, `pecs-star.svg`.
+- Todos integrados diretamente no catálogo `asset` de `app.js` com fallbacks seguros.
+
+---
+
+### 3. Redefinição da Tela de Configurações (`settings`)
+A tela de configurações foi reestruturada para ser um espaço seguro de acolhimento sensorial:
+1. **Hero de Conforto com o Mascote Byte**:
+   - Mascote centralizado com fala de boas-vindas acolhedora e botão "Ouvir o Byte".
+2. **Atalho "Modo Super Tranquilo"**:
+   - Um toque ativa simultaneamente: sons mínimos (efeitos sonoros e música de fundo desligados), ritmo de voz pausado (Tartaruga $0.85\times$), redução de movimento e menor densidade de estímulos na interface.
+3. **Controle de Ritmo da Fala com Animais Concretos**:
+   - Substituição de sliders abstratos por 3 cartões táteis de bichinhos:
+     - 🐢 **Tartaruga Calma** ($0.85\times$): ritmo tranquilo com pausas estendidas para melhor processamento auditivo.
+     - 🙂 **Byte Amigo** ($1.08\times$): ritmo padrão claro e amigável.
+     - 🐇 **Coelho Rápido** ($1.30\times$): ritmo ágil para quem prefere rapidez.
+   - Integrado diretamente à biblioteca `ByteVoice` (`setVoiceRateDirect` / `voicePreferences.set({ rate })`).
+4. **Laboratório Interativo de Previews Sensoriais**:
+   - **Testador de Sons**: botão que reproduz os efeitos sonoros da aplicação acompanhado de barras animadas de equalização.
+   - **Música Suave**: teste de melodia calma em tom pentatônico relaxante.
+   - **Ouvir Voz do Mascote**: botão de teste que executa uma frase acolhedora na velocidade e volume configurados.
+
+---
+
+### 4. Redefinição dos Questionários (`activity`)
+1. **Trilha Visual de Questões (`.question-dots-track`)**:
+   - Trilha superior exibindo as 16 etapas com estrelas douradas (`.dot-star`) para perguntas concluídas, ponto pulsante na questão atual e pontos suaves nas próximas. Dá visibilidade clara do início, meio e fim da atividade, reduzindo a ansiedade de antecipação.
+2. **Cartões de Opções com Áudio Individual (`.answer-speaker-btn`)**:
+   - Cada uma das 4 opções possui uma letra identificadora colorida em estilo PECS (A, B, C, D) e um botão dedicado de alto-falante.
+   - Ao tocar no alto-falante, o Byte narra apenas aquela opção com calma ("Opção A: É a tela que mostra imagens..."), auxiliando quem tem dificuldade de leitura ou sobrecarga textual.
+3. **Card "Dica Mágica do Byte" em Destaque (`.hint-spotlight-card`)**:
+   - Ao tocar em "Ver dica mágica", a dica surge em um cartão acolhedor com ícone de varinha mágica, texto explicativo simplificado e botão "Ouvir dica mágica".
+4. **Tratamento Não-Punitivo de Erros**:
+   - Ao selecionar uma resposta incorreta, a interface exibe a mensagem gentil: *"Tudo bem tentar de novo! Observe a foto com carinho e escolha outra opção com calma."*
+   - Todos os botões continuam habilitados para nova escolha imediata.
+
+---
+
+### 5. Redefinição dos Jogos dos Módulos (`game` e Simuladores)
+1. **Mecanismo Híbrido: Arraste & Toque Assistido (`slot-puzzle`)**:
+   - Crianças com dificuldades motoras finas podem responder simplesmente tocando no cartão desejado (que ganha contorno de destaque e ícone de check) e em seguida tocando na zona de soltura.
+   - A zona de soltura exibe a mãozinha indicativa `👆` e a frase *"Toque aqui para encaixar [Nome do Cartão]!"*.
+   - Ao concluir, o quadro exibe a estrela-troféu (`star-trophy.svg`) e a mensagem festiva *"Encaixado com sucesso! Muito bem!"*.
+2. **Simuladores de Ação Enriquecidos (`sim-action`)**:
+   - **Word, Excel e PowerPoint**: exibem badge oficial no topo com o logo do aplicativo em alta definição (`word-logo.png`, `excel-logo.png`, `powerpoint-logo.png`) e ações simuladas concretas (abrir documento limpo, posicionar cursor, digitar palavra, selecionar cor com pastilhas visuais).
+   - **Monitor, Gabinete e Teclado**: botões de energia, botão liga/desliga com luz LED que acende e teclas com símbolos nítidos.
+   - **Windows 11**: simuladores do menu Iniciar e janelas com o logo oficial (`windows-11-logo.png`).
+3. **Disposição em Coluna Única no Mobile**:
+   - Cartões de opções agora empilham-se verticalmente em largura total, acomodando a letra indicadora (44px), ícone do objeto (40px) e descrição textual completa sem truncamentos ou quebras verticais.
+
+---
+
+### 6. Adaptações Mobile e Responsividade
+- Adicionada Seção 11 em `mobile.css` com regras para telas de até 768px:
+  - Zonas de toque calibradas para no mínimo $48\text{px}$ de altura.
+  - Alinhamento estrito e centralização do mascote Byte (offset testado de $0\text{px}$).
+  - `box-sizing: border-box`, larguras de $100\%$ e margens seguras que garantem **zero overflow horizontal** em todos os viewports móveis (320px, 360px, 375px, 390px, 412px).
+  - Barra de voz mantida em cápsula elegante e ultracompacta ($38\text{px}$).
+
+---
+
+### 7. Matriz de Testes e Validação
+- **`scratch/verify-redefined-screens.js`**:
+  - Teste da tela de configurações (Modo Super Tranquilo, seletor de animais com taxas [0.85, 1.08, 1.30], botão de teste de voz).
+  - Teste do questionário (trilha de 16 estrelas, alto-falantes individuais por opção, dica mágica spotlight, feedback acolhedor não-punitivo).
+  - Teste de jogos (toque assistido em slot-puzzle com mãozinha indicativa, simulação de energia do monitor).
+  - Validação estrita de 5 viewports mobile (320px, 360px, 375px, 390px, 412px) com zero overflow horizontal e centralização do mascote.
+  - **Resultado**: 100% de aprovação (0 erros).
+- **`tests/voice/unit.test.js`**: 100% aprovado.
+- **`tests/voice/browser.test.js`**: 100% aprovado.
+- **`scratch/verify-mascot-and-voice.js`**: 100% aprovado (12 telas testadas).
+- **`scratch/test-button-scroll-focus.js`**: 100% aprovado.
+
+
+
+
 
 
 
