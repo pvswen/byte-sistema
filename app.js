@@ -1102,6 +1102,7 @@ const state = {
   lessonSwipe: savedSettings.lessonSwipe === true,
   comfortBefore: readStoredObject("byte-comfort-before", null),
   activeModulePage: null,
+  adultCategory: "computer",
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -2019,7 +2020,7 @@ function home() {
 
   return layout(
     "<section class=\"hero-station-section\">" +
-      "<div class=\"card hero-station-card\">" +
+      "<div class=\"card hero-station-card home-desktop-station\">" +
         "<div class=\"hero-station-top\">" +
           "<div class=\"hero-station-greeting\">" +
             "<span class=\"eyebrow station-eyebrow\">ESTAÇÃO DE APRENDIZADO DO BYTE</span>" +
@@ -2037,81 +2038,85 @@ function home() {
           "</div>" +
         "</div>" +
 
-        (completedCount > 0 ?
-          "<div class=\"trophy-summary-bar\">" +
-            "<div class=\"trophy-summary-left\">" +
-              sym("emoji_events", "trophy-summary-icon") +
-              "<div><b>" + completedCount + " missões concluídas!</b><small>Você está indo muito bem.</small></div>" +
-            "</div>" +
-            "<button class=\"secondary-button icon-button trophy-map-btn\" " + action("go", ["modules"]) + ">" +
-              sym("explore", "button-icon") + " <span>Ver Mapa de Aventuras</span>" +
-            "</button>" +
-          "</div>" : "") +
-
-        "<div class=\"mission-focus-card\">" +
-          "<div class=\"mission-focus-badge\">" +
-            sym(isFirstModule ? "flag" : "play_circle", "focus-badge-icon") +
-            "<span>" + (isFirstModule ? "SUA PRIMEIRA MISSÃO" : "SUA MISSÃO AGORA") + "</span>" +
-          "</div>" +
-          "<div class=\"mission-focus-body\">" +
-            "<div class=\"mission-focus-visual\">" +
-              "<img src=\"" + missionIcon + "\" alt=\"" + esc(missionTitle) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-            "</div>" +
-            "<div class=\"mission-focus-info\">" +
-              "<span class=\"mission-category-tag\">" + esc(missionCategory) + "</span>" +
-              "<h2>" + esc(missionTitle) + "</h2>" +
-              "<p>" + esc(missionSub) + "</p>" +
-              "<div class=\"mission-meta-chips\">" +
-                "<span>" + sym("visibility") + " Veja</span>" +
-                "<span>" + sym("touch_app") + " Pratique</span>" +
-                "<span>" + sym("extension") + " Jogo</span>" +
-                "<span>" + sym("manage_search") + " Palavras</span>" +
+        "<div class=\"home-main-deck\">" +
+          "<div class=\"home-left-col\">" +
+            "<div class=\"mission-focus-card\">" +
+              "<div class=\"mission-focus-badge\">" +
+                sym(isFirstModule ? "flag" : "play_circle", "focus-badge-icon") +
+                "<span>" + (isFirstModule ? "SUA PRIMEIRA MISSÃO" : "SUA MISSÃO AGORA") + "</span>" +
+              "</div>" +
+              "<div class=\"mission-focus-body\">" +
+                "<div class=\"mission-focus-visual\">" +
+                  "<img src=\"" + missionIcon + "\" alt=\"" + esc(missionTitle) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+                "</div>" +
+                "<div class=\"mission-focus-info\">" +
+                  "<span class=\"mission-category-tag\">" + esc(missionCategory) + "</span>" +
+                  "<h2>" + esc(missionTitle) + "</h2>" +
+                  "<p>" + esc(missionSub) + "</p>" +
+                  "<div class=\"mission-meta-chips\">" +
+                    "<span>" + sym("visibility") + " Veja</span>" +
+                    "<span>" + sym("touch_app") + " Pratique</span>" +
+                    "<span>" + sym("extension") + " Jogo</span>" +
+                    "<span>" + sym("manage_search") + " Palavras</span>" +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              "<div class=\"mission-focus-actions\">" +
+                "<button class=\"primary mission-play-btn\" " + action("startLearning", []) + ">" +
+                  sym("play_arrow", "play-icon") + " <span>" + esc(buttonLabel) + "</span> " + sym("arrow_forward", "arrow-icon") +
+                "</button>" +
               "</div>" +
             "</div>" +
           "</div>" +
-          "<div class=\"mission-focus-actions\">" +
-            "<button class=\"primary mission-play-btn\" " + action("startLearning", []) + ">" +
-              sym("play_arrow", "play-icon") + " <span>" + esc(buttonLabel) + "</span> " + sym("arrow_forward", "arrow-icon") +
-            "</button>" +
-          "</div>" +
-        "</div>" +
 
-        "<div class=\"home-support-grid\">" +
-          "<button class=\"home-support-card\" " + action("go", ["tutorial"]) + ">" +
-            "<div class=\"support-card-icon tutorial-icon-bg\">" + sym("school") + "</div>" +
-            "<div class=\"support-card-text\">" +
-              "<b>Como Usar o Byte</b>" +
-              "<small>Treine o clique e o arraste de forma simples</small>" +
+          "<div class=\"home-right-col\">" +
+            (completedCount > 0 ?
+              "<div class=\"trophy-summary-bar\">" +
+                "<div class=\"trophy-summary-left\">" +
+                  sym("emoji_events", "trophy-summary-icon") +
+                  "<div><b>" + completedCount + " missões concluídas!</b><small>Você está indo muito bem.</small></div>" +
+                "</div>" +
+                "<button class=\"secondary-button icon-button trophy-map-btn\" " + action("go", ["modules"]) + ">" +
+                  sym("explore", "button-icon") + " <span>Ver Mapa de Aventuras</span>" +
+                "</button>" +
+              "</div>" : "") +
+
+            "<div class=\"home-support-grid\">" +
+              "<button class=\"home-support-card\" " + action("go", ["tutorial"]) + ">" +
+                "<div class=\"support-card-icon tutorial-icon-bg\">" + sym("school") + "</div>" +
+                "<div class=\"support-card-text\">" +
+                  "<b>Como Usar o Byte</b>" +
+                  "<small>Treine o clique e o arraste de forma simples</small>" +
+                "</div>" +
+                sym("chevron_right", "support-chevron") +
+              "</button>" +
+              "<button class=\"home-support-card\" " + action("go", ["profile"]) + ">" +
+                "<div class=\"support-card-icon profile-icon-bg\">" + sym("volunteer_activism") + "</div>" +
+                "<div class=\"support-card-text\">" +
+                  "<b>Perfil de Conforto</b>" +
+                  "<small>Ajuste o nível de apoio e ritmo</small>" +
+                "</div>" +
+                sym("chevron_right", "support-chevron") +
+              "</button>" +
             "</div>" +
-            sym("chevron_right", "support-chevron") +
-          "</button>" +
-          "<button class=\"home-support-card\" " + action("go", ["profile"]) + ">" +
-            "<div class=\"support-card-icon profile-icon-bg\">" + sym("volunteer_activism") + "</div>" +
-            "<div class=\"support-card-text\">" +
-              "<b>Perfil de Conforto</b>" +
-              "<small>Ajuste o nível de apoio e ritmo</small>" +
+
+            "<div class=\"principles-bar\" aria-label=\"Princípios do Byte\">" +
+              "<div class=\"principle-item\">" +
+                sym("schedule", "principle-icon") +
+                "<span><b>Sem pressa</b><small>Você tem todo o tempo do mundo</small></span>" +
+              "</div>" +
+              "<div class=\"principle-item\">" +
+                sym("favorite", "principle-icon") +
+                "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
+              "</div>" +
+              "<div class=\"principle-item\">" +
+                sym("star", "principle-icon") +
+                "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
+              "</div>" +
             "</div>" +
-            sym("chevron_right", "support-chevron") +
-          "</button>" +
-        "</div>" +
-
-        "<div class=\"principles-bar\" aria-label=\"Princípios do Byte\">" +
-          "<div class=\"principle-item\">" +
-            sym("schedule", "principle-icon") +
-            "<span><b>Sem pressa</b><small>Você tem todo o tempo do mundo</small></span>" +
-          "</div>" +
-          "<div class=\"principle-item\">" +
-            sym("favorite", "principle-icon") +
-            "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
-          "</div>" +
-
-
-          "<div class=\"principle-item\">" +
-            sym("star", "principle-icon") +
-            "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
           "</div>" +
         "</div>" +
-        "</div>" +
+
       "</div>" +
     "</section>"
   );
@@ -2126,94 +2131,100 @@ function welcome() {
     "<section class=\"section welcome-section\" aria-label=\"Boas-vindas ao Byte\">" +
       "<div class=\"card welcome-card-modern welcome-autism-friendly\">" +
         
-        /* Hero Zone com Mascote e Balão de Acolhimento */
-        "<div class=\"welcome-hero-zone\">" +
-          "<div class=\"welcome-mascot-pod\">" +
-            mascotButton("welcome-mascot-avatar") +
-            "<span class=\"welcome-mascot-tag\">" + sym("verified", "tag-icon") + " Seu amigo Byte</span>" +
-          "</div>" +
-          "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
-            "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
-            "<h1>Olá! Bem-vindo ao Byte!</h1>" +
-            "<p id=\"mascotBubble\" class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
-            "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speakMascot", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +
-              sym("volume_up", "btn-icon") + " <span>Ouvir o Byte falar</span>" +
-            "</button>" +
-          "</div>" +
-        "</div>" +
+        "<div class=\"welcome-desktop-layout\">" +
+          "<div class=\"welcome-left-col\">" +
+            /* Hero Zone com Mascote e Balão de Acolhimento */
+            "<div class=\"welcome-hero-zone\">" +
+              "<div class=\"welcome-mascot-pod\">" +
+                mascotButton("welcome-mascot-avatar") +
+                "<span class=\"welcome-mascot-tag\">" + sym("verified", "tag-icon") + " Seu amigo Byte</span>" +
+              "</div>" +
+              "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
+                "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
+                "<h1>Olá! Bem-vindo ao Byte!</h1>" +
+                "<p id=\"mascotBubble\" class=\"welcome-dialog-text\">" + esc(greetingText) + "</p>" +
+                "<button type=\"button\" class=\"welcome-bubble-listen-btn\" " + action("speakMascot", [greetingText]) + " aria-label=\"Ouvir o Byte falar a mensagem de boas-vindas\">" +
+                  sym("volume_up", "btn-icon") + " <span>Ouvir o Byte falar</span>" +
+                "</button>" +
+              "</div>" +
+            "</div>" +
 
-        /* Roteiro Visual de Previsibilidade (3 passos simples e visuais) */
-        "<div class=\"welcome-routine-container\">" +
-          "<h2 class=\"welcome-routine-title\">" + sym("checklist", "routine-title-icon") + " O que vamos fazer juntos:</h2>" +
-          "<div class=\"welcome-routine-grid\">" +
-            "<div class=\"routine-card routine-step-1\">" +
-              "<div class=\"routine-badge\" aria-hidden=\"true\">1</div>" +
-              "<div class=\"routine-icon-box\">" + sym("visibility") + "</div>" +
-              "<div class=\"routine-info\">" +
-                "<b>Veja com calma</b>" +
-                "<p>Fotos reais e botões bem visíveis para você conhecer cada parte.</p>" +
-              "</div>" +
-            "</div>" +
-            "<div class=\"routine-card routine-step-2\">" +
-              "<div class=\"routine-badge\" aria-hidden=\"true\">2</div>" +
-              "<div class=\"routine-icon-box\">" + sym("touch_app") + "</div>" +
-              "<div class=\"routine-info\">" +
-                "<b>Pratique sem pressa</b>" +
-                "<p>Toque e arraste com liberdade. Não há relógio nem contagem regressiva.</p>" +
-              "</div>" +
-            "</div>" +
-            "<div class=\"routine-card routine-step-3\">" +
-              "<div class=\"routine-badge\" aria-hidden=\"true\">3</div>" +
-              "<div class=\"routine-icon-box\">" + sym("stars") + "</div>" +
-              "<div class=\"routine-info\">" +
-                "<b>Aprenda brincando</b>" +
-                "<p>Você ganha estrelas, dicas carinhosas e comemora cada passo.</p>" +
+            /* Roteiro Visual de Previsibilidade (3 passos simples e visuais) */
+            "<div class=\"welcome-routine-container\">" +
+              "<h2 class=\"welcome-routine-title\">" + sym("checklist", "routine-title-icon") + " O que vamos fazer juntos:</h2>" +
+              "<div class=\"welcome-routine-grid\">" +
+                "<div class=\"routine-card routine-step-1\">" +
+                  "<div class=\"routine-badge\" aria-hidden=\"true\">1</div>" +
+                  "<div class=\"routine-icon-box\">" + sym("visibility") + "</div>" +
+                  "<div class=\"routine-info\">" +
+                    "<b>Veja com calma</b>" +
+                    "<p>Fotos reais e botões bem visíveis para você conhecer cada parte.</p>" +
+                  "</div>" +
+                "</div>" +
+                "<div class=\"routine-card routine-step-2\">" +
+                  "<div class=\"routine-badge\" aria-hidden=\"true\">2</div>" +
+                  "<div class=\"routine-icon-box\">" + sym("touch_app") + "</div>" +
+                  "<div class=\"routine-info\">" +
+                    "<b>Pratique sem pressa</b>" +
+                    "<p>Toque e arraste com liberdade. Não há relógio nem contagem regressiva.</p>" +
+                  "</div>" +
+                "</div>" +
+                "<div class=\"routine-card routine-step-3\">" +
+                  "<div class=\"routine-badge\" aria-hidden=\"true\">3</div>" +
+                  "<div class=\"routine-icon-box\">" + sym("stars") + "</div>" +
+                  "<div class=\"routine-info\">" +
+                    "<b>Aprenda brincando</b>" +
+                    "<p>Você ganha estrelas, dicas carinhosas e comemora cada passo.</p>" +
+                  "</div>" +
+                "</div>" +
               "</div>" +
             "</div>" +
           "</div>" +
-        "</div>" +
 
-        /* Painel de Autonomia Sensorial (Som e Voz) */
-        "<div class=\"welcome-comfort-zone\">" +
-          "<div class=\"comfort-zone-header\">" +
-            "<span class=\"comfort-eyebrow\">" + sym("tune") + " SEU CONFORTO EM PRIMEIRO LUGAR</span>" +
-            "<h2>Como você prefere usar o Byte hoje?</h2>" +
-            "<p>Escolha o que te deixa mais confortável. Você pode mudar tudo a qualquer momento!</p>" +
-          "</div>" +
-          "<div class=\"voice-cards-grid\">" +
-            "<button class=\"voice-option-card voice-on\" " + action("finishWelcome", [1]) + " aria-label=\"Quero ouvir o Byte: Voz ativada com leitura das instruções\">" +
-              "<div class=\"voice-option-icon\">" + sym("volume_up") + "</div>" +
-              "<div class=\"voice-option-text\">" +
-                "<b>Quero ouvir o Byte</b>" +
-                "<small>O Byte lê cada pergunta e botão para você em voz alta</small>" +
+          "<div class=\"welcome-right-col\">" +
+            /* Painel de Autonomia Sensorial (Som e Voz) */
+            "<div class=\"welcome-comfort-zone\">" +
+              "<div class=\"comfort-zone-header\">" +
+                "<span class=\"comfort-eyebrow\">" + sym("tune") + " SEU CONFORTO EM PRIMEIRO LUGAR</span>" +
+                "<h2>Como você prefere usar o Byte hoje?</h2>" +
+                "<p>Escolha o que te deixa mais confortável. Você pode mudar tudo a qualquer momento!</p>" +
               "</div>" +
-              sym("arrow_forward", "voice-arrow") +
-            "</button>" +
-            "<button class=\"voice-option-card voice-off\" " + action("finishWelcome", [0]) + " aria-label=\"Prefiro em silêncio: Leio no meu ritmo sem voz\">" +
-              "<div class=\"voice-option-icon\">" + sym("volume_off") + "</div>" +
-              "<div class=\"voice-option-text\">" +
-                "<b>Prefiro em silêncio</b>" +
-                "<small>Você lê no seu próprio tempo, sem leitura por voz</small>" +
+              "<div class=\"voice-cards-grid\">" +
+                "<button class=\"voice-option-card voice-on\" " + action("finishWelcome", [1]) + " aria-label=\"Quero ouvir o Byte: Voz ativada com leitura das instruções\">" +
+                  "<div class=\"voice-option-icon\">" + sym("volume_up") + "</div>" +
+                  "<div class=\"voice-option-text\">" +
+                    "<b>Quero ouvir o Byte</b>" +
+                    "<small>O Byte lê cada pergunta e botão para você em voz alta</small>" +
+                  "</div>" +
+                  sym("arrow_forward", "voice-arrow") +
+                "</button>" +
+                "<button class=\"voice-option-card voice-off\" " + action("finishWelcome", [0]) + " aria-label=\"Prefiro em silêncio: Leio no meu ritmo sem voz\">" +
+                  "<div class=\"voice-option-icon\">" + sym("volume_off") + "</div>" +
+                  "<div class=\"voice-option-text\">" +
+                    "<b>Prefiro em silêncio</b>" +
+                    "<small>Você lê no seu próprio tempo, sem leitura por voz</small>" +
+                  "</div>" +
+                  sym("arrow_forward", "voice-arrow") +
+                "</button>" +
               "</div>" +
-              sym("arrow_forward", "voice-arrow") +
-            "</button>" +
-          "</div>" +
-          "<div class=\"welcome-music-row\">" +
-            "<div class=\"music-row-label\">" +
-              sym("music_note", "music-icon") +
-              "<div><b>Música de fundo calma</b><small>Melodia suave de marimba e sinos para concentração</small></div>" +
+              "<div class=\"welcome-music-row\">" +
+                "<div class=\"music-row-label\">" +
+                  sym("music_note", "music-icon") +
+                  "<div><b>Música de fundo calma</b><small>Melodia suave de marimba e sinos para concentração</small></div>" +
+                "</div>" +
+                "<button type=\"button\" class=\"toggle " + (musicActive ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + musicActive + "\" " + action("welcomeToggleMusic", []) + ">" +
+                  (musicActive ? "Música Ligada" : "Música Desligada") +
+                "</button>" +
+              "</div>" +
             "</div>" +
-            "<button type=\"button\" class=\"toggle " + (musicActive ? "on" : "") + "\" role=\"switch\" aria-checked=\"" + musicActive + "\" " + action("welcomeToggleMusic", []) + ">" +
-              (musicActive ? "Música Ligada" : "Música Desligada") +
-            "</button>" +
-          "</div>" +
-        "</div>" +
 
-        /* Ação direta de início */
-        "<div class=\"welcome-bottom-action\">" +
-          "<button class=\"primary welcome-start-btn\" " + action("finishWelcome", [state.voiceMode === "off" ? 0 : 1]) + ">" +
-            sym("rocket_launch", "start-icon") + " <span>Começar Minha Aventura!</span> " + sym("arrow_forward", "start-arrow") +
-          "</button>" +
+            /* Ação direta de início */
+            "<div class=\"welcome-bottom-action\">" +
+              "<button class=\"primary welcome-start-btn\" " + action("finishWelcome", [state.voiceMode === "off" ? 0 : 1]) + ">" +
+                sym("rocket_launch", "start-icon") + " <span>Começar Minha Aventura!</span> " + sym("arrow_forward", "start-arrow") +
+              "</button>" +
+            "</div>" +
+          "</div>" +
         "</div>" +
 
       "</div>" +
@@ -2566,13 +2577,13 @@ function profile() {
   "</div>";
 
   return layout(
-    "<section class=\"section narrow\">" +
-      "<div class=\"card profile-card\">" +
+    "<section class=\"section narrow profile-section\">" +
+      "<div class=\"card profile-card profile-desktop-card\">" +
         "<span class=\"eyebrow\">PERFIL DE APOIO</span>" +
         mascotHeader +
         "<h1>Escolha o ritmo que combina com você</h1>" +
         "<p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p>" +
-        "<div class=\"level-list\">" +
+        "<div class=\"level-list profile-desktop-grid\">" +
           "<button class=\"level-choice " + (current === 1 ? "chosen" : "") + "\" " + action("chooseLevel", [1]) + ">" +
             sym("cruelty_free", "profile-icon") +
             "<span><b>Mais autonomia</b><small>Desafios um pouco maiores e menos repetição.</small></span>" +
@@ -2952,43 +2963,46 @@ function lessonPage() {
           mascotButton("lesson-header-mascot") +
         "</div>" +
 
-        stepperHtml +
-
-        "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
-          "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-          "<div class=\"lesson-photo-tag\">" +
-            sym(state.lessonIndex === 0 ? "photo_camera" : state.lessonIndex === 1 ? "lightbulb" : "touch_app", "photo-tag-icon") +
-            "<span>" + esc(lesson.tag || ("Foto real: " + module.topic.name)) + "</span>" +
-          "</div>" +
-          "<span class=\"lesson-photo-stage-pill\">" + (state.lessonIndex + 1) + "/3 · " + esc(steps[state.lessonIndex].title) + "</span>" +
-          "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
-        "</div>" +
-
-        "<div class=\"lesson-copy lesson-copy-card\">" +
-          "<p class=\"instruction lesson-main-text\">" + esc(lesson.text) + "</p>" +
-          "<div class=\"lesson-support-box lesson-byte-tip\">" +
-            "<div class=\"byte-tip-header\">" +
-              sym("lightbulb", "tip-icon") +
-              "<strong>Dica Amiga do Byte (" + esc(supportTitle) + ")</strong>" +
+        "<div class=\"lesson-desktop-split\">" +
+          "<div class=\"lesson-visual-col\">" +
+            "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
+              "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+              "<div class=\"lesson-photo-tag\">" +
+                sym(state.lessonIndex === 0 ? "photo_camera" : state.lessonIndex === 1 ? "lightbulb" : "touch_app", "photo-tag-icon") +
+                "<span>" + esc(lesson.tag || ("Foto real: " + module.topic.name)) + "</span>" +
+              "</div>" +
+              "<span class=\"lesson-photo-stage-pill\">" + (state.lessonIndex + 1) + "/3 · " + esc(steps[state.lessonIndex].title) + "</span>" +
+              "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
             "</div>" +
-            "<p class=\"byte-tip-text\">" + esc(supportText) + "</p>" +
+            "<div class=\"support-actions lesson-audio-actions\">" +
+              "<button class=\"help listen-button\" " + action("speak", [lesson.text + ". " + supportText]) + " aria-label=\"Ouvir explicação em áudio\">" +
+                sym("hearing", "control-icon") + "Ouvir o Byte" +
+              "</button>" +
+            "</div>" +
           "</div>" +
-        "</div>" +
 
-        "<div class=\"support-actions lesson-audio-actions\">" +
-          "<button class=\"help listen-button\" " + action("speak", [lesson.text + ". " + supportText]) + " aria-label=\"Ouvir explicação em áudio\">" +
-            sym("hearing", "control-icon") + "Ouvir o Byte" +
-          "</button>" +
-        "</div>" +
-
-        "<div class=\"lesson-actions\">" +
-          (state.lessonIndex > 0 ?
-            "<button class=\"secondary-button previous-lesson-btn\" " + action("setLessonStep", [state.lessonIndex - 1]) + " aria-label=\"Voltar para etapa anterior\">" +
-              sym("arrow_back", "control-icon") + " <span>Etapa anterior</span>" +
-            "</button>" : "") +
-          "<button class=\"primary next-lesson-btn\" " + action("nextLesson", []) + ">" +
-            forwardAction +
-          "</button>" +
+          "<div class=\"lesson-content-col\">" +
+            stepperHtml +
+            "<div class=\"lesson-copy lesson-copy-card\">" +
+              "<p class=\"instruction lesson-main-text\">" + esc(lesson.text) + "</p>" +
+              "<div class=\"lesson-support-box lesson-byte-tip\">" +
+                "<div class=\"byte-tip-header\">" +
+                  sym("lightbulb", "tip-icon") +
+                  "<strong>Dica Amiga do Byte (" + esc(supportTitle) + ")</strong>" +
+                "</div>" +
+                "<p class=\"byte-tip-text\">" + esc(supportText) + "</p>" +
+              "</div>" +
+            "</div>" +
+            "<div class=\"lesson-actions\">" +
+              (state.lessonIndex > 0 ?
+                "<button class=\"secondary-button previous-lesson-btn\" " + action("setLessonStep", [state.lessonIndex - 1]) + " aria-label=\"Voltar para etapa anterior\">" +
+                  sym("arrow_back", "control-icon") + " <span>Etapa anterior</span>" +
+                "</button>" : "") +
+              "<button class=\"primary next-lesson-btn\" " + action("nextLesson", []) + ">" +
+                forwardAction +
+              "</button>" +
+            "</div>" +
+          "</div>" +
         "</div>" +
       "</div>" +
     "</section>"
@@ -4471,8 +4485,8 @@ function complete() {
   "</div>";
 
   return layout(
-    "<section class=\"section narrow\">" +
-      "<div class=\"card completion-card\">" +
+    "<section class=\"section narrow complete-desktop-card-wrap\">" +
+      "<div class=\"card completion-card complete-desktop-card\">" +
         "<span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" +
         mascotCelebration +
         "<div class=\"completion-badges-row\">" +
@@ -4626,7 +4640,11 @@ function settings() {
         "<h1>Configurações</h1>" +
         "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
       "</div>" +
-      comfortHero + soundCard + voiceCard + visualCard + actionsBlock +
+      comfortHero +
+      "<div class=\"settings-desktop-grid\">" +
+        soundCard + voiceCard + visualCard +
+      "</div>" +
+      actionsBlock +
     "</section>"
   );
 }
@@ -4782,6 +4800,12 @@ function toggleResponse() {
   go("settings", { preserveScroll: true });
 }
 
+function selectAdultCategory(key) {
+  state.adultCategory = key;
+  playSound("select");
+  go("adult", { preserveScroll: true, skipNarration: true });
+}
+
 function adult() {
   const completedCount = Object.keys(state.completed).length;
   const overallPct = Math.round((completedCount / totalModules) * 100);
@@ -4854,65 +4878,80 @@ function adult() {
     "</div>" +
   "</div>";
 
-  const categoriesHtml = "<div class=\"progress-categories-section\">" +
-    "<div class=\"progress-section-header\">" +
-      "<div>" +
-        "<h3>" + sym("category", "section-title-icon") + " Conquistas por Área de Aprendizado</h3>" +
-        "<p>Veja as fases de cada tema. Toque em qualquer fase para jogar agora ou repetir com tranquilidade.</p>" +
+  const selectedCatKey = state.adultCategory || state.activeCategory || "computer";
+  const activeCat = categories.find(function (c) { return c.key === selectedCatKey; }) || categories[0];
+
+  const categoryTabsHtml = "<div class=\"adult-nav-column\" role=\"tablist\" aria-label=\"Áreas de aprendizado\">" +
+    categories.map(function (cat) {
+      const catCompleted = cat.modules.filter(function (_, mIdx) {
+        return state.completed[cat.key + "-" + mIdx];
+      }).length;
+      const catTotal = cat.modules.length;
+      const catPct = Math.round((catCompleted / catTotal) * 100);
+      const isSelected = cat.key === activeCat.key;
+      const isDone = catCompleted === catTotal;
+
+      return "<button class=\"adult-nav-item" + (isSelected ? " active" : "") + (isDone ? " completed" : "") + "\" " +
+        action("selectAdultCategory", [cat.key]) + " role=\"tab\" aria-selected=\"" + isSelected + "\">" +
+        "<div class=\"adult-nav-logo-wrap\" style=\"background:" + cat.color + "18\">" +
+          (cat.logo ? "<img class=\"adult-nav-logo\" src=\"" + cat.logo + "\" alt=\"\">" : "") +
+        "</div>" +
+        "<div class=\"adult-nav-info\">" +
+          "<b>" + esc(cat.title) + "</b>" +
+          "<small>" + catCompleted + "/" + catTotal + " (" + catPct + "%)" + (isDone ? " ⭐" : "") + "</small>" +
+          "<div class=\"adult-nav-bar\"><i style=\"width:" + catPct + "%; background:" + cat.color + "\"></i></div>" +
+        "</div>" +
+      "</button>";
+    }).join("") +
+  "</div>";
+
+  const catCompleted = activeCat.modules.filter(function (_, mIdx) {
+    return state.completed[activeCat.key + "-" + mIdx];
+  }).length;
+  const catTotal = activeCat.modules.length;
+  const catPct = Math.round((catCompleted / catTotal) * 100);
+  const isDone = catCompleted === catTotal;
+
+  const badgeHtml = isDone ?
+    "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo ⭐</span>" :
+    "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
+
+  const thumbsHtml = activeCat.modules.map(function (mod, mIdx) {
+    const modDone = Boolean(state.completed[activeCat.key + "-" + mIdx]);
+    const phaseStr = String(mIdx + 1).padStart(2, "0");
+    const modPhoto = mod.photo || mod.icon;
+    const statusClass = modDone ? "thumb-done" : "thumb-pending";
+    const stageName = mod.stage || "Conhecer";
+    const stageShort = stageName.slice(0, 3).toUpperCase();
+    const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
+
+    return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [activeCat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
+      "<div class=\"thumb-img-box\">" +
+        "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+        (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
+        "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
       "</div>" +
+      "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
+    "</button>";
+  }).join("");
+
+  const activeCategoryPanelHtml = "<div class=\"progress-cat-card card active-detail-card\" style=\"--category:" + activeCat.color + "\">" +
+    "<div class=\"progress-cat-top\">" +
+      "<div class=\"progress-cat-left\">" +
+        "<div class=\"progress-cat-logo-wrap\" style=\"background:" + activeCat.color + "18\">" +
+          (activeCat.logo ? "<img class=\"progress-cat-logo\" src=\"" + activeCat.logo + "\" alt=\"\">" : "") +
+        "</div>" +
+        "<div>" +
+          "<h4>" + esc(activeCat.title) + "</h4>" +
+          "<small>" + esc(activeCat.intro) + "</small>" +
+        "</div>" +
+      "</div>" +
+      badgeHtml +
     "</div>" +
-    "<div class=\"progress-categories-grid\">" +
-      categories.map(function (cat) {
-        const catCompleted = cat.modules.filter(function (_, mIdx) {
-          return state.completed[cat.key + "-" + mIdx];
-        }).length;
-        const catTotal = cat.modules.length;
-        const catPct = Math.round((catCompleted / catTotal) * 100);
-        const isDone = catCompleted === catTotal;
-
-        const badgeHtml = isDone ?
-          "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo ⭐</span>" :
-          "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
-
-        const thumbsHtml = cat.modules.map(function (mod, mIdx) {
-          const modDone = Boolean(state.completed[cat.key + "-" + mIdx]);
-          const phaseStr = String(mIdx + 1).padStart(2, "0");
-          const modPhoto = mod.photo || mod.icon;
-          const statusClass = modDone ? "thumb-done" : "thumb-pending";
-          const stageName = mod.stage || "Conhecer";
-          const stageShort = stageName.slice(0, 3).toUpperCase();
-          const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
-
-          return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [cat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
-            "<div class=\"thumb-img-box\">" +
-              "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-              (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
-              "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
-            "</div>" +
-            "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
-          "</button>";
-        }).join("");
-
-        return "<div class=\"progress-cat-card card\" style=\"--category:" + cat.color + "\">" +
-          "<div class=\"progress-cat-top\">" +
-            "<div class=\"progress-cat-left\">" +
-              "<div class=\"progress-cat-logo-wrap\" style=\"background:" + cat.color + "18\">" +
-                (cat.logo ? "<img class=\"progress-cat-logo\" src=\"" + cat.logo + "\" alt=\"\">" : "") +
-              "</div>" +
-              "<div>" +
-                "<h4>" + esc(cat.title) + "</h4>" +
-                "<small>" + esc(cat.intro) + "</small>" +
-              "</div>" +
-            "</div>" +
-            badgeHtml +
-          "</div>" +
-          "<div class=\"progress-cat-bar-wrap\">" +
-            "<div class=\"progress-cat-bar\"><i style=\"width:" + catPct + "%\"></i></div>" +
-          "</div>" +
-          "<div class=\"progress-mod-thumb-grid\">" + thumbsHtml + "</div>" +
-        "</div>";
-      }).join("") +
+    "<div class=\"progress-cat-bar-wrap\">" +
+      "<div class=\"progress-cat-bar\"><i style=\"width:" + catPct + "%\"></i></div>" +
     "</div>" +
+    "<div class=\"progress-mod-thumb-grid\">" + thumbsHtml + "</div>" +
   "</div>";
 
   const powers = [
@@ -4968,12 +5007,19 @@ function adult() {
 
   return layout(
     "<section class=\"section progress-dashboard-section\">" +
-      "<div class=\"progress-dashboard\">" +
-        heroBannerHtml +
-        metricsGridHtml +
-        categoriesHtml +
-        powersHtml +
-        footerActionsHtml +
+      "<div class=\"progress-dashboard adult-desktop-dashboard\">" +
+        "<div class=\"adult-desktop-top\">" +
+          heroBannerHtml +
+          metricsGridHtml +
+        "</div>" +
+        "<div class=\"adult-desktop-columns\">" +
+          categoryTabsHtml +
+          "<div class=\"adult-detail-column\">" +
+            activeCategoryPanelHtml +
+            powersHtml +
+            footerActionsHtml +
+          "</div>" +
+        "</div>" +
       "</div>" +
     "</section>"
   );
