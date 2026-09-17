@@ -1723,6 +1723,43 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
 - **`scratch/verify-mascot-and-voice.js`**: 100% aprovado (12 telas testadas).
 - **`scratch/test-button-scroll-focus.js`**: 100% aprovado.
 
+---
+
+## Adaptação de Layout Desktop: Mapas de Aventuras, Pratique, Jogo e Caça-Palavras — 17/09/2026
+
+### 1. Motivação e Acessibilidade Neurodivergente (TEA / Crianças)
+- Em resposta à solicitação ("ajuste das telas de: MAPAS DE AVENTURAS, PRATIQUE, JOGO E CAÇA-PALAVRAS, adaptadas para visualização completa de todas as suas partes na tela desktop, para melhor visualização das imagens e melhor distribuição de espaçamento, focando em crianças e pessoas autistas"), foi implementada uma reestruturação desktop com foco em **Zero-Scroll**, simultaneidade visual de estímulo e resposta e previsibilidade.
+- Crianças autistas e em fase de alfabetização sofrem sobrecarga na memória de trabalho e desorientação espacial quando precisam rolar a tela verticalmente entre fotos/estímulos e alternativas ou entre grades de letras e palavras a encontrar.
+- Todas as 4 telas agora apresentam visualização integral de seus componentes centrais em um único relance nas resoluções desktop padrão (1366×768, 1440×900 e 1920×1080).
+
+### 2. Principais Adaptações por Tela
+1. **MAPAS DE AVENTURAS (`modulesPage`)**:
+   - Layout desktop em duas colunas (`.map-desktop-grid`):
+     - **Coluna Esquerda (`.map-sidebar-col`)**: Card Herói com imagem ampliada e nítida da próxima missão recomendada (104×104px), botão de alto relevo *"Continuar Esta Aventura"*, seletor tátil de 5 áreas com mini-barras de progresso e banner resumo do mundo ativo.
+     - **Coluna Direita (`.map-trail-col`)**: Trilha de fases com cards táteis, imagens nítidas (76×76px), selos de fase e botões de ação bem delineados.
+2. **PRATIQUE (`activity`)**:
+   - Layout desktop em duas colunas (`.activity-desktop-split`):
+     - **Coluna Esquerda (`.activity-visual-col`)**: Pergunta em tipografia ampla e legível, quadro da foto real (`.activity-photo-frame`, 260px de altura, proporção 16:10 protegida, bordas suaves de 20px) com legenda clara, e botões de apoio *"Dica mágica"* e *"Ouvir pergunta"*.
+     - **Coluna Direita (`.activity-options-col`)**: 4 alternativas táteis (A, B, C, D) com altura ergonômica calibrada (62px), letras grandes em selos pastéis, botão de áudio dedicado por alternativa, feedback com botão de avanço imediato e *"Ouvir alternativas"*.
+     - Eliminação completa de rolagem: a criança observa a foto real à esquerda e seleciona a resposta à direita simultaneamente.
+3. **JOGO (`game`)**:
+   - Container de arena integrado e compacto (`.game-stage-wrapper`):
+     - Faixa superior com instrução e botões de voz/dica.
+     - Arena centralizada com altura calibrada (250px a 380px) para simuladores de ação (Monitor, Gabinete/CPU, Teclado, Câmera), mesas de encaixe (slot-puzzle), caça-pontos (spot-finder) e trilha de passos (step-sequence).
+     - Feedback e botão comemorativo em destaque verde-menta *"Ir para o Caça-Palavras"* mantidos rigorosamente dentro da área visível sem rolagem.
+4. **CAÇA-PALAVRAS (`crossword`)**:
+   - Layout lado a lado (`.crossword-desktop-layout`):
+     - **Coluna Esquerda (`.crossword-grid-col`)**: Visualizador de toque/arraste e grade quadrada 10×10 (420×420px) com células contrastantes de 1.25rem, destaque em menta suave para palavras encontradas e amarelo amanteigado para seleção ativa.
+     - **Coluna Direita (`.crossword-panel-col`)**: Contador de status, banco de palavras vertical com chips táteis claros e riscados ao encontrar, feedback imediato e botões *"Dica mágica"*, *"Nova rodada"* e *"Concluir Missão e Comemorar!"*.
+     - Zero-scroll: a criança visualiza o banco de palavras e a grade de letras ao mesmo tempo.
+
+### 3. Validação Técnica e Integridade
+- Validado via Node.js v24.20.0 (`test_desktop_screens.js` e `tests/voice/unit.test.js`):
+  - 100% de aprovação nas 4 telas adaptadas.
+  - 100% de aprovação na renderização de todas as 12 rotas do sistema.
+  - Compatibilidade mobile integral preservada via media queries responsivas.
+
+
 
 
 

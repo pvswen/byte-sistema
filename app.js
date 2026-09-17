@@ -2797,7 +2797,18 @@ function modulesPage() {
     "</div>" +
   "</div>";
 
-  return layout("<section class=\"section module-picker\"><div class=\"map-card card\">" + headHtml + heroCardHtml + categoriesHtml + activeBannerHtml + trailHtml + "</div></section>");
+  const desktopBody = "<div class=\"map-desktop-grid\">" +
+    "<div class=\"map-sidebar-col\">" +
+      heroCardHtml +
+      categoriesHtml +
+      activeBannerHtml +
+    "</div>" +
+    "<div class=\"map-trail-col\">" +
+      trailHtml +
+    "</div>" +
+  "</div>";
+
+  return layout("<section class=\"section module-picker\"><div class=\"map-card card\">" + headHtml + desktopBody + "</div></section>");
 }
 
 function setCategory(key) {
@@ -3040,49 +3051,57 @@ function activity() {
           mascotButton("activity-mascot") +
         "</div>" +
         qDotsHtml +
-        "<div class=\"question-visual-frame activity-photo-frame\">" +
-          "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-          "<div class=\"activity-photo-tag\">" +
-            sym("photo_camera", "badge-camera-icon") +
-            "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem e responda</span>" +
+        "<div class=\"activity-desktop-split\">" +
+          "<div class=\"activity-visual-col\">" +
+            "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
+            "<div class=\"question-visual-frame activity-photo-frame\">" +
+              "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+              "<div class=\"activity-photo-tag\">" +
+                sym("photo_camera", "badge-camera-icon") +
+                "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem e responda</span>" +
+              "</div>" +
+            "</div>" +
+            "<div class=\"activity-support-actions\">" +
+              "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
+                "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"btn-wand-icon\"> " + helpText +
+              "</button>" +
+              "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
+                sym("hearing", "control-icon") + "Ouvir pergunta" +
+              "</button>" +
+            "</div>" +
           "</div>" +
-        "</div>" +
-        "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
-        "<div class=\"quiz-options\" role=\"group\" aria-label=\"Opções de resposta\">" +
-          item.options.map(function (option, index) {
-            const isCorrect = answered && option === item.answer;
-            const letter = String.fromCharCode(65 + index);
-            const pastelClass = pastelClasses[index % pastelClasses.length];
-            return "<div class=\"answer-option-row\">" +
-              "<button class=\"answer-option " + pastelClass + (isCorrect ? " correct" : "") + "\" " +
-                (answered ? "disabled " : "") +
-                action("answer", [encodeURIComponent(option), "this"]) +
-                " aria-label=\"Opção " + letter + ": " + esc(option) + "\">" +
-                  "<span class=\"answer-letter " + pastelClass + "\">" + letter + "</span>" +
-                  "<span class=\"answer-text\">" + esc(option) + "</span>" +
-                  (isCorrect ? sym("check_circle", "answer-check-icon") : "") +
+          "<div class=\"activity-options-col\">" +
+            "<div class=\"quiz-options\" role=\"group\" aria-label=\"Opções de resposta\">" +
+              item.options.map(function (option, index) {
+                const isCorrect = answered && option === item.answer;
+                const letter = String.fromCharCode(65 + index);
+                const pastelClass = pastelClasses[index % pastelClasses.length];
+                return "<div class=\"answer-option-row\">" +
+                  "<button class=\"answer-option " + pastelClass + (isCorrect ? " correct" : "") + "\" " +
+                    (answered ? "disabled " : "") +
+                    action("answer", [encodeURIComponent(option), "this"]) +
+                    " aria-label=\"Opção " + letter + ": " + esc(option) + "\">" +
+                      "<span class=\"answer-letter " + pastelClass + "\">" + letter + "</span>" +
+                      "<span class=\"answer-text\">" + esc(option) + "</span>" +
+                      (isCorrect ? sym("check_circle", "answer-check-icon") : "") +
+                  "</button>" +
+                  "<button type=\"button\" class=\"answer-speaker-btn " + pastelClass + "\" " +
+                    action("speakOption", [letter, encodeURIComponent(option)]) +
+                    " aria-label=\"Ouvir opção " + letter + "\">" +
+                    sym("volume_up", "speaker-icon") +
+                  "</button>" +
+                "</div>";
+              }).join("") +
+            "</div>" +
+            "<div id=\"feedback\" class=\"feedback" + (answered ? " success" : "") + "\" aria-live=\"polite\">" +
+              (answered ? nextQuestionButton() : "") +
+            "</div>" +
+            "<div class=\"question-actions activity-options-actions\">" +
+              "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
+                sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
               "</button>" +
-              "<button type=\"button\" class=\"answer-speaker-btn " + pastelClass + "\" " +
-                action("speakOption", [letter, encodeURIComponent(option)]) +
-                " aria-label=\"Ouvir opção " + letter + "\">" +
-                sym("volume_up", "speaker-icon") +
-              "</button>" +
-            "</div>";
-          }).join("") +
-        "</div>" +
-        "<div id=\"feedback\" class=\"feedback" + (answered ? " success" : "") + "\" aria-live=\"polite\">" +
-          (answered ? nextQuestionButton() : "") +
-        "</div>" +
-        "<div class=\"question-actions\">" +
-          "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
-            "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"btn-wand-icon\"> " + helpText +
-          "</button>" +
-          "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
-            sym("hearing", "control-icon") + "Ouvir pergunta" +
-          "</button>" +
-          "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
-            sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
-          "</button>" +
+            "</div>" +
+          "</div>" +
         "</div>" +
       "</div>" +
     "</section>"
@@ -3860,19 +3879,19 @@ function game() {
           "</div>" +
         "</div>" +
 
-        "<div class=\"game-arena-stage\">" +
-          stageHtml +
+        "<div class=\"game-stage-wrapper\">" +
+          "<div class=\"game-arena-stage\">" +
+            stageHtml +
+          "</div>" +
+          "<div id=\"gameFeedback\" class=\"feedback " + (isDone ? "success" : state.lastMessageClass) + "\" aria-live=\"polite\">" +
+            (isDone ? sym("thumb_up", "feedback-icon") : gameIcon) +
+            "<span>" + esc(displayMsg) + "</span>" +
+          "</div>" +
+          (isDone ?
+            "<div class=\"game-solved-actions\"><button class=\"primary next-button celebratory-button game-advance-button\" " + action("go", ["crossword"]) + ">" +
+              sym("manage_search", "action-icon") + " <span>Ir para o Caça-Palavras</span> " + sym("arrow_forward", "action-icon") +
+            "</button></div>" : "") +
         "</div>" +
-
-        "<div id=\"gameFeedback\" class=\"feedback " + (isDone ? "success" : state.lastMessageClass) + "\" aria-live=\"polite\">" +
-          (isDone ? sym("thumb_up", "feedback-icon") : gameIcon) +
-          "<span>" + esc(displayMsg) + "</span>" +
-        "</div>" +
-
-        (isDone ?
-          "<div class=\"game-solved-actions\"><button class=\"primary next-button celebratory-button game-advance-button\" " + action("go", ["crossword"]) + ">" +
-            sym("manage_search", "action-icon") + " <span>Ir para o Caça-Palavras</span> " + sym("arrow_forward", "action-icon") +
-          "</button></div>" : "") +
 
       "</div>" +
     "</section>"
@@ -4109,54 +4128,60 @@ function crossword() {
           "</div>" +
           mascotButton("crossword-mascot") +
         "</div>" +
-        "<div class=\"crossword-status-bar\">" +
-          "<div class=\"words-counter-pill\">" +
-            sym("check_circle", "words-pill-icon") +
-            "<b>" + foundCount + " de " + totalWords + " palavras encontradas</b>" +
-          "</div>" +
-          (isFinished ? "<span class=\"crossword-all-found-badge\">" + sym("celebration") + " Todas encontradas!</span>" : "<span class=\"words-remaining-tag\">Faltam " + (totalWords - foundCount) + "</span>") +
-        "</div>" +
         "<p class=\"instruction crossword-instruction\">Encontre as palavras na grade. Deslize ou toque nas letras em linha reta. Se precisar, use a dica mágica!</p>" +
-        "<div id=\"crosswordTouchPreview\" class=\"crossword-touch-preview\" aria-live=\"polite\">" +
-          "<span class=\"preview-hint-icon\">" + sym("touch_app", "preview-icon") + "</span>" +
-          "<span class=\"preview-text\">Toque na 1ª letra e depois na última (ou deslize)</span>" +
-        "</div>" +
-        "<div class=\"word-grid\" aria-label=\"Grade do caça-palavras\">" +
-          state.puzzle.grid.map(function (row, rowIndex) {
-            return row.map(function (letter, colIndex) {
-              const key = rowIndex + "-" + colIndex;
-              const cellClass = (highlighted.has(key) ? "found-cell " : "") + (hintedCells.has(key) ? "hint-cell" : "");
-              return "<button class=\"puzzle-cell " + cellClass + "\" data-row=\"" + rowIndex + "\" data-col=\"" + colIndex + "\" onpointerdown=\"startSelection(event," + rowIndex + "," + colIndex + ")\" onpointerenter=\"moveSelection(" + rowIndex + "," + colIndex + ")\" onpointerup=\"finishSelection(event)\" aria-label=\"Letra " + letter + " linha " + (rowIndex + 1) + " coluna " + (colIndex + 1) + "\">" + letter + "</button>";
-            }).join("");
-          }).join("") +
-        "</div>" +
-        "<div class=\"word-bank-container\" role=\"group\" aria-label=\"Banco de palavras a encontrar\">" +
-          "<div class=\"word-bank-header\">" + sym("search", "bank-icon") + " <span>Palavras para encontrar:</span></div>" +
-          "<div class=\"word-list\">" +
-            module.words.map(function (word) {
-              const isWordFound = found.includes(word);
-              return "<span class=\"word-chip " + (isWordFound ? "found" : "") + (word === hintedWord ? " hinted" : "") + "\">" +
-                (isWordFound ? sym("check_circle", "word-chip-check") : sym("search", "word-chip-search")) +
-                "<span>" + esc(crosswordLabels[word] || word.toLowerCase()) + "</span>" +
-              "</span>";
-            }).join("") +
+        "<div class=\"crossword-desktop-layout\">" +
+          "<div class=\"crossword-grid-col\">" +
+            "<div id=\"crosswordTouchPreview\" class=\"crossword-touch-preview\" aria-live=\"polite\">" +
+              "<span class=\"preview-hint-icon\">" + sym("touch_app", "preview-icon") + "</span>" +
+              "<span class=\"preview-text\">Toque na 1ª letra e depois na última (ou deslize)</span>" +
+            "</div>" +
+            "<div class=\"word-grid\" aria-label=\"Grade do caça-palavras\">" +
+              state.puzzle.grid.map(function (row, rowIndex) {
+                return row.map(function (letter, colIndex) {
+                  const key = rowIndex + "-" + colIndex;
+                  const cellClass = (highlighted.has(key) ? "found-cell " : "") + (hintedCells.has(key) ? "hint-cell" : "");
+                  return "<button class=\"puzzle-cell " + cellClass + "\" data-row=\"" + rowIndex + "\" data-col=\"" + colIndex + "\" onpointerdown=\"startSelection(event," + rowIndex + "," + colIndex + ")\" onpointerenter=\"moveSelection(" + rowIndex + "," + colIndex + ")\" onpointerup=\"finishSelection(event)\" aria-label=\"Letra " + letter + " linha " + (rowIndex + 1) + " coluna " + (colIndex + 1) + "\">" + letter + "</button>";
+                }).join("");
+              }).join("") +
+            "</div>" +
           "</div>" +
-        "</div>" +
-        "<div id=\"crosswordFeedback\" class=\"feedback " + esc(state.lastMessageClass) + "\" aria-live=\"polite\">" +
-          cwIcon +
-          "<span>" + esc(state.lastMessage || (isFinished ? "Incrível! Você encontrou todas as palavras!" : "Encontre as palavras na grade com calma.")) + "</span>" +
-        "</div>" +
-        "<div class=\"crossword-actions\">" +
-          "<button class=\"help hint-btn\" " + action("crosswordHint", []) + ">" +
-            sym("lightbulb", "control-icon") + "Dica mágica" +
-          "</button>" +
-          "<button class=\"secondary-button icon-button\" " + action("newRound", []) + ">" +
-            sym("refresh", "button-icon") + "<span>Nova rodada</span>" +
-          "</button>" +
-          (isFinished ?
-            "<button class=\"primary celebratory-button next-button\" " + action("finishModule", []) + ">" +
-              sym("emoji_events", "action-icon") + " <span>Concluir Missão e Comemorar!</span> " + sym("arrow_forward", "action-icon") +
-            "</button>" : "") +
+          "<div class=\"crossword-panel-col\">" +
+            "<div class=\"crossword-status-bar\">" +
+              "<div class=\"words-counter-pill\">" +
+                sym("check_circle", "words-pill-icon") +
+                "<b>" + foundCount + " de " + totalWords + " palavras encontradas</b>" +
+              "</div>" +
+              (isFinished ? "<span class=\"crossword-all-found-badge\">" + sym("celebration") + " Todas encontradas!</span>" : "<span class=\"words-remaining-tag\">Faltam " + (totalWords - foundCount) + "</span>") +
+            "</div>" +
+            "<div class=\"word-bank-container\" role=\"group\" aria-label=\"Banco de palavras a encontrar\">" +
+              "<div class=\"word-bank-header\">" + sym("search", "bank-icon") + " <span>Palavras para encontrar:</span></div>" +
+              "<div class=\"word-list\">" +
+                module.words.map(function (word) {
+                  const isWordFound = found.includes(word);
+                  return "<span class=\"word-chip " + (isWordFound ? "found" : "") + (word === hintedWord ? " hinted" : "") + "\">" +
+                    (isWordFound ? sym("check_circle", "word-chip-check") : sym("search", "word-chip-search")) +
+                    "<span>" + esc(crosswordLabels[word] || word.toLowerCase()) + "</span>" +
+                  "</span>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+            "<div id=\"crosswordFeedback\" class=\"feedback " + esc(state.lastMessageClass) + "\" aria-live=\"polite\">" +
+              cwIcon +
+              "<span>" + esc(state.lastMessage || (isFinished ? "Incrível! Você encontrou todas as palavras!" : "Encontre as palavras na grade com calma.")) + "</span>" +
+            "</div>" +
+            "<div class=\"crossword-actions\">" +
+              "<button class=\"help hint-btn\" " + action("crosswordHint", []) + ">" +
+                sym("lightbulb", "control-icon") + "Dica mágica" +
+              "</button>" +
+              "<button class=\"secondary-button icon-button\" " + action("newRound", []) + ">" +
+                sym("refresh", "button-icon") + "<span>Nova rodada</span>" +
+              "</button>" +
+              (isFinished ?
+                "<button class=\"primary celebratory-button next-button\" " + action("finishModule", []) + ">" +
+                  sym("emoji_events", "action-icon") + " <span>Concluir Missão e Comemorar!</span> " + sym("arrow_forward", "action-icon") +
+                "</button>" : "") +
+            "</div>" +
+          "</div>" +
         "</div>" +
       "</div>" +
     "</section>"
