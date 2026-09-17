@@ -6217,6 +6217,9 @@ button,
    - Grids dinâmicos e interatividade tátil amigável para autismo (TEA/TDAH)
    ========================================================================== */
 
+/* Histórico desativado. A implementação desktop ativa está isolada em desktop.css. */
+@media not all {
+
 /* --------------------------------------------------------------------------
    A. Regras Gerais de Viewport Desktop (Zero-Scroll & Edge-to-Edge)
    -------------------------------------------------------------------------- */
@@ -6354,9 +6357,12 @@ button,
   }
 }
 
+}
+
 /* --------------------------------------------------------------------------
    B. Mapa de Aventuras (modulesPage) Desktop: 2 Colunas + Grid 5x2 de Fases
    -------------------------------------------------------------------------- */
+@media not all {
 .map-desktop-grid {
   display: flex;
   flex-direction: column;
@@ -7676,6 +7682,8 @@ button,
     font-size: 1.05rem !important;
     border-radius: 14px !important;
   }
+}
+
 }
 
 

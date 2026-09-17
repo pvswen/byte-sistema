@@ -65,6 +65,7 @@ async function main() {
   await page.waitForTimeout(50);
   await page.evaluate(() => go("settings", { skipNarration: true }));
   await page.waitForTimeout(50);
+  await page.locator("#settings-tab-voice").click();
   assert.strictEqual(await page.locator("[data-voice-settings]").count(), 1);
   await page.locator("[data-voice-mode=automatic]").click();
   await page.locator("#voice-volume").fill("0.5");

@@ -1,0 +1,267 @@
+"use strict";
+
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+
+let chromium = null;
+for (const candidate of [
+  process.env.BYTE_PLAYWRIGHT,
+  "playwright",
+  "C:/Users/Pedro/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js"
+].filter(Boolean)) {
+  try {
+    chromium = require(candidate).chromium;
+    if (chromium) break;
+  } catch (error) {}
+}
+
+const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
+const report = {
+  status: "running",
+  validationDate: "2026-09-17",
+  viewports: [],
+  dynamicChecks: [],
+  pageErrors: [],
+  consoleErrors: [],
+  resourceFailures: []
+};
+const viewports = [
+  { width: 1024, height: 768 },
+  { width: 1280, height: 720 },
+  { width: 1366, height: 768 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 }
+];
+const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "game", "crossword", "settings", "adult", "complete"];
+
+async function settle(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+async function openRoute(page, name) {
+  await page.evaluate((destination) => {
+    if (destination === "lesson") openModule("computer", 0);
+    go(destination, { skipNarration: true });
+  }, name);
+  await settle(page);
+  assert.strictEqual(await page.evaluate(() => state.page), name, "Rota desktop inacessível: " + name);
+}
+
+async function geometry(page, label, checkImages) {
+  await settle(page);
+  const metrics = await page.evaluate(async ({ verifyImages }) => {
+    const visible = (element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) !== 0 && rect.width > 0 && rect.height > 0;
+    };
+    let brokenImages = [];
+    if (verifyImages) {
+      const images = Array.from(document.images).filter((image) => visible(image) && image.getAttribute("src"));
+      await Promise.all(images.map((image) => image.decode().catch(() => {})));
+      brokenImages = images.filter((image) => image.naturalWidth === 0).map((image) => image.getAttribute("src"));
+    }
+    const controls = Array.from(document.querySelectorAll("button, a[href], input, select, [tabindex]:not([tabindex='-1'])"))
+      .filter((element) => visible(element) && !element.matches(".skip-link:not(:focus)") && getComputedStyle(element).position !== "fixed");
+    const outside = controls.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        label: (element.innerText || element.getAttribute("aria-label") || element.tagName).trim().replace(/\s+/g, " ").slice(0, 42),
+        left: Math.round(rect.left),
+        top: Math.round(rect.top),
+        right: Math.round(rect.right),
+        bottom: Math.round(rect.bottom)
+      };
+    }).filter((rect) => rect.left < -1 || rect.top < -1 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1);
+    const blocked = controls.filter((element) => {
+      const rect = element.getBoundingClientRect();
+      const x = Math.max(0, Math.min(innerWidth - 1, rect.left + rect.width / 2));
+      const y = Math.max(0, Math.min(innerHeight - 1, rect.top + rect.height / 2));
+      const hit = document.elementFromPoint(x, y);
+      return hit && hit !== element && !element.contains(hit);
+    }).map((element) => (element.innerText || element.getAttribute("aria-label") || element.tagName).trim().replace(/\s+/g, " ").slice(0, 42));
+    const innerScrollers = Array.from(document.querySelectorAll("main *")).filter((element) => {
+      if (!visible(element)) return false;
+      const style = getComputedStyle(element);
+      return (/auto|scroll/.test(style.overflowX) && element.scrollWidth > element.clientWidth + 2) ||
+        (/auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 2);
+    }).map((element) => element.tagName.toLowerCase() + "." + String(element.className).trim().replace(/\s+/g, "."));
+    const root = document.documentElement;
+    return {
+      route: state.page,
+      documentOverflowX: Math.max(root.scrollWidth, document.body.scrollWidth) - innerWidth,
+      documentOverflowY: Math.max(root.scrollHeight, document.body.scrollHeight) - innerHeight,
+      outside,
+      blocked,
+      innerScrollers,
+      brokenImages,
+      visibleControls: controls.length
+    };
+  }, { verifyImages: Boolean(checkImages) });
+  assert.ok(metrics.documentOverflowX <= 2, label + ": rolagem horizontal de " + metrics.documentOverflowX + "px");
+  assert.ok(metrics.documentOverflowY <= 2, label + ": rolagem vertical de " + metrics.documentOverflowY + "px");
+  assert.deepStrictEqual(metrics.outside, [], label + ": controles fora do viewport");
+  assert.deepStrictEqual(metrics.blocked, [], label + ": controles encobertos");
+  assert.deepStrictEqual(metrics.innerScrollers, [], label + ": rolagem interna encontrada");
+  assert.deepStrictEqual(metrics.brokenImages, [], label + ": imagens quebradas");
+  return metrics;
+}
+
+async function matrix(page) {
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    for (const name of routes) {
+      await openRoute(page, name);
+      const metrics = await geometry(page, viewport.width + "x" + viewport.height + " / " + name, true);
+      if (name !== "welcome") {
+        assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos no desktop");
+        const currentDestinations = await page.locator(".app-navigation [aria-current=page]").count();
+        if (["profile", "tutorial"].includes(name)) assert.strictEqual(currentDestinations, 0, "Tela auxiliar sem destino falso em " + name);
+        else assert.strictEqual(currentDestinations, 1, "Um destino atual em " + name);
+        assert.ok(await page.locator(".desktop-toolbar").isVisible(), "Barra de contexto visível em " + name);
+      }
+      report.viewports.push({ width: viewport.width, height: viewport.height, route: name, controls: metrics.visibleControls });
+    }
+  }
+}
+
+async function dynamicStates(page) {
+  await page.setViewportSize({ width: 1024, height: 768 });
+
+  await openRoute(page, "settings");
+  for (const panel of ["visual", "sound", "voice"]) {
+    await page.evaluate((value) => setSettingsPanel(value), panel);
+    await geometry(page, "ajustes / " + panel, true);
+    assert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1);
+    assert.strictEqual(await page.locator("#settings-panel").getAttribute("aria-labelledby"), "settings-tab-" + panel);
+  }
+  report.dynamicChecks.push("3 painéis de ajustes");
+
+  const categoryKeys = await page.evaluate(() => categories.map((category) => category.key));
+  let modulePages = 0;
+  for (const key of categoryKeys) {
+    await page.evaluate((value) => setCategory(value), key);
+    const pages = await page.evaluate(() => Math.ceil(currentCategory().modules.length / 6));
+    for (let index = 0; index < pages; index += 1) {
+      await page.evaluate((value) => setModulePage(value), index);
+      await geometry(page, "mapa / " + key + " / " + (index + 1), index === 0);
+      const cards = await page.locator(".trail-node").count();
+      assert.ok(cards >= 1 && cards <= 6, "Cada página do mapa deve mostrar até seis fases");
+      modulePages += 1;
+    }
+  }
+  report.dynamicChecks.push(modulePages + " páginas de mapas em 5 áreas");
+
+  await openRoute(page, "adult");
+  let progressPages = 0;
+  for (const key of categoryKeys) {
+    await page.evaluate((value) => setProgressCategory(value), key);
+    const pages = await page.evaluate(() => Math.ceil((categories.find((category) => category.key === state.progressCategory) || categories[0]).modules.length / 6));
+    for (let index = 0; index < pages; index += 1) {
+      await page.evaluate((value) => setProgressPage(value), index);
+      await geometry(page, "progresso / " + key + " / " + (index + 1), index === 0);
+      assert.ok(await page.locator(".progress-page-card").count() <= 6, "Cada página de progresso deve mostrar até seis fases");
+      progressPages += 1;
+    }
+  }
+  report.dynamicChecks.push(progressPages + " páginas de progresso em 5 áreas");
+
+  await page.evaluate(() => { openModule("computer", 0); go("activity", { skipNarration: true }); });
+  await page.locator("#helpButton").click();
+  await geometry(page, "atividade / dica", false);
+  await page.evaluate(() => {
+    const question = currentModule().questions[state.questionIndex];
+    const buttons = Array.from(document.querySelectorAll(".answer-option"));
+    const wrongIndex = question.options.findIndex((option) => option !== question.answer);
+    answer(encodeURIComponent(question.options[wrongIndex]), buttons[wrongIndex]);
+  });
+  await geometry(page, "atividade / tentativa", false);
+  await page.evaluate(() => {
+    const question = currentModule().questions[state.questionIndex];
+    const buttons = Array.from(document.querySelectorAll(".answer-option"));
+    const correctIndex = question.options.indexOf(question.answer);
+    answer(encodeURIComponent(question.answer), buttons[correctIndex]);
+  });
+  await page.waitForTimeout(520);
+  await geometry(page, "atividade / acerto", false);
+  report.dynamicChecks.push("atividade com dica, tentativa e acerto");
+
+  for (const key of categoryKeys) {
+    await page.evaluate((value) => { openModule(value, 0); go("lesson", { skipNarration: true }); }, key);
+    await geometry(page, "lição / " + key, true);
+    await page.evaluate(() => go("game", { skipNarration: true }));
+    await geometry(page, "jogo / " + key, true);
+    await page.evaluate(() => go("crossword", { skipNarration: true }));
+    await geometry(page, "caça-palavras / " + key, false);
+  }
+  report.dynamicChecks.push("lição, jogo e caça-palavras nas 5 áreas");
+
+  assert.strictEqual(await page.locator('button[role="listitem"]').count(), 0, "Botões devem preservar a semântica nativa");
+}
+
+async function screenshots(page) {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const [routeName, filename] of [
+    ["home", "desktop-home.png"],
+    ["modules", "desktop-modules.png"],
+    ["activity", "desktop-activity.png"],
+    ["adult", "desktop-progress.png"]
+  ]) {
+    await openRoute(page, routeName);
+    await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
+  }
+}
+
+async function main() {
+  assert.ok(chromium, "Playwright obrigatório. Instale playwright ou defina BYTE_PLAYWRIGHT.");
+  const executablePath = [
+    process.env.BYTE_BROWSER,
+    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "C:/Program Files/Microsoft/Edge/Application/msedge.exe"
+  ].filter(Boolean).find((candidate) => fs.existsSync(candidate));
+  const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
+  try {
+    const context = await browser.newContext({ viewport: viewports[0], reducedMotion: "reduce" });
+    await context.addInitScript(() => {
+      localStorage.setItem("byte-intro-done", "1");
+      localStorage.setItem("byte-tutorial-done", "1");
+      localStorage.setItem("byte-level", "1");
+      localStorage.setItem("byte-completed", JSON.stringify({ "computer-0": true }));
+      localStorage.setItem("byte-voice-settings", JSON.stringify({ version: 1, mode: "off", voiceURI: "", language: "pt-BR", rate: 1.08, volume: 0.75 }));
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    page.on("pageerror", (error) => report.pageErrors.push(String(error.stack || error)));
+    page.on("console", (message) => {
+      if (message.type() === "error") report.consoleErrors.push({ text: message.text(), location: message.location() });
+    });
+    page.on("requestfailed", (request) => {
+      const error = request.failure()?.errorText || "unknown";
+      if (!error.includes("ERR_ABORTED")) report.resourceFailures.push({ url: request.url(), error });
+    });
+    const file = path.resolve(__dirname, "..", "..", "index.html").replace(/\\/g, "/");
+    await page.goto("file:///" + file, { waitUntil: "load" });
+    fs.mkdirSync(validationDirectory, { recursive: true });
+    await matrix(page);
+    await dynamicStates(page);
+    await screenshots(page);
+    assert.deepStrictEqual(report.pageErrors, [], "Erros JavaScript encontrados");
+    assert.deepStrictEqual(report.consoleErrors, [], "Erros de console encontrados");
+    assert.deepStrictEqual(report.resourceFailures, [], "Falhas de recursos encontradas");
+    report.status = "passed";
+    console.log("desktop browser test: ok (" + report.viewports.length + " layouts; " + report.dynamicChecks.join("; ") + ")");
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((error) => {
+  report.status = "failed";
+  report.error = String(error.stack || error);
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => {
+  fs.mkdirSync(validationDirectory, { recursive: true });
+  fs.writeFileSync(path.join(validationDirectory, "desktop-report.json"), JSON.stringify(report, null, 2) + "\n");
+});

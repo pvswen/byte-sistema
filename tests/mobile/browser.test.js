@@ -81,7 +81,11 @@ async function assertLayout(page, width, name, scale) {
   assert.ok(metrics.overflow <= 2, name + " / " + width + "px / fonte " + scale + "%: overflow horizontal de " + metrics.overflow + "px; " + metrics.overflowingElements.join(", "));
   if (name !== "welcome") {
     assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos persistentes em " + name);
-    assert.ok(await page.locator(".voice-label").isVisible(), "O botão de voz deve mostrar seu texto em " + name);
+    if (width >= 992) {
+      assert.ok(await page.locator(".desktop-voice-toggle").isVisible(), "O botão de voz deve permanecer visível em " + name);
+    } else {
+      assert.ok(await page.locator(".voice-panel").isVisible(), "O painel de voz deve permanecer visível em " + name);
+    }
     if (width <= 700) {
       assert.strictEqual(metrics.navigation.position, "fixed", "Navegação inferior fixa em " + name);
       assert.ok(Math.abs(metrics.navigation.bottom - metrics.viewportHeight) <= 2, "Navegação encostada na base em " + name);
@@ -166,7 +170,9 @@ async function toggleWithFocus(page, selector) {
 async function checkSettings(page) {
   await resetSession(page);
   await route(page, "settings");
-  for (const selector of ["#haptics-toggle", "#lesson-swipe-toggle"]) {
+  for (const item of [{ panel: "sound", selector: "#haptics-toggle" }, { panel: "visual", selector: "#lesson-swipe-toggle" }]) {
+    await page.locator("#settings-tab-" + item.panel).click();
+    const selector = item.selector;
     assert.strictEqual(await page.locator(selector).getAttribute("role"), "switch");
     assert.strictEqual(await page.locator(selector).getAttribute("aria-checked"), "false");
     const name = await page.locator(selector).evaluate((element) => element.getAttribute("aria-label") || (element.getAttribute("aria-labelledby") || "").split(/\s+/).map((id) => document.getElementById(id)?.textContent || "").join(" "));
@@ -177,7 +183,9 @@ async function checkSettings(page) {
   await page.reload({ waitUntil: "load" });
   assert.deepStrictEqual(await page.evaluate(() => ({ haptics: state.haptics, lessonSwipe: state.lessonSwipe })), { haptics: true, lessonSwipe: true });
   await route(page, "settings");
+  await page.locator("#settings-tab-sound").click();
   await toggleWithFocus(page, "#haptics-toggle");
+  await page.locator("#settings-tab-visual").click();
   await toggleWithFocus(page, "#lesson-swipe-toggle");
   report.checks.push("Switches identificados, operáveis por teclado, foco/rolagem preservados e preferências persistentes");
 }
@@ -231,6 +239,7 @@ async function checkHaptics(page) {
   });
   await page.locator('.nav-destination[data-destination="settings"]').click();
   assert.strictEqual(await page.evaluate(() => window.__hapticCalls.length), 0, "Preferência desligada não chama vibrate");
+  await page.locator("#settings-tab-sound").click();
   await page.locator("#haptics-toggle").click();
   await page.locator('.nav-destination[data-destination="home"]').click();
   assert.ok(await page.evaluate(() => window.__hapticCalls.length > 0), "Vibração habilitada acompanha o toque");

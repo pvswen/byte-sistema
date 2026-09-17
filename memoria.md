@@ -1803,3 +1803,47 @@ Para atender à necessidade fundamental de crianças e indivíduos no espectro a
 
 
 
+
+---
+
+## Revisão validada da interface desktop e navegação — 17/09/2026
+
+Esta seção substitui, para o estado atual da aplicação, as descrições anteriores de “zero-scroll” que haviam sido verificadas apenas pela presença de classes. A revisão geométrica encontrou cortes reais em resoluções menores, rolagens internas no mapa e no progresso e controles posicionados fora da área visível. A implementação ativa foi isolada em `desktop.css` e passou a ser verificada pelas dimensões reais no navegador.
+
+### Estrutura e navegação
+
+- O desktop a partir de 992px usa uma barra lateral fixa com quatro destinos previsíveis: **Início**, **Atividades**, **Progresso** e **Ajustes**. O destino atual tem texto, ícone e contraste visual persistente.
+- A barra superior mostra o contexto da tela, o estado da voz e, quando há uma missão em andamento, uma ação direta para retomá-la.
+- A missão ativa agora guarda categoria e módulo. É possível visitar Início, Ajustes, Progresso ou outra categoria e depois retornar à lição, pergunta ou jogo sem perder respostas nem retomar o módulo errado.
+- Os controles principais mantêm áreas confortáveis de interação, foco visível e rótulos diretos. Botões preservam a semântica nativa; etapas usam `aria-current="step"` e as abas de Ajustes ligam corretamente `tab` e `tabpanel`.
+
+### Organização sem rolagem no desktop
+
+- `html`, `body` e o shell ocupam o viewport, sem rolagem horizontal ou vertical nas resoluções desktop suportadas. O conteúdo principal não cria painéis com rolagem interna.
+- O **Mapa de Aventuras** mostra até seis fases por página, em grade 3×2, com paginação explícita. As 131 aventuras continuam acessíveis em 22 páginas distribuídas nas cinco áreas.
+- **Ajustes** foi dividido em três painéis: Visual e conforto, Som e vibração, Voz e leitura. Apenas um grupo de escolhas aparece por vez, reduzindo carga visual e mantendo todos os controles visíveis.
+- **Progresso** usa seletor de área, até seis fases por página e paginação. Os superpoderes digitais permanecem visíveis ao lado.
+- **Pratique** mantém foto e enunciado à esquerda e apresenta as quatro respostas em sequência vertical à direita. Cada resposta tem letra, texto completo e botão próprio de áudio, sem sobreposição.
+- **Veja**, **Jogo**, **Caça-palavras**, **Conclusão**, **Tutorial**, **Perfil**, **Início** e **Boas-vindas** receberam grades e alturas próprias para manter ações essenciais no mesmo campo visual.
+- Em larguras de 992px a 1100px, elementos redundantes são compactados e os cartões se reorganizam para preservar legibilidade. Viewports efetivos abaixo de 992px usam o fluxo mobile com rolagem vertical, inclusive quando o zoom do navegador reduz a largura CSS.
+
+### Conforto sensorial e correções funcionais
+
+- O modo **Super Tranquilo** reduz movimento, espaço visual e ritmo da voz, além de deixar música, efeitos e vibração desligados.
+- A vibração respeita tanto a preferência interna quanto `prefers-reduced-motion` do sistema.
+- A navegação por gesto das lições ignora mouse, multitoque, movimento vertical e cancelamento; toque ou caneta só avançam quando a opção foi ativada.
+- No mobile, cabeçalhos internos podem quebrar linha em zoom de 200%, evitando rolagem horizontal. O painel de voz continua acima do conteúdo e a barra inferior mantém os quatro destinos.
+
+### Validação automatizada executada
+
+- `node --check app.js`: aprovado.
+- `node tests/voice/unit.test.js`: aprovado.
+- `node tests/voice/browser.test.js`: aprovado.
+- `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais, incluindo fonte a 200%, navegação, retomada de sessão, ajustes, conforto, vibração e gestos.
+- `node tests/desktop/browser.test.js`: aprovado em 60 combinações (12 rotas × 5 viewports: 1024×768, 1280×720, 1366×768, 1440×900 e 1920×1080), sem rolagem da página, rolagem interna, controles fora do viewport, controles encobertos, imagens quebradas ou erros de execução.
+- Estados adicionais aprovados: três painéis de Ajustes; 22 páginas de mapas; 22 páginas de Progresso; atividade com dica, tentativa e acerto; lição, jogo e caça-palavras nas cinco áreas.
+- Evidências geradas em `validation/desktop-report.json`, `validation/desktop-home.png`, `validation/desktop-modules.png`, `validation/desktop-activity.png` e `validation/desktop-progress.png`.
+
+### Limite deliberado
+
+- A garantia sem rolagem aplica-se ao desktop com largura mínima de 992px e altura mínima de 600px. Janelas mais baixas usam fluxo vertical como fallback de acessibilidade, evitando corte de conteúdo. A rolagem horizontal permanece bloqueada.

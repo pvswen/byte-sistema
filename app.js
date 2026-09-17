@@ -1102,6 +1102,11 @@ const state = {
   lessonSwipe: savedSettings.lessonSwipe === true,
   comfortBefore: readStoredObject("byte-comfort-before", null),
   activeModulePage: null,
+  activeModule: null,
+  modulePage: 0,
+  settingsPanel: "visual",
+  progressCategory: "computer",
+  progressPage: 0,
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -1215,11 +1220,11 @@ function moduleJourney(phase) {
         sym("flag", "journey-flag-icon") +
         "<span class=\"journey-percent-value\">" + percentage + "%</span>" +
       "</div>" +
-      "<div class=\"journey-macro-steps\" role=\"list\">" +
+      "<div class=\"journey-macro-steps\" role=\"group\" aria-label=\"Etapas da missão\">" +
         steps.map(function (step) {
           const statusClass = (step.current ? " current" : "") + (step.done ? " done" : "");
           const statusIcon = step.done ? sym("check_circle", "step-indicator-icon done-check") : (step.current ? sym("arrow_right", "step-indicator-icon") : "");
-          return "<button class=\"macro-step-pill" + statusClass + "\" " + action("go", [step.target]) + " role=\"listitem\" aria-label=\"Etapa " + esc(step.label) + (step.done ? ", concluída" : step.current ? ", etapa atual" : ", a fazer") + "\">" +
+          return "<button class=\"macro-step-pill" + statusClass + "\" " + action("go", [step.target]) + (step.current ? " aria-current=\"step\"" : "") + " aria-label=\"Etapa " + esc(step.label) + (step.done ? ", concluída" : step.current ? ", etapa atual" : ", a fazer") + "\">" +
             sym(step.icon, "step-icon") +
             "<span class=\"step-text\">" + esc(step.label) + "</span>" +
             "<span class=\"step-count-badge\">" + esc(step.badge) + "</span>" +
@@ -1347,7 +1352,7 @@ function _synthReward(vol) {
 }
 
 function triggerHaptic(kind) {
-  if (!state.haptics || state.reduceMotion) return;
+  if (!state.haptics || motionIsReduced()) return;
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     try {
       if (kind === "tap") {
@@ -1853,9 +1858,14 @@ function layout(content) {
   const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up", "nav-icon");
   const voiceLabel = voiceMode === "off" ? "Voz desligada" : voiceMode === "manual" ? "Voz manual" : "Voz automática";
   const isFirstModuleUnlocked = Boolean(state.completed["computer-0"]);
-  const modulesAction = !isFirstModuleUnlocked ? action("openModule", ["computer", 0]) : action("go", ["modules"]);
-  const modulesLabel = !isFirstModuleUnlocked ? "1ª Aventura" : "Atividades";
+  const hasActiveMission = Boolean(state.activeModulePage);
+  const modulesAction = hasActiveMission ? action("resumeSession", []) : (!isFirstModuleUnlocked ? action("openModule", ["computer", 0]) : action("go", ["modules"]));
+  const modulesLabel = hasActiveMission ? "Atividade atual" : (!isFirstModuleUnlocked ? "1ª Aventura" : "Atividades");
   const navigation = state.page === "welcome" ? "" :
+    "<button class=\"nav-destination\" data-destination=\"home\" " + action("go", ["home"]) + (state.page === "home" ? " aria-current=\"page\"" : "") + ">" +
+      sym("home", "nav-icon") +
+      "<span class=\"nav-label\">Início</span>" +
+    "</button>" +
     "<button class=\"nav-destination\" data-destination=\"modules\" " + modulesAction + "" + (state.page === "modules" || inModule ? " aria-current=\"page\"" : "") + ">" +
       sym("menu_book", "nav-icon") +
       "<span class=\"nav-label\">" + modulesLabel + "</span>" +
@@ -1864,30 +1874,39 @@ function layout(content) {
       sym("insights", "nav-icon") +
       "<span class=\"nav-label\">Progresso</span>" +
     "</button>" +
-    "<button class=\"nav-destination voice-toggle\" data-destination=\"voice\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
-      voiceIcon +
-      "<span class=\"nav-label voice-label\"><span class=\"voice-label-full\">" + voiceLabel + "</span><span class=\"voice-label-short\">Voz</span></span>" +
-    "</button>" +
     "<button class=\"nav-destination settings-button\" data-destination=\"settings\" " + action("go", ["settings"]) + "" + (state.page === "settings" ? " aria-current=\"page\"" : "") + " aria-label=\"Abrir configurações\">" +
       sym("settings", "nav-icon") +
       "<span class=\"nav-label\">Ajustes</span>" +
     "</button>";
   const voicePanel = state.page === "welcome" ? "" : (window.ByteVoice.controls ? window.ByteVoice.controls.panelHTML() : "");
+  const bookmarkedCategory = state.activeModule && categories.find(function (category) { return category.key === state.activeModule.categoryKey; });
+  const bookmarkedModule = bookmarkedCategory && bookmarkedCategory.modules[state.activeModule.index];
+  const sessionModuleTitle = bookmarkedModule ? bookmarkedModule.title : currentModule().title;
   const sessionReturnHtml = (state.activeModulePage && !inModule && (state.page === "settings" || state.page === "adult" || state.page === "home" || state.page === "modules")) ?
     ("<button class=\"session-return\" " + action("resumeSession", []) + " aria-label=\"Retomar missão atual\">" +
       sym("play_arrow", "session-icon") +
-      "<span>Retomar missão: <b>" + esc(currentModule().title) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : state.activeModulePage === "game" ? "Jogo" : "Caça-palavras") + ")</small></span>" +
+      "<span>Retomar missão: <b>" + esc(sessionModuleTitle) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : state.activeModulePage === "game" ? "Jogo" : "Caça-palavras") + ")</small></span>" +
     "</button>") : "";
   const comfortShortcut = state.page === "welcome" ? "" :
     ("<button class=\"comfort-shortcut\" role=\"button\" aria-pressed=\"" + Boolean(state.comfortBefore) + "\" " + action("toggleComfort", []) + " aria-label=\"Menos estímulos\">" +
       sym("spa", "comfort-icon") +
       "<span>Menos estímulos</span>" +
     "</button>");
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell" + (state.page !== "welcome" ? " has-app-navigation" : "") + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button>" + comfortShortcut + "<nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav></header>" + voicePanel + sessionReturnHtml + "<main id=\"main-content\" class=\"page" + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
+  const voiceToggle = state.page === "welcome" ? "" :
+    ("<button class=\"desktop-voice-toggle voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
+      voiceIcon + "<span class=\"voice-label\">" + voiceLabel + "</span></button>");
+  const pageLabels = { home: "Início", modules: "Mapa de aventuras", lesson: "Veja", activity: "Pratique", game: "Jogo", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
+  const desktopToolbar = state.page === "welcome" ? "" :
+    ("<div class=\"desktop-toolbar\"><div class=\"desktop-context\"><span>Você está em</span><strong>" + esc(pageLabels[state.page] || "Byte") + "</strong></div><div class=\"desktop-toolbar-actions\">" + sessionReturnHtml + voiceToggle + voicePanel + "</div></div>");
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell page-shell-" + state.page + (state.page !== "welcome" ? " has-app-navigation" : "") + "\" data-page=\"" + state.page + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav>" + comfortShortcut + "</header>" + desktopToolbar + "<main id=\"main-content\" class=\"page page-" + state.page + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
 }
 
 function resumeSession() {
   if (state.activeModulePage) {
+    if (state.activeModule) {
+      state.activeCategory = state.activeModule.categoryKey;
+      state.moduleIndex = state.activeModule.index;
+    }
     go(state.activeModulePage);
   }
 }
@@ -2654,6 +2673,13 @@ function modulesPage() {
   const nextAdv = findNextAdventure(category);
   const overallPct = Math.round((completedCount / totalModules) * 100);
   const catPct = Math.round((completedCategory / category.modules.length) * 100);
+  const modulePageSize = 6;
+  const modulePageCount = Math.max(1, Math.ceil(category.modules.length / modulePageSize));
+  state.modulePage = Math.max(0, Math.min(modulePageCount - 1, state.modulePage || 0));
+  const modulePageStart = state.modulePage * modulePageSize;
+  const visibleModules = category.modules.map(function (module, index) {
+    return { module: module, index: index };
+  }).slice(modulePageStart, modulePageStart + modulePageSize);
 
   const mascotSpeech = getMascotMessageForScreen("modules", false);
   const mascotHeader = "<div class=\"modules-mascot-zone\">" +
@@ -2763,11 +2789,14 @@ function modulesPage() {
     "<div class=\"trail-header\">" +
       "<div>" +
         "<h3>" + sym("timeline", "section-title-icon") + " Trilha de Fases</h3>" +
-        "<p>Toque em qualquer fase para iniciar ou repetir no seu tempo.</p>" +
+        "<p>Escolha uma das fases desta página. Todas ficam disponíveis sem rolar a tela.</p>" +
       "</div>" +
+      "<span class=\"pager-status\" aria-live=\"polite\">Página " + (state.modulePage + 1) + " de " + modulePageCount + "</span>" +
     "</div>" +
     "<div class=\"adventure-trail\" role=\"list\">" +
-      category.modules.map(function (module, index) {
+      visibleModules.map(function (entry) {
+        const module = entry.module;
+        const index = entry.index;
         const id = category.key + "-" + index;
         const done = Boolean(state.completed[id]);
         const isNext = index === nextAdv.index && !nextAdv.isDone;
@@ -2819,6 +2848,11 @@ function modulesPage() {
         "</div>";
       }).join("") +
     "</div>" +
+    "<div class=\"desktop-pager module-pager\" role=\"group\" aria-label=\"Páginas de fases\">" +
+      "<button class=\"secondary-button\" " + action("setModulePage", [state.modulePage - 1]) + (state.modulePage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Página anterior</span></button>" +
+      "<div class=\"pager-dots\" aria-hidden=\"true\">" + Array.from({ length: modulePageCount }, function (_, index) { return "<i class=\"" + (index === state.modulePage ? "current" : "") + "\"></i>"; }).join("") + "</div>" +
+      "<button class=\"primary\" " + action("setModulePage", [state.modulePage + 1]) + (state.modulePage >= modulePageCount - 1 ? " disabled" : "") + "><span>Próxima página</span>" + sym("arrow_forward") + "</button>" +
+    "</div>" +
   "</div>";
 
   const desktopBody = "<div class=\"map-desktop-grid\">" +
@@ -2838,7 +2872,14 @@ function modulesPage() {
 function setCategory(key) {
   state.activeCategory = key;
   state.moduleIndex = 0;
+  state.modulePage = 0;
   go("modules", { preserveScroll: true });
+}
+
+function setModulePage(page) {
+  const total = Math.max(1, Math.ceil(currentCategory().modules.length / 6));
+  state.modulePage = Math.max(0, Math.min(total - 1, Number(page) || 0));
+  go("modules", { preserveScroll: true, skipNarration: true });
 }
 
 function openModule(categoryKey, index) {
@@ -2848,6 +2889,7 @@ function openModule(categoryKey, index) {
   }
   state.activeCategory = categoryKey;
   state.moduleIndex = index;
+  state.activeModule = { categoryKey: categoryKey, index: index };
   state.lessonIndex = 0;
   state.questionIndex = 0;
   state.lessonsCompleted = [];
@@ -2878,11 +2920,13 @@ function setLessonStep(step) {
 }
 
 let lessonSwipeStart = null;
-let lastLessonSwipeTime = 0;
 
 function handleLessonPointerDown(event) {
   if (state.speaking || !state.lessonSwipe) return;
-  if (event.isPrimary === false) return;
+  if (event.isPrimary === false) {
+    lessonSwipeStart = null;
+    return;
+  }
   if (event.pointerType === "mouse") return;
   if (event.target && event.target.closest("button, a, input, select, textarea")) return;
   event.preventDefault();
@@ -2904,12 +2948,9 @@ function handleLessonPointerUp(event) {
   const deltaTime = Date.now() - lessonSwipeStart.time;
   lessonSwipeStart = null;
 
-  if (Date.now() - lastLessonSwipeTime < 500) return;
-
   if (Math.abs(deltaX) > 45 && deltaY < 65 && deltaTime < 800) {
     if (event.preventDefault) event.preventDefault();
     if (event.stopPropagation) event.stopPropagation();
-    lastLessonSwipeTime = Date.now();
     if (deltaX < -45) {
       triggerHaptic("tap");
       nextLesson();
@@ -4650,11 +4691,14 @@ function settings() {
     "</div>" +
   "</div>";
 
-  const desktopCards = "<div class=\"settings-desktop-grid\">" +
-    "<div class=\"settings-col-1\">" + comfortHero + visualCard + "</div>" +
-    "<div class=\"settings-col-2\">" + soundCard + "</div>" +
-    "<div class=\"settings-col-3\">" + voiceCard + "</div>" +
-  "</div>";
+  const settingPanels = { visual: comfortHero + visualCard, sound: soundCard, voice: voiceCard };
+  if (!settingPanels[state.settingsPanel]) state.settingsPanel = "visual";
+  const settingsTabs = "<div class=\"settings-tabs\" role=\"tablist\" aria-label=\"Grupos de ajustes\">" +
+    [{ key: "visual", icon: "visibility", label: "Visual e conforto" }, { key: "sound", icon: "music_note", label: "Som e vibração" }, { key: "voice", icon: "record_voice_over", label: "Voz e leitura" }].map(function (tab) {
+      const selected = state.settingsPanel === tab.key;
+      return "<button id=\"settings-tab-" + tab.key + "\" class=\"settings-tab" + (selected ? " selected" : "") + "\" role=\"tab\" aria-controls=\"settings-panel\" aria-selected=\"" + selected + "\" " + action("setSettingsPanel", [tab.key]) + ">" + sym(tab.icon) + "<span>" + tab.label + "</span></button>";
+    }).join("") + "</div>";
+  const desktopCards = settingsTabs + "<div id=\"settings-panel\" class=\"settings-panel\" role=\"tabpanel\" aria-labelledby=\"settings-tab-" + state.settingsPanel + "\">" + settingPanels[state.settingsPanel] + "</div>";
 
   return layout(
     "<section class=\"section narrow settings-section\">" +
@@ -4668,6 +4712,12 @@ function settings() {
     "</section>"
   );
 }
+function setSettingsPanel(panel) {
+  if (!["visual", "sound", "voice"].includes(panel)) return;
+  state.settingsPanel = panel;
+  go("settings", { preserveScroll: true, skipNarration: true });
+}
+
 function toggleSound() {
   state.sound = !state.sound;
   saveSettings();
@@ -4736,13 +4786,13 @@ function testCalmMusic() {
 }
 
 function applySuperCalmMode() {
-  state.sound = true;
+  state.sound = false;
   state.music = false;
-  state.volume = 0.55;
+  state.volume = 0.25;
   state.reduceMotion = true;
   state.visualDensity = "low";
   state.responseTime = "calm";
-  state.haptics = true;
+  state.haptics = false;
   if (typeof voicePreferences !== "undefined" && voicePreferences && typeof voicePreferences.set === "function") {
     voicePreferences.set({ rate: 0.85, mode: "manual", volume: 0.75 });
   }
@@ -4820,6 +4870,48 @@ function toggleResponse() {
   go("settings", { preserveScroll: true });
 }
 
+function progressCategoryPanel() {
+  const active = categories.find(function (category) { return category.key === state.progressCategory; }) || categories[0];
+  state.progressCategory = active.key;
+  const pageSize = 6;
+  const pageCount = Math.max(1, Math.ceil(active.modules.length / pageSize));
+  state.progressPage = Math.max(0, Math.min(pageCount - 1, state.progressPage || 0));
+  const start = state.progressPage * pageSize;
+  const items = active.modules.map(function (module, index) { return { module: module, index: index }; }).slice(start, start + pageSize);
+  const completedCount = active.modules.filter(function (_, index) { return state.completed[active.key + "-" + index]; }).length;
+  const percent = Math.round(completedCount / active.modules.length * 100);
+  const tabs = "<div class=\"progress-category-tabs\" role=\"group\" aria-label=\"Áreas do progresso\">" + categories.map(function (category) {
+    const selected = category.key === active.key;
+    return "<button aria-pressed=\"" + selected + "\" class=\"progress-category-tab" + (selected ? " selected" : "") + "\" " + action("setProgressCategory", [category.key]) + ">" + (category.logo ? "<img src=\"" + category.logo + "\" alt=\"\">" : sym("category")) + "<span>" + esc(category.label) + "</span></button>";
+  }).join("") + "</div>";
+  const cards = "<div class=\"progress-page-grid\" role=\"group\" aria-label=\"Fases da área selecionada\">" + items.map(function (entry) {
+    const done = Boolean(state.completed[active.key + "-" + entry.index]);
+    const module = entry.module;
+    return "<button class=\"progress-page-card" + (done ? " done" : "") + "\" " + action("openModule", [active.key, entry.index]) + ">" +
+      "<img src=\"" + (module.photo || module.icon) + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+      "<span><small>Fase " + String(entry.index + 1).padStart(2, "0") + (done ? " · concluída" : " · a fazer") + "</small><b>" + esc(module.title) + "</b></span>" +
+      sym(done ? "check_circle" : "arrow_forward") + "</button>";
+  }).join("") + "</div>";
+  return "<section class=\"progress-category-panel card\">" + tabs +
+    "<div class=\"progress-category-summary\"><div><span class=\"eyebrow\">ÁREA SELECIONADA</span><h3>" + esc(active.title) + "</h3></div><strong>" + completedCount + "/" + active.modules.length + " · " + percent + "%</strong></div>" + cards +
+    "<div class=\"desktop-pager progress-pager\" role=\"group\" aria-label=\"Páginas do progresso\"><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage - 1]) + (state.progressPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Anterior</span></button><span class=\"pager-status\">Página " + (state.progressPage + 1) + " de " + pageCount + "</span><button class=\"primary\" " + action("setProgressPage", [state.progressPage + 1]) + (state.progressPage >= pageCount - 1 ? " disabled" : "") + "><span>Próxima</span>" + sym("arrow_forward") + "</button></div>" +
+  "</section>";
+}
+
+function setProgressCategory(key) {
+  if (!categories.some(function (category) { return category.key === key; })) return;
+  state.progressCategory = key;
+  state.progressPage = 0;
+  go("adult", { preserveScroll: true, skipNarration: true });
+}
+
+function setProgressPage(page) {
+  const active = categories.find(function (category) { return category.key === state.progressCategory; }) || categories[0];
+  const pageCount = Math.max(1, Math.ceil(active.modules.length / 6));
+  state.progressPage = Math.max(0, Math.min(pageCount - 1, Number(page) || 0));
+  go("adult", { preserveScroll: true, skipNarration: true });
+}
+
 function adult() {
   const completedCount = Object.keys(state.completed).length;
   const overallPct = Math.round((completedCount / totalModules) * 100);
@@ -4892,7 +4984,7 @@ function adult() {
     "</div>" +
   "</div>";
 
-  const categoriesHtml = "<div class=\"progress-categories-section\">" +
+  const legacyCategoriesHtml = "<div class=\"progress-categories-section\">" +
     "<div class=\"progress-section-header\">" +
       "<div>" +
         "<h3>" + sym("category", "section-title-icon") + " Conquistas por Área de Aprendizado</h3>" +
@@ -5010,7 +5102,7 @@ function adult() {
         heroBannerHtml +
         metricsGridHtml +
         "<div class=\"progress-desktop-body\">" +
-          "<div class=\"progress-categories-col\">" + categoriesHtml + "</div>" +
+          "<div class=\"progress-categories-col\">" + progressCategoryPanel() + "</div>" +
           "<div class=\"progress-powers-col\">" + powersHtml + "</div>" +
         "</div>" +
         footerActionsHtml +
@@ -5139,18 +5231,7 @@ function readPage(page) {
 let touchSwipeStart = null;
 
 function setupLessonSwipe() {
-  const card = document.querySelector(".lesson-card");
-  if (!card) return;
-
-  card.addEventListener("pointerdown", function (event) {
-    if (event.isPrimary === false) return;
-    if (event.target.closest("button, a, input, select, textarea")) return;
-    touchSwipeStart = {
-      x: event.clientX,
-      y: event.clientY,
-      time: Date.now()
-    };
-  }, { passive: true });
+  touchSwipeStart = null;
 }
 
 let lastInteractedElement = null;
@@ -5259,6 +5340,7 @@ function go(page, options) {
     state.activeModulePage = page;
   } else if (page === "complete") {
     state.activeModulePage = null;
+    state.activeModule = null;
   }
 
   currentVoiceVisit = state.page + "-" + navigationVersion;

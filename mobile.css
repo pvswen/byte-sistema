@@ -1644,3 +1644,21 @@ body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
     transform: none !important;
   }
 }
+
+@media (max-width: 480px) {
+  .activity-top,
+  .question-nav-bar {
+    flex-wrap: wrap !important;
+  }
+
+  .lesson-stage-pill,
+  .question-badge-pill,
+  .game-badge-pill,
+  .timer-box {
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+}
