@@ -6210,64 +6210,157 @@ button,
 }
 
 /* ==========================================================================
-   17. Desktop Layout Adaptations (Mapas de Aventuras, Pratique, Jogo, Caça-Palavras)
-   Focado em visualização completa sem rolagem (Zero-Scroll), imagens nítidas
-   e espaçamento sensorial calmo para crianças e pessoas autistas (TEA).
+   17. Desktop Zero-Scroll & Edge-to-Edge Layout Reformulation (100dvh Full-Bleed)
+   Reformulação completa para telas desktop (min-width: 992px):
+   - Zero-Scroll absoluto (sem rolagem vertical ou horizontal)
+   - Elementos expandidos até as bordas (edge-to-edge / full-bleed)
+   - Grids dinâmicos e interatividade tátil amigável para autismo (TEA/TDAH)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   A. Regras Gerais de Viewport Desktop para Telas com Atividades
+   A. Regras Gerais de Viewport Desktop (Zero-Scroll & Edge-to-Edge)
    -------------------------------------------------------------------------- */
 @media (min-width: 992px) {
-  .shell:has(.has-journey) {
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  html, body {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
   }
 
-  .shell:has(.has-journey) .topbar {
-    margin-bottom: 12px;
-    min-height: 56px;
+  .shell {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 8px 16px 10px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
   }
 
-  .has-journey {
-    gap: 10px;
+  .shell.has-app-navigation {
+    padding-bottom: 10px !important;
   }
 
-  .has-journey > .section {
-    padding: 0 12px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .topbar {
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
+    min-height: 48px !important;
+    max-height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
   }
 
-  .activity-card.question-card,
-  .activity-card.game-card,
-  .activity-card.crossword-card {
-    padding: 18px 24px;
-    width: min(100%, 1080px);
-    margin: 0 auto;
-    border-radius: 24px;
+  .topbar .brand {
+    padding: 2px 0 !important;
+    font-size: 1.25rem !important;
   }
 
-  .question-nav-bar {
-    margin-bottom: 8px;
-    min-height: 44px;
+  .topbar .brand-logo {
+    height: 38px !important;
   }
 
-  .question-header-banner {
-    margin-bottom: 8px;
+  .comfort-shortcut {
+    min-height: 38px !important;
+    padding: 6px 14px !important;
+    font-size: 0.88rem !important;
+    border-radius: 99px !important;
+  }
+
+  .nav.app-navigation {
+    display: flex !important;
+    gap: 8px !important;
+  }
+
+  .nav.app-navigation .nav-destination {
+    min-height: 40px !important;
+    padding: 6px 14px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
+  }
+
+  .session-return {
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
+    min-height: 36px !important;
+    padding: 4px 14px !important;
+    font-size: 0.88rem !important;
+    border-radius: 12px !important;
+  }
+
+  #voice-panel {
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  main#main-content.page {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 6px !important;
+  }
+
+  .section {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .section.narrow {
+    max-width: 100% !important;
+  }
+
+  .card {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    border-radius: 20px !important;
+    box-shadow: 0 6px 20px rgba(104, 68, 215, 0.08), 0 2px 0 var(--cat-color, #6844d7) !important;
+  }
+
+  .module-journey {
+    flex-shrink: 0 !important;
+    margin-top: 4px !important;
+    min-height: 42px !important;
+    padding: 4px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .macro-step-pill {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   B. Mapa de Aventuras (modulesPage) Desktop
+   B. Mapa de Aventuras (modulesPage) Desktop: 2 Colunas + Grid 5x2 de Fases
    -------------------------------------------------------------------------- */
 .map-desktop-grid {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
 }
 
@@ -6275,219 +6368,238 @@ button,
 .map-trail-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   width: 100%;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   .module-picker .map-card {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 24px 28px;
-    border-radius: 28px;
+    padding: 12px 18px !important;
+    overflow: hidden !important;
   }
 
   .module-picker-head {
-    margin-bottom: 22px;
+    flex-shrink: 0 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .modules-mascot-zone {
+    gap: 10px !important;
+  }
+
+  .modules-speech-bubble {
+    padding: 6px 14px !important;
+    font-size: 0.92rem !important;
   }
 
   .map-desktop-grid {
-    display: grid;
-    grid-template-columns: 440px 1fr;
-    gap: 28px;
-    align-items: start;
+    display: grid !important;
+    grid-template-columns: 360px 1fr !important;
+    gap: 18px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
   }
 
   .map-sidebar-col {
-    position: sticky;
-    top: 12px;
-    gap: 20px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    justify-content: space-between !important;
   }
 
   .hero-adventure-card {
-    margin-bottom: 0;
-    padding: 20px;
-    gap: 16px;
-    border-radius: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    background: linear-gradient(145deg, #ffffff 0%, #fbf9ff 60%, #f4edff 100%);
-    box-shadow: 0 8px 22px rgba(104, 68, 215, 0.12), 0 3px 0 var(--cat-color, #6844d7);
+    margin-bottom: 0 !important;
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: linear-gradient(145deg, #ffffff 0%, #fbf9ff 60%, #f4edff 100%) !important;
+    box-shadow: 0 4px 16px rgba(104, 68, 215, 0.1) !important;
+    flex-shrink: 0 !important;
   }
 
   .hero-adv-visual {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 14px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
   }
 
   .hero-icon-container {
-    width: 104px;
-    height: 104px;
-    flex: 0 0 104px;
-    border-radius: 20px;
-    border: 3px solid #e0d8f2;
-    padding: 4px;
-    box-shadow: 0 4px 14px rgba(104, 68, 215, 0.15);
+    width: 64px !important;
+    height: 64px !important;
+    flex: 0 0 64px !important;
+    border-radius: 14px !important;
+    border: 2px solid #e0d8f2 !important;
+    padding: 3px !important;
   }
 
   .hero-adv-icon {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 14px;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
   }
 
   .hero-adv-info h2 {
-    font-size: 1.25rem;
-    margin: 4px 0;
-    line-height: 1.25;
+    font-size: 1.1rem !important;
+    margin: 2px 0 !important;
+    line-height: 1.2 !important;
   }
 
   .hero-adv-info p {
-    font-size: 0.92rem;
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  .hero-adv-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
+    font-size: 0.82rem !important;
+    margin: 0 !important;
   }
 
   .hero-adv-meta span {
-    font-size: 0.76rem;
-    padding: 3px 8px;
-    background: #f0ebfa;
-    border-radius: 8px;
-    color: #4b3a6c;
-  }
-
-  .hero-adv-action {
-    width: 100%;
-    margin-top: 4px;
+    font-size: 0.74rem !important;
+    padding: 2px 6px !important;
   }
 
   .hero-play-btn {
-    width: 100%;
-    min-height: 52px;
-    font-size: 1.05rem;
-    font-weight: 900;
-    border-radius: 16px;
-    justify-content: center;
-  }
-
-  .category-section-wrap {
-    margin-bottom: 0;
+    width: 100% !important;
+    min-height: 42px !important;
+    font-size: 0.98rem !important;
+    border-radius: 14px !important;
+    margin-top: 2px !important;
   }
 
   .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .category-card:last-child {
-    grid-column: span 2;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+    margin: 0 !important;
   }
 
   .category-card {
-    padding: 12px 14px;
-    border-radius: 16px;
-    min-height: 72px;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    min-height: 46px !important;
   }
 
   .cat-card-icon-wrap {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    padding: 4px;
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    border-radius: 8px !important;
+    padding: 2px !important;
   }
 
   .cat-card-details b {
-    font-size: 0.98rem;
+    font-size: 0.88rem !important;
+  }
+
+  .cat-card-details small {
+    font-size: 0.74rem !important;
+  }
+
+  .map-trail-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+    flex: 1 1 0% !important;
+    overflow: hidden !important;
   }
 
   .active-category-banner {
-    margin-bottom: 0;
-    padding: 14px 18px;
-    border-radius: 0 18px 18px 0;
+    margin-bottom: 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 14px !important;
+    flex-shrink: 0 !important;
   }
 
   .active-cat-logo-wrap {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border-radius: 10px !important;
   }
 
   .active-cat-left h2 {
-    font-size: 1.2rem;
+    font-size: 1.05rem !important;
   }
 
   .active-cat-left p {
-    font-size: 0.88rem;
-  }
-
-  .active-cat-badge {
-    padding: 6px 12px;
-    border-radius: 12px;
+    font-size: 0.8rem !important;
   }
 
   .adventure-trail-wrap {
-    margin-top: 0;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    margin-top: 0 !important;
   }
 
   .adventure-trail {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px 10px !important;
+    position: relative !important;
+  }
+
+  .adventure-trail::before {
+    display: none !important;
+  }
+
+  .trail-node {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .trail-step-circle {
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+    font-size: 0.8rem !important;
+    border-width: 2px !important;
   }
 
   .trail-card {
-    padding: 10px 14px;
-    border-radius: 16px;
-    gap: 12px;
+    flex: 1 !important;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    min-height: 44px !important;
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
   }
 
   .trail-icon-box {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    border-radius: 14px;
-  }
-
-  .trail-icon {
-    border-radius: 10px;
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border-radius: 8px !important;
   }
 
   .trail-info h4 {
-    font-size: 0.96rem;
-    line-height: 1.25;
-    margin-bottom: 2px;
+    font-size: 0.88rem !important;
+    margin: 0 !important;
   }
 
   .trail-info p {
-    font-size: 0.8rem;
-    line-height: 1.3;
-  }
-
-  .trail-step-badge {
-    padding: 2px 8px;
-    font-size: 0.72rem;
+    font-size: 0.76rem !important;
+    margin: 0 !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   C. Pratique (activity) Desktop
+   C. Pratique (activity) Desktop: Split 2 Colunas + Estímulo Visual
    -------------------------------------------------------------------------- */
 .activity-desktop-split {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
 }
 
@@ -6495,155 +6607,165 @@ button,
 .activity-options-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
 }
 
 .activity-support-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 2px;
   flex-wrap: wrap;
 }
 
-.activity-options-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 2px;
-}
-
 @media (min-width: 992px) {
+  .activity-card.question-card {
+    padding: 10px 18px !important;
+    overflow: hidden !important;
+    justify-content: space-between !important;
+  }
+
+  .question-nav-bar {
+    margin-bottom: 4px !important;
+    min-height: 36px !important;
+    flex-shrink: 0 !important;
+  }
+
   .question-dots-track {
-    margin: 2px auto 10px;
-    gap: 6px;
+    margin: 0 auto 4px !important;
+    gap: 6px !important;
   }
 
   .q-dot {
-    width: 32px;
-    height: 32px;
-    font-size: 0.88rem;
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.82rem !important;
   }
 
   .activity-desktop-split {
-    display: grid;
-    grid-template-columns: 1fr 1.08fr;
-    gap: 24px;
-    align-items: start;
+    display: grid !important;
+    grid-template-columns: 1fr 1.08fr !important;
+    gap: 18px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: center !important;
+  }
+
+  .activity-visual-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    height: 100% !important;
   }
 
   .question-prompt-text {
-    font-size: 1.2rem !important;
+    font-size: 1.15rem !important;
     font-weight: 800 !important;
-    line-height: 1.42 !important;
+    line-height: 1.35 !important;
     color: #241544 !important;
-    margin: 0 0 6px 0 !important;
-    max-width: 100% !important;
+    margin: 0 0 4px 0 !important;
   }
 
   .activity-photo-frame {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 0 8px 0;
-    border-radius: 20px;
-    border: 2.5px solid #ded5f2;
-    overflow: hidden;
-    background: #0b101f;
-    box-shadow: 0 6px 20px rgba(45, 25, 80, 0.1);
+    width: 100% !important;
+    max-height: 220px !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 16px !important;
+    border: 2px solid #ded5f2 !important;
+    overflow: hidden !important;
+    background: #0b101f !important;
+    box-shadow: 0 4px 14px rgba(45, 25, 80, 0.1) !important;
+    margin: 0 !important;
   }
 
   .activity-photo-img {
     width: 100% !important;
-    aspect-ratio: 16 / 10 !important;
-    max-height: 260px !important;
+    height: 100% !important;
     object-fit: cover !important;
-    object-position: center center !important;
-    display: block;
+    object-position: center !important;
+    display: block !important;
   }
 
   .activity-photo-tag {
-    padding: 8px 14px;
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: #4b3869;
-    background: #f7f4fc;
-    border-top: 1.5px solid #eae2f8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    padding: 6px 12px !important;
+    font-size: 0.82rem !important;
   }
 
   .activity-support-actions button {
-    min-height: 48px;
-    padding: 10px 16px;
-    font-size: 0.94rem;
-    border-radius: 14px;
-    font-weight: 800;
+    min-height: 42px !important;
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+  }
+
+  .activity-options-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    height: 100% !important;
   }
 
   .quiz-options {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
   }
 
   .answer-option-row {
-    display: flex;
-    gap: 8px;
-    align-items: stretch;
+    display: flex !important;
+    gap: 6px !important;
+    align-items: stretch !important;
   }
 
   .answer-option {
-    min-height: 62px;
-    flex: 1;
-    padding: 10px 16px;
-    border: 2.5px solid #d0c8e2;
-    border-radius: 16px;
-    box-shadow: 0 3px 0 #ded6ee;
-    font-size: 1.05rem;
-    font-weight: 800;
-    gap: 12px;
+    min-height: 52px !important;
+    flex: 1 !important;
+    padding: 6px 12px !important;
+    border: 2px solid #d0c8e2 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 0 #ded6ee !important;
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    gap: 10px !important;
   }
 
   .answer-letter {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    border-radius: 12px;
-    font-size: 1.15rem;
-  }
-
-  .answer-text {
-    font-size: 1.02rem;
-    line-height: 1.35;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    border-radius: 10px !important;
+    font-size: 1rem !important;
   }
 
   .answer-speaker-btn {
-    width: 48px;
-    min-width: 48px;
-    min-height: 62px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
+    width: 42px !important;
+    min-width: 42px !important;
+    min-height: 52px !important;
+    border-radius: 12px !important;
   }
 
   #feedback {
-    margin: 4px 0 0 0;
-    min-height: 44px;
-    border-radius: 14px;
+    margin: 2px 0 0 0 !important;
+    min-height: 36px !important;
+    border-radius: 12px !important;
+    font-size: 0.9rem !important;
+    padding: 6px 12px !important;
   }
 
   .activity-options-actions .alternatives-listen-button {
-    min-height: 44px;
-    padding: 8px 16px;
-    font-size: 0.92rem;
-    border-radius: 12px;
+    min-height: 38px !important;
+    padding: 6px 12px !important;
+    font-size: 0.88rem !important;
+    border-radius: 10px !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   D. Jogo (game) Desktop
+   D. Jogo (game) Desktop: Arena Proporcional e Sem Rolagem
    -------------------------------------------------------------------------- */
 .game-stage-wrapper {
   display: flex;
@@ -6654,127 +6776,109 @@ button,
 }
 
 @media (min-width: 992px) {
-  .game-card {
-    max-width: 960px;
+  .activity-card.game-card {
+    padding: 10px 18px !important;
+    overflow: hidden !important;
+    justify-content: space-between !important;
   }
 
-  .game-header-banner {
-    margin-bottom: 6px;
+  .game-stage-wrapper {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    justify-content: space-evenly !important;
+    gap: 6px !important;
   }
 
   .game-prompt-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 18px;
-    margin: 0 0 10px;
-    background: #f6f3fc;
-    border-radius: 18px;
-    border: 1.5px solid #e1d8f2;
-    box-sizing: border-box;
-    width: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 6px 14px !important;
+    margin: 0 !important;
+    background: #f6f3fc !important;
+    border-radius: 14px !important;
+    border: 1.5px solid #e1d8f2 !important;
+    width: 100% !important;
+    max-width: 860px !important;
   }
 
   .game-prompt-text {
     margin: 0 !important;
-    font-size: 1.05rem !important;
+    font-size: 1.02rem !important;
     font-weight: 800 !important;
     color: #28194a !important;
-    line-height: 1.4 !important;
-    max-width: 620px;
-  }
-
-  .game-controls-bar {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
+    line-height: 1.35 !important;
   }
 
   .game-controls-bar button {
-    min-height: 44px;
-    padding: 8px 16px;
-    font-size: 0.92rem;
-    border-radius: 14px;
+    min-height: 38px !important;
+    padding: 6px 12px !important;
+    font-size: 0.88rem !important;
+    border-radius: 10px !important;
   }
 
   .game-arena-stage {
-    min-height: 250px;
-    max-height: 380px;
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 16px 20px;
-    background: #faf8fe;
-    border: 2.5px solid #e3d9f3;
-    border-radius: 24px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    min-height: 180px !important;
+    max-height: 320px !important;
+    width: 100% !important;
+    max-width: 860px !important;
+    margin: 0 auto !important;
+    padding: 10px 16px !important;
+    background: #faf8fe !important;
+    border: 2px solid #e3d9f3 !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   .monitor-sim-frame {
-    height: 210px;
-    width: min(100%, 390px);
-    padding: 12px;
+    height: 190px !important;
+    width: min(100%, 360px) !important;
+    padding: 10px !important;
   }
 
   .cpu-sim-frame {
-    height: 210px;
-    width: min(100%, 350px);
-    padding: 14px;
+    height: 190px !important;
+    width: min(100%, 320px) !important;
+    padding: 10px !important;
   }
 
   .keyboard-sim-frame {
-    max-height: 175px;
-    width: min(100%, 450px);
+    max-height: 160px !important;
+    width: min(100%, 420px) !important;
   }
 
   .webcam-viewfinder {
-    height: 175px;
-    width: min(100%, 340px);
+    height: 160px !important;
+    width: min(100%, 310px) !important;
   }
 
   #gameFeedback {
-    margin: 6px auto;
-    min-height: 42px;
-    padding: 8px 20px;
-    font-size: 1rem;
-    font-weight: 800;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .game-solved-actions {
-    margin-top: 4px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
+    margin: 4px auto !important;
+    min-height: 36px !important;
+    padding: 6px 18px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
   }
 
   .game-advance-button {
-    min-height: 52px;
-    padding: 12px 32px;
-    font-size: 1.12rem;
-    font-weight: 900;
-    border-radius: 99px;
-    background: linear-gradient(135deg, #1cb886, #12936a) !important;
-    box-shadow: 0 6px 18px rgba(28, 184, 134, 0.35) !important;
+    min-height: 46px !important;
+    padding: 8px 26px !important;
+    font-size: 1.05rem !important;
+    border-radius: 99px !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   E. Caça-Palavras (crossword) Desktop
+   E. Caça-Palavras (crossword) Desktop: Grade 10x10 + Painel Lateral Integrado
    -------------------------------------------------------------------------- */
 .crossword-desktop-layout {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
 }
 
@@ -6782,165 +6886,115 @@ button,
 .crossword-panel-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
 }
 
 @media (min-width: 992px) {
-  .crossword-card {
-    max-width: 1040px;
-  }
-
-  .crossword-header-banner {
-    margin-bottom: 6px;
+  .activity-card.crossword-card {
+    padding: 10px 18px !important;
+    overflow: hidden !important;
+    justify-content: space-between !important;
   }
 
   .crossword-instruction {
-    font-size: 1rem !important;
-    margin: 0 auto 8px !important;
-    text-align: center;
+    font-size: 0.95rem !important;
+    margin: 0 auto 4px !important;
   }
 
   .crossword-desktop-layout {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 28px;
-    align-items: start;
-    justify-content: center;
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    gap: 20px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
   }
 
   .crossword-grid-col {
-    align-items: center;
-    gap: 6px;
+    align-items: center !important;
+    gap: 4px !important;
   }
 
   .crossword-touch-preview {
-    width: 420px;
-    max-width: 100%;
-    min-height: 38px;
-    padding: 6px 14px;
-    margin: 0 0 4px;
-    font-size: 0.92rem;
+    width: 360px !important;
+    min-height: 34px !important;
+    padding: 4px 12px !important;
+    font-size: 0.88rem !important;
+    margin: 0 !important;
   }
 
   .word-grid {
-    width: 420px;
-    height: 420px;
-    max-width: 420px;
-    margin: 0;
-    padding: 10px;
-    gap: 5px;
-    border-radius: 20px;
-    background: #eae3f7;
-    border: 2.5px solid #d3c4ed;
+    width: min(370px, 44vh) !important;
+    height: min(370px, 44vh) !important;
+    max-width: 370px !important;
+    max-height: 370px !important;
+    padding: 6px !important;
+    gap: 3px !important;
+    border-radius: 16px !important;
   }
 
   .puzzle-cell {
-    font-size: 1.25rem;
-    font-weight: 900;
-    border-radius: 8px;
-    border: 1.5px solid #d5c8ed;
-    box-shadow: 0 2px 0 #cac0df;
+    font-size: 1.15rem !important;
+    border-radius: 6px !important;
   }
 
   .crossword-panel-col {
-    min-width: 320px;
-    max-width: 440px;
-    gap: 10px;
-  }
-
-  .crossword-status-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0;
-  }
-
-  .words-counter-pill {
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    border-radius: 99px;
+    min-width: 280px !important;
+    max-width: 380px !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    height: 100% !important;
   }
 
   .word-bank-container {
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: #f7f4fc;
-    border: 2px solid #e1d8f2;
+    padding: 8px 12px !important;
+    border-radius: 14px !important;
+    margin: 0 !important;
   }
 
   .word-bank-header {
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: #522ea8;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 0.9rem !important;
+    margin-bottom: 6px !important;
   }
 
   .word-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    gap: 4px !important;
   }
 
   .word-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 14px;
-    border-radius: 12px;
-    font-size: 1.02rem;
-    font-weight: 900;
-    background: #ffffff;
-    border: 2px solid #d9cef0;
-    box-shadow: 0 2px 0 #cfc2eb;
-  }
-
-  .word-chip.found {
-    background: #e6f9f2;
-    border-color: #20b384;
-    color: #065b44;
-    text-decoration: line-through;
-  }
-
-  .word-chip.hinted {
-    background: #fff4d4;
-    border-color: #f1b327;
-    color: #7d5206;
-    box-shadow: 0 0 0 2.5px #fde28e;
+    padding: 6px 10px !important;
+    font-size: 0.94rem !important;
+    border-radius: 10px !important;
   }
 
   #crosswordFeedback {
-    margin: 0;
-    min-height: 42px;
-    padding: 8px 14px;
-    border-radius: 14px;
-    font-size: 0.96rem;
-    font-weight: 800;
-  }
-
-  .crossword-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    margin-top: 4px;
+    min-height: 36px !important;
+    padding: 6px 12px !important;
+    font-size: 0.9rem !important;
+    border-radius: 12px !important;
   }
 
   .crossword-actions button {
-    min-height: 46px;
-    font-size: 0.95rem;
-    border-radius: 14px;
+    min-height: 42px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
   }
 
+  .crossword-actions .primary {
+    min-height: 46px !important;
+    font-size: 1.05rem !important;
+    border-radius: 14px !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
-   E. Boas-Vindas (welcome) Desktop Zero-Scroll
+   F. Boas-vindas (welcome) Desktop: Cockpit 2 Colunas (Acolhimento + Conforto)
    -------------------------------------------------------------------------- */
-.welcome-desktop-layout {
+.welcome-desktop-grid {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -6951,268 +7005,136 @@ button,
 .welcome-right-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
 }
 
 @media (min-width: 992px) {
   .welcome-section {
-    height: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 6px 0;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
   }
 
   .welcome-card-modern {
-    max-width: 1240px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 18px 24px;
-    box-sizing: border-box;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    padding: 14px 20px !important;
+    border-radius: 22px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    overflow: hidden !important;
   }
 
-  .welcome-desktop-layout {
-    display: grid;
-    grid-template-columns: 1.12fr 1fr;
-    gap: 22px;
-    align-items: stretch;
-    flex: 1;
-    min-height: 0;
+  .welcome-desktop-grid {
+    display: grid !important;
+    grid-template-columns: 1.05fr 1fr !important;
+    gap: 20px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
   }
 
   .welcome-left-col {
-    justify-content: space-between;
-    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 10px !important;
+    height: 100% !important;
   }
 
   .welcome-hero-zone {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: #faf7ff;
-    padding: 12px 18px;
-    border-radius: 20px;
-    border: 2px solid #e3d9f3;
-  }
-
-  .welcome-mascot-pod {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .welcome-mascot-avatar {
-    width: 80px;
-    height: 80px;
-  }
-
-  .welcome-mascot-tag {
-    font-size: 0.76rem;
-    padding: 2px 8px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 0 !important;
   }
 
   .welcome-dialog-bubble {
-    flex: 1;
-    min-width: 0;
+    padding: 10px 14px !important;
   }
 
   .welcome-dialog-bubble h1 {
-    font-size: 1.25rem;
-    margin: 0 0 4px 0;
-    color: #261548;
-    line-height: 1.25;
+    font-size: 1.25rem !important;
+    margin: 0 0 4px 0 !important;
   }
 
   .welcome-dialog-text {
-    font-size: 0.92rem;
-    line-height: 1.35;
-    margin: 0 0 8px 0;
-    color: #4b396e;
-  }
-
-  .welcome-bubble-listen-btn {
-    min-height: 38px;
-    padding: 6px 14px;
-    font-size: 0.86rem;
-    border-radius: 99px;
+    font-size: 0.92rem !important;
+    line-height: 1.35 !important;
+    margin: 0 0 6px 0 !important;
   }
 
   .welcome-routine-container {
-    background: #f7faff;
-    border: 2px solid #dbe6f8;
-    border-radius: 20px;
-    padding: 12px 16px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    margin: 0 !important;
   }
 
   .welcome-routine-title {
-    font-size: 0.98rem;
-    margin: 0 0 8px 0;
-    color: #173d74;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-size: 1.02rem !important;
+    margin-bottom: 6px !important;
   }
 
   .welcome-routine-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
   }
 
   .routine-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    background: #ffffff;
-    border: 1.5px solid #dce4f4;
-  }
-
-  .routine-badge {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    font-size: 0.82rem;
-    font-weight: 900;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
-  .routine-info b {
-    font-size: 0.92rem;
-    color: #1b2f4f;
-    display: block;
-  }
-
-  .routine-info p {
-    font-size: 0.8rem;
-    margin: 0;
-    color: #556680;
-    line-height: 1.25;
+    padding: 8px 12px !important;
+    min-height: 46px !important;
+    border-radius: 12px !important;
+    gap: 10px !important;
   }
 
   .welcome-right-col {
-    justify-content: space-between;
-    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 10px !important;
+    height: 100% !important;
   }
 
   .welcome-comfort-zone {
-    background: #fdfaf6;
-    border: 2px solid #fae6cb;
-    border-radius: 20px;
-    padding: 14px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-    justify-content: space-between;
-  }
-
-  .comfort-zone-header h2 {
-    font-size: 1.12rem;
-    margin: 2px 0 3px;
-    color: #5f3e07;
-    line-height: 1.25;
-  }
-
-  .comfort-zone-header p {
-    font-size: 0.84rem;
-    margin: 0;
-    color: #72521c;
-    line-height: 1.3;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+    border-radius: 16px !important;
   }
 
   .voice-cards-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
   }
 
   .voice-option-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    border-radius: 16px;
-    border: 2px solid #ecdac4;
-    background: #ffffff;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    box-shadow: 0 3px 0 #ded0bd;
-  }
-
-  .voice-option-card:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 #cfbfab;
-  }
-
-  .voice-option-card:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #cfbfab;
+    padding: 8px 12px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
   }
 
   .welcome-music-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    background: #fffdf5;
-    border: 1.5px solid #f2e5d0;
-  }
-
-  .music-row-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-  }
-
-  .welcome-bottom-action {
-    width: 100%;
-    margin-top: 4px;
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
   }
 
   .welcome-start-btn {
-    min-height: 52px;
-    font-size: 1.12rem;
-    font-weight: 900;
-    border-radius: 16px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    box-shadow: 0 5px 0 #117855, 0 8px 20px rgba(28, 184, 134, 0.35);
+    min-height: 48px !important;
+    font-size: 1.1rem !important;
+    border-radius: 14px !important;
+    width: 100% !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   F. Início / Estação do Byte (home) Desktop Zero-Scroll
+   G. Estação Inicial (home) Desktop: Mascote + Missão do Dia + Princípios
    -------------------------------------------------------------------------- */
-.home-desktop-station {
+.home-desktop-grid {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 100%;
-}
-
-.home-main-deck {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
 }
 
@@ -7226,313 +7148,136 @@ button,
 
 @media (min-width: 992px) {
   .hero-station-section {
-    height: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 6px 0;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
   }
 
-  .hero-station-card.home-desktop-station {
-    max-width: 1280px;
-    height: 100%;
-    padding: 16px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
+  .hero-station-card {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    padding: 12px 18px !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
   }
 
-  .hero-station-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #eee7f7;
-  }
-
-  .hero-station-greeting h1 {
-    font-size: 1.35rem;
-    margin: 2px 0 3px;
-    color: #241347;
-    line-height: 1.25;
-  }
-
-  .hero-station-greeting p {
-    font-size: 0.88rem;
-    margin: 0;
-    color: #554474;
-    line-height: 1.3;
-  }
-
-  .hero-station-mascot-zone {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-
-  .home-mascot {
-    width: 66px;
-    height: 66px;
-  }
-
-  .home-main-deck {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 18px;
-    align-items: stretch;
-    flex: 1;
-    min-height: 0;
+  .home-desktop-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.08fr !important;
+    gap: 20px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
   }
 
   .home-left-col {
-    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 10px !important;
+    height: 100% !important;
   }
 
-  .mission-focus-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    padding: 16px 18px;
-    background: linear-gradient(145deg, #ffffff 0%, #fbf9ff 100%);
-    border-radius: 22px;
-    border: 2.5px solid #e0d4f5;
-    box-shadow: 0 8px 24px rgba(104, 68, 215, 0.1);
-    box-sizing: border-box;
+  .hero-station-greeting h1 {
+    font-size: 1.35rem !important;
+    margin: 2px 0 !important;
   }
 
-  .mission-focus-body {
-    display: flex;
-    gap: 16px;
-    align-items: center;
+  .hero-station-greeting p {
+    font-size: 0.92rem !important;
+    margin: 0 !important;
   }
 
-  .mission-focus-visual {
-    width: 120px;
-    height: 120px;
-    flex: 0 0 120px;
-    border-radius: 18px;
-    border: 3px solid #ded2f3;
-    overflow: hidden;
-    box-shadow: 0 6px 16px rgba(45, 25, 80, 0.12);
+  .hero-station-mascot-zone {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
   }
 
-  .mission-focus-visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .mission-focus-info h2 {
-    font-size: 1.25rem;
-    margin: 4px 0 5px;
-    color: #27144b;
-    line-height: 1.25;
-  }
-
-  .mission-focus-info p {
-    font-size: 0.88rem;
-    color: #554574;
-    margin: 0 0 8px;
-    line-height: 1.35;
-  }
-
-  .mission-meta-chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .mission-meta-chips span {
-    font-size: 0.76rem;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: #ede5f8;
-    color: #452a7c;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .mission-play-btn {
-    min-height: 52px;
-    font-size: 1.12rem;
-    font-weight: 900;
-    border-radius: 16px;
-    width: 100%;
-    box-shadow: 0 4px 0 #117855, 0 8px 20px rgba(28, 184, 134, 0.3);
-  }
-
-  .home-right-col {
-    justify-content: space-between;
-    height: 100%;
-  }
-
-  .trophy-summary-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 14px;
-    border-radius: 14px;
-    background: #fffbe8;
-    border: 2px solid #fae293;
-  }
-
-  .home-support-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .home-support-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: #ffffff;
-    border: 2px solid #e1d8f2;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.16s ease;
-    box-shadow: 0 3px 0 #ded4f0;
-  }
-
-  .home-support-card:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 #cebfe6;
-  }
-
-  .home-support-card:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #cebfe6;
+  .mascot-speech-container {
+    flex: 1 !important;
   }
 
   .principles-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    background: #f6f3fc;
-    border: 1.5px solid #e6def5;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
+  }
+
+  .principle-item {
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .home-right-col {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 8px !important;
+    height: 100% !important;
+  }
+
+  .trophy-summary-bar {
+    padding: 6px 12px !important;
+    border-radius: 12px !important;
+    margin: 0 !important;
+  }
+
+  .mission-focus-card {
+    padding: 10px 14px !important;
+    border-radius: 16px !important;
+    margin: 0 !important;
+  }
+
+  .mission-focus-visual {
+    width: 80px !important;
+    height: 80px !important;
+    flex: 0 0 80px !important;
+    border-radius: 14px !important;
+  }
+
+  .mission-focus-info h2 {
+    font-size: 1.15rem !important;
+    margin: 2px 0 !important;
+  }
+
+  .mission-focus-info p {
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+  }
+
+  .mission-meta-chips {
+    gap: 4px !important;
+    margin-top: 4px !important;
+  }
+
+  .mission-meta-chips span {
+    padding: 2px 8px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .mission-play-btn {
+    min-height: 46px !important;
+    font-size: 1.05rem !important;
+    border-radius: 14px !important;
+  }
+
+  .home-support-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .home-support-card {
+    padding: 8px 10px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   G. Perfil de Apoio (profile) Desktop Zero-Scroll
-   -------------------------------------------------------------------------- */
-.profile-desktop-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-}
-
-@media (min-width: 992px) {
-  .profile-section {
-    height: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 8px 0;
-  }
-
-  .profile-card.profile-desktop-card {
-    max-width: 1080px;
-    height: 100%;
-    padding: 20px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
-  }
-
-  .profile-mascot-zone {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-bottom: 4px;
-  }
-
-  .profile-desktop-card h1 {
-    font-size: 1.35rem;
-    margin: 4px 0 2px;
-    text-align: center;
-  }
-
-  .profile-desktop-card p {
-    font-size: 0.9rem;
-    text-align: center;
-    margin: 0 0 8px;
-  }
-
-  .profile-desktop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-  }
-
-  .profile-desktop-grid .level-choice {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px 14px;
-    border-radius: 20px;
-    border: 2.5px solid #dcd2f0;
-    background: #ffffff;
-    gap: 10px;
-    justify-content: center;
-    box-shadow: 0 4px 0 #cfbfeb;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    height: 100%;
-    box-sizing: border-box;
-  }
-
-  .profile-desktop-grid .level-choice.chosen {
-    border-color: #6844d7;
-    background: #f7f2ff;
-    box-shadow: 0 4px 0 #4f2cb8, 0 0 0 3px rgba(104, 68, 215, 0.22);
-  }
-
-  .profile-desktop-grid .level-choice:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #c2b1e2;
-  }
-
-  .profile-desktop-grid .level-choice:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #4f2cb8;
-  }
-
-  .profile-icon {
-    font-size: 2.6rem;
-    color: #6844d7;
-  }
-
-  .profile-note {
-    margin: 6px 0 0;
-    font-size: 0.82rem;
-    text-align: center;
-    color: #685785;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   H. Lição / Veja (lesson) Desktop Zero-Scroll
+   H. Lição (lessonPage) Desktop: Visual & Stepper + Conteúdo & Dica do Byte
    -------------------------------------------------------------------------- */
 .lesson-desktop-split {
   display: flex;
@@ -7551,183 +7296,160 @@ button,
 
 @media (min-width: 992px) {
   .lesson-section {
-    height: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 6px 0;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
   }
 
   .lesson-card {
-    max-width: 1180px;
-    height: 100%;
-    padding: 16px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
-  }
-
-  .activity-top {
-    margin-bottom: 4px;
+    padding: 10px 18px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    justify-content: space-between !important;
   }
 
   .lesson-header {
-    margin-bottom: 6px;
+    margin-bottom: 4px !important;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.25rem !important;
   }
 
   .lesson-desktop-split {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 22px;
-    align-items: stretch;
-    flex: 1;
-    min-height: 0;
+    display: grid !important;
+    grid-template-columns: 1fr 1.05fr !important;
+    gap: 18px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
   }
 
   .lesson-visual-col {
-    justify-content: space-between;
-    height: 100%;
-  }
-
-  .lesson-photo-frame {
-    width: 100%;
-    border-radius: 20px;
-    border: 2.5px solid #ded5f2;
-    overflow: hidden;
-    background: #0b101f;
-    box-shadow: 0 8px 24px rgba(45, 25, 80, 0.12);
-    position: relative;
-  }
-
-  .lesson-photo-img {
-    width: 100% !important;
-    aspect-ratio: 16 / 10 !important;
-    max-height: 270px !important;
-    object-fit: cover !important;
-    display: block;
-  }
-
-  .lesson-photo-tag {
-    padding: 8px 14px;
-    font-size: 0.88rem;
-    font-weight: 800;
-    background: #f8f5fc;
-    border-top: 1.5px solid #eae2f8;
-    color: #423064;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .lesson-audio-actions button {
-    min-height: 46px;
-    width: 100%;
-    border-radius: 14px;
-    font-weight: 800;
-    font-size: 0.94rem;
-  }
-
-  .lesson-content-col {
-    justify-content: space-between;
-    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 6px !important;
+    height: 100% !important;
   }
 
   .lesson-stepper {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 4px;
+    display: flex !important;
+    gap: 6px !important;
+    margin: 0 !important;
   }
 
   .lesson-step-tab {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 14px;
-    border: 2px solid #e1d8f2;
-    background: #faf7fd;
-    cursor: pointer;
-    transition: all 0.16s ease;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
   }
 
-  .lesson-step-tab.active {
-    background: #f1e9ff;
-    border-color: #6844d7;
-    box-shadow: 0 3px 0 #5731c7;
+  .lesson-photo-frame {
+    max-height: 230px !important;
+    border-radius: 16px !important;
+  }
+
+  .lesson-audio-actions button {
+    min-height: 40px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
+  }
+
+  .lesson-content-col {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    height: 100% !important;
   }
 
   .lesson-copy-card {
-    background: #faf8fe;
-    border: 2px solid #e8e0f5;
-    border-radius: 18px;
-    padding: 14px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-    min-height: 0;
-    justify-content: center;
+    padding: 12px 16px !important;
+    border-radius: 16px !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
   }
 
   .lesson-main-text {
-    font-size: 1.12rem;
-    font-weight: 800;
-    line-height: 1.45;
-    color: #251547;
-    margin: 0;
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
   }
 
   .lesson-byte-tip {
-    background: #fffdf2;
-    border: 2px solid #fae8a8;
-    border-radius: 14px;
-    padding: 10px 14px;
-  }
-
-  .byte-tip-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    font-weight: 900;
-    color: #724f05;
-    margin-bottom: 2px;
-  }
-
-  .byte-tip-text {
-    font-size: 0.86rem;
-    color: #724f05;
-    margin: 0;
-    line-height: 1.35;
-  }
-
-  .lesson-actions {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-  }
-
-  .previous-lesson-btn {
-    min-height: 50px;
-    padding: 10px 18px;
-    font-size: 0.96rem;
-    border-radius: 16px;
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
   }
 
   .next-lesson-btn {
-    min-height: 50px;
-    flex: 1;
-    font-size: 1.08rem;
-    font-weight: 900;
-    border-radius: 16px;
+    min-height: 46px !important;
+    font-size: 1.02rem !important;
+    border-radius: 14px !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   I. Configurações (settings) Desktop Zero-Scroll
+   I. Perfil (profile) Desktop: Ritmo de Aprendizado + Mascote
+   -------------------------------------------------------------------------- */
+.profile-desktop-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.profile-left-col,
+.profile-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .profile-section {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    justify-content: center !important;
+  }
+
+  .profile-card {
+    padding: 16px 24px !important;
+    border-radius: 22px !important;
+    justify-content: center !important;
+  }
+
+  .profile-desktop-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    gap: 28px !important;
+    align-items: center !important;
+  }
+
+  .profile-left-col h1 {
+    font-size: 1.35rem !important;
+    margin: 4px 0 !important;
+  }
+
+  .profile-left-col p {
+    font-size: 0.92rem !important;
+  }
+
+  .level-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .level-choice {
+    min-height: 56px !important;
+    padding: 10px 16px !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   J. Configurações (settings) Desktop: Grid 3 Colunas + Ações Rápidas
    -------------------------------------------------------------------------- */
 .settings-desktop-grid {
   display: flex;
@@ -7736,613 +7458,225 @@ button,
   width: 100%;
 }
 
+.settings-col-1,
+.settings-col-2,
+.settings-col-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
 @media (min-width: 992px) {
   .settings-section {
-    max-width: 1240px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 10px 20px;
-    box-sizing: border-box;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
   }
 
   .settings-page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 4px;
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
   }
 
   .settings-page-header h1 {
-    font-size: 1.3rem;
-    margin: 2px 0;
-  }
-
-  .settings-page-header p {
-    font-size: 0.86rem;
-    margin: 0;
-  }
-
-  .settings-comfort-hero {
-    margin-bottom: 6px;
-    padding: 8px 16px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .comfort-hero-content {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .comfort-hero-text h3 {
-    font-size: 1rem;
-    margin: 0 0 2px;
-  }
-
-  .comfort-hero-text p {
-    font-size: 0.8rem;
-    margin: 0;
-  }
-
-  .comfort-preset-btn {
-    min-height: 42px;
-    padding: 8px 18px;
-    font-size: 0.92rem;
-    border-radius: 12px;
-    flex-shrink: 0;
+    font-size: 1.25rem !important;
+    margin: 2px 0 !important;
   }
 
   .settings-desktop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+  }
+
+  .settings-col-1, .settings-col-2, .settings-col-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+    min-height: 0 !important;
+  }
+
+  .settings-comfort-hero {
+    padding: 8px 12px !important;
+    border-radius: 14px !important;
+    margin: 0 !important;
   }
 
   .settings-section-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 12px 14px;
-    border-radius: 18px;
-    border: 2px solid #e3d9f3;
-    background: #faf8fe;
-    height: 100%;
-    box-sizing: border-box;
-  }
-
-  .settings-section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
-  }
-
-  .settings-section-header h2 {
-    font-size: 0.98rem;
-    margin: 0;
-    color: #27164a;
-  }
-
-  .settings-section-header p {
-    font-size: 0.78rem;
-    margin: 2px 0 0;
-    color: #614f80;
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    margin: 0 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
   }
 
   .setting-row {
-    padding: 5px 0;
-    gap: 8px;
-  }
-
-  .setting-row b {
-    font-size: 0.88rem;
-  }
-
-  .setting-row small {
-    font-size: 0.74rem;
-  }
-
-  .voice-speed-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 4px;
-  }
-
-  .voice-speed-card {
-    padding: 6px 4px;
-    border-radius: 12px;
-  }
-
-  .speed-card-img {
-    width: 36px;
-    height: 36px;
+    padding: 4px 0 !important;
+    min-height: 38px !important;
   }
 
   .settings-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.2fr;
-    gap: 10px;
-    margin-top: 6px;
+    flex-shrink: 0 !important;
+    margin-top: 6px !important;
+    display: flex !important;
+    gap: 10px !important;
   }
 
   .settings-actions button {
-    min-height: 46px;
-    border-radius: 14px;
-    font-weight: 800;
-    font-size: 0.92rem;
+    min-height: 42px !important;
+    font-size: 0.94rem !important;
+    border-radius: 12px !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   J. Painel do Adulto / Conquistas (adult) Desktop Zero-Scroll
+   K. Progresso (adult) Desktop: Central de Conquistas em 2 Colunas
    -------------------------------------------------------------------------- */
-.adult-desktop-dashboard {
+.progress-desktop-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
 }
 
-.adult-desktop-top {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.adult-desktop-columns {
+.progress-categories-col,
+.progress-powers-col {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
 }
 
-.adult-nav-column,
-.adult-detail-column {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
 @media (min-width: 992px) {
   .progress-dashboard-section {
-    height: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 6px 0;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
   }
 
-  .adult-desktop-dashboard {
-    max-width: 1280px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
-  }
-
-  .adult-desktop-top {
-    display: grid;
-    grid-template-columns: 1.15fr 1.85fr;
-    gap: 12px;
-    align-items: stretch;
+  .progress-dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
   }
 
   .progress-hero-banner {
-    margin-bottom: 0;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-radius: 18px;
+    padding: 8px 16px !important;
+    border-radius: 16px !important;
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
   }
 
-  .progress-hero-left h1 {
-    font-size: 1.18rem;
-    margin: 2px 0 3px;
-  }
-
-  .progress-hero-left p {
-    font-size: 0.8rem;
-    margin: 0 0 4px;
-  }
-
-  .progress-speech-bubble {
-    padding: 6px 12px;
-    font-size: 0.82rem;
+  .progress-hero-banner h1 {
+    font-size: 1.2rem !important;
+    margin: 2px 0 !important;
   }
 
   .progress-metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 0;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .progress-metric-card {
-    padding: 8px 10px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    padding: 6px 10px !important;
+    min-height: 46px !important;
+    border-radius: 12px !important;
   }
 
-  .metric-icon-wrap {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    border-radius: 10px;
-  }
-
-  .metric-info span {
-    font-size: 0.7rem;
-  }
-
-  .metric-info strong {
-    font-size: 0.92rem;
-  }
-
-  .metric-info small {
-    font-size: 0.68rem;
-  }
-
-  .adult-desktop-columns {
-    display: grid;
-    grid-template-columns: 310px 1fr;
-    gap: 12px;
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-  }
-
-  .adult-nav-column {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    justify-content: space-between;
-    height: 100%;
-  }
-
-  .adult-nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    border: 2px solid #e1d8f2;
-    background: #ffffff;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.16s ease;
-    box-shadow: 0 2px 0 #ded4f0;
-  }
-
-  .adult-nav-item.active {
-    background: #f3ecff;
-    border-color: #6844d7;
-    box-shadow: 0 3px 0 #4f2cb8;
-  }
-
-  .adult-nav-item:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 0 #cfbfeb;
-  }
-
-  .adult-nav-item:active {
-    transform: translateY(1px);
-    box-shadow: 0 1px 0 #4f2cb8;
-  }
-
-  .adult-nav-logo-wrap {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-  }
-
-  .adult-nav-logo {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-
-  .adult-nav-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .adult-nav-info b {
-    font-size: 0.92rem;
-    color: #27164b;
-    display: block;
-    line-height: 1.2;
-  }
-
-  .adult-nav-info small {
-    font-size: 0.76rem;
-    color: #564673;
-    display: block;
-    margin: 1px 0 2px;
-  }
-
-  .adult-nav-bar {
-    width: 100%;
-    height: 4px;
-    background: #e8e0f5;
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .adult-nav-bar i {
-    display: block;
-    height: 100%;
-    border-radius: 99px;
-  }
-
-  .adult-detail-column {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    justify-content: space-between;
-    height: 100%;
-  }
-
-  .active-detail-card {
-    padding: 10px 16px;
-    border-radius: 18px;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .progress-mod-thumb-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .progress-mod-thumb {
-    padding: 5px;
-    border-radius: 12px;
-  }
-
-  .thumb-img-box {
-    height: 56px;
-    border-radius: 9px;
-  }
-
-  .thumb-label {
-    font-size: 0.76rem;
-    margin-top: 3px;
-  }
-
-  .progress-powers-section {
-    padding: 8px 14px;
-    border-radius: 16px;
-  }
-
-  .progress-powers-section h3 {
-    font-size: 0.92rem;
-    margin: 0;
-  }
-
-  .progress-powers-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-    margin-top: 4px;
-  }
-
-  .power-card {
-    padding: 5px 6px;
-    border-radius: 10px;
-    gap: 4px;
-  }
-
-  .power-icon-box {
-    width: 24px;
-    height: 24px;
-    font-size: 0.9rem;
-  }
-
-  .power-text b {
-    font-size: 0.74rem;
-    display: block;
-  }
-
-  .power-status-tag {
-    font-size: 0.64rem;
+  .progress-desktop-body {
+    display: grid !important;
+    grid-template-columns: 1.35fr 1fr !important;
+    gap: 12px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
   }
 
   .progress-footer-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 0;
+    flex-shrink: 0 !important;
+    margin-top: 4px !important;
+    display: flex !important;
+    gap: 10px !important;
   }
 
   .progress-footer-actions button {
-    min-height: 42px;
-    font-size: 0.9rem;
-    border-radius: 12px;
+    min-height: 42px !important;
+    border-radius: 12px !important;
+    font-size: 0.94rem !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   K. Celebração / Medalha de Ouro (complete) Desktop Zero-Scroll
+   L. Missão Concluída (complete) & Tutorial (tutorial) Desktop
    -------------------------------------------------------------------------- */
-.complete-desktop-card-wrap {
+.complete-desktop-grid,
+.tutorial-desktop-grid {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.complete-left-col,
+.complete-right-col,
+.tutorial-left-col,
+.tutorial-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   width: 100%;
 }
 
 @media (min-width: 992px) {
-  .complete-desktop-card-wrap {
-    height: 100%;
-    display: grid;
-    place-items: center;
-    padding: 8px;
+  .completion-section, .tutorial-section {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    justify-content: center !important;
   }
 
-  .complete-desktop-card {
-    max-width: 560px;
-    width: 100%;
-    padding: 22px 28px;
-    border-radius: 26px;
-    border: 3px solid #ded5f2;
-    box-shadow: 0 12px 36px rgba(104, 68, 215, 0.14), 0 4px 0 #6844d7;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    box-sizing: border-box;
+  .completion-card, .tutorial-card-modern {
+    padding: 16px 24px !important;
+    border-radius: 22px !important;
+    justify-content: center !important;
   }
 
-  .completion-mascot-zone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin: 2px 0;
+  .complete-desktop-grid, .tutorial-desktop-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    gap: 24px !important;
+    align-items: center !important;
+    width: 100% !important;
   }
 
-  .completion-badges-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin: 2px 0;
+  .complete-right-col h1, .tutorial-header-text h1 {
+    font-size: 1.35rem !important;
   }
 
-  .completion-trophy {
-    font-size: 3rem;
-    color: #f2ab18;
-    animation: gentle-pulse 2s infinite ease-in-out;
+  .tutorial-stepper {
+    margin-bottom: 6px !important;
   }
 
-  .completion-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    border: 2px solid #ebdcf5;
+  .tutorial-stepper-node {
+    padding: 4px 8px !important;
   }
 
-  .complete-desktop-card h1 {
-    font-size: 1.7rem;
-    margin: 0;
-    color: #27144b;
-    line-height: 1.2;
-  }
-
-  .complete-desktop-card p {
-    font-size: 1rem;
-    margin: 0;
-    color: #463566;
-  }
-
-  .completion-time {
-    font-size: 0.92rem !important;
-  }
-
-  .complete-desktop-card .hero-unlock-button,
-  .complete-desktop-card .primary {
-    min-height: 52px;
-    font-size: 1.12rem;
-    font-weight: 900;
-    border-radius: 16px;
-    width: 100%;
-    margin-top: 6px;
+  .tutorial-next-btn {
+    min-height: 46px !important;
+    font-size: 1.05rem !important;
+    border-radius: 14px !important;
   }
 }
 
-/* --------------------------------------------------------------------------
-   L. Interatividade Tátil 3D e Dinamicidade Sensorial (TEA)
-   -------------------------------------------------------------------------- */
-@media (min-width: 992px) {
-  /* Efeito de relevo e clique tátil em botões */
-  button.primary,
-  .hero-play-btn,
-  .mission-play-btn,
-  .game-advance-button,
-  .welcome-start-btn {
-    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), 0 6px 16px rgba(104, 68, 215, 0.25);
-    transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.12s ease;
-  }
 
-  button.primary:hover,
-  .hero-play-btn:hover,
-  .mission-play-btn:hover,
-  .game-advance-button:hover,
-  .welcome-start-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22), 0 8px 20px rgba(104, 68, 215, 0.32);
-  }
 
-  button.primary:active,
-  .hero-play-btn:active,
-  .mission-play-btn:active,
-  .game-advance-button:active,
-  .welcome-start-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-  }
-
-  /* Botões secundários táteis */
-  button.secondary-button {
-    box-shadow: 0 3px 0 #ded5ee;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-
-  button.secondary-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 #d2c5e7;
-  }
-
-  button.secondary-button:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #d2c5e7;
-  }
-
-  /* Foco suave e não-agressivo para navegação por teclado */
-  button:focus-visible,
-  [role="button"]:focus-visible,
-  [role="tab"]:focus-visible,
-  input:focus-visible {
-    outline: 3px solid #6844d7;
-    outline-offset: 3px;
-  }
-
-  /* Animação suave para elementos destacados */
-  @keyframes gentle-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-
-  /* Proteção para Modo Tranquilo / Redução de Movimento */
-  body.reduce-motion * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}

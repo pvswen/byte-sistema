@@ -1102,7 +1102,6 @@ const state = {
   lessonSwipe: savedSettings.lessonSwipe === true,
   comfortBefore: readStoredObject("byte-comfort-before", null),
   activeModulePage: null,
-  adultCategory: "computer",
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -2018,105 +2017,110 @@ function home() {
 
   const bubbleMessage = getMascotMessageForScreen("home", false);
 
+  const trophyBar = completedCount > 0 ?
+    ("<div class=\"trophy-summary-bar\">" +
+      "<div class=\"trophy-summary-left\">" +
+        sym("emoji_events", "trophy-summary-icon") +
+        "<div><b>" + completedCount + " missões concluídas!</b><small>Você está indo muito bem.</small></div>" +
+      "</div>" +
+      "<button class=\"secondary-button icon-button trophy-map-btn\" " + action("go", ["modules"]) + ">" +
+        sym("explore", "button-icon") + " <span>Ver Mapa de Aventuras</span>" +
+      "</button>" +
+    "</div>") : "";
+
+  const missionCard = "<div class=\"mission-focus-card\">" +
+    "<div class=\"mission-focus-badge\">" +
+      sym(isFirstModule ? "flag" : "play_circle", "focus-badge-icon") +
+      "<span>" + (isFirstModule ? "SUA PRIMEIRA MISSÃO" : "SUA MISSÃO AGORA") + "</span>" +
+    "</div>" +
+    "<div class=\"mission-focus-body\">" +
+      "<div class=\"mission-focus-visual\">" +
+        "<img src=\"" + missionIcon + "\" alt=\"" + esc(missionTitle) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+      "</div>" +
+      "<div class=\"mission-focus-info\">" +
+        "<span class=\"mission-category-tag\">" + esc(missionCategory) + "</span>" +
+        "<h2>" + esc(missionTitle) + "</h2>" +
+        "<p>" + esc(missionSub) + "</p>" +
+        "<div class=\"mission-meta-chips\">" +
+          "<span>" + sym("visibility") + " Veja</span>" +
+          "<span>" + sym("touch_app") + " Pratique</span>" +
+          "<span>" + sym("extension") + " Jogo</span>" +
+          "<span>" + sym("manage_search") + " Palavras</span>" +
+        "</div>" +
+      "</div>" +
+    "</div>" +
+    "<div class=\"mission-focus-actions\">" +
+      "<button class=\"primary mission-play-btn\" " + action("startLearning", []) + ">" +
+        sym("play_arrow", "play-icon") + " <span>" + esc(buttonLabel) + "</span> " + sym("arrow_forward", "arrow-icon") +
+      "</button>" +
+    "</div>" +
+  "</div>";
+
+  const supportGrid = "<div class=\"home-support-grid\">" +
+    "<button class=\"home-support-card\" " + action("go", ["tutorial"]) + ">" +
+      "<div class=\"support-card-icon tutorial-icon-bg\">" + sym("school") + "</div>" +
+      "<div class=\"support-card-text\">" +
+        "<b>Como Usar o Byte</b>" +
+        "<small>Treine o clique e o arraste de forma simples</small>" +
+      "</div>" +
+      sym("chevron_right", "support-chevron") +
+    "</button>" +
+    "<button class=\"home-support-card\" " + action("go", ["profile"]) + ">" +
+      "<div class=\"support-card-icon profile-icon-bg\">" + sym("volunteer_activism") + "</div>" +
+      "<div class=\"support-card-text\">" +
+        "<b>Perfil de Conforto</b>" +
+        "<small>Ajuste o nível de apoio e ritmo</small>" +
+      "</div>" +
+      sym("chevron_right", "support-chevron") +
+    "</button>" +
+  "</div>";
+
+  const principlesBar = "<div class=\"principles-bar\" aria-label=\"Princípios do Byte\">" +
+    "<div class=\"principle-item\">" +
+      sym("schedule", "principle-icon") +
+      "<span><b>Sem pressa</b><small>Você tem todo o tempo do mundo</small></span>" +
+    "</div>" +
+    "<div class=\"principle-item\">" +
+      sym("favorite", "principle-icon") +
+      "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
+    "</div>" +
+    "<div class=\"principle-item\">" +
+      sym("star", "principle-icon") +
+      "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
+    "</div>" +
+  "</div>";
+
+  const heroStationTop = "<div class=\"hero-station-top\">" +
+    "<div class=\"hero-station-greeting\">" +
+      "<span class=\"eyebrow station-eyebrow\">ESTAÇÃO DE APRENDIZADO DO BYTE</span>" +
+      "<h1>Olá, Explorador!</h1>" +
+      "<p>Este é o seu espaço tranquilo para descobrir a informática com imagens claras, jogos divertidos e no seu ritmo.</p>" +
+    "</div>" +
+    "<div class=\"hero-station-mascot-zone\">" +
+      mascotButton("home-mascot") +
+      "<div class=\"mascot-speech-container\">" +
+        "<div id=\"mascotBubble\" class=\"mascot-bubble\" aria-live=\"polite\">" + esc(bubbleMessage) + "</div>" +
+        "<button class=\"mascot-listen-pill\" " + action("speak", [bubbleMessage]) + " aria-label=\"Ouvir dica do Byte\">" +
+          sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
+        "</button>" +
+      "</div>" +
+    "</div>" +
+  "</div>";
+
   return layout(
     "<section class=\"hero-station-section\">" +
-      "<div class=\"card hero-station-card home-desktop-station\">" +
-        "<div class=\"hero-station-top\">" +
-          "<div class=\"hero-station-greeting\">" +
-            "<span class=\"eyebrow station-eyebrow\">ESTAÇÃO DE APRENDIZADO DO BYTE</span>" +
-            "<h1>Olá, Explorador!</h1>" +
-            "<p>Este é o seu espaço tranquilo para descobrir a informática com imagens claras, jogos divertidos e no seu ritmo.</p>" +
-          "</div>" +
-          "<div class=\"hero-station-mascot-zone\">" +
-            mascotButton("home-mascot") +
-            "<div class=\"mascot-speech-container\">" +
-              "<div id=\"mascotBubble\" class=\"mascot-bubble\" aria-live=\"polite\">" + esc(bubbleMessage) + "</div>" +
-              "<button class=\"mascot-listen-pill\" " + action("speak", [bubbleMessage]) + " aria-label=\"Ouvir dica do Byte\">" +
-                sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
-              "</button>" +
-            "</div>" +
-          "</div>" +
-        "</div>" +
-
-        "<div class=\"home-main-deck\">" +
+      "<div class=\"card hero-station-card\">" +
+        "<div class=\"home-desktop-grid\">" +
           "<div class=\"home-left-col\">" +
-            "<div class=\"mission-focus-card\">" +
-              "<div class=\"mission-focus-badge\">" +
-                sym(isFirstModule ? "flag" : "play_circle", "focus-badge-icon") +
-                "<span>" + (isFirstModule ? "SUA PRIMEIRA MISSÃO" : "SUA MISSÃO AGORA") + "</span>" +
-              "</div>" +
-              "<div class=\"mission-focus-body\">" +
-                "<div class=\"mission-focus-visual\">" +
-                  "<img src=\"" + missionIcon + "\" alt=\"" + esc(missionTitle) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-                "</div>" +
-                "<div class=\"mission-focus-info\">" +
-                  "<span class=\"mission-category-tag\">" + esc(missionCategory) + "</span>" +
-                  "<h2>" + esc(missionTitle) + "</h2>" +
-                  "<p>" + esc(missionSub) + "</p>" +
-                  "<div class=\"mission-meta-chips\">" +
-                    "<span>" + sym("visibility") + " Veja</span>" +
-                    "<span>" + sym("touch_app") + " Pratique</span>" +
-                    "<span>" + sym("extension") + " Jogo</span>" +
-                    "<span>" + sym("manage_search") + " Palavras</span>" +
-                  "</div>" +
-                "</div>" +
-              "</div>" +
-              "<div class=\"mission-focus-actions\">" +
-                "<button class=\"primary mission-play-btn\" " + action("startLearning", []) + ">" +
-                  sym("play_arrow", "play-icon") + " <span>" + esc(buttonLabel) + "</span> " + sym("arrow_forward", "arrow-icon") +
-                "</button>" +
-              "</div>" +
-            "</div>" +
+            heroStationTop +
+            principlesBar +
           "</div>" +
-
           "<div class=\"home-right-col\">" +
-            (completedCount > 0 ?
-              "<div class=\"trophy-summary-bar\">" +
-                "<div class=\"trophy-summary-left\">" +
-                  sym("emoji_events", "trophy-summary-icon") +
-                  "<div><b>" + completedCount + " missões concluídas!</b><small>Você está indo muito bem.</small></div>" +
-                "</div>" +
-                "<button class=\"secondary-button icon-button trophy-map-btn\" " + action("go", ["modules"]) + ">" +
-                  sym("explore", "button-icon") + " <span>Ver Mapa de Aventuras</span>" +
-                "</button>" +
-              "</div>" : "") +
-
-            "<div class=\"home-support-grid\">" +
-              "<button class=\"home-support-card\" " + action("go", ["tutorial"]) + ">" +
-                "<div class=\"support-card-icon tutorial-icon-bg\">" + sym("school") + "</div>" +
-                "<div class=\"support-card-text\">" +
-                  "<b>Como Usar o Byte</b>" +
-                  "<small>Treine o clique e o arraste de forma simples</small>" +
-                "</div>" +
-                sym("chevron_right", "support-chevron") +
-              "</button>" +
-              "<button class=\"home-support-card\" " + action("go", ["profile"]) + ">" +
-                "<div class=\"support-card-icon profile-icon-bg\">" + sym("volunteer_activism") + "</div>" +
-                "<div class=\"support-card-text\">" +
-                  "<b>Perfil de Conforto</b>" +
-                  "<small>Ajuste o nível de apoio e ritmo</small>" +
-                "</div>" +
-                sym("chevron_right", "support-chevron") +
-              "</button>" +
-            "</div>" +
-
-            "<div class=\"principles-bar\" aria-label=\"Princípios do Byte\">" +
-              "<div class=\"principle-item\">" +
-                sym("schedule", "principle-icon") +
-                "<span><b>Sem pressa</b><small>Você tem todo o tempo do mundo</small></span>" +
-              "</div>" +
-              "<div class=\"principle-item\">" +
-                sym("favorite", "principle-icon") +
-                "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
-              "</div>" +
-              "<div class=\"principle-item\">" +
-                sym("star", "principle-icon") +
-                "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
-              "</div>" +
-            "</div>" +
+            trophyBar +
+            missionCard +
+            supportGrid +
           "</div>" +
         "</div>" +
-
       "</div>" +
     "</section>"
   );
@@ -2130,8 +2134,7 @@ function welcome() {
   return layout(
     "<section class=\"section welcome-section\" aria-label=\"Boas-vindas ao Byte\">" +
       "<div class=\"card welcome-card-modern welcome-autism-friendly\">" +
-        
-        "<div class=\"welcome-desktop-layout\">" +
+        "<div class=\"welcome-desktop-grid\">" +
           "<div class=\"welcome-left-col\">" +
             /* Hero Zone com Mascote e Balão de Acolhimento */
             "<div class=\"welcome-hero-zone\">" +
@@ -2226,7 +2229,6 @@ function welcome() {
             "</div>" +
           "</div>" +
         "</div>" +
-
       "</div>" +
     "</section>"
   );
@@ -2355,53 +2357,58 @@ function tutorial() {
   return layout(
     "<section class=\"section narrow tutorial-section\">" +
       "<div class=\"card tutorial-card-modern\">" +
-        "<div class=\"tutorial-top-nav\">" +
-          backButton("Início", "home") +
-          "<span class=\"calm-badge\">" + sym("spa") + " Treino tranquilo · Sem pressa</span>" +
-        "</div>" +
+        "<div class=\"tutorial-desktop-grid\">" +
+          "<div class=\"tutorial-left-col\">" +
+            "<div class=\"tutorial-top-nav\">" +
+              backButton("Início", "home") +
+              "<span class=\"calm-badge\">" + sym("spa") + " Treino tranquilo · Sem pressa</span>" +
+            "</div>" +
 
-        "<div class=\"tutorial-stepper\" role=\"list\" aria-label=\"Passos do tutorial\">" +
-          stepItems.map(function (item, idx) {
-            const isStepDone = idx < step || (idx === step && isDone);
-            const isCurrent = idx === step;
-            const statusClass = (isCurrent ? " current" : "") + (isStepDone ? " done" : "");
-            return "<div class=\"tutorial-stepper-node" + statusClass + "\" role=\"listitem\">" +
-              "<span class=\"stepper-circle\">" +
-                (isStepDone ? sym("check_circle", "stepper-check") : sym(item.icon, "stepper-icon")) +
-              "</span>" +
-              "<span class=\"stepper-label\">" + item.num + ". " + item.label + "</span>" +
-            "</div>";
-          }).join("<div class=\"stepper-line\"></div>") +
-        "</div>" +
+            "<div class=\"tutorial-stepper\" role=\"list\" aria-label=\"Passos do tutorial\">" +
+              stepItems.map(function (item, idx) {
+                const isStepDone = idx < step || (idx === step && isDone);
+                const isCurrent = idx === step;
+                const statusClass = (isCurrent ? " current" : "") + (isStepDone ? " done" : "");
+                return "<div class=\"tutorial-stepper-node" + statusClass + "\" role=\"listitem\">" +
+                  "<span class=\"stepper-circle\">" +
+                    (isStepDone ? sym("check_circle", "stepper-check") : sym(item.icon, "stepper-icon")) +
+                  "</span>" +
+                  "<span class=\"stepper-label\">" + item.num + ". " + item.label + "</span>" +
+                "</div>";
+              }).join("<div class=\"stepper-line\"></div>") +
+            "</div>" +
 
-        "<div class=\"tutorial-header-modern\">" +
-          mascotButton("tutorial-mascot") +
-          "<div class=\"tutorial-header-text\">" +
-            "<span class=\"eyebrow tutorial-eyebrow\">PASSO " + (step + 1) + " DE 3</span>" +
-            "<h1>" + esc(stepTitle) + "</h1>" +
-            "<p>" + esc(stepDesc) + "</p>" +
+            "<div class=\"tutorial-header-modern\">" +
+              mascotButton("tutorial-mascot") +
+              "<div class=\"tutorial-header-text\">" +
+                "<span class=\"eyebrow tutorial-eyebrow\">PASSO " + (step + 1) + " DE 3</span>" +
+                "<h1>" + esc(stepTitle) + "</h1>" +
+                "<p>" + esc(stepDesc) + "</p>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+
+          "<div class=\"tutorial-right-col\">" +
+            body +
+
+            "<div class=\"tutorial-audio-bar\">" +
+              "<button class=\"help listen-button\" " + action("speak", [stepAudioText]) + ">" +
+                sym("hearing", "control-icon") + " <span>Ouvir instrução</span>" +
+              "</button>" +
+            "</div>" +
+
+            "<div id=\"tutorialActions\" class=\"tutorial-actions-modern\">" +
+              (isDone ?
+                "<button class=\"primary tutorial-next-btn\" " + action("advanceTutorial", []) + ">" +
+                  forwardLabel(doneLabel) +
+                "</button>" :
+                "<div class=\"tutorial-waiting-pill\">" +
+                  sym("info", "waiting-icon") +
+                  "<span>Faça a ação acima para liberar o próximo passo.</span>" +
+                "</div>") +
+            "</div>" +
           "</div>" +
         "</div>" +
-
-        body +
-
-        "<div class=\"tutorial-audio-bar\">" +
-          "<button class=\"help listen-button\" " + action("speak", [stepAudioText]) + ">" +
-            sym("hearing", "control-icon") + " <span>Ouvir instrução</span>" +
-          "</button>" +
-        "</div>" +
-
-        "<div id=\"tutorialActions\" class=\"tutorial-actions-modern\">" +
-          (isDone ?
-            "<button class=\"primary tutorial-next-btn\" " + action("advanceTutorial", []) + ">" +
-              forwardLabel(doneLabel) +
-            "</button>" :
-            "<div class=\"tutorial-waiting-pill\">" +
-              sym("info", "waiting-icon") +
-              "<span>Faça a ação acima para liberar o próximo passo.</span>" +
-            "</div>") +
-        "</div>" +
-
       "</div>" +
     "</section>"
   );
@@ -2578,29 +2585,35 @@ function profile() {
 
   return layout(
     "<section class=\"section narrow profile-section\">" +
-      "<div class=\"card profile-card profile-desktop-card\">" +
-        "<span class=\"eyebrow\">PERFIL DE APOIO</span>" +
-        mascotHeader +
-        "<h1>Escolha o ritmo que combina com você</h1>" +
-        "<p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p>" +
-        "<div class=\"level-list profile-desktop-grid\">" +
-          "<button class=\"level-choice " + (current === 1 ? "chosen" : "") + "\" " + action("chooseLevel", [1]) + ">" +
-            sym("cruelty_free", "profile-icon") +
-            "<span><b>Mais autonomia</b><small>Desafios um pouco maiores e menos repetição.</small></span>" +
-            uiIcon("nextDark", "profile-choice-icon") +
-          "</button>" +
-          "<button class=\"level-choice " + (current === 2 ? "chosen" : "") + "\" " + action("chooseLevel", [2]) + ">" +
-            sym("volunteer_activism", "profile-icon") +
-            "<span><b>Mais apoio</b><small>Instruções divididas, repetição e pistas visuais.</small></span>" +
-            uiIcon("nextDark", "profile-choice-icon") +
-          "</button>" +
-          "<button class=\"level-choice " + (current === 3 ? "chosen" : "") + "\" " + action("chooseLevel", [3]) + ">" +
-            sym("hourglass_bottom", "profile-icon") +
-            "<span><b>Uma ação por vez</b><small>Máxima simplicidade, apoio visual e tempo sem limite.</small></span>" +
-            uiIcon("nextDark", "profile-choice-icon") +
-          "</button>" +
+      "<div class=\"card profile-card\">" +
+        "<div class=\"profile-desktop-grid\">" +
+          "<div class=\"profile-left-col\">" +
+            "<span class=\"eyebrow\">PERFIL DE APOIO</span>" +
+            "<h1>Escolha o ritmo que combina com você</h1>" +
+            "<p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p>" +
+            mascotHeader +
+          "</div>" +
+          "<div class=\"profile-right-col\">" +
+            "<div class=\"level-list\">" +
+              "<button class=\"level-choice " + (current === 1 ? "chosen" : "") + "\" " + action("chooseLevel", [1]) + ">" +
+                sym("cruelty_free", "profile-icon") +
+                "<span><b>Mais autonomia</b><small>Desafios um pouco maiores e menos repetição.</small></span>" +
+                uiIcon("nextDark", "profile-choice-icon") +
+              "</button>" +
+              "<button class=\"level-choice " + (current === 2 ? "chosen" : "") + "\" " + action("chooseLevel", [2]) + ">" +
+                sym("volunteer_activism", "profile-icon") +
+                "<span><b>Mais apoio</b><small>Instruções divididas, repetição e pistas visuais.</small></span>" +
+                uiIcon("nextDark", "profile-choice-icon") +
+              "</button>" +
+              "<button class=\"level-choice " + (current === 3 ? "chosen" : "") + "\" " + action("chooseLevel", [3]) + ">" +
+                sym("hourglass_bottom", "profile-icon") +
+                "<span><b>Uma ação por vez</b><small>Máxima simplicidade, apoio visual e tempo sem limite.</small></span>" +
+                uiIcon("nextDark", "profile-choice-icon") +
+              "</button>" +
+            "</div>" +
+            "<p class=\"profile-note\">Você pode trocar esse perfil em Configurações.</p>" +
+          "</div>" +
         "</div>" +
-        "<p class=\"profile-note\">Você pode trocar esse perfil em Configurações.</p>" +
       "</div>" +
     "</section>"
   );
@@ -2965,6 +2978,7 @@ function lessonPage() {
 
         "<div class=\"lesson-desktop-split\">" +
           "<div class=\"lesson-visual-col\">" +
+            stepperHtml +
             "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
               "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
               "<div class=\"lesson-photo-tag\">" +
@@ -2980,9 +2994,7 @@ function lessonPage() {
               "</button>" +
             "</div>" +
           "</div>" +
-
           "<div class=\"lesson-content-col\">" +
-            stepperHtml +
             "<div class=\"lesson-copy lesson-copy-card\">" +
               "<p class=\"instruction lesson-main-text\">" + esc(lesson.text) + "</p>" +
               "<div class=\"lesson-support-box lesson-byte-tip\">" +
@@ -4485,19 +4497,25 @@ function complete() {
   "</div>";
 
   return layout(
-    "<section class=\"section narrow complete-desktop-card-wrap\">" +
-      "<div class=\"card completion-card complete-desktop-card\">" +
-        "<span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" +
-        mascotCelebration +
-        "<div class=\"completion-badges-row\">" +
-          sym("emoji_events", "completion-trophy") +
-          "<img class=\"completion-icon\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+    "<section class=\"section narrow completion-section\">" +
+      "<div class=\"card completion-card\">" +
+        "<div class=\"complete-desktop-grid\">" +
+          "<div class=\"complete-left-col\">" +
+            "<span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" +
+            mascotCelebration +
+            "<div class=\"completion-badges-row\">" +
+              sym("emoji_events", "completion-trophy") +
+              "<img class=\"completion-icon\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+            "</div>" +
+          "</div>" +
+          "<div class=\"complete-right-col\">" +
+            "<h1>Parabéns!</h1>" +
+            "<p>Você completou <b>" + esc(module.title) + "</b>.</p>" +
+            "<p class=\"completion-time\">Tempo tranquilo do caça-palavras: <strong>" + esc(state.finalTime || "00:00") + "</strong></p>" +
+            unlockCard +
+            actionBtn +
+          "</div>" +
         "</div>" +
-        "<h1>Parabéns!</h1>" +
-        "<p>Você completou <b>" + esc(module.title) + "</b>.</p>" +
-        "<p class=\"completion-time\">Tempo tranquilo do caça-palavras: <strong>" + esc(state.finalTime || "00:00") + "</strong></p>" +
-        unlockCard +
-        actionBtn +
       "</div>" +
     "</section>"
   );
@@ -4632,6 +4650,12 @@ function settings() {
     "</div>" +
   "</div>";
 
+  const desktopCards = "<div class=\"settings-desktop-grid\">" +
+    "<div class=\"settings-col-1\">" + comfortHero + visualCard + "</div>" +
+    "<div class=\"settings-col-2\">" + soundCard + "</div>" +
+    "<div class=\"settings-col-3\">" + voiceCard + "</div>" +
+  "</div>";
+
   return layout(
     "<section class=\"section narrow settings-section\">" +
       "<div class=\"settings-page-header\">" +
@@ -4640,11 +4664,7 @@ function settings() {
         "<h1>Configurações</h1>" +
         "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
       "</div>" +
-      comfortHero +
-      "<div class=\"settings-desktop-grid\">" +
-        soundCard + voiceCard + visualCard +
-      "</div>" +
-      actionsBlock +
+      desktopCards + actionsBlock +
     "</section>"
   );
 }
@@ -4800,12 +4820,6 @@ function toggleResponse() {
   go("settings", { preserveScroll: true });
 }
 
-function selectAdultCategory(key) {
-  state.adultCategory = key;
-  playSound("select");
-  go("adult", { preserveScroll: true, skipNarration: true });
-}
-
 function adult() {
   const completedCount = Object.keys(state.completed).length;
   const overallPct = Math.round((completedCount / totalModules) * 100);
@@ -4878,80 +4892,65 @@ function adult() {
     "</div>" +
   "</div>";
 
-  const selectedCatKey = state.adultCategory || state.activeCategory || "computer";
-  const activeCat = categories.find(function (c) { return c.key === selectedCatKey; }) || categories[0];
-
-  const categoryTabsHtml = "<div class=\"adult-nav-column\" role=\"tablist\" aria-label=\"Áreas de aprendizado\">" +
-    categories.map(function (cat) {
-      const catCompleted = cat.modules.filter(function (_, mIdx) {
-        return state.completed[cat.key + "-" + mIdx];
-      }).length;
-      const catTotal = cat.modules.length;
-      const catPct = Math.round((catCompleted / catTotal) * 100);
-      const isSelected = cat.key === activeCat.key;
-      const isDone = catCompleted === catTotal;
-
-      return "<button class=\"adult-nav-item" + (isSelected ? " active" : "") + (isDone ? " completed" : "") + "\" " +
-        action("selectAdultCategory", [cat.key]) + " role=\"tab\" aria-selected=\"" + isSelected + "\">" +
-        "<div class=\"adult-nav-logo-wrap\" style=\"background:" + cat.color + "18\">" +
-          (cat.logo ? "<img class=\"adult-nav-logo\" src=\"" + cat.logo + "\" alt=\"\">" : "") +
-        "</div>" +
-        "<div class=\"adult-nav-info\">" +
-          "<b>" + esc(cat.title) + "</b>" +
-          "<small>" + catCompleted + "/" + catTotal + " (" + catPct + "%)" + (isDone ? " ⭐" : "") + "</small>" +
-          "<div class=\"adult-nav-bar\"><i style=\"width:" + catPct + "%; background:" + cat.color + "\"></i></div>" +
-        "</div>" +
-      "</button>";
-    }).join("") +
-  "</div>";
-
-  const catCompleted = activeCat.modules.filter(function (_, mIdx) {
-    return state.completed[activeCat.key + "-" + mIdx];
-  }).length;
-  const catTotal = activeCat.modules.length;
-  const catPct = Math.round((catCompleted / catTotal) * 100);
-  const isDone = catCompleted === catTotal;
-
-  const badgeHtml = isDone ?
-    "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo ⭐</span>" :
-    "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
-
-  const thumbsHtml = activeCat.modules.map(function (mod, mIdx) {
-    const modDone = Boolean(state.completed[activeCat.key + "-" + mIdx]);
-    const phaseStr = String(mIdx + 1).padStart(2, "0");
-    const modPhoto = mod.photo || mod.icon;
-    const statusClass = modDone ? "thumb-done" : "thumb-pending";
-    const stageName = mod.stage || "Conhecer";
-    const stageShort = stageName.slice(0, 3).toUpperCase();
-    const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
-
-    return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [activeCat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
-      "<div class=\"thumb-img-box\">" +
-        "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-        (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
-        "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
+  const categoriesHtml = "<div class=\"progress-categories-section\">" +
+    "<div class=\"progress-section-header\">" +
+      "<div>" +
+        "<h3>" + sym("category", "section-title-icon") + " Conquistas por Área de Aprendizado</h3>" +
+        "<p>Veja as fases de cada tema. Toque em qualquer fase para jogar agora ou repetir com tranquilidade.</p>" +
       "</div>" +
-      "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
-    "</button>";
-  }).join("");
+    "</div>" +
+    "<div class=\"progress-categories-grid\">" +
+      categories.map(function (cat) {
+        const catCompleted = cat.modules.filter(function (_, mIdx) {
+          return state.completed[cat.key + "-" + mIdx];
+        }).length;
+        const catTotal = cat.modules.length;
+        const catPct = Math.round((catCompleted / catTotal) * 100);
+        const isDone = catCompleted === catTotal;
 
-  const activeCategoryPanelHtml = "<div class=\"progress-cat-card card active-detail-card\" style=\"--category:" + activeCat.color + "\">" +
-    "<div class=\"progress-cat-top\">" +
-      "<div class=\"progress-cat-left\">" +
-        "<div class=\"progress-cat-logo-wrap\" style=\"background:" + activeCat.color + "18\">" +
-          (activeCat.logo ? "<img class=\"progress-cat-logo\" src=\"" + activeCat.logo + "\" alt=\"\">" : "") +
-        "</div>" +
-        "<div>" +
-          "<h4>" + esc(activeCat.title) + "</h4>" +
-          "<small>" + esc(activeCat.intro) + "</small>" +
-        "</div>" +
-      "</div>" +
-      badgeHtml +
+        const badgeHtml = isDone ?
+          "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo ⭐</span>" :
+          "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
+
+        const thumbsHtml = cat.modules.map(function (mod, mIdx) {
+          const modDone = Boolean(state.completed[cat.key + "-" + mIdx]);
+          const phaseStr = String(mIdx + 1).padStart(2, "0");
+          const modPhoto = mod.photo || mod.icon;
+          const statusClass = modDone ? "thumb-done" : "thumb-pending";
+          const stageName = mod.stage || "Conhecer";
+          const stageShort = stageName.slice(0, 3).toUpperCase();
+          const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
+
+          return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [cat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
+            "<div class=\"thumb-img-box\">" +
+              "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+              (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
+              "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
+            "</div>" +
+            "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
+          "</button>";
+        }).join("");
+
+        return "<div class=\"progress-cat-card card\" style=\"--category:" + cat.color + "\">" +
+          "<div class=\"progress-cat-top\">" +
+            "<div class=\"progress-cat-left\">" +
+              "<div class=\"progress-cat-logo-wrap\" style=\"background:" + cat.color + "18\">" +
+                (cat.logo ? "<img class=\"progress-cat-logo\" src=\"" + cat.logo + "\" alt=\"\">" : "") +
+              "</div>" +
+              "<div>" +
+                "<h4>" + esc(cat.title) + "</h4>" +
+                "<small>" + esc(cat.intro) + "</small>" +
+              "</div>" +
+            "</div>" +
+            badgeHtml +
+          "</div>" +
+          "<div class=\"progress-cat-bar-wrap\">" +
+            "<div class=\"progress-cat-bar\"><i style=\"width:" + catPct + "%\"></i></div>" +
+          "</div>" +
+          "<div class=\"progress-mod-thumb-grid\">" + thumbsHtml + "</div>" +
+        "</div>";
+      }).join("") +
     "</div>" +
-    "<div class=\"progress-cat-bar-wrap\">" +
-      "<div class=\"progress-cat-bar\"><i style=\"width:" + catPct + "%\"></i></div>" +
-    "</div>" +
-    "<div class=\"progress-mod-thumb-grid\">" + thumbsHtml + "</div>" +
   "</div>";
 
   const powers = [
@@ -5007,19 +5006,14 @@ function adult() {
 
   return layout(
     "<section class=\"section progress-dashboard-section\">" +
-      "<div class=\"progress-dashboard adult-desktop-dashboard\">" +
-        "<div class=\"adult-desktop-top\">" +
-          heroBannerHtml +
-          metricsGridHtml +
+      "<div class=\"progress-dashboard\">" +
+        heroBannerHtml +
+        metricsGridHtml +
+        "<div class=\"progress-desktop-body\">" +
+          "<div class=\"progress-categories-col\">" + categoriesHtml + "</div>" +
+          "<div class=\"progress-powers-col\">" + powersHtml + "</div>" +
         "</div>" +
-        "<div class=\"adult-desktop-columns\">" +
-          categoryTabsHtml +
-          "<div class=\"adult-detail-column\">" +
-            activeCategoryPanelHtml +
-            powersHtml +
-            footerActionsHtml +
-          "</div>" +
-        "</div>" +
+        footerActionsHtml +
       "</div>" +
     "</section>"
   );

@@ -1759,31 +1759,47 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
   - 100% de aprovação na renderização de todas as 12 rotas do sistema.
   - Compatibilidade mobile integral preservada via media queries responsivas.
 
-## Reformulação Global UI/UX Desktop: Zero-Scroll Estrito e Interatividade para Autismo (TEA) — 17/09/2026
+---
 
-### 1. Escopo e Princípios Neurodivergentes (TEA)
-- Em continuidade aos ajustes das 4 telas principais, foi executada a reformulação completa de **todas as 12 telas** da aplicação Byte para desktops (`@media (min-width: 992px)`): `welcome`, `home`, `profile`, `tutorial`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings` e `adult`.
-- **Zero-Scroll Estrito**:
-  - `html, body { height: 100vh; overflow: hidden; }` no desktop, acompanhado de `.shell` e `main.page` com `flex: 1; min-height: 0; overflow: hidden;`.
-  - Todos os elementos de cada tela cabem simultaneamente no viewport vertical e horizontal de monitores (de notebooks 1366×768 a monitores Full HD 1920×1080), eliminando a perda de foco e a quebra de atenção comuns em crianças e autistas decorrentes da rolagem.
-- **Interatividade Tátil 3D e Tangibilidade**:
-  - Botões e cartões com relevo físico 3D (`box-shadow: 0 4px 0 ...`), sensação tátil de clique com afundamento imediato (`transform: translateY(2px)`), foco acessível (`outline: 3px solid #6844d7; outline-offset: 3px;`) e feedback multissensorial (áudio por voz, pulo do mascote e destaque visual sutil).
+## Reformulação Geral da UI/UX Desktop: Zero-Scroll Absoluto e Canvas Full-Bleed (Edge-to-Edge)
 
-### 2. Visão Geral das Telas Adaptadas
-1. **Boas-Vindas (`welcome`)**: Grid de 2 colunas (`.welcome-desktop-layout`). Coluna esquerda com Mascote animado, balão com áudio e roteiro visual em 3 passos. Coluna direita com painel sensorial de voz/música e botão gigante de início.
-2. **Início / Estação do Byte (`home`)**: Estação de aprendizado (`.home-desktop-station`). Topo com saudação e mascote. Coluna esquerda com card herói da missão ativa (foto real de 120px, tags e botão Começar). Coluna direita com resumo de troféus, cards de suporte e os 3 princípios de tranquilidade.
-3. **Perfil de Apoio (`profile`)**: Grade de 3 colunas (`.profile-desktop-grid`) com cartões 3D para *Mais autonomia*, *Mais apoio* e *Uma ação por vez*.
-4. **Tutorial de Gestos (`tutorial`)**: Trilha de 3 etapas com arena centralizada contida para treino de clique e arraste sem rolagem.
-5. **Mapas de Aventuras (`modules`)**: Grid dividido (`.map-desktop-grid`). Sidebar esquerda com Card Herói e seletor de áreas; Coluna direita com trilha em grade de 2 colunas, permitindo visualizar todas as 8 fases da área sem rolagem.
-6. **Lição / Veja (`lesson`)**: Grid dividido (`.lesson-desktop-split`). Coluna visual com moldura de foto real 16:10 protegida e áudio; Coluna instrucional com stepper tátil de 3 etapas, conceito nítido, Dica Amiga do Byte e navegação de etapas.
-7. **Pratique (`activity`)**: Grid dividido (`.activity-desktop-split`). Foto real e pergunta à esquerda; 4 alternativas táteis (A-D) de 62px com áudios e feedback imediato à direita.
-8. **Jogo Lúdico (`game`)**: Palco fechado (`.game-stage-wrapper`) com arena de proporção contida (250px a 380px) para todos os simuladores e avanço direto para o caça-palavras.
-9. **Caça-Palavras (`crossword`)**: Lado a lado (`.crossword-desktop-layout`). Grade 10×10 (420×420px) à esquerda e banco de palavras em chips táteis com status e feedback à direita.
-10. **Celebração / Medalha (`complete`)**: Medalhão centralizado (`.complete-desktop-card`) com troféu de ouro animado, ícone do tema, tempo calmo, card de destravamento de mapa e botão de ação.
-11. **Configurações (`settings`)**: Central sensorial em 3 colunas (`.settings-desktop-grid`). Topo com Modo Super Tranquilo. Colunas para Som, Voz do Byte (com os 3 bichinhos: Tartaruga, Byte, Coelho) e Conforto Visual/Sensorial.
-12. **Painel do Adulto (`adult`)**: Dashboard interativo de 2 colunas (`.adult-desktop-dashboard`). Topo com 4 métricas horizontais. Coluna esquerda com os 5 botões táteis das áreas e progresso. Coluna direita com os 8 módulos da área selecionada, superpoderes e atalhos de navegação.
+Data da implementação: 17/09/2026
 
-### 3. Validação Automatizada
-- 100% de aprovação na compilação `node -c app.js`.
-- 100% de aprovação na suite de testes de voz `tests/voice/unit.test.js`.
-- 100% de aprovação na suite automatizada em VM `test_desktop_screens.js` cobrindo todas as 12 rotas e seus respectivos containers desktop zero-scroll.
+### 1. Visão Geral e Arquitetura Viewport-Locked (100dvh)
+Para atender à necessidade fundamental de crianças e indivíduos no espectro autista (TEA/TDAH) de visualizarem todas as etapas e estímulos em uma única tela sem a quebra cognitiva imposta por barras de rolagem ou telas truncadas, foi realizada a **reformulação completa de toda a interface desktop (`min-width: 992px`)**:
+- **Zero-Scroll Absoluto**: Bloqueio de overflow no elemento raiz (`html, body { height: 100dvh !important; overflow: hidden !important; }`), garantindo que nenhuma tela apresente barra de rolagem horizontal ou vertical no desktop.
+- **Canvas Full-Bleed (Edge-to-Edge)**: Expansão do container principal `.shell` para preenchimento total da largura (`width: 100vw !important; max-width: 100vw !important;`), eliminando margens laterais ociosas e permitindo que os elementos visuais cheguem suavemente até as bordas da tela.
+- **Distribuição Multi-Coluna Dinâmica**: Conteúdos anteriormente empilhados verticalmente foram reestruturados em layouts de 2 ou 3 colunas (*cockpit view*), mantendo relação direta entre estímulo visual (fotos, letras, mascote) e resposta interativa (alternativas, caça-palavras, controles de voz).
+
+### 2. Adaptação das 12 Telas do Sistema
+1. **Boas-Vindas (`welcome`)** (`.welcome-desktop-grid`): Coluna esquerda com avatar do Byte e balão de fala acolhedor acompanhado do roteiro visual de 3 passos; coluna direita com seletor de autonomia sensorial (áudio, voz e música suave) e botão hero de início.
+2. **Estação Inicial (`home`)** (`.home-desktop-grid`): Coluna esquerda com saudação, mascote e os 3 princípios reconfortantes (sem pressa, sem erros, no seu ritmo); coluna direita com barra de troféus, card da missão em foco com foto real e atalhos de apoio.
+3. **Perfil de Apoio (`profile`)** (`.profile-desktop-grid`): Coluna esquerda com mascote e explicação acolhedora; coluna direita com os 3 cards táteis de ritmo (mais autonomia, mais apoio, uma ação por vez).
+4. **Mapas de Aventuras (`modulesPage`)** (`.map-desktop-grid`): Coluna esquerda com card herói da missão e seletor de categorias; coluna direita com banner do tema e trilha de 10 fases distribuída em grid responsivo 5x2, sem rolagem.
+5. **Lição / Veja (`lessonPage`)** (`.lesson-desktop-split`): Coluna esquerda com abas de 3 etapas (Veja, Entenda, Use), foto real em proporção cinematográfica e botão de áudio; coluna direita com texto principal, dica amiga do Byte e botões de navegação.
+6. **Pratique (`activity`)** (`.activity-desktop-split`): Coluna esquerda com enunciado em fonte grande, foto real nítida e botão de ajuda; coluna direita com 4 alternativas em alto relevo 3D (62px de altura), botão de escuta por opção e feedback imediato.
+7. **Jogo (`game`)** (`.game-stage-wrapper`): Faixa de comando superior integrada, arena de simulação centralizada com altura calibrada (180px a 320px) e avanço comemorativo sempre visível.
+8. **Caça-Palavras (`crossword`)** (`.crossword-desktop-layout`): Coluna esquerda com a grade 10x10 (células táteis com alto contraste); coluna direita com contador de progresso, banco de palavras riscado ao encontrar, botão de dica e conclusão.
+9. **Missão Concluída (`complete`)** (`.complete-desktop-grid`): Coluna esquerda com mascote comemorativo e troféus em destaque; coluna direita com mensagem de parabéns, estatísticas de tempo tranquilo e botão de avanço.
+10. **Tutorial de Gestos (`tutorial`)** (`.tutorial-desktop-grid`): Coluna esquerda com navegação, etapas numeradas e mascote; coluna direita com área de treino interativa (toque, encaixe ou avanço) e botão de áudio.
+11. **Configurações (`settings`)** (`.settings-desktop-grid`): Grid de 3 colunas:
+    - Coluna 1: Modo Super Tranquilo e Conforto Visual (movimento, densidade, tempo de resposta).
+    - Coluna 2: Som e Áudio Amigável (sons suaves, teste de clique, música de fundo e slider de volume).
+    - Coluna 3: Voz e Leitura do Byte (seletores Tartaruga/Byte/Coelho, teste imediato de voz e controles adicionais).
+12. **Central de Conquistas / Progresso (`adult`)** (`.progress-desktop-body`): Banner de acolhimento e métricas em 4 colunas; corpo inferior em 2 colunas com as categorias à esquerda e os 6 superpoderes digitais despertados à direita.
+
+### 3. Validação e Qualidade Técnica
+- **Testes Automatizados**: `scratch/test_desktop_screens.js` testou com sucesso todas as 12 rotas e a presença das classes de grid desktop.
+- **Suíte de Voz**: `tests/voice/unit.test.js` 100% aprovado.
+- **Compatibilidade Mobile**: Todas as propriedades desktop são rigidamente isoladas em `@media (min-width: 992px)`, garantindo que dispositivos móveis continuem operando com ergonomia de toque e rolagem linear vertical intactas.
+
+
+
+
+
+
+
+
+
+
+
