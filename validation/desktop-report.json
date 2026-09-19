@@ -48,7 +48,7 @@
       "width": 1024,
       "height": 768,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1024,
@@ -120,7 +120,7 @@
       "width": 1280,
       "height": 720,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1280,
@@ -192,7 +192,7 @@
       "width": 1366,
       "height": 768,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1366,
@@ -264,7 +264,7 @@
       "width": 1440,
       "height": 900,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1440,
@@ -336,7 +336,7 @@
       "width": 1920,
       "height": 960,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1920,
@@ -408,7 +408,7 @@
       "width": 1920,
       "height": 1080,
       "route": "game",
-      "controls": 16
+      "controls": 15
     },
     {
       "width": 1920,
@@ -482,23 +482,23 @@
       "width": 1024,
       "height": 768,
       "route": "game",
-      "checks": 1
-    },
-    {
-      "width": 1024,
-      "height": 768,
-      "route": "crossword",
-      "checks": 1
-    },
-    {
-      "width": 1024,
-      "height": 768,
-      "route": "settings",
       "checks": 3
     },
     {
       "width": 1024,
       "height": 768,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
       "route": "adult",
       "checks": 3
     },
@@ -554,7 +554,7 @@
       "width": 1280,
       "height": 720,
       "route": "game",
-      "checks": 1
+      "checks": 3
     },
     {
       "width": 1280,
@@ -626,7 +626,7 @@
       "width": 1366,
       "height": 768,
       "route": "game",
-      "checks": 1
+      "checks": 3
     },
     {
       "width": 1366,
@@ -698,7 +698,7 @@
       "width": 1440,
       "height": 900,
       "route": "game",
-      "checks": 1
+      "checks": 3
     },
     {
       "width": 1440,
@@ -770,7 +770,7 @@
       "width": 1920,
       "height": 960,
       "route": "game",
-      "checks": 1
+      "checks": 3
     },
     {
       "width": 1920,
@@ -842,7 +842,7 @@
       "width": 1920,
       "height": 1080,
       "route": "game",
-      "checks": 1
+      "checks": 3
     },
     {
       "width": 1920,
@@ -875,7 +875,8 @@
     "22 páginas de mapas em 5 áreas",
     "22 páginas de progresso em 5 áreas",
     "atividade com dica, tentativa e acerto",
-    "lição, jogo e caça-palavras nas 5 áreas"
+    "lição, jogo e caça-palavras nas 5 áreas",
+    "4 arquétipos de jogo em estado inicial, tentativa, dica e conclusão"
   ],
   "pageErrors": [],
   "consoleErrors": [],

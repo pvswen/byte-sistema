@@ -191,3 +191,28 @@ Além dos testes geométricos:
 5. `docs(memory): registrar refinamento de espacamento desktop`
 
 Cada commit deve manter a suíte existente verde. Alterações estruturais em `app.js` devem ser pequenas e justificadas; a maior parte da correção pertence a `desktop.css`.
+
+## 9. Extensão executada — reconstrução do questionário e dos jogos
+
+### Questionário desktop
+
+1. Unificar retorno, identificação do módulo, progresso e mascote em uma faixa superior previsível.
+2. Dividir o corpo em dois painéis permanentes: **Observe com calma** e **Escolha uma resposta**.
+3. Manter foto, enunciado e apoios juntos; manter as quatro alternativas em uma única sequência vertical.
+4. Exibir progresso em barra curta, evitando a antiga repetição de 16 marcadores.
+5. Reservar espaço para dica, erro e avanço apenas quando o estado existir.
+
+### Jogos desktop
+
+1. Separar a missão e os apoios em um painel-guia fixo à esquerda.
+2. Destinar a maior região à arena interativa e manter o feedback imediatamente abaixo dela.
+3. Usar o roteiro estável **Observe → Interaja → Continue** em todos os módulos.
+4. Adaptar a arena aos quatro arquétipos existentes: ação direta, encaixe, localização e sequência.
+5. Ocultar controles de voz quando a voz estiver desligada e remover a ação de dica depois que ela for ativada.
+
+### Aceite específico
+
+- validar estado inicial, dica ou tentativa, e conclusão dos quatro arquétipos;
+- validar as duas colunas do questionário e do jogo em todos os seis viewports desktop;
+- preservar integralmente a disposição mobile;
+- gerar evidências próprias para questionário, questionário com dica e os quatro tipos de jogo.

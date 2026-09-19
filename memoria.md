@@ -2063,3 +2063,29 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - A suíte desktop verifica o tamanho mínimo do mascote do questionário, a centralização e proximidade entre mascote e balão na tela inicial, a ausência visual dos controles redundantes, o desaparecimento do botão de dica após o uso e a não sobreposição entre instrução e grade do caça-palavras.
 - Foram adicionadas evidências `validation/desktop-crossword.png` e `validation/desktop-activity-hint.png`.
 
+---
+
+## Reconstrução do Questionário e dos Jogos no Desktop — 19/09/2026
+
+### Questionário reconstruído
+
+- O cabeçalho desktop passou a reunir retorno, módulo, pergunta atual, barra de progresso e mascote em uma única faixa de orientação.
+- O conteúdo foi dividido em dois painéis permanentes e numerados: **1. Observe com calma** para enunciado, foto e apoios; **2. Escolha uma resposta** para as quatro alternativas e o retorno da ação.
+- A foto usa toda a altura flexível do painel esquerdo e as quatro respostas dividem igualmente o painel direito.
+- Dica, erro, acerto e avanço continuam próximos das alternativas sem criar linhas vazias no estado inicial.
+- O fluxo móvel permanece linear: os novos títulos e a barra específica do desktop ficam ocultos fora do breakpoint de 992px.
+
+### Jogos reconstruídos
+
+- Os jogos passaram a usar um workspace de duas colunas: painel-guia à esquerda e arena ampla à direita.
+- O painel-guia apresenta missão, áudio quando habilitado, dica e o roteiro previsível **Observe → Interaja → Continue**.
+- A arena mantém interação, feedback e avanço no mesmo campo visual, sem rolagem ou mudança de contexto.
+- Os quatro arquétipos — `sim-action`, `slot-puzzle`, `spot-finder` e `step-sequence` — possuem geometria própria e responsiva.
+- Controles de áudio não aparecem com voz desligada; a ação de dica deixa de competir com o feedback depois de utilizada; ações de apoio desaparecem após a conclusão.
+
+### Cobertura e evidências
+
+- `tests/desktop/browser.test.js` localiza automaticamente um módulo de cada arquétipo e valida estado inicial, dica ou tentativa incorreta, conclusão e botão de avanço.
+- A geometria do jogo agora verifica o workspace e o alinhamento integral entre painel-guia e arena.
+- Foram adicionadas capturas dedicadas: `desktop-question-redesign.png`, `desktop-question-hint-redesign.png` e uma captura `desktop-game-redesign-*` para cada arquétipo.
+- Resultado esperado de aceite: 72 layouts desktop, 60 layouts mobile, 9 grupos funcionais móveis e suítes de voz aprovadas.

@@ -144,7 +144,7 @@ async function fillGeometry(page, route, label) {
       modules: [".map-desktop-grid", ".map-card", ["left", "right", "bottom"], 18],
       lesson: [".lesson-desktop-split", ".lesson-card", ["left", "right", "bottom"], 18],
       activity: [".activity-desktop-split", ".question-card", ["left", "right", "bottom"], 18],
-      game: [".game-stage-wrapper", ".game-card", ["left", "right", "bottom"], 18],
+      game: [".game-desktop-workspace", ".game-card", ["left", "right", "bottom"], 18],
       crossword: [".crossword-desktop-layout", ".crossword-card", ["left", "right", "bottom"], 18],
       settings: ["#settings-panel", ".settings-section", ["left", "right"], 2],
       adult: [".progress-desktop-body", ".progress-dashboard", ["left", "right"], 2],
@@ -157,6 +157,7 @@ async function fillGeometry(page, route, label) {
     const pairedColumns = {
       home: [".home-left-col", ".home-right-col", ".home-desktop-grid"],
       activity: [".activity-visual-col", ".activity-options-col", ".activity-desktop-split"],
+      game: [".game-guide-panel", ".game-stage-wrapper", ".game-desktop-workspace"],
       settings: [".settings-comfort-hero", ".settings-card-visual", "#settings-panel"],
       adult: [".progress-categories-col", ".progress-powers-col", ".progress-desktop-body"]
     };
@@ -297,40 +298,102 @@ async function dynamicStates(page) {
   }
   report.dynamicChecks.push("lição, jogo e caça-palavras nas 5 áreas");
 
+  const gameArchetypes = await page.evaluate(() => {
+    const seen = new Set();
+    return categories.flatMap((category) => category.modules.map((module, index) => ({
+      category: category.key,
+      index,
+      type: module.game && module.game.data && module.game.data.type
+    }))).filter((entry) => entry.type && !seen.has(entry.type) && seen.add(entry.type));
+  });
+  assert.deepStrictEqual(gameArchetypes.map((entry) => entry.type).sort(), ["sim-action", "slot-puzzle", "spot-finder", "step-sequence"], "Os quatro arquétipos de jogo devem existir");
+
+  for (const archetype of gameArchetypes) {
+    await page.evaluate(({ category, index }) => {
+      openModule(category, index);
+      state.gameSolved = false;
+      state.gameStep = 0;
+      state.gameHintActive = false;
+      state.lastMessage = "";
+      state.lastMessageClass = "";
+      go("game", { skipNarration: true });
+    }, archetype);
+    assert.ok(await page.locator(".game-guide-panel").isVisible(), "Painel-guia visível em " + archetype.type);
+    assert.ok(await page.locator(".game-arena-stage").isVisible(), "Arena visível em " + archetype.type);
+    assert.strictEqual(await page.locator(".game-guide-steps > div").count(), 3, "Roteiro de três passos em " + archetype.type);
+    await geometry(page, "jogo / arquétipo / " + archetype.type, true);
+
+    if (archetype.type === "sim-action") {
+      await page.evaluate(() => gameProvideHint());
+      await geometry(page, "jogo / dica / " + archetype.type, false);
+      await page.evaluate(() => gameAction("validation"));
+    } else if (archetype.type === "slot-puzzle") {
+      await page.evaluate(() => {
+        const choices = currentModule().game.data.choices;
+        gameChoose(choices.findIndex((choice) => !choice.correct));
+      });
+      await geometry(page, "jogo / tentativa / " + archetype.type, false);
+      await page.evaluate(() => {
+        const choices = currentModule().game.data.choices;
+        gameChoose(choices.findIndex((choice) => choice.correct));
+      });
+    } else if (archetype.type === "spot-finder") {
+      await page.evaluate(() => {
+        const zones = currentModule().game.data.zones;
+        gameChoose(zones.findIndex((zone) => !zone.correct));
+      });
+      await geometry(page, "jogo / tentativa / " + archetype.type, false);
+      await page.evaluate(() => {
+        const zones = currentModule().game.data.zones;
+        gameChoose(zones.findIndex((zone) => zone.correct));
+      });
+    } else if (archetype.type === "step-sequence") {
+      await page.evaluate(() => gameChoose(1));
+      await geometry(page, "jogo / tentativa / " + archetype.type, false);
+      const stepCount = await page.evaluate(() => currentModule().game.data.steps.length);
+      for (let step = 0; step < stepCount; step += 1) await page.evaluate((index) => gameChoose(index), step);
+    }
+
+    assert.ok(await page.locator(".game-advance-button").isVisible(), "Conclusão visível em " + archetype.type);
+    await geometry(page, "jogo / conclusão / " + archetype.type, false);
+  }
+  report.dynamicChecks.push("4 arquétipos de jogo em estado inicial, tentativa, dica e conclusão");
+
   assert.strictEqual(await page.locator('button[role="listitem"]').count(), 0, "Botões devem preservar a semântica nativa");
 }
 
 async function screenshots(page) {
   await page.setViewportSize({ width: 1920, height: 960 });
-  for (const [routeName, filename] of [
-    ["home", "desktop-home.png"],
-    ["modules", "desktop-modules.png"],
-    ["activity", "desktop-activity.png"],
-    ["crossword", "desktop-crossword.png"],
-    ["adult", "desktop-progress.png"]
-  ]) {
-    await openRoute(page, routeName);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
+  await openRoute(page, "activity");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(validationDirectory, "desktop-question-redesign.png"), fullPage: false });
+
+  const screenshotArchetypes = await page.evaluate(() => {
+    const seen = new Set();
+    return categories.flatMap((category) => category.modules.map((module, index) => ({
+      category: category.key,
+      index,
+      type: module.game && module.game.data && module.game.data.type
+    }))).filter((entry) => entry.type && !seen.has(entry.type) && seen.add(entry.type));
+  });
+  for (const archetype of screenshotArchetypes) {
+    await page.evaluate(({ category, index }) => {
+      openModule(category, index);
+      state.gameSolved = false;
+      state.gameStep = 0;
+      state.gameHintActive = false;
+      state.lastMessage = "";
+      state.lastMessageClass = "";
+      go("game", { skipNarration: true });
+    }, archetype);
+    await settle(page);
+    await page.screenshot({ path: path.join(validationDirectory, "desktop-game-redesign-" + archetype.type + ".png"), fullPage: false });
   }
 
   await openRoute(page, "activity");
   await page.locator("#helpButton").click();
   await settle(page);
-  await page.screenshot({ path: path.join(validationDirectory, "desktop-activity-hint.png"), fullPage: false });
-
-  await openRoute(page, "settings");
-  for (const [panel, filename] of [
-    ["visual", "desktop-settings.png"],
-    ["sound", "desktop-settings-sound.png"],
-    ["voice", "desktop-settings-voice.png"]
-  ]) {
-    await page.evaluate((value) => setSettingsPanel(value), panel);
-    await settle(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await settle(page);
-    await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
-  }
+  await page.screenshot({ path: path.join(validationDirectory, "desktop-question-hint-redesign.png"), fullPage: false });
 }
 
 async function main() {

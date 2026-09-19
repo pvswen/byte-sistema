@@ -3122,6 +3122,10 @@ function activity() {
               "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
             "</div>" +
           "</div>" +
+          "<div class=\"question-progress-summary\" role=\"progressbar\" aria-label=\"Progresso do questionário\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + qPercent + "\">" +
+            "<div class=\"question-progress-copy\"><b>Seu caminho</b><span>" + currentNum + " de " + totalNum + "</span></div>" +
+            "<div class=\"question-progress-meter\"><i style=\"width:" + qPercent + "%\"></i></div>" +
+          "</div>" +
           "<div class=\"question-mascot-zone\">" +
             mascotButton("activity-mascot") +
           "</div>" +
@@ -3129,6 +3133,10 @@ function activity() {
         qDotsHtml +
         "<div class=\"activity-desktop-split\">" +
           "<div class=\"activity-visual-col\">" +
+            "<div class=\"question-panel-heading question-observe-heading\">" +
+              "<span class=\"question-panel-number\">1</span>" +
+              "<span><b>Observe com calma</b><small>Veja a imagem e leia a pergunta.</small></span>" +
+            "</div>" +
             "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
             "<div class=\"question-visual-frame activity-photo-frame\">" +
               "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
@@ -3147,6 +3155,10 @@ function activity() {
             "</div>" +
           "</div>" +
           "<div class=\"activity-options-col\">" +
+            "<div class=\"question-panel-heading question-choose-heading\">" +
+              "<span class=\"question-panel-number\">2</span>" +
+              "<span><b>Escolha uma resposta</b><small>Uma opção por vez. Você pode tentar novamente.</small></span>" +
+            "</div>" +
             "<div class=\"quiz-options\" role=\"group\" aria-label=\"Opções de resposta\">" +
               item.options.map(function (option, index) {
                 const isCorrect = answered && option === item.answer;
@@ -3948,30 +3960,42 @@ function game() {
           mascotButton("game-mascot") +
         "</div>" +
 
-        "<div class=\"game-prompt-container\">" +
-          "<p class=\"instruction game-prompt-text\">" + esc(gameData.text) + "</p>" +
-          "<div class=\"game-controls-bar\">" +
-            "<button class=\"help listen-button game-listen-btn\" " + action("speak", [gameData.audioText || gameData.text]) + " aria-label=\"Ouvir instrução do jogo\">" +
-              sym("hearing", "control-icon") + " <span>Ouvir instrução</span>" +
-            "</button>" +
-            "<button class=\"help hint-button game-hint-btn\" " + action("gameProvideHint", []) + " aria-label=\"Ver dica do Byte\">" +
-              sym("lightbulb", "control-icon") + " <span>Dica mágica</span>" +
-            "</button>" +
+        "<div class=\"game-desktop-workspace\">" +
+          "<aside class=\"game-guide-panel\" aria-label=\"Orientações do desafio\">" +
+            "<div class=\"game-prompt-container\">" +
+              "<span class=\"game-guide-eyebrow\">" + sym("flag", "game-guide-icon") + " SUA MISSÃO</span>" +
+              "<p class=\"instruction game-prompt-text\">" + esc(gameData.text) + "</p>" +
+              ((!isDone && (state.voiceMode !== "off" || !state.gameHintActive)) ?
+                "<div class=\"game-controls-bar\">" +
+                  (state.voiceMode !== "off" ?
+                    "<button class=\"help listen-button game-listen-btn\" " + action("speak", [gameData.audioText || gameData.text]) + " aria-label=\"Ouvir instrução do jogo\">" +
+                      sym("hearing", "control-icon") + " <span>Ouvir instrução</span>" +
+                    "</button>" : "") +
+                  (!state.gameHintActive ?
+                    "<button class=\"help hint-button game-hint-btn\" " + action("gameProvideHint", []) + " aria-label=\"Ver dica do Byte\">" +
+                      sym("lightbulb", "control-icon") + " <span>Dica mágica</span>" +
+                    "</button>" : "") +
+                "</div>" : "") +
+            "</div>" +
+            "<div class=\"game-guide-steps\" aria-label=\"Como jogar\">" +
+              "<div><span>1</span><b>Observe</b><small>Entenda o objetivo.</small></div>" +
+              "<div><span>2</span><b>Interaja</b><small>Toque, clique ou arraste.</small></div>" +
+              "<div><span>3</span><b>Continue</b><small>Tente de novo sem pressa.</small></div>" +
+            "</div>" +
+          "</aside>" +
+          "<div class=\"game-stage-wrapper\">" +
+            "<div class=\"game-arena-stage game-type-" + esc(def.type || "sim-action") + "\">" +
+              stageHtml +
+            "</div>" +
+            "<div id=\"gameFeedback\" class=\"feedback " + (isDone ? "success" : state.lastMessageClass) + "\" aria-live=\"polite\">" +
+              (isDone ? sym("thumb_up", "feedback-icon") : gameIcon) +
+              "<span>" + esc(displayMsg) + "</span>" +
+            "</div>" +
+            (isDone ?
+              "<div class=\"game-solved-actions\"><button class=\"primary next-button celebratory-button game-advance-button\" " + action("go", ["crossword"]) + ">" +
+                sym("manage_search", "action-icon") + " <span>Ir para o Caça-Palavras</span> " + sym("arrow_forward", "action-icon") +
+              "</button></div>" : "") +
           "</div>" +
-        "</div>" +
-
-        "<div class=\"game-stage-wrapper\">" +
-          "<div class=\"game-arena-stage\">" +
-            stageHtml +
-          "</div>" +
-          "<div id=\"gameFeedback\" class=\"feedback " + (isDone ? "success" : state.lastMessageClass) + "\" aria-live=\"polite\">" +
-            (isDone ? sym("thumb_up", "feedback-icon") : gameIcon) +
-            "<span>" + esc(displayMsg) + "</span>" +
-          "</div>" +
-          (isDone ?
-            "<div class=\"game-solved-actions\"><button class=\"primary next-button celebratory-button game-advance-button\" " + action("go", ["crossword"]) + ">" +
-              sym("manage_search", "action-icon") + " <span>Ir para o Caça-Palavras</span> " + sym("arrow_forward", "action-icon") +
-            "</button></div>" : "") +
         "</div>" +
 
       "</div>" +
