@@ -2281,19 +2281,24 @@ function mascotInteract() {
     window.voiceController.stop();
   }
   const message = getMascotMessageForScreen(state.page, true);
+  const mascotContainer = button.closest(".question-mascot-zone") || button.parentElement;
   if (!bubble) {
     bubble = document.createElement("div");
     bubble.id = "mascotBubble";
     bubble.className = "mascot-bubble mascot-bubble-change mascot-floating-bubble";
     bubble.setAttribute("aria-live", "polite");
     bubble.innerHTML = esc(message);
-    if (button.parentElement) {
-      button.parentElement.classList.add("has-floating-bubble");
-      button.parentElement.appendChild(bubble);
+    if (mascotContainer) {
+      mascotContainer.classList.add("has-floating-bubble");
+      mascotContainer.appendChild(bubble);
     } else {
       button.insertAdjacentElement("afterend", bubble);
     }
   } else {
+    if (bubble.classList.contains("mascot-floating-bubble") && mascotContainer && bubble.parentElement !== mascotContainer) {
+      mascotContainer.classList.add("has-floating-bubble");
+      mascotContainer.appendChild(bubble);
+    }
     const bold = bubble.querySelector("b");
     if (bold) bold.textContent = message;
     else bubble.textContent = message;
@@ -3110,12 +3115,16 @@ function activity() {
           "</div>" +
         "</div>" +
         "<div class=\"question-header-banner\">" +
-          "<div class=\"module-badge question-topic-badge\"><img src=\"" + (module.icon || category.logo) + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
-          "<div class=\"question-header-text\">" +
-            "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
-            "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
+          "<div class=\"question-header-info\">" +
+            "<div class=\"module-badge question-topic-badge\"><img src=\"" + (module.icon || category.logo) + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
+            "<div class=\"question-header-text\">" +
+              "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
+              "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
+            "</div>" +
           "</div>" +
-          mascotButton("activity-mascot") +
+          "<div class=\"question-mascot-zone\">" +
+            mascotButton("activity-mascot") +
+          "</div>" +
         "</div>" +
         qDotsHtml +
         "<div class=\"activity-desktop-split\">" +

@@ -1909,3 +1909,39 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - `node tests/desktop/browser.test.js`: aprovado em 60 layouts (12 rotas × 5 viewports), 3 painéis de ajustes, 22 páginas de mapas e 22 de progresso, com zero scroll, zero overflow e sem controles encobertos.
 - `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais.
 
+---
+
+## Reformulação do Cabeçalho da Questão, Mascote e Feedback Visual — 19/09/2026
+
+### 1. Correção do Alto Espaçamento no Cabeçalho
+- Em `app.js` e `desktop.css`: no `.question-header-banner`, o ícone do módulo (`.module-badge`) e o bloco de título (`.question-header-text`) foram agrupados dentro de um contêiner conjunto `.question-header-info` com `display: flex; align-items: center; gap: 14px`.
+- Eliminado o vácuo de centenas de pixels que espalhava o ícone na extrema esquerda, o texto no centro e o mascote na extrema direita. Agora o ícone e o texto ficam integrados e legíveis no lado esquerdo da barra, e o mascote fica ancorado à direita.
+
+### 2. Balão de Fala Ancorado Embaixo do Mascote
+- O mascote foi envolvido na classe `.question-mascot-zone` com `position: relative`.
+- A função `mascotInteract()` em `app.js` garante que o balão `#mascotBubble` seja inserido diretamente na zona do mascote.
+- Em `styles.css` e `desktop.css`, `.question-mascot-zone .mascot-floating-bubble` é posicionado com `top: calc(100% + 8px); right: 0; left: auto; transform: none;`, com uma setinha CSS (`::before` e `::after`) apontando para cima diretamente para o mascote.
+- O balão nunca mais flutua no meio da tela ou sobre as bolinhas de progresso.
+
+### 3. Tamanho do Mascote Ampliado
+- Dimensões do `.activity-mascot` aumentadas de 52px × 58px para **74px × 82px** no desktop padrão (e 62px × 70px em telas compactas ≤ 740px), proporcionando presença visual marcante e amigável.
+
+### 4. Reformulação dos Botões e Cards de Feedback
+- **Resposta Correta**:
+  - Removido o corte de 48px e a barra verde lateral solta de `#feedback`.
+  - O aviso "Resposta correta registrada!" foi transformado no badge pílula `.next-step-label` com cantos arredondados (`border-radius: 99px`), fundo verde suave (`#e9f8ef`), borda `#a3e6be` e cor `#087456`.
+  - O botão primário `.next-button` ("Próxima pergunta →") tem largura total e altura confortável (50px) sem qualquer sobreposição.
+  - Em telas compactas (`max-height: 740px`), o badge e o botão alinham-se em grid de 2 colunas horizontais ocupando apenas 44px de altura.
+- **Tudo bem tentar de novo!**:
+  - Removida a borda dura com traço de 6px.
+  - O `#feedback.gentle-error` foi reformatado como um card aconchegante com cantos arredondados (`border-radius: 14px`), contorno suave (`1.5px solid #fed7aa; border-left: 5px solid #f97316`), fundo bege-quente (`#fffaf0`) e tipografia acolhedora (`#9a3412`) com ícone `replay` alinhado.
+  - Suporte completo ao Modo Super Tranquilo (`body[data-calm="1"]`) com tons âmbar relaxantes.
+
+### 5. Validação Automatizada
+- `node --check app.js`: aprovado sem erros de sintaxe.
+- `node tests/voice/unit.test.js`: aprovado.
+- `node tests/voice/browser.test.js`: aprovado.
+- `node tests/desktop/browser.test.js`: aprovado em 60 layouts com zero scroll, zero elementos fora da tela e zero controles encobertos.
+- `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais.
+
+
