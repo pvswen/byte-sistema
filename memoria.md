@@ -1991,5 +1991,45 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais com zero regressão.
 - `node tests/voice/unit.test.js` e `node tests/voice/browser.test.js`: aprovados.
 
+---
+
+## Preenchimento Integral, Margens Consistentes e Eliminação de Vazios no Desktop — 19/09/2026
+
+### 1. Geometria global e critérios de preenchimento
+
+- O canvas desktop passou a usar tokens únicos em `desktop.css` para margem externa, gap entre regiões, gap entre painéis e padding interno.
+- Seções raiz, cartões principais e colunas expansíveis usam `stretch`, `minmax(0, 1fr)` e linhas explícitas de cabeçalho/corpo/ação, evitando ilhas de conteúdo formadas por `space-between`, `space-evenly` ou centralização vertical de painéis inteiros.
+- A margem externa permanece curta e funcional para preservar foco visível e legibilidade; o espaço adicional de telas largas agora é absorvido pelos painéis, fotos, listas e áreas de interação.
+- O fallback acessível para janelas desktop com menos de `600px` de altura continua permitindo rolagem vertical, sem alterar a experiência mobile.
+
+### 2. Telas reorganizadas
+
+- **Boas-vindas:** as colunas de apresentação e conforto usam toda a altura; roteiro, opções de voz, música e ação final ocupam linhas proporcionais.
+- **Início:** mascote, princípios, missão, foto, informações, chips e atalhos preenchem suas trilhas. O cartão da missão usa linhas `auto / 1fr / auto`, foto em altura total e painel de informações ancorado do topo à base.
+- **Perfil e Conclusão:** as duas colunas passaram a esticar integralmente; escolhas de perfil usam três linhas iguais e ações finais ficam presas à base.
+- **Tutorial:** mentor, stepper, bancada, feedback e ações ocupam as colunas completas sem distribuição implícita.
+- **Mapa de Aventuras:** seletor de áreas preenche a lateral; a quinta categoria ocupa a linha final completa. Fotos dos módulos alcançam toda a lateral dos cartões e os botões ficam ancorados na base.
+- **Veja:** foto real preenche o frame em largura e altura com `object-fit: cover`; o conteúdo textual recebeu painel de altura total e a ação principal fica na base.
+- **Pratique:** foto, alternativas, áudio, feedback e avanço usam integralmente as duas colunas, com quatro linhas iguais para as respostas.
+- **Jogo:** removido o limite legado de `860px`; instrução e arena agora ocupam toda a largura útil, enquanto feedback e avanço permanecem na base.
+- **Caça-palavras:** grade quadrada cresce conforme largura e altura disponíveis; banco de palavras, estado e ações esticam pelo painel direito.
+- **Ajustes:** os três painéis usam toda a área. Visual e conforto organiza hero/ação; Som e vibração distribui controles em linhas funcionais; Voz e leitura foi reorganizado em faixas completas, sem a antiga coluna esquerda vazia e sem botões de teste redundantes.
+- **Progresso:** fotos das fases ocupam toda a lateral dos cartões; texto, seta e estado ficam nos cantos úteis. Superpoderes usam ícone, descrição e estado do topo à base.
+
+### 3. Testes geométricos e evidências
+
+- `tests/desktop/browser.test.js` passou a validar também `1920x960`, totalizando **72 layouts** (`12 rotas × 6 viewports`).
+- A nova verificação `fillGeometry()` mede as bordas dos painéis e das colunas contra suas trilhas, com tolerância máxima de `2px` onde o encaixe deve ser exato.
+- A suíte também verifica que `window.scrollX` e `window.scrollY` permaneçam em zero, além das garantias anteriores de zero overflow, zero scrollers internos, zero controles fora da tela, zero controles encobertos e zero imagens quebradas.
+- Evidências desktop foram atualizadas em `1920x960` para Início, Mapa, Pratique e Progresso. Foram adicionadas capturas específicas dos três painéis de Ajustes.
+
+### 4. Validação final
+
+- `node --check app.js`: aprovado.
+- `node tests/desktop/browser.test.js`: aprovado em 72 layouts, 3 painéis de Ajustes, 22 páginas de mapas, 22 páginas de Progresso e estados dinâmicos de atividade, lição, jogo e caça-palavras.
+- `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais; `mobile.css` permaneceu inalterado.
+- `node tests/voice/unit.test.js`: aprovado.
+- `node tests/voice/browser.test.js`: aprovado.
+- Resultado final: zero erros JavaScript/console/recurso, zero overflow e zero controles encobertos nas matrizes verificadas.
 
 

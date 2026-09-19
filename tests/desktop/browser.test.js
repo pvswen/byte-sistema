@@ -19,8 +19,9 @@ for (const candidate of [
 const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
 const report = {
   status: "running",
-  validationDate: "2026-09-17",
+  validationDate: "2026-09-19",
   viewports: [],
+  fillChecks: [],
   dynamicChecks: [],
   pageErrors: [],
   consoleErrors: [],
@@ -31,6 +32,7 @@ const viewports = [
   { width: 1280, height: 720 },
   { width: 1366, height: 768 },
   { width: 1440, height: 900 },
+  { width: 1920, height: 960 },
   { width: 1920, height: 1080 }
 ];
 const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "game", "crossword", "settings", "adult", "complete"];
@@ -90,6 +92,8 @@ async function geometry(page, label, checkImages) {
     const root = document.documentElement;
     return {
       route: state.page,
+      scrollX: Math.round(window.scrollX),
+      scrollY: Math.round(window.scrollY),
       documentOverflowX: Math.max(root.scrollWidth, document.body.scrollWidth) - innerWidth,
       documentOverflowY: Math.max(root.scrollHeight, document.body.scrollHeight) - innerHeight,
       outside,
@@ -101,11 +105,71 @@ async function geometry(page, label, checkImages) {
   }, { verifyImages: Boolean(checkImages) });
   assert.ok(metrics.documentOverflowX <= 2, label + ": rolagem horizontal de " + metrics.documentOverflowX + "px");
   assert.ok(metrics.documentOverflowY <= 2, label + ": rolagem vertical de " + metrics.documentOverflowY + "px");
+  assert.ok(Math.abs(metrics.scrollX) <= 2, label + ": viewport deslocado " + metrics.scrollX + "px no eixo X");
+  assert.ok(Math.abs(metrics.scrollY) <= 2, label + ": viewport deslocado " + metrics.scrollY + "px no eixo Y");
   assert.deepStrictEqual(metrics.outside, [], label + ": controles fora do viewport");
   assert.deepStrictEqual(metrics.blocked, [], label + ": controles encobertos");
   assert.deepStrictEqual(metrics.innerScrollers, [], label + ": rolagem interna encontrada");
   assert.deepStrictEqual(metrics.brokenImages, [], label + ": imagens quebradas");
   return metrics;
+}
+
+async function fillGeometry(page, route, label) {
+  const result = await page.evaluate((currentRoute) => {
+    const rect = (selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const box = element.getBoundingClientRect();
+      return { left: box.left, top: box.top, right: box.right, bottom: box.bottom, width: box.width, height: box.height };
+    };
+    const compare = (childSelector, parentSelector, sides, tolerance) => {
+      const child = rect(childSelector);
+      const parent = rect(parentSelector);
+      if (!child || !parent) return { childSelector, parentSelector, missing: !child ? childSelector : parentSelector };
+      const inset = {
+        left: Math.round(child.left - parent.left),
+        top: Math.round(child.top - parent.top),
+        right: Math.round(parent.right - child.right),
+        bottom: Math.round(parent.bottom - child.bottom)
+      };
+      const failures = sides.filter((side) => inset[side] < -2 || inset[side] > tolerance);
+      return { childSelector, parentSelector, inset, failures };
+    };
+
+    const rootByRoute = {
+      welcome: [".welcome-desktop-grid", ".welcome-card-modern", ["left", "top", "right", "bottom"], 26],
+      home: [".home-desktop-grid", ".hero-station-card", ["left", "top", "right", "bottom"], 26],
+      profile: [".profile-desktop-grid", ".profile-card", ["left", "top", "right", "bottom"], 26],
+      tutorial: [".tutorial-desktop-grid", ".tutorial-card-modern", ["left", "top", "right", "bottom"], 26],
+      modules: [".map-desktop-grid", ".map-card", ["left", "right", "bottom"], 18],
+      lesson: [".lesson-desktop-split", ".lesson-card", ["left", "right", "bottom"], 18],
+      activity: [".activity-desktop-split", ".question-card", ["left", "right", "bottom"], 18],
+      game: [".game-stage-wrapper", ".game-card", ["left", "right", "bottom"], 18],
+      crossword: [".crossword-desktop-layout", ".crossword-card", ["left", "right", "bottom"], 18],
+      settings: ["#settings-panel", ".settings-section", ["left", "right"], 2],
+      adult: [".progress-desktop-body", ".progress-dashboard", ["left", "right"], 2],
+      complete: [".complete-desktop-grid", ".completion-card", ["left", "top", "right", "bottom"], 26]
+    };
+    const checks = [];
+    const rootSpec = rootByRoute[currentRoute];
+    if (rootSpec) checks.push(compare(rootSpec[0], rootSpec[1], rootSpec[2], rootSpec[3]));
+
+    const pairedColumns = {
+      home: [".home-left-col", ".home-right-col", ".home-desktop-grid"],
+      activity: [".activity-visual-col", ".activity-options-col", ".activity-desktop-split"],
+      settings: [".settings-comfort-hero", ".settings-card-visual", "#settings-panel"],
+      adult: [".progress-categories-col", ".progress-powers-col", ".progress-desktop-body"]
+    };
+    const pair = pairedColumns[currentRoute];
+    if (pair) {
+      checks.push(compare(pair[0], pair[2], ["top", "bottom"], 2));
+      checks.push(compare(pair[1], pair[2], ["top", "bottom"], 2));
+    }
+    return checks;
+  }, route);
+  const failures = result.filter((check) => check.missing || (check.failures && check.failures.length));
+  assert.deepStrictEqual(failures, [], label + ": painéis não preenchem suas trilhas");
+  return result;
 }
 
 async function matrix(page) {
@@ -114,6 +178,7 @@ async function matrix(page) {
     for (const name of routes) {
       await openRoute(page, name);
       const metrics = await geometry(page, viewport.width + "x" + viewport.height + " / " + name, true);
+      const fills = await fillGeometry(page, name, viewport.width + "x" + viewport.height + " / " + name);
       if (name !== "welcome") {
         assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos no desktop");
         const currentDestinations = await page.locator(".app-navigation [aria-current=page]").count();
@@ -122,6 +187,7 @@ async function matrix(page) {
         assert.ok(await page.locator(".desktop-toolbar").isVisible(), "Barra de contexto visível em " + name);
       }
       report.viewports.push({ width: viewport.width, height: viewport.height, route: name, controls: metrics.visibleControls });
+      report.fillChecks.push({ width: viewport.width, height: viewport.height, route: name, checks: fills.length });
     }
   }
 }
@@ -201,7 +267,7 @@ async function dynamicStates(page) {
 }
 
 async function screenshots(page) {
-  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.setViewportSize({ width: 1920, height: 960 });
   for (const [routeName, filename] of [
     ["home", "desktop-home.png"],
     ["modules", "desktop-modules.png"],
@@ -209,6 +275,20 @@ async function screenshots(page) {
     ["adult", "desktop-progress.png"]
   ]) {
     await openRoute(page, routeName);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
+  }
+
+  await openRoute(page, "settings");
+  for (const [panel, filename] of [
+    ["visual", "desktop-settings.png"],
+    ["sound", "desktop-settings-sound.png"],
+    ["voice", "desktop-settings-voice.png"]
+  ]) {
+    await page.evaluate((value) => setSettingsPanel(value), panel);
+    await settle(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await settle(page);
     await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
   }
 }

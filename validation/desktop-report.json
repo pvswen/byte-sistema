@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "validationDate": "2026-09-17",
+  "validationDate": "2026-09-19",
   "viewports": [
     {
       "width": 1024,
@@ -292,6 +292,78 @@
     },
     {
       "width": 1920,
+      "height": 960,
+      "route": "welcome",
+      "controls": 7
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "home",
+      "controls": 13
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "profile",
+      "controls": 12
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "tutorial",
+      "controls": 11
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "modules",
+      "controls": 20
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "lesson",
+      "controls": 18
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "activity",
+      "controls": 18
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "game",
+      "controls": 16
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "crossword",
+      "controls": 115
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "settings",
+      "controls": 20
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "adult",
+      "controls": 23
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "complete",
+      "controls": 14
+    },
+    {
+      "width": 1920,
       "height": 1080,
       "route": "welcome",
       "controls": 7
@@ -361,6 +433,440 @@
       "height": 1080,
       "route": "complete",
       "controls": 14
+    }
+  ],
+  "fillChecks": [
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "complete",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "complete",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "complete",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "complete",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "route": "complete",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "welcome",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "home",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "profile",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "tutorial",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "modules",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "lesson",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "activity",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "game",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "crossword",
+      "checks": 1
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "settings",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "adult",
+      "checks": 3
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "complete",
+      "checks": 1
     }
   ],
   "dynamicChecks": [
