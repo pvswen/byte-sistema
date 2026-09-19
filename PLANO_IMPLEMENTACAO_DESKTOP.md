@@ -99,7 +99,7 @@ Arquivos: `desktop.css`; `app.js` somente se um agrupamento semântico adicional
 2. Fazer `.hero-station-top` usar toda a linha disponível: apresentação no topo e área do mascote expandida abaixo, sem ilha central.
 3. Fazer `.principles-bar` ocupar toda a largura e alinhar os três cartões aos limites da coluna.
 4. Reestruturar `.mission-focus-card` como `auto minmax(0, 1fr) auto`: badge no canto superior, corpo usando toda a região central e botão ocupando a base completa.
-5. No corpo da missão, permitir que foto e texto cresçam em proporção controlada, mantendo a foto no lado esquerdo e a informação alinhada ao início.
+5. No corpo da missão, usar foto panorâmica acima das informações em desktops largos e composição lado a lado no breakpoint compacto, mantendo título, descrição e modalidades agrupados.
 6. Esticar os dois atalhos de `.home-support-grid` até as bordas da coluna direita.
 7. Em `.welcome-desktop-grid`, `.profile-desktop-grid` e `.complete-desktop-grid`, substituir alinhamento vertical central por painéis de altura total; usar cabeçalho/corpo/ações para ocupar topo, centro e base.
 
@@ -119,11 +119,12 @@ Arquivos: `desktop.css` e, apenas quando necessário para agrupamento, `app.js`.
 
 1. Alterar `.activity-desktop-split` para alinhamento `stretch` e manter ambas as colunas com `height: 100%`.
 2. Manter pergunta no topo, foto em `minmax(0, 1fr)` e ações de apoio na base da coluna esquerda.
-3. Manter as quatro alternativas como quatro linhas iguais; cada `.answer-option-row` e botão de áudio deve preencher integralmente sua linha.
+3. Manter as quatro alternativas como quatro linhas iguais; no desktop, remover os quatro áudios laterais redundantes e oferecer uma única ação “Ouvir alternativas”, preservando os áudios individuais no mobile.
 4. Reservar uma linha própria para feedback e avanço somente quando eles existirem, sem deixar espaço fantasma no estado inicial.
 5. Aplicar o mesmo padrão cabeçalho/corpo/ação ao jogo, fazendo cenário e controles ocuparem toda a área da divisão.
-6. No caça-palavras, esticar o painel da grade e o painel de palavras/estado; ancorar as ações na base e evitar que o conjunto fique apenas centralizado.
-7. Confirmar os estados dinâmicos de dica, tentativa incorreta, resposta correta, voz ligada e voz desligada.
+6. No caça-palavras, esticar o painel da grade e o painel de palavras/estado; apresentar as cinco palavras como checklist retangular em duas colunas, remover instruções de toque redundantes no desktop e ancorar as ações na base.
+7. Ocultar a trilha duplicada de 16 pontos no desktop, pois o cabeçalho e a jornada inferior já comunicam a etapa atual.
+8. Confirmar os estados dinâmicos de dica, tentativa incorreta, resposta correta, voz ligada e voz desligada.
 
 ### Etapa 6 — corrigir Ajustes
 
@@ -175,7 +176,7 @@ A implementação só estará concluída quando:
 
 Além dos testes geométricos:
 
-1. Comparar capturas antes/depois em `1920x960` para Início, Pratique, Ajustes e Progresso.
+1. Comparar capturas antes/depois em `1920x960` para Início, Pratique, Caça-palavras, Ajustes e Progresso.
 2. Conferir também `1024x768`, `1280x720` e `1920x1080` para detectar cortes nos extremos suportados.
 3. Verificar visualmente alinhamento dos quatro cantos, consistência de gutters, foco do teclado, textos longos, voz ligada/desligada e Modo Super Tranquilo.
 4. Atualizar `validation/desktop-report.json` e as imagens de evidência somente após toda a matriz passar.

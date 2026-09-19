@@ -2032,4 +2032,34 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - `node tests/voice/browser.test.js`: aprovado.
 - Resultado final: zero erros JavaScript/console/recurso, zero overflow e zero controles encobertos nas matrizes verificadas.
 
+---
+
+## Organização harmônica de Início, Pratique e Caça-palavras — 19/09/2026
+
+### Hierarquia visual e conforto cognitivo
+
+- A tela **Início** passou a apresentar os três princípios de conforto em uma única faixa compacta, deixando a leitura previsível e evitando três cartões verticais excessivamente altos.
+- A missão em foco usa foto panorâmica no desktop largo, seguida por título, descrição e modalidades agrupadas; no desktop compacto, o conteúdo volta ao formato lado a lado para preservar altura útil.
+- O conjunto do Byte na tela inicial foi centralizado como uma única unidade: mascote ampliado, balão de fala imediatamente ao lado e botão de escuta abaixo do balão.
+- Os mascotes de boas-vindas, perfil, tutorial, lição, questionário, jogo, caça-palavras, conclusão e configurações receberam aumento proporcional no desktop, com tamanhos compactos próprios para janelas baixas.
+
+### Questionário com menos estímulos simultâneos
+
+- A trilha duplicada de 16 pontos foi ocultada apenas no desktop; o número da pergunta no cabeçalho e a jornada inferior continuam indicando progresso com menos competição visual.
+- Os quatro alto-falantes laterais das respostas foram substituídos, no desktop, por uma única ação **Ouvir alternativas**. Os controles individuais continuam no DOM e permanecem disponíveis no mobile.
+- A área de áudio não é mais renderizada quando a voz está desligada, eliminando uma linha vazia no rodapé das alternativas.
+- Ao abrir a dica, o botão **Ver dica mágica** desaparece e apenas o cartão da dica permanece. A ação de ouvir a dica respeita o estado da voz.
+
+### Caça-palavras estruturado como checklist
+
+- A instrução principal ganhou uma faixa própria acima da atividade, sem sobreposição com a grade.
+- A orientação de toque foi ocultada no desktop, pois era redundante para mouse e competia com a instrução principal; permanece disponível no mobile.
+- O contador secundário **Faltam N** foi ocultado no desktop, mantendo um único indicador de palavras encontradas.
+- O banco de cinco palavras deixou de usar círculos e passou a ser um checklist retangular de duas colunas; a quinta palavra ocupa a largura completa da última linha.
+- Grade, banco de palavras, feedback e ações permanecem simultaneamente visíveis e sem rolagem.
+
+### Validação adicionada
+
+- A suíte desktop verifica o tamanho mínimo do mascote do questionário, a centralização e proximidade entre mascote e balão na tela inicial, a ausência visual dos controles redundantes, o desaparecimento do botão de dica após o uso e a não sobreposição entre instrução e grade do caça-palavras.
+- Foram adicionadas evidências `validation/desktop-crossword.png` e `validation/desktop-activity-hint.png`.
 

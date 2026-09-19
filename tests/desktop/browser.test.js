@@ -195,6 +195,22 @@ async function matrix(page) {
 async function dynamicStates(page) {
   await page.setViewportSize({ width: 1024, height: 768 });
 
+  await openRoute(page, "home");
+  const homeMascotGeometry = await page.evaluate(() => {
+    const zone = document.querySelector(".hero-station-mascot-zone").getBoundingClientRect();
+    const mascot = document.querySelector(".home-mascot").getBoundingClientRect();
+    const speech = document.querySelector(".mascot-speech-container").getBoundingClientRect();
+    return {
+      mascotWidth: mascot.width,
+      gap: speech.left - mascot.right,
+      centerDelta: Math.abs(((mascot.left + speech.right) / 2) - ((zone.left + zone.right) / 2))
+    };
+  });
+  assert.ok(homeMascotGeometry.mascotWidth >= 110, "Mascote inicial deve ter destaque no desktop compacto");
+  assert.ok(homeMascotGeometry.gap >= 0 && homeMascotGeometry.gap <= 24, "Mascote e balão devem permanecer lado a lado");
+  assert.ok(homeMascotGeometry.centerDelta <= 4, "Conjunto do mascote deve ficar centralizado na tela inicial");
+  report.dynamicChecks.push("mascote inicial centralizado e ampliado");
+
   await openRoute(page, "settings");
   for (const panel of ["visual", "sound", "voice"]) {
     await page.evaluate((value) => setSettingsPanel(value), panel);
@@ -234,7 +250,15 @@ async function dynamicStates(page) {
   report.dynamicChecks.push(progressPages + " páginas de progresso em 5 áreas");
 
   await page.evaluate(() => { openModule("computer", 0); go("activity", { skipNarration: true }); });
+  assert.strictEqual(await page.locator(".question-dots-track").isVisible(), false, "Trilha de 16 pontos deve ser removida do desktop");
+  assert.strictEqual(await page.locator(".activity-options-actions").count(), 0, "Área de áudio vazia não deve ocupar espaço");
+  await page.evaluate(() => { state.voiceMode = "manual"; go("activity", { skipNarration: true }); });
+  assert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 80, "Mascote do questionário deve ficar maior no desktop");
+  assert.strictEqual(await page.locator(".answer-speaker-btn").count(), 4, "Áudios individuais continuam disponíveis no mobile");
+  assert.strictEqual(await page.locator(".answer-speaker-btn:visible").count(), 0, "Áudios individuais redundantes ficam ocultos no desktop");
+  assert.ok(await page.locator(".alternatives-listen-button").isVisible(), "Áudio consolidado das alternativas deve ficar visível");
   await page.locator("#helpButton").click();
+  assert.ok(await page.locator("#helpButton").isHidden(), "A ação de dica deve desaparecer após abrir a dica");
   await geometry(page, "atividade / dica", false);
   await page.evaluate(() => {
     const question = currentModule().questions[state.questionIndex];
@@ -259,6 +283,16 @@ async function dynamicStates(page) {
     await page.evaluate(() => go("game", { skipNarration: true }));
     await geometry(page, "jogo / " + key, true);
     await page.evaluate(() => go("crossword", { skipNarration: true }));
+    assert.strictEqual(await page.locator(".crossword-touch-preview").isVisible(), false, "Instrução de toque redundante deve ficar oculta no desktop");
+    const remainingTag = page.locator(".words-remaining-tag");
+    if (await remainingTag.count()) assert.strictEqual(await remainingTag.isVisible(), false, "Contador redundante não deve competir com o progresso principal");
+    assert.strictEqual(await page.locator(".word-chip").count(), 5, "Banco deve preservar as cinco palavras");
+    const crosswordFlow = await page.evaluate(() => {
+      const instruction = document.querySelector(".crossword-instruction").getBoundingClientRect();
+      const layout = document.querySelector(".crossword-desktop-layout").getBoundingClientRect();
+      return { instructionBottom: instruction.bottom, layoutTop: layout.top };
+    });
+    assert.ok(crosswordFlow.instructionBottom <= crosswordFlow.layoutTop + 1, "Instrução não deve sobrepor a grade");
     await geometry(page, "caça-palavras / " + key, false);
   }
   report.dynamicChecks.push("lição, jogo e caça-palavras nas 5 áreas");
@@ -272,12 +306,18 @@ async function screenshots(page) {
     ["home", "desktop-home.png"],
     ["modules", "desktop-modules.png"],
     ["activity", "desktop-activity.png"],
+    ["crossword", "desktop-crossword.png"],
     ["adult", "desktop-progress.png"]
   ]) {
     await openRoute(page, routeName);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(validationDirectory, filename), fullPage: false });
   }
+
+  await openRoute(page, "activity");
+  await page.locator("#helpButton").click();
+  await settle(page);
+  await page.screenshot({ path: path.join(validationDirectory, "desktop-activity-hint.png"), fullPage: false });
 
   await openRoute(page, "settings");
   for (const [panel, filename] of [

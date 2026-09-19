@@ -3173,11 +3173,12 @@ function activity() {
             "<div id=\"feedback\" class=\"feedback" + (answered ? " success" : "") + "\" aria-live=\"polite\">" +
               (answered ? nextQuestionButton() : "") +
             "</div>" +
-            "<div class=\"question-actions activity-options-actions\">" +
-              (state.voiceMode !== "off" ? "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
-                sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
-              "</button>" : "") +
-            "</div>" +
+            (state.voiceMode !== "off" ?
+              "<div class=\"question-actions activity-options-actions\">" +
+                "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
+                  sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
+                "</button>" +
+              "</div>" : "") +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -3200,6 +3201,8 @@ function showHint(encoded) {
   }
   const feedback = document.getElementById("feedback");
   if (!feedback) return;
+  const help = document.getElementById("helpButton");
+  if (help) help.hidden = true;
   const hintText = decodeURIComponent(encoded);
   feedback.innerHTML = "<div class=\"hint-spotlight-card\">" +
     "<div class=\"hint-spotlight-header\">" +
@@ -3207,9 +3210,10 @@ function showHint(encoded) {
       "<strong>Dica Mágica do Byte</strong>" +
     "</div>" +
     "<p class=\"hint-spotlight-text\">" + esc(hintText) + "</p>" +
-    "<button class=\"hint-listen-pill\" " + action("speak", ["Dica mágica: " + hintText]) + " aria-label=\"Ouvir dica mágica\">" +
-      sym("hearing", "listen-icon") + " <span>Ouvir dica mágica</span>" +
-    "</button>" +
+    (state.voiceMode !== "off" ?
+      "<button class=\"hint-listen-pill\" " + action("speak", ["Dica mágica: " + hintText]) + " aria-label=\"Ouvir dica mágica\">" +
+        sym("hearing", "listen-icon") + " <span>Ouvir dica mágica</span>" +
+      "</button>" : "") +
   "</div>";
   feedback.className = "feedback hint has-spotlight";
   playSound("select");
