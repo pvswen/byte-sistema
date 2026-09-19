@@ -1846,4 +1846,24 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 
 ### Limite deliberado
 
+
 - A garantia sem rolagem aplica-se ao desktop com largura mínima de 992px e altura mínima de 600px. Janelas mais baixas usam fluxo vertical como fallback de acessibilidade, evitando corte de conteúdo. A rolagem horizontal permanece bloqueada.
+
+---
+
+## Correções na tela de Questão — 19/09/2026
+
+### Imagem em tela cheia no desktop
+
+- No layout desktop (≥992px), a coluna visual esquerda do Pratique é um flex-column. O `.activity-photo-frame` agora usa `flex: 1 1 0` com `height: 0` e `display: flex; flex-direction: column`, e o `.activity-photo-img` usa `flex: 1 1 0; height: 0; max-height: none; aspect-ratio: unset` para preencher todo o espaço restante da coluna sem cortes nem barra de rolagem.
+- A segunda media query (`@media (min-width: 992px) and (max-height: 740px)`) que limitava a altura a `min(190px, 29dvh)` foi simplificada para apenas `height: 0`, preservando o comportamento flex sem impor altura máxima.
+
+### Botões de voz condicionais
+
+- Os botões **Ouvir pergunta**, **Ouvir opção A/B/C/D** (ícone alto-falante de cada alternativa) e **Ouvir alternativas** só são renderizados quando `state.voiceMode !== "off"`.
+- Quando a voz está desligada (`mode: "off"`), nenhum desses botões aparece; ao ativar voz manual ou automática, eles voltam a ser exibidos normalmente.
+- O grid de `.answer-option-row` adapta-se com `:not(:has(.answer-speaker-btn))` para usar uma única coluna quando o botão de alto-falante está ausente, evitando espaço vazio.
+
+### Validação
+
+- `node --check app.js`: aprovado sem erros.

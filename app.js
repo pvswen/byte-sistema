@@ -3132,9 +3132,9 @@ function activity() {
               "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
                 "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"btn-wand-icon\"> " + helpText +
               "</button>" +
-              "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
+              (state.voiceMode !== "off" ? "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
                 sym("hearing", "control-icon") + "Ouvir pergunta" +
-              "</button>" +
+              "</button>" : "") +
             "</div>" +
           "</div>" +
           "<div class=\"activity-options-col\">" +
@@ -3152,11 +3152,12 @@ function activity() {
                       "<span class=\"answer-text\">" + esc(option) + "</span>" +
                       (isCorrect ? sym("check_circle", "answer-check-icon") : "") +
                   "</button>" +
+                  (state.voiceMode !== "off" ?
                   "<button type=\"button\" class=\"answer-speaker-btn " + pastelClass + "\" " +
                     action("speakOption", [letter, encodeURIComponent(option)]) +
                     " aria-label=\"Ouvir opção " + letter + "\">" +
                     sym("volume_up", "speaker-icon") +
-                  "</button>" +
+                  "</button>" : "") +
                 "</div>";
               }).join("") +
             "</div>" +
@@ -3164,9 +3165,9 @@ function activity() {
               (answered ? nextQuestionButton() : "") +
             "</div>" +
             "<div class=\"question-actions activity-options-actions\">" +
-              "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
+              (state.voiceMode !== "off" ? "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
                 sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
-              "</button>" +
+              "</button>" : "") +
             "</div>" +
           "</div>" +
         "</div>" +
