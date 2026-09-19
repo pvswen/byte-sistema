@@ -1944,4 +1944,52 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - `node tests/desktop/browser.test.js`: aprovado em 60 layouts com zero scroll, zero elementos fora da tela e zero controles encobertos.
 - `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais.
 
+---
+
+## Remodelação Total da Tela Inicial e Tela de Tutorial no Desktop — 19/09/2026
+
+### 1. Remodelação Total da Tela Inicial (Estação de Aprendizado do Byte)
+- **Portal da Missão em Destaque (Hero Spotlight)**:
+  - Card centralizado da missão com gradiente suave, contorno refinado (`2px solid #c7d2fe`), cantos amplos de 22px e sombra suave com toque de cor.
+  - Imagem de foto real do tema ampliada para 108px × 108px em moldura arredondada com sombra e zoom sutil no hover (`transform: scale(1.08)`).
+  - Badge pílula de missão flutuante com gradiente índigo/roxo, tag de categoria lilás e chips das 4 modalidades (Veja, Pratique, Jogo, Palavras) com ícones coloridos.
+  - Botão de ação primário ("Começar a aprender" / "Continuar Aventuras") com presença marcante em relevo 3D tátil (`box-shadow: 0 5px 0 #312e81`), altura de 52px e seta com micro-deslocamento no hover.
+- **Mascote Byte Acolhedor**:
+  - Palco confortável e espaçoso para o Mascote Byte com card dedicado de cantos suaves e fundo lilás claro.
+  - Balão de fala moderno ancorado com setinha CSS lateral apontando diretamente para o mascote.
+  - Botão "Ouvir o Byte" com estilo pílula roxa vibrante, ícone de escuta e relevo tátil.
+- **Trio de Princípios do Byte**:
+  - Estilizados como cartões de conforto sensorial com ícones circulares temáticos (relógio azul para "Sem pressa", coração vermelho/rosa para "Sem erros chatos" e estrela âmbar para "Aprenda no seu ritmo").
+  - Animação suave no hover com leve deslocamento lateral.
+- **Central de Apoio e Conquistas**:
+  - Cartões de atalho rápido ("Como Usar o Byte" e "Perfil de Conforto") com ícones temáticos coloridos e setas direcionais com feedback de movimento.
+  - Barra de troféus dourada quando há missões concluídas.
+
+### 2. Remodelação Total da Tela de Tutorial (Arena Lúdica de Gestos)
+- **Barra de Navegação e Stepper Horizontal Conectado**:
+  - Topbar com botão voltar e badge de tranquilidade ("Treino tranquilo · Sem pressa").
+  - Stepper horizontal conectado de 3 nós (1. Toque, 2. Encaixe, 3. Avanço) com linhas conectoras, estado atual em destaque roxo luminoso e estados concluídos com ícone `check_circle` verde esmeralda.
+- **Coluna do Byte Mentor (Esquerda)**:
+  - Card de acolhimento com o mascote Byte instrutor (92px × 104px), tag de passo ("PASSO 1 DE 3"), título em destaque e instrução calma.
+- **Bancada de Treino Interativa (Direita)**:
+  - Fundo suave com contorno pontilhado suave e cantos de 22px.
+  - **Passo 1 (Toque)**: Botão tátil 3D expressivo (`.magic-touch-btn`) com relevo roxo (`box-shadow: 0 7px 0 #3730a3`), ícone de toque pulsante e transformação imediata para celebração esmeralda com check ao ser clicado.
+  - **Passo 2 (Mesa de Encaixe)**: Mesa receptora assistida com contorno receptivo e Estrela Mágica dourada em relevo 3D (suporta clique assistido e arraste suave). Ao encaixar, a mesa se ilumina em verde pastel e a estrela ganha repouso comemorativo.
+  - **Passo 3 (Avanço)**: Botão de avanço estilizado demonstrando a navegação entre fases.
+- **Feedback e Ações de Avanço**:
+  - Barra de feedback afirmativa suave em verde pastel quando a ação é concluída.
+  - Botão de escuta de instrução falada ("Ouvir instrução") integrado.
+  - Botão primário `.tutorial-next-btn` com relevo 3D verde esmeralda para avançar ao próximo passo.
+
+### 3. Preservação Estrita do Mobile
+- `mobile.css` permaneceu **100% inalterado** (0 linhas modificadas).
+- Todos os seletores, IDs (`#mascotBubble`, `#tutorialFeedback`, `#tutorialActions`) e atributos de acessibilidade foram preservados sem qualquer quebra ou impacto na experiência móvel.
+
+### 4. Validação Automatizada (Zero Erros e Zero Scroll)
+- `node --check app.js`: aprovado sem erros de sintaxe.
+- `node tests/desktop/browser.test.js`: aprovado com **60 layouts desktop** testados nas 5 resoluções (1024×768, 1280×720, 1366×768, 1440×900, 1920×1080), 0 rolagem horizontal/vertical, 0 controles fora da tela, 0 controles bloqueados e 0 scrollers internos.
+- `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais com zero regressão.
+- `node tests/voice/unit.test.js` e `node tests/voice/browser.test.js`: aprovados.
+
+
 

@@ -2111,7 +2111,7 @@ function home() {
 
   const heroStationTop = "<div class=\"hero-station-top\">" +
     "<div class=\"hero-station-greeting\">" +
-      "<span class=\"eyebrow station-eyebrow\">ESTAÇÃO DE APRENDIZADO DO BYTE</span>" +
+      "<span class=\"eyebrow station-eyebrow\">" + sym("auto_awesome", "station-eyebrow-icon") + " <span>ESTAÇÃO DE APRENDIZADO DO BYTE</span></span>" +
       "<h1>Olá, Explorador!</h1>" +
       "<p>Este é o seu espaço tranquilo para descobrir a informática com imagens claras, jogos divertidos e no seu ritmo.</p>" +
     "</div>" +
