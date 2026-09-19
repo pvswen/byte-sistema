@@ -696,6 +696,10 @@
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
 
   .mascot-button .mascot {

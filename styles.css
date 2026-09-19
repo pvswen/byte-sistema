@@ -21,6 +21,12 @@
   --mint-soft: #e4f7ed;
   --yellow-soft: #fff2c9;
   --button-shadow: #432690;
+  /* Animation timing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-xs: 120ms;
+  --dur-s: 200ms;
+  --dur-m: 300ms;
   font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
 }
 
@@ -179,7 +185,7 @@ input:focus-visible,
 }
 
 .page {
-  animation: enter .28s ease-out;
+  animation: enter .32s var(--ease-out);
 }
 
 .hero,
@@ -265,10 +271,10 @@ input:focus-visible,
   border-radius: 16px;
   box-shadow: 0 5px 0 var(--button-shadow);
   font-weight: 900;
-  transition: transform .15s, box-shadow .15s, filter .15s;
+  transition: transform var(--dur-s) var(--ease-out), box-shadow var(--dur-s) var(--ease-out), filter var(--dur-s) var(--ease-out), background var(--dur-s) var(--ease-out);
 }
 
-.primary:hover { background: #5934c4; transform: translateY(-2px); }
+.primary:hover { background: #5934c4; transform: translateY(-2px); box-shadow: 0 7px 0 var(--button-shadow); }
 
 .primary:active {
   transform: translateY(3px);
@@ -317,10 +323,10 @@ input:focus-visible,
   height: 230px;
   place-items: center;
   padding: 0;
-  background: #fff3c8;
-  border: 10px solid #fffaf0;
-  box-shadow: 0 8px 0 #c4e2d5;
-  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 .mascot-button:hover .mascot {
@@ -1465,6 +1471,64 @@ body[data-density="low"] .lesson-actions,
 body[data-density="low"] .question-actions { gap: 18px; }
 
 body.is-dragging { cursor: grabbing; }
+
+/* ── Modo Sem Estímulos (Super Tranquilo) ── */
+body[data-calm="1"] {
+  --card: #faf9ff;
+  --line: #e8e3f5;
+  --bad: #8a6320;
+  background: #f3f1fb;
+}
+
+body[data-calm="1"] .card,
+body[data-calm="1"] .hero {
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+body[data-calm="1"] .answer-option,
+body[data-calm="1"] .answer-speaker-btn,
+body[data-calm="1"] .module-row,
+body[data-calm="1"] .trail-card,
+body[data-calm="1"] .level-choice {
+  box-shadow: none;
+}
+
+body[data-calm="1"] .primary {
+  box-shadow: none;
+}
+
+body[data-calm="1"] .primary:hover {
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+body[data-calm="1"] p,
+body[data-calm="1"] .lesson-main-text,
+body[data-calm="1"] .byte-tip-text,
+body[data-calm="1"] .answer-text {
+  line-height: 1.65;
+}
+
+body[data-calm="1"] .feedback.gentle-error {
+  background: #fffbe6;
+  border-color: #e6c84a;
+  color: #7a5a10;
+}
+
+body[data-calm="1"] .preview-wave-bars,
+body[data-calm="1"] .hint-wand-img {
+  display: none;
+}
+
+body[data-calm="1"] .mascot-button .byte-character {
+  animation-play-state: paused;
+}
+
+body[data-calm="1"] #super-calm-btn::after {
+  content: " ✓";
+}
+
 
 .page.speech-locked {
   cursor: wait;

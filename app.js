@@ -4567,8 +4567,9 @@ function settings() {
   const currentRate = normalizeVoiceRate(voicePreferences ? voicePreferences.get().rate : (state.voiceRate || 1.08));
   const voiceSettings = window.ByteVoice && window.ByteVoice.controls ? window.ByteVoice.controls.settingsHTML(voiceController.getSnapshot()) : "";
 
+  const isSuperCalm = Boolean(state.comfortBefore || (state.reduceMotion && state.visualDensity === "low"));
   const comfortHero =
-    "<div class=\"settings-comfort-hero\">" +
+    "<div class=\"settings-comfort-hero" + (isSuperCalm ? " calm-active" : "") + "\">" +
       "<div class=\"comfort-hero-content\">" +
         "<img src=\"assets/images/context/comfort-heart.svg\" alt=\"\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.svg'\">" +
         "<div class=\"comfort-hero-text\">" +
@@ -4576,8 +4577,8 @@ function settings() {
           "<p>Configura o Byte com sons mínimos, voz pausada, movimento suave e mais espaço visual em um único clique.</p>" +
         "</div>" +
       "</div>" +
-      "<button id=\"super-calm-btn\" class=\"primary comfort-preset-btn\" " + action("applySuperCalmMode", []) + " aria-label=\"Ativar Modo Super Tranquilo\">" +
-        sym("volunteer_activism", "action-icon") + " <span>Ativar Modo Tranquilo</span>" +
+      "<button id=\"super-calm-btn\" class=\"primary comfort-preset-btn" + (isSuperCalm ? " is-active" : "") + "\" " + action("applySuperCalmMode", []) + " aria-label=\"" + (isSuperCalm ? "Desativar Modo Super Tranquilo" : "Ativar Modo Super Tranquilo") + "\">" +
+        sym(isSuperCalm ? "check_circle" : "volunteer_activism", "action-icon") + " <span>" + (isSuperCalm ? "Modo Tranquilo: Ativo" : "Ativar Modo Tranquilo") + "</span>" +
       "</button>" +
     "</div>";
 
@@ -4704,10 +4705,12 @@ function settings() {
   return layout(
     "<section class=\"section narrow settings-section\">" +
       "<div class=\"settings-page-header\">" +
-        "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
+        "<div class=\"settings-header-copy\">" +
+          "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
+          "<h1>Configurações</h1>" +
+          "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
+        "</div>" +
         mascotHeader +
-        "<h1>Configurações</h1>" +
-        "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
       "</div>" +
       desktopCards + actionsBlock +
     "</section>"
@@ -4787,6 +4790,20 @@ function testCalmMusic() {
 }
 
 function applySuperCalmMode() {
+  if (state.comfortBefore || (state.reduceMotion && state.visualDensity === "low")) {
+    toggleComfort();
+    go("settings", { skipNarration: true, preserveScroll: true });
+    speakMascot("Modo normal restaurado com carinho.");
+    return;
+  }
+  state.comfortBefore = {
+    reduceMotion: state.reduceMotion,
+    visualDensity: state.visualDensity,
+    sound: state.sound,
+    music: state.music,
+    haptics: state.haptics,
+    voiceMode: (typeof voicePreferences !== "undefined" && voicePreferences) ? voicePreferences.get().mode : state.voiceMode
+  };
   state.sound = false;
   state.music = false;
   state.volume = 0.25;
@@ -5351,6 +5368,8 @@ function go(page, options) {
   initializeVoiceControls();
   document.body.classList.toggle("reduce-motion", state.reduceMotion);
   document.body.dataset.density = state.visualDensity;
+  const isCalmActive = Boolean(state.comfortBefore || (state.reduceMotion && state.visualDensity === "low"));
+  document.body.dataset.calm = isCalmActive ? "1" : "0";
 
   if (shouldPreserveScroll) {
     window.scrollTo({ left: savedScrollX, top: savedScrollY, behavior: "instant" });

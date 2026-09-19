@@ -921,26 +921,56 @@
   }
 
   .activity-top,
-  .lesson-header,
   .question-nav-bar {
-    min-height: 42px;
+    min-height: 38px;
     margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2px;
+  }
+
+  .lesson-header {
+    min-height: 52px;
+    margin: 0;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f7f4fc;
+    border: 1.5px solid #ded5f2;
+    border-radius: 16px;
   }
 
   .lesson-header-mascot,
   .question-header-mascot,
   .game-mascot,
-  .crossword-mascot {
-    width: 56px;
-    height: 62px;
+  .crossword-mascot,
+  .activity-mascot {
+    width: 52px;
+    height: 58px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: transform var(--dur-s) var(--ease-spring);
+  }
+
+  .lesson-header-mascot:hover,
+  .question-header-mascot:hover,
+  .game-mascot:hover,
+  .crossword-mascot:hover,
+  .activity-mascot:hover {
+    transform: scale(1.08) translateY(-2px);
   }
 
   .lesson-header-mascot .mascot,
   .question-header-mascot .mascot,
   .game-mascot .mascot,
-  .crossword-mascot .mascot {
-    width: 54px;
-    height: 60px;
+  .crossword-mascot .mascot,
+  .activity-mascot .mascot {
+    width: 50px;
+    height: 56px;
   }
 
   .lesson-desktop-split {
@@ -1026,29 +1056,50 @@
   /* Quiz */
   .activity-card.question-card {
     height: 100%;
-    padding: 9px 14px;
+    padding: 8px 14px;
     display: grid;
-    grid-template-rows: auto auto 28px minmax(0, 1fr);
-    gap: 6px;
+    grid-template-rows: auto auto 24px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .question-nav-bar .question-badge-pill {
+    display: none;
   }
 
   .question-card > .question-header-banner {
-    min-height: 80px;
+    min-height: 52px;
     margin: 0;
-    padding: 8px 12px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f7f4fc;
+    border: 1.5px solid #ded5f2;
+    border-radius: 16px;
+  }
+
+  .question-card .question-header-text h1 {
+    font-size: 1.12rem;
+    margin: 0;
   }
 
   .question-dots-track {
-    height: 28px;
+    height: 24px;
     margin: 0 auto;
     gap: 4px;
+    align-items: center;
   }
 
   .q-dot,
   .dot-star {
-    width: 24px;
-    height: 24px;
-    font-size: .7rem;
+    width: 22px;
+    height: 22px;
+    font-size: .68rem;
+    transition: transform var(--dur-s) var(--ease-out);
+  }
+
+  .q-dot.current {
+    transform: scale(1.1);
   }
 
   .activity-desktop-split {
@@ -1099,8 +1150,9 @@
 
   .activity-support-actions {
     margin: 0;
-    display: flex;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .quiz-options,
@@ -1130,6 +1182,22 @@
     min-height: 68px;
     padding: 9px 10px;
     font-size: .88rem;
+    transition: transform var(--dur-s) var(--ease-out), border-color var(--dur-s), background-color var(--dur-s), box-shadow var(--dur-s);
+  }
+
+  .answer-option:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(104, 68, 215, 0.1);
+  }
+
+  @keyframes gentle-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .answer-option.wrong {
+    animation: gentle-shake 0.35s ease-in-out;
   }
 
   .answer-speaker-btn {
@@ -1376,17 +1444,52 @@
   }
 
   .settings-page-header {
-    min-height: 54px;
+    min-height: 44px;
     margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .settings-page-header .settings-mascot-zone,
   .settings-page-header > p {
     display: none;
   }
 
+  .settings-page-header .settings-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
   .settings-page-header h1 {
-    margin: 2px 0;
+    margin: 0;
+    font-size: 1.22rem;
+  }
+
+  .settings-page-header .settings-mascot-zone {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .settings-speech-bubble {
+    display: none;
+  }
+
+  .settings-mascot {
+    width: 42px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .settings-mascot .mascot {
+    width: 40px;
+    height: 44px;
+    margin: 0;
   }
 
   .settings-tabs {
@@ -1480,6 +1583,16 @@
 
   .settings-preview-row {
     margin: 3px 0;
+  }
+
+  .settings-card-sound .setting-row {
+    min-height: 42px;
+    padding: 2px 0;
+  }
+
+  .settings-card-sound .settings-preview-row button {
+    min-height: 38px;
+    padding: 4px 10px;
   }
 
   .settings-panel .voice-speed-grid {
@@ -1972,6 +2085,7 @@
   }
 
   .settings-page-header .eyebrow,
+  .settings-speech-bubble,
   .voice-settings-heading p,
   .voice-mode-option span,
   .settings-card-icon-img {

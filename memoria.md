@@ -1867,3 +1867,45 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 ### Validação
 
 - `node --check app.js`: aprovado sem erros.
+
+---
+
+## Refinamento da Interface Desktop e Mascote — 19/09/2026
+
+### 1. Remoção do Círculo ao Redor do Mascote Byte (Desktop e Mobile)
+- Em `styles.css`: removidos `background: #fff3c8`, `border: 10px solid #fffaf0`, `box-shadow: 0 8px 0 #c4e2d5` e `border-radius: 50%` do `.mascot-button` base. O mascote flutua livremente e sem moldura circular em todas as telas.
+- Em `mobile.css`: garantido reset explícito com `background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;` para todas as instâncias do mascote.
+
+### 2. Animações Mais Suaves
+- Em `styles.css`: introduzidas variáveis de timing `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, `--ease-spring`, `--dur-xs`, `--dur-s`, `--dur-m`. Transição de entrada da página (`.page`) suavizada para `.32s var(--ease-out)`.
+- Botões primários com transição suave de escala, sombra e cor usando as novas variáveis de timing.
+- Em `interactions.css`: animação `byte-jump` ajustada para `cubic-bezier(0.25, 1, 0.35, 1)` proporcionando uma aterrisagem mais gentil e fluida.
+- Em `desktop.css`: hover em `.answer-option` suavizado com elevação gentil (`translateY(-2px)`), feedback de erro suave com `@keyframes gentle-shake` de 350ms em vez de saltos bruscos.
+
+### 3. Modo Sem Estímulos (Super Tranquilo) Refinado
+- Em `app.js`: `applySuperCalmMode()` passou a atuar como toggle bidirecional (ativação e restauração dos valores anteriores via `toggleComfort()`).
+- Adicionado sincronismo de atributo `document.body.dataset.calm = "1"` / `"0"` na renderização de rotas.
+- Em `styles.css`: bloco `body[data-calm="1"]` com cores mais suaves (`--card: #faf9ff`, `--line: #e8e3f5`), remoção de sombras decorativas em cartões e botões, tipografia com entrelinha mais ampla (`line-height: 1.65`), feedback de erro em tom âmbar suave e pausa de animações secundárias.
+
+### 4. Remodelação das Telas de Configurações
+- Em `app.js`: botão do Modo Super Tranquilo adaptado para exibir estado ativo (`is-active`) com ícone `check_circle` e label contextual ("Modo Tranquilo: Ativo").
+- Estrutura de cabeçalho reorganizada (`settings-header-copy`).
+- Em `desktop.css`: mascote presente no cabeçalho de configurações com dimensões equilibradas (42px × 46px), eliminando sobreposição com a barra superior de ferramentas. Alturas de linha otimizadas na aba de som para evitar encobrimento do controle de volume geral.
+
+### 5. Topbar e Cabeçalho Compacto nos Módulos
+- Em `desktop.css`: `.activity-top` e `.question-nav-bar` reduzidos para altura mínima de 38px, com alinhamento flexível e sem redundâncias visuais.
+- `.lesson-header` e `.question-header-banner` padronizados com altura de 52px, borda sutil e fundo suave.
+- Ocultado o badge redundante de pergunta no topo desktop (`.question-nav-bar .question-badge-pill`), preservando a trilha de bolinhas (`question-dots-track`) compacta e interativa com escala fluida no item corrente.
+
+### 6. Posicionamento de Botões e Mascote nas Telas
+- `.activity-support-actions` (Dica mágica e Ouvir pergunta) organizado em grid proporcional (`repeat(auto-fit, minmax(0, 1fr))`) para preenchimento harmônico abaixo da foto.
+- Botão "Próxima pergunta" com área de toque e destaque otimizados.
+- Mascotes de cabeçalho (`.activity-mascot`, `.lesson-header-mascot`, `.game-mascot`, `.crossword-mascot`) redimensionados para 52px × 58px com micro-interação amigável no hover.
+
+### 7. Validação Completa
+- `node --check app.js`: aprovado sem erros de sintaxe.
+- `node tests/voice/unit.test.js`: aprovado.
+- `node tests/voice/browser.test.js`: aprovado.
+- `node tests/desktop/browser.test.js`: aprovado em 60 layouts (12 rotas × 5 viewports), 3 painéis de ajustes, 22 páginas de mapas e 22 de progresso, com zero scroll, zero overflow e sem controles encobertos.
+- `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais.
+

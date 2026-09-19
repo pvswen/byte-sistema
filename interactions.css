@@ -126,12 +126,12 @@
 /* 3. Cartoon Jump (Squash & Stretch) */
 .mascot-button.mascot-jumping .byte-character,
 .mascot-button.mascot-jumping .mascot {
-  animation: byte-jump 0.84s cubic-bezier(0.24, 0.8, 0.32, 1) forwards !important;
+  animation: byte-jump 0.86s cubic-bezier(0.25, 1, 0.35, 1) forwards !important;
 }
 
 .mascot-button.mascot-jumping .byte-shadow {
   transform-origin: 110px 236px;
-  animation: byte-shadow-jump 0.84s cubic-bezier(0.24, 0.8, 0.32, 1) forwards;
+  animation: byte-shadow-jump 0.86s cubic-bezier(0.25, 1, 0.35, 1) forwards;
 }
 
 /* 4. Speaking Animation & Mouth Movement */
