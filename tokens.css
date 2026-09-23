@@ -1,0 +1,89 @@
+:root {
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --ink: #1E2A3A;
+  --ink-2: #55637A;
+  --line: #E3E7EE;
+  --primary: #2B64C8;
+  --primary-soft: #E8F0FD;
+  --ok: #23795A;
+  --ok-soft: #E6F5EC;
+  --hint: #F5C14F;
+  --hint-soft: #FFF6DF;
+  --retry-soft: #FDEFE6;
+  --retry-ink: #7A3E1F;
+  --transparent: transparent;
+  --color-clear: transparent;
+  --on-primary: var(--surface);
+  --scrim: rgb(30 42 58 / 28%);
+  --shadow-soft: 0 4px 16px rgb(30 42 58 / 7%);
+  --radius-card: 16px;
+  --radius-button: 999px;
+  --radius-circle: 50%;
+  --radius-round: 50%;
+  --radius-cell: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --text-body: 18px;
+  --font-body: 18px;
+  --text-title: 24px;
+  --text-display: 32px;
+  --title-md: 24px;
+  --title-lg: 32px;
+  --focus-ring: 3px solid var(--primary);
+  --motion-fast: 160ms;
+  --dur-xs: 120ms;
+  --dur-s: 160ms;
+  --dur-m: 200ms;
+  --ease-out: ease-out;
+  --ease-spring: ease-out;
+  --byte-blink-animation: byte-blink 5s ease-in-out infinite;
+  --byte-jump-animation: byte-jump 500ms ease-out;
+  --calm-primary: oklch(from #2B64C8 l calc(c * .7) h);
+  --calm-primary-soft: oklch(from #E8F0FD l calc(c * .7) h);
+  --calm-ok: oklch(from #23795A l calc(c * .7) h);
+  --calm-ok-soft: oklch(from #E6F5EC l calc(c * .7) h);
+  --calm-hint: oklch(from #F5C14F l calc(c * .7) h);
+  --calm-hint-soft: oklch(from #FFF6DF l calc(c * .7) h);
+  --calm-retry-ink: oklch(from #7A3E1F l calc(c * .7) h);
+  --calm-retry-soft: oklch(from #FDEFE6 l calc(c * .7) h);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body[data-calm="1"] {
+  --primary: var(--calm-primary);
+  --primary-soft: var(--calm-primary-soft);
+  --ok: var(--calm-ok);
+  --ok-soft: var(--calm-ok-soft);
+  --hint: var(--calm-hint);
+  --hint-soft: var(--calm-hint-soft);
+  --retry-ink: var(--calm-retry-ink);
+  --retry-soft: var(--calm-retry-soft);
+  --shadow-soft: none;
+  --focus-ring: 3px solid var(--primary);
+  --motion-fast: 0ms;
+  --dur-xs: 0ms;
+  --dur-s: 0ms;
+  --dur-m: 0ms;
+  --byte-blink-animation: none;
+  --byte-jump-animation: none;
+}
+
+body.reduce-motion {
+  --byte-blink-animation: none;
+  --byte-jump-animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --byte-blink-animation: none;
+    --byte-jump-animation: none;
+    --motion-fast: 0ms;
+    --dur-xs: 0ms;
+    --dur-s: 0ms;
+    --dur-m: 0ms;
+  }
+}

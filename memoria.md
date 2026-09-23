@@ -2089,3 +2089,69 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - A geometria do jogo agora verifica o workspace e o alinhamento integral entre painel-guia e arena.
 - Foram adicionadas capturas dedicadas: `desktop-question-redesign.png`, `desktop-question-hint-redesign.png` e uma captura `desktop-game-redesign-*` para cada arquétipo.
 - Resultado esperado de aceite: 72 layouts desktop, 60 layouts mobile, 9 grupos funcionais móveis e suítes de voz aprovadas.
+
+---
+
+## Contrato de Layout para Futuras IAs — Desktop — 19/09/2026
+
+> Esta seção é normativa e prevalece sobre descrições históricas anteriores quando houver conflito. O estado de referência foi consolidado no commit `b140ab6`.
+
+### 1. Escopo e preservação
+
+- Tratar como desktop as regras a partir de `min-width: 992px`; alterações visuais desse escopo devem ficar em `desktop.css` sempre que possível.
+- Não alterar `mobile.css` para corrigir desktop. Qualquer mudança estrutural em `app.js` deve manter a ordem linear, a semântica e a usabilidade do mobile.
+- Preservar IDs, atributos `aria-*`, regiões vivas, estados de foco, atalhos de teclado e seletores usados pelos testes. Se uma mudança realmente exigir trocar um contrato, atualizar implementação e testes na mesma entrega.
+- O mascote Byte é parte obrigatória da orientação emocional e nunca deve ser removido. No desktop ele deve permanecer visível, proporcional, próximo do contexto ao qual se refere e sem encobrir controles.
+- Elementos exclusivamente desktop devem existir com fallback seguro e ficar ocultos fora do breakpoint; nunca depender apenas do CSS desktop para tornar um fluxo funcional.
+
+### 2. Geometria e aproveitamento do espaço
+
+- Usar trilhas explícitas como `auto / minmax(0, 1fr) / auto` para cabeçalho, conteúdo e ações. Regiões principais devem preencher a área útil sem criar grandes vazios decorativos.
+- Colunas expansíveis devem usar `minmax(0, 1fr)`, `align-items: stretch` e filhos com `min-width: 0`/`min-height: 0` quando necessário.
+- Não usar `space-between`, `space-evenly`, margens gigantes, alturas fixas excessivas ou posicionamento absoluto para empurrar blocos principais aos cantos. Esses recursos só são aceitáveis em microcomponentes controlados.
+- Manter margens externas curtas e consistentes, gaps previsíveis e alinhamento entre as bordas dos painéis. O espaço extra deve ser absorvido por imagens, arenas, listas e painéis — não por áreas vazias.
+- Não permitir rolagem horizontal, controles cortados, sobreposições ou scrollers internos. Em janelas desktop excepcionalmente baixas, preferir rolagem vertical segura da página a comprimir ou ocultar funções essenciais.
+
+### 3. Hierarquia cognitiva e conforto sensorial
+
+- Cada tela deve comunicar, nesta ordem: **onde estou**, **o que devo fazer**, **onde interajo** e **como continuo**.
+- Manter uma única ação primária visualmente dominante por estado. Ações de apoio devem ter menor contraste e desaparecer quando deixam de ser relevantes.
+- Evitar informações duplicadas, contadores concorrentes, instruções repetidas, excesso de badges, animações bruscas e mudanças inesperadas de posição.
+- Usar linguagem curta, acolhedora e sem punição. Erro deve permitir nova tentativa; não introduzir contagem regressiva ou pressão temporal como requisito.
+- Preservar foco visível, alvos confortáveis, contraste legível e feedback textual além de cor. Respeitar modo tranquilo, redução de movimento e estado de voz.
+- Quando a voz estiver desligada, não renderizar espaços vazios ou controles de áudio sem função.
+
+### 4. Regras canônicas do questionário desktop
+
+- O topo deve reunir retorno, contexto do módulo, pergunta atual, progresso e mascote em uma faixa compacta de orientação.
+- O corpo deve manter dois painéis simultâneos e numerados: **1. Observe com calma** à esquerda e **2. Escolha uma resposta** à direita.
+- O painel esquerdo contém enunciado, imagem e apoios; a imagem deve preencher o espaço flexível sem distorção.
+- O painel direito contém quatro alternativas com alturas equivalentes e leitura vertical previsível. Não recolocar quatro controles de áudio laterais no desktop; usar a ação coletiva de ouvir alternativas.
+- Dica, erro, acerto e avanço devem aparecer junto das alternativas, sem deslocar a estrutura inteira. Depois de abrir a dica, remover a ação redundante de abri-la novamente.
+- Não restaurar a trilha duplicada de 16 pontos no desktop: o resumo do cabeçalho e a jornada inferior já comunicam progresso.
+
+### 5. Regras canônicas dos jogos desktop
+
+- Todo jogo deve usar um workspace de duas colunas: painel-guia estável à esquerda e arena principal ampla à direita. A proporção de referência é aproximadamente `31% / 69%`, com adaptação para desktops compactos.
+- O painel-guia deve manter missão, apoios disponíveis e o roteiro previsível **Observe → Interaja → Continue**.
+- A arena deve concentrar desafio, feedback e avanço no mesmo campo visual. Não mover feedback importante para outra tela ou para uma região fora da viewport.
+- Preservar geometria específica para os quatro arquétipos: `sim-action`, `slot-puzzle`, `spot-finder` e `step-sequence`. Não aplicar uma centralização genérica que prejudique encaixes, alvos ou sequências.
+- Dica e áudio aparecem apenas quando disponíveis; apoios deixam de competir visualmente com o feedback após o uso ou a conclusão.
+- O fluxo funcional dos jogos tem prioridade sobre ornamentos. Nunca alterar regras, acertos, tentativas, drag-and-drop ou progressão apenas para simplificar CSS.
+
+### 6. Validação obrigatória antes de concluir mudanças
+
+- Executar `node --check app.js` e `git diff --check`.
+- Executar `node tests/desktop/browser.test.js`; o aceite de referência é **72 layouts desktop**, incluindo geometria, estados dinâmicos e os quatro arquétipos de jogo.
+- Executar `node tests/mobile/browser.test.js`; o aceite de referência é **60 layouts e 9 grupos funcionais**, mesmo quando a solicitação for somente desktop.
+- Executar `node tests/voice/unit.test.js` e `node tests/voice/browser.test.js` quando houver qualquer mudança em controles, dicas, alternativas, feedback ou renderização condicional de áudio.
+- Inspecionar visualmente pelo menos questionário inicial, questionário com dica e um exemplo de cada arquétipo de jogo. Evidências novas devem ter nomes específicos e não sobrescrever capturas sem relação com a tarefa.
+- A entrega só está pronta com zero erro de console/recurso, zero overflow horizontal, zero controle encoberto e nenhuma regressão mobile detectada.
+
+## 2026-09-23 — UI calma do Byte
+2026-09-23: tokens.css carregado primeiro; paleta única, tipografia system-ui e modo calmo por tokens.
+2026-09-23: cartões e botões planos, alternativas neutras, feedback verde/pêssego e remoção de efeitos e rótulos redundantes.
+2026-09-23: desktop preserva duas colunas; corrigidos encaixes de boas-vindas, progresso, voz, dica e peças de jogo.
+2026-09-23: node --check, git diff --check, desktop 72 layouts, mobile 60 layouts + 9 grupos e ambas as suítes de voz aprovados.
+2026-09-23: textos auditados com contraste >=4.5:1 em telas e jogos, incluindo modo calmo; sem screenshots.
+2026-09-23: escolha conservadora — células do caça-palavras mantêm dimensões compactas para preservar a grade 10×10 e o desktop sem rolagem.

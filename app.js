@@ -100,7 +100,7 @@ const plans = {
     key: "windows",
     label: "Windows 11",
     title: "Conhecendo o Windows 11",
-    color: "#3778c7",
+    color: "var(--primary)",
     logo: asset.logos.windows,
     intro: "Aprenda a reconhecer a tela, os botões e os lugares onde guardamos arquivos.",
     sequence: ["Encontrar o ícone", "Apontar o mouse", "Clicar duas vezes", "O programa abre"],
@@ -121,7 +121,7 @@ const plans = {
     key: "word",
     label: "Word 365",
     title: "Criando no Word 365",
-    color: "#2f78bc",
+    color: "var(--primary)",
     logo: asset.logos.word,
     intro: "Aprenda a escrever, mudar a aparência das palavras e guardar seus documentos.",
     sequence: ["Abrir o Word", "Clicar na página", "Digitar uma palavra", "Salvar o documento"],
@@ -142,7 +142,7 @@ const plans = {
     key: "powerpoint",
     label: "PowerPoint 365",
     title: "Criando no PowerPoint 365",
-    color: "#d96d43",
+    color: "var(--primary)",
     logo: asset.logos.powerpoint,
     intro: "Aprenda a montar uma apresentação com páginas, textos e imagens.",
     sequence: ["Criar a apresentação", "Adicionar um slide", "Colocar texto e imagem", "Apresentar os slides"],
@@ -163,7 +163,7 @@ const plans = {
     key: "excel",
     label: "Excel 365",
     title: "Descobrindo o Excel 365",
-    color: "#3c9a6c",
+    color: "var(--primary)",
     logo: asset.logos.excel,
     intro: "Aprenda a organizar informações em células, linhas, colunas e tabelas.",
     sequence: ["Abrir a planilha", "Clicar em uma célula", "Digitar um dado", "Somar os valores"],
@@ -186,7 +186,7 @@ const introPlan = {
   key: "computer",
   label: "Começando",
   title: "Computador e seus periféricos",
-  color: "#f08a63",
+  color: "var(--primary)",
   logo: asset.computer,
   intro: "Conheça o computador, seus periféricos e os primeiros movimentos para usar cada recurso com calma.",
   sequence: ["Encontrar o mouse", "Apontar para o alvo", "Clicar uma vez", "Observar a mudança"],
@@ -2111,9 +2111,8 @@ function home() {
 
   const heroStationTop = "<div class=\"hero-station-top\">" +
     "<div class=\"hero-station-greeting\">" +
-      "<span class=\"eyebrow station-eyebrow\">" + sym("auto_awesome", "station-eyebrow-icon") + " <span>ESTAÇÃO DE APRENDIZADO DO BYTE</span></span>" +
       "<h1>Olá, Explorador!</h1>" +
-      "<p>Este é o seu espaço tranquilo para descobrir a informática com imagens claras, jogos divertidos e no seu ritmo.</p>" +
+      "<p>Descubra a informática com imagens e jogos, no seu ritmo.</p>" +
     "</div>" +
     "<div class=\"hero-station-mascot-zone\">" +
       mascotButton("home-mascot") +
@@ -2159,7 +2158,6 @@ function welcome() {
             "<div class=\"welcome-hero-zone\">" +
               "<div class=\"welcome-mascot-pod\">" +
                 mascotButton("welcome-mascot-avatar") +
-                "<span class=\"welcome-mascot-tag\">" + sym("verified", "tag-icon") + " Seu amigo Byte</span>" +
               "</div>" +
               "<div class=\"welcome-dialog-bubble\" role=\"region\" aria-label=\"Mensagem do Byte\">" +
                 "<div class=\"dialog-bubble-tail\" aria-hidden=\"true\"></div>" +
@@ -2207,9 +2205,8 @@ function welcome() {
             /* Painel de Autonomia Sensorial (Som e Voz) */
             "<div class=\"welcome-comfort-zone\">" +
               "<div class=\"comfort-zone-header\">" +
-                "<span class=\"comfort-eyebrow\">" + sym("tune") + " SEU CONFORTO EM PRIMEIRO LUGAR</span>" +
                 "<h2>Como você prefere usar o Byte hoje?</h2>" +
-                "<p>Escolha o que te deixa mais confortável. Você pode mudar tudo a qualquer momento!</p>" +
+                "<p>Escolha seu conforto. Você pode mudar quando quiser.</p>" +
               "</div>" +
               "<div class=\"voice-cards-grid\">" +
                 "<button class=\"voice-option-card voice-on\" " + action("finishWelcome", [1]) + " aria-label=\"Quero ouvir o Byte: Voz ativada com leitura das instruções\">" +
@@ -2339,14 +2336,14 @@ function tutorial() {
       "</button>" +
     "</div>" +
     "<p class=\"tutorial-feedback-text" + (isDone ? " success" : "") + "\" aria-live=\"polite\">" +
-      (isDone ? sym("thumb_up", "feedback-icon") + "<span>Perfeito! Você aprendeu a tocar no botão.</span>" : "<span>Clique ou toque uma vez no botão acima para testar.</span>") +
+      (isDone ? sym("check_circle", "feedback-icon") + "<span>Muito bem! Você aprendeu a tocar no botão.</span>" : "<span>Clique ou toque uma vez no botão acima para testar.</span>") +
     "</p>";
   } else if (step === 1) {
     stepTitle = "Mesa de Encaixe";
-    stepDesc = "Leve a estrela até o quadro. Você pode arrastar ou apenas tocar na estrela!";
+    stepDesc = "Arraste a estrela até o quadro ou toque nela.";
     stepAudioText = "Agora vamos praticar o encaixe! Você pode arrastar a estrela até o quadro ou simplesmente tocar nela.";
     const targetClass = isDone ? "target-done" : (state.tutorialDragOver ? "target-hover" : "");
-    const dragText = isDone ? "Incrível! A estrela foi encaixada com sucesso." : "Arraste a estrela até a mesa, ou dê um toque nela para encaixar!";
+    const dragText = isDone ? "Muito bem! A estrela foi encaixada." : "Arraste a estrela até a mesa ou toque nela.";
     body = "<div class=\"drag-demo-assisted\" onpointermove=\"tutorialMoveDrag(event)\" onpointerup=\"tutorialDrop(event)\" onpointercancel=\"tutorialCancelDrag()\">" +
       "<div class=\"drag-target " + targetClass + "\" aria-label=\"Mesa de encaixe\">" +
         (isDone ? sym("check_circle", "drop-icon-done") + "<b>Encaixado!</b>" : sym("star_border", "drop-icon-border") + "<b>Mesa de Encaixe</b><small>Solte aqui ou toque na estrela</small>") +
@@ -2358,21 +2355,21 @@ function tutorial() {
       "</button>" +
     "</div>" +
     "<p id=\"tutorialFeedback\" class=\"tutorial-feedback-text drag-feedback" + (isDone ? " success" : "") + "\" aria-live=\"polite\">" +
-      (isDone ? sym("thumb_up", "feedback-icon") : sym("lightbulb", "feedback-icon")) +
+      (isDone ? sym("check_circle", "feedback-icon") : sym("lightbulb", "feedback-icon")) +
       "<span>" + dragText + "</span>" +
     "</p>";
   } else {
     stepTitle = "O Botão de Avançar";
-    stepDesc = "Quando você termina uma lição, este botão leva você para a próxima aventura.";
+    stepDesc = "Ao terminar, use este botão para continuar.";
     stepAudioText = "Este é o botão de avançar! Toque nele para praticar como passar para a próxima tela.";
     body = "<div class=\"tutorial-demo-box\">" +
-      "<button class=\"primary advance-practice-btn" + (isDone ? " advance-practiced" : "") + "\" " + action("completeTutorialStep", []) + " aria-label=\"Praticar avanço\">" +
+      "<button class=\"" + (isDone ? "secondary-button" : "primary") + " advance-practice-btn" + (isDone ? " advance-practiced" : "") + "\" " + action("completeTutorialStep", []) + " aria-label=\"Praticar avanço\">" +
         (isDone ? sym("check_circle", "action-icon") : sym("arrow_forward", "action-icon")) +
         "<span>" + (isDone ? "Avanço praticado com sucesso!" : "Toque para praticar o avanço") + "</span>" +
       "</button>" +
     "</div>" +
     "<p class=\"tutorial-feedback-text" + (isDone ? " success" : "") + "\" aria-live=\"polite\">" +
-      (isDone ? sym("thumb_up", "feedback-icon") + "<span>Excelente! Você já domina todos os gestos do Byte!</span>" : "<span>Toque no botão para praticar como ir para a próxima tela.</span>") +
+      (isDone ? sym("check_circle", "feedback-icon") + "<span>Muito bem! Você praticou todos os gestos do Byte.</span>" : "<span>Toque no botão para praticar como ir para a próxima tela.</span>") +
     "</p>";
   }
 
@@ -2385,7 +2382,6 @@ function tutorial() {
           "<div class=\"tutorial-left-col\">" +
             "<div class=\"tutorial-top-nav\">" +
               backButton("Início", "home") +
-              "<span class=\"calm-badge\">" + sym("spa") + " Treino tranquilo · Sem pressa</span>" +
             "</div>" +
 
             "<div class=\"tutorial-stepper\" role=\"list\" aria-label=\"Passos do tutorial\">" +
@@ -2405,7 +2401,6 @@ function tutorial() {
             "<div class=\"tutorial-header-modern\">" +
               mascotButton("tutorial-mascot") +
               "<div class=\"tutorial-header-text\">" +
-                "<span class=\"eyebrow tutorial-eyebrow\">PASSO " + (step + 1) + " DE 3</span>" +
                 "<h1>" + esc(stepTitle) + "</h1>" +
                 "<p>" + esc(stepDesc) + "</p>" +
               "</div>" +
@@ -2612,7 +2607,6 @@ function profile() {
       "<div class=\"card profile-card\">" +
         "<div class=\"profile-desktop-grid\">" +
           "<div class=\"profile-left-col\">" +
-            "<span class=\"eyebrow\">PERFIL DE APOIO</span>" +
             "<h1>Escolha o ritmo que combina com você</h1>" +
             "<p>Isso não é uma avaliação. O perfil só muda a quantidade de apoio e o espaço entre as etapas.</p>" +
             mascotHeader +
@@ -3027,11 +3021,7 @@ function lessonPage() {
             stepperHtml +
             "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
               "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-              "<div class=\"lesson-photo-tag\">" +
-                sym(state.lessonIndex === 0 ? "photo_camera" : state.lessonIndex === 1 ? "lightbulb" : "touch_app", "photo-tag-icon") +
-                "<span>" + esc(lesson.tag || ("Foto real: " + module.topic.name)) + "</span>" +
-              "</div>" +
-              "<span class=\"lesson-photo-stage-pill\">" + (state.lessonIndex + 1) + "/3 · " + esc(steps[state.lessonIndex].title) + "</span>" +
+
               "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
             "</div>" +
             "<div class=\"support-actions lesson-audio-actions\">" +
@@ -3140,10 +3130,7 @@ function activity() {
             "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
             "<div class=\"question-visual-frame activity-photo-frame\">" +
               "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-              "<div class=\"activity-photo-tag\">" +
-                sym("photo_camera", "badge-camera-icon") +
-                "<span>Cena real: <strong>" + esc(questionTopicName) + "</strong> · Observe a imagem e responda</span>" +
-              "</div>" +
+
             "</div>" +
             "<div class=\"activity-support-actions\">" +
               "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
@@ -3251,8 +3238,8 @@ function answer(encoded, element) {
     const help = document.getElementById("helpButton");
     if (help) help.hidden = true;
     const successText = "<div class=\"answer-success-badge\">" +
-      sym("thumb_up", "feedback-icon") +
-      "<b>Muito bem! Você encontrou a resposta certa!</b>" +
+      sym("check_circle", "feedback-icon") +
+      "<b>Muito bem!</b>" +
     "</div>";
     feedback.innerHTML = successText;
     feedback.className = "feedback success";
@@ -3264,7 +3251,7 @@ function answer(encoded, element) {
     }, state.reduceMotion ? 0 : delay);
   } else {
     element.classList.add("wrong");
-    const wrongText = sym("replay", "feedback-icon") + "<span>Tudo bem tentar de novo! Observe a foto com carinho e escolha outra opção com calma.</span>";
+    const wrongText = sym("replay", "feedback-icon") + "<span>Tudo bem, tente de novo. Observe a foto com calma.</span>";
     feedback.innerHTML = wrongText;
     feedback.className = "feedback gentle-error";
     playSound("select");
@@ -3275,7 +3262,7 @@ function answer(encoded, element) {
 
 function nextQuestionButton() {
   const last = state.questionIndex === currentModule().questions.length - 1;
-  return "<div class=\"next-step-actions\"><span class=\"next-step-label\">" + sym("check_circle", "feedback-icon") + " Resposta correta registrada!</span><button class=\"primary next-button\" " + (last ? action("go", ["game"]) : action("nextQuestion", [])) + ">" + (last ? sym("extension", "action-icon") + " <span>Avançar para o Jogo</span>" : sym("arrow_forward", "action-icon") + " <span>Próxima pergunta</span>") + "</button></div>";
+  return "<div class=\"next-step-actions\"><span class=\"next-step-label\">" + sym("check_circle", "feedback-icon") + " Muito bem!</span><button class=\"primary next-button\" " + (last ? action("go", ["game"]) : action("nextQuestion", [])) + ">" + (last ? sym("extension", "action-icon") + " <span>Avançar para o Jogo</span>" : sym("arrow_forward", "action-icon") + " <span>Próxima pergunta</span>") + "</button></div>";
 }
 
 function nextQuestion() {
@@ -3592,7 +3579,7 @@ function renderSimActionStage(def, isDone) {
               "<button class=\"win-btn close" + pulseClass + "\" " + action("gameAction", ["close-window"]) + " aria-label=\"Fechar janela no X\">X</button>" +
             "</div>" +
           "</div>" +
-          "<div class=\"sim-window-body\"><p>Conteúdo da janela aberta.</p><small>Toque no X vermelho para fechar!</small></div>" +
+          "<div class=\"sim-window-body\"><p>Conteúdo da janela aberta.</p><small>Toque no X para fechar.</small></div>" +
         "</div>") +
     "</div>";
   }
@@ -4580,7 +4567,6 @@ function complete() {
       "<div class=\"card completion-card\">" +
         "<div class=\"complete-desktop-grid\">" +
           "<div class=\"complete-left-col\">" +
-            "<span class=\"eyebrow\">MISSÃO CONCLUÍDA</span>" +
             mascotCelebration +
             "<div class=\"completion-badges-row\">" +
               sym("emoji_events", "completion-trophy") +
@@ -4743,7 +4729,6 @@ function settings() {
     "<section class=\"section narrow settings-section\">" +
       "<div class=\"settings-page-header\">" +
         "<div class=\"settings-header-copy\">" +
-          "<span class=\"eyebrow\">CONFORTO E APOIO</span>" +
           "<h1>Configurações</h1>" +
           "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
         "</div>" +
@@ -4985,7 +4970,6 @@ function adult() {
 
   const heroBannerHtml = "<div class=\"progress-hero-banner card\">" +
     "<div class=\"progress-hero-left\">" +
-      "<span class=\"eyebrow\">" + sym("insights", "inline-icon") + " CENTRAL DE CONQUISTAS</span>" +
       "<h1>Seu Progresso e Medalhas</h1>" +
       "<p>Uma visão calma, clara e alegre de tudo o que você já conquistou na informática com o Byte!</p>" +
       "<div class=\"progress-speech-bubble\" id=\"mascotBubble\">" +
@@ -5056,7 +5040,7 @@ function adult() {
         const isDone = catCompleted === catTotal;
 
         const badgeHtml = isDone ?
-          "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo ⭐</span>" :
+          "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo <span class=\"sym\" aria-hidden=\"true\">star</span></span>" :
           "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
 
         const thumbsHtml = cat.modules.map(function (mod, mIdx) {
@@ -5131,7 +5115,7 @@ function adult() {
             "<b>" + p.title + "</b>" +
             "<p>" + p.desc + "</p>" +
             "<span class=\"power-status-tag\">" +
-              (isMaster ? sym("verified") + " Nível Mestre 🏆" : isUnlocked ? sym("star") + " Despertado ⭐" : sym("lock") + " Pronto para despertar") +
+              (isMaster ? sym("verified") + " Nível Mestre" : isUnlocked ? sym("star") + " Despertado" : sym("lock") + " Pronto para despertar") +
             "</span>" +
           "</div>" +
         "</div>";

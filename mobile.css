@@ -11,7 +11,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -26,14 +26,14 @@
   gap: 7px;
   min-height: 48px;
   min-width: 0;
-  border: 2px solid transparent;
+  border: 1.5px solid var(--transparent);
   white-space: normal;
 }
 
 .nav.app-navigation .nav-destination[aria-current="page"] {
-  border-color: #6844d7;
-  color: #42238d;
-  background: #eee8ff;
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .comfort-shortcut,
@@ -41,31 +41,31 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 48px;
   padding: 10px 14px;
-  border: 2px solid #c8d6d0;
-  border-radius: 14px;
-  background: #f0f8f4;
-  color: #245646;
-  font-weight: 800;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 650;
   line-height: 1.4;
   white-space: normal;
 }
 
 .comfort-shortcut[aria-pressed="true"] {
-  border-color: #087456;
-  background: #e4f7ed;
-  color: #07553f;
+  border-color: var(--primary);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .session-return {
   display: flex;
   width: min(100%, 820px);
   margin: 0 auto 18px;
-  border-color: #bba8e6;
-  background: #f4efff;
-  color: #42238d;
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--primary);
   text-align: left;
 }
 
@@ -78,8 +78,8 @@
 
 .lesson-touch-tip {
   margin: 14px 0 0;
-  color: #58637a;
-  font-size: .95rem;
+  color: var(--ink-2);
+  font-size: var(--text-body);
   line-height: 1.6;
   text-align: center;
 }
@@ -89,7 +89,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 54px;
   white-space: normal;
 }
@@ -103,438 +103,432 @@
 /* Earlier styles hide this essential label using !important. */
 @media (max-width: 760px) {
   .topbar .voice-toggle .voice-label {
-    display: inline !important;
-    white-space: normal;
+  display: inline !important;
+  white-space: normal;
   }
 }
 
 @media (max-width: 700px) {
   html:has(.has-app-navigation) {
-    scroll-padding-bottom: calc(var(--app-nav-height) + 20px);
+  scroll-padding-bottom: calc(var(--app-nav-height) + 20px);
   }
 
   .shell {
-    padding: max(12px, env(safe-area-inset-top))
+  padding: max(12px, env(safe-area-inset-top))
       max(12px, env(safe-area-inset-right)) 28px
       max(12px, env(safe-area-inset-left));
   }
 
   .shell.has-app-navigation,
   .shell.has-app-navigation:has(.has-journey) {
-    padding-bottom: calc(var(--app-nav-height) + 24px);
+  padding-bottom: calc(var(--app-nav-height) + var(--space-4));
   }
 
   .shell:has(.has-journey) {
-    height: auto;
-    min-height: 100dvh;
+  height: auto;
+  min-height: 100dvh;
   }
 
   .shell .topbar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    min-height: 48px;
-    margin-bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 48px;
+  margin-bottom: var(--space-3);
   }
 
   .topbar .brand {
-    flex: 1 1 88px;
-    justify-content: flex-start;
-    min-width: 0;
-    padding: 0;
+  flex: 1 1 88px;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0;
   }
 
   .topbar .brand-logo {
-    width: 100px;
-    height: 44px;
+  width: 100px;
+  height: 44px;
   }
 
   .topbar .voice-toggle,
   .topbar .comfort-shortcut {
-    min-height: 48px;
-    min-width: 0;
-    max-width: 100%;
-    flex: 0 1 auto;
-    padding: 8px 10px;
-    font-size: .875rem;
-    overflow-wrap: anywhere;
+  min-height: 48px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  padding: var(--space-2) 10px;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
   }
 
   .header-comfort {
-    gap: 8px;
-    max-width: 100%;
+  gap: var(--space-2);
+  max-width: 100%;
   }
 
   .hero-station-card {
-    padding: 18px 16px;
+  padding: 18px var(--space-3);
   }
 
   /* These declarations replace legacy mobile !important sizing rules. */
   .hero-station-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px !important;
-    margin-bottom: 16px !important;
-  }
-
-  .hero-station-greeting .station-eyebrow {
-    font-size: .7rem;
-    line-height: 1.4;
-    padding: 4px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px !important;
+  margin-bottom: var(--space-3) !important;
   }
 
   .hero-station-greeting h1 {
-    font-size: 1.4rem;
-    line-height: 1.3;
+  font-size: var(--text-display);
+  line-height: 1.3;
   }
 
   .hero-station-greeting p {
-    font-size: .95rem;
-    line-height: 1.45;
+  font-size: var(--text-body);
+  line-height: 1.45;
   }
 
   .hero-station-mascot-zone {
-    flex-direction: row !important;
-    gap: 10px;
-    margin: 0 !important;
+  flex-direction: row !important;
+  gap: 10px;
+  margin: 0 !important;
   }
 
   .hero-station-mascot-zone .home-mascot {
-    flex: 0 0 84px;
-    width: 84px !important;
-    height: 96px !important;
-    margin: 0 !important;
+  flex: 0 0 84px;
+  width: 84px !important;
+  height: 96px !important;
+  margin: 0 !important;
   }
 
   .hero-station-mascot-zone .home-mascot .mascot {
-    width: 84px !important;
-    height: 96px !important;
+  width: 84px !important;
+  height: 96px !important;
   }
 
   .hero-station-mascot-zone .mascot-speech-container {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: none !important;
-    gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none !important;
+  gap: var(--space-2);
   }
 
   .hero-station-mascot-zone .mascot-bubble {
-    padding: 8px 10px;
-    font-size: .875rem;
-    line-height: 1.4;
-    box-shadow: none;
+  padding: var(--space-2) 10px;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  box-shadow: none;
   }
 
   .hero-station-mascot-zone .mascot-listen-pill {
-    min-height: 48px;
-    max-width: 100%;
-    padding: 8px 10px;
-    white-space: normal;
-    font-size: .875rem;
+  min-height: 48px;
+  max-width: 100%;
+  padding: var(--space-2) 10px;
+  white-space: normal;
+  font-size: var(--text-body);
   }
 
   .trophy-summary-bar {
-    gap: 8px;
-    padding: 10px 12px;
-    margin-bottom: 16px;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  margin-bottom: var(--space-3);
   }
 
   .trophy-summary-left b {
-    font-size: .95rem;
+  font-size: var(--text-body);
   }
 
   .trophy-summary-left small {
-    font-size: .85rem;
+  font-size: var(--text-body);
   }
 
   .mission-focus-card {
-    min-height: 0;
-    padding: 14px;
-    margin-bottom: 18px;
-    border-radius: 20px;
+  min-height: 0;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-card);
   }
 
   .mission-focus-badge {
-    max-width: 100%;
-    padding: 5px 10px;
-    font-size: .75rem;
-    margin-bottom: 12px;
+  max-width: 100%;
+  padding: 5px 10px;
+  font-size: var(--text-body);
+  margin-bottom: 12px;
   }
 
   .mission-focus-body {
-    display: flow-root;
-    min-height: 0;
-    text-align: left;
-    margin-bottom: 12px;
+  display: flow-root;
+  min-height: 0;
+  text-align: left;
+  margin-bottom: 12px;
   }
 
   .mission-focus-visual {
-    float: left;
-    width: 64px;
-    height: 64px;
-    margin: 0 12px 8px 0;
-    border-radius: 14px;
+  float: left;
+  width: 64px;
+  height: 64px;
+  margin: 0 12px var(--space-2) 0;
+  border-radius: var(--radius-card);
   }
 
   .mission-focus-visual img {
-    border-radius: 10px;
+  border-radius: var(--radius-card);
   }
 
   .mission-focus-info {
-    flex: initial;
-    min-width: 0;
-    min-height: 0;
+  flex: initial;
+  min-width: 0;
+  min-height: 0;
   }
 
   .mission-category-tag {
-    font-size: .75rem;
+  font-size: var(--text-body);
   }
 
   .mission-focus-info h2 {
-    font-size: 1.15rem;
-    line-height: 1.35;
+  font-size: var(--text-title);
+  line-height: 1.35;
   }
 
   .mission-focus-info p {
-    font-size: .95rem;
-    margin-bottom: 10px;
+  font-size: var(--text-body);
+  margin-bottom: 10px;
   }
 
   .mission-meta-chips {
-    clear: both;
-    justify-content: flex-start;
-    gap: 6px;
-    padding-top: 4px;
+  clear: both;
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: var(--space-1);
   }
 
   .mission-meta-chips span {
-    padding: 4px 8px;
-    white-space: normal;
+  padding: var(--space-1) var(--space-2);
+  white-space: normal;
   }
 
   .mission-focus-actions {
-    margin-top: 0;
-    min-height: 0;
+  margin-top: 0;
+  min-height: 0;
   }
 
   .mission-focus-actions .mission-play-btn {
-    min-height: 56px;
-    font-size: 1.05rem !important;
-    padding: 12px 14px !important;
-    gap: 8px !important;
+  min-height: 56px;
+  font-size: var(--text-body);
+  padding: 12px 14px !important;
+  gap: var(--space-2) !important;
   }
 
   .home-support-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
   }
 
   .home-support-card {
-    gap: 12px;
-    padding: 12px;
+  gap: 12px;
+  padding: 12px;
   }
 
   .nav.app-navigation {
-    position: fixed;
-    z-index: 40;
-    inset: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    width: 100%;
-    margin: 0;
-    padding: 8px max(6px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom))
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) max(6px, env(safe-area-inset-right))
+      max(var(--space-2), env(safe-area-inset-bottom))
       max(6px, env(safe-area-inset-left));
-    background: #fff;
-    border: 0;
-    border-top: 2px solid #d8d2e7;
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -3px 12px #25314d0d;
+  background: var(--surface);
+  border: 0;
+  border-top: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
   }
 
   .nav.app-navigation .nav-destination {
-    flex-direction: column;
-    gap: 4px;
-    min-height: 60px;
-    padding: 6px 3px;
-    border-radius: 12px;
-    font-size: .8rem;
-    line-height: 1.3;
-    color: #47536b;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 60px;
+  padding: 6px 3px;
+  border-radius: var(--radius-card);
+  font-size: var(--text-body);
+  line-height: 1.3;
+  color: var(--ink-2);
   }
 
   .nav.app-navigation .nav-destination[aria-current="page"] {
-    color: #42238d;
+  color: var(--primary);
   }
 
   .app-navigation .nav-label {
-    display: block;
-    min-width: 0;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   }
 
   .app-navigation .sym.nav-icon {
-    width: 25px;
-    height: 25px;
-    font-size: 25px;
+  width: 25px;
+  height: 25px;
+  font-size: 25px;
   }
 
   .nav.app-navigation .nav-destination:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 1px;
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
   }
 
   .has-journey {
-    flex: initial;
-    min-height: auto;
-    gap: 20px;
+  flex: initial;
+  min-height: auto;
+  gap: 20px;
   }
 
   .has-journey > .section {
-    flex: initial;
-    min-height: auto;
-    overflow: visible;
-    padding: 0;
+  flex: initial;
+  min-height: auto;
+  overflow: visible;
+  padding: 0;
   }
 
   .has-journey .module-journey.slim-journey {
-    position: static;
-    inset: auto;
-    transform: none;
-    width: 100%;
-    margin: 0;
-    padding: 12px;
-    border-radius: 18px;
-    box-shadow: none;
+  position: static;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  box-shadow: none;
   }
 
   .journey-compact-body {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
   }
 
   .journey-macro-steps {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 8px;
-    flex-basis: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  flex-basis: 100%;
   }
 
   .macro-step-pill {
-    min-height: 48px;
-    min-width: 0;
-    flex: 1 1 120px;
-    padding: 8px 10px;
-    font-size: .9rem;
+  min-height: 48px;
+  min-width: 0;
+  flex: 1 1 120px;
+  padding: var(--space-2) 10px;
+  font-size: var(--text-body);
   }
 
   .macro-step-pill .step-text {
-    white-space: normal;
-    overflow-wrap: anywhere;
+  white-space: normal;
+  overflow-wrap: anywhere;
   }
 
   .macro-step-pill::after,
   .voice-control-button::after {
-    content: none;
+  content: none;
   }
 
   .lesson-stepper {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-bottom: 18px;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin-bottom: 18px;
   }
 
   .lesson-stepper .lesson-step-tab {
-    min-height: 48px;
-    min-width: 0;
-    padding: 6px 10px;
-    gap: 10px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 6px 10px;
+  gap: 10px;
   }
 
   .lesson-stepper .step-badge {
-    width: 32px;
-    height: 32px;
-    flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
   }
 
   .lesson-stepper .step-info {
-    display: flex;
-    min-width: 0;
+  display: flex;
+  min-width: 0;
   }
 
   .lesson-stepper .step-title {
-    display: block;
-    font-size: 1rem;
-    line-height: 1.4;
-    white-space: normal;
-    overflow-wrap: anywhere;
+  display: block;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
   }
 
   .lesson-stepper .step-desc {
-    display: none;
+  display: none;
   }
 
   .lesson-card .lesson-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 12px;
-    width: 100%;
-    margin-top: 22px;
-    padding-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-top: 22px;
+  padding-bottom: 0;
   }
 
   .lesson-actions .previous-lesson-btn,
   .lesson-actions .next-lesson-btn {
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 12px;
-    font-size: 1rem;
-    overflow-wrap: anywhere;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
   }
 
   .lesson-actions .next-lesson-btn:only-child {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
   }
 
   .lesson-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 12px;
-    margin-bottom: 16px;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center ;
+  gap: 12px;
+  margin-bottom: var(--space-3);
+  width: 100% !important;
   }
 
   .lesson-header .lesson-header-text {
-    width: 100% !important;
-    text-align: center !important;
+  width: 100% !important;
+  text-align: center ;
   }
 
   .lesson-header .lesson-header-mascot,
   .lesson-header .lesson-header-mascot .mascot {
-    width: 76px;
-    height: 90px;
-    margin: 0 auto !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
+  width: 76px;
+  height: 90px;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
   }
 
   .lesson-header .lesson-header-mascot {
-    flex: 0 0 auto !important;
-    order: -1;
+  flex: 0 0 auto !important;
+  order: -1;
   }
 
   .lesson-header-text,
@@ -542,49 +536,49 @@
   .card,
   .session-return,
   .hero-adv-info {
-    min-width: 0;
-    overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: anywhere;
   }
 
   .overall-progress-card {
-    min-width: 0;
+  min-width: 0;
   }
 
   .lesson-section .lesson-card,
   .module-picker .map-card,
   body[data-density="low"] .card {
-    padding: 20px 16px;
+  padding: 20px var(--space-3);
   }
 
   .card,
   .section,
   .crossword-card {
-    overscroll-behavior-y: auto;
+  overscroll-behavior-y: auto;
   }
 
   .question-header .back-link,
   .trail-action-btn,
   .progress-listen-btn {
-    min-height: 48px;
+  min-height: 48px;
   }
 
   .shell button:active:not(:disabled):not(.dragging):not(.game-dragging) {
-    transform: none;
-    filter: brightness(.95);
-    transition: filter 80ms ease;
+  transform: none;
+  filter: none;
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
   }
 
   .app-navigation,
   .app-navigation *,
   .comfort-shortcut,
   .session-return {
-    animation: none;
+  animation: none;
   }
 }
 
 @media (max-width: 380px) {
   .lesson-card .lesson-actions {
-    grid-template-columns: 1fr;
+  grid-template-columns: 1fr;
   }
 }
 
@@ -596,60 +590,60 @@
 @media (max-width: 768px) {
   /* 1. Global Viewport & Container Reset */
   html, body {
-    overflow-x: clip !important;
-    max-width: 100vw !important;
+  overflow-x: clip !important;
+  max-width: 100vw !important;
   }
 
   .shell {
-    padding-left: max(12px, env(safe-area-inset-left)) !important;
-    padding-right: max(12px, env(safe-area-inset-right)) !important;
-    box-sizing: border-box !important;
+  padding-left: max(12px, env(safe-area-inset-left)) !important;
+  padding-right: max(12px, env(safe-area-inset-right)) !important;
+  box-sizing: border-box !important;
   }
 
   .shell.has-app-navigation {
-    padding-bottom: calc(var(--app-nav-height, 68px) + max(16px, env(safe-area-inset-bottom, 16px))) !important;
+  padding-bottom: calc(var(--app-nav-height, 68px) + max(var(--space-3), env(safe-area-inset-bottom, var(--space-3)))) !important;
   }
 
   .section {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
   }
 
   .card {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 20px 16px !important;
-    border-radius: 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 20px var(--space-3) !important;
+  border-radius: var(--radius-card) ;
   }
 
   /* 2. Fluid Mobile Typography */
   h1 {
-    font-size: clamp(1.25rem, 5vw, 1.65rem) !important;
-    line-height: 1.3 !important;
-    text-align: center !important;
+  font-size: var(--text-display);
+  line-height: 1.3 ;
+  text-align: center ;
   }
 
   h2 {
-    font-size: clamp(1.1rem, 4.2vw, 1.35rem) !important;
-    line-height: 1.3 !important;
-    text-align: center !important;
+  font-size: var(--text-title);
+  line-height: 1.3 ;
+  text-align: center ;
   }
 
   p.instruction {
-    font-size: 1.05rem !important;
-    line-height: 1.5 !important;
-    text-align: center !important;
+  font-size: var(--text-body);
+  line-height: 1.5 ;
+  text-align: center ;
   }
 
   .eyebrow {
-    display: inline-block !important;
-    text-align: center !important;
-    margin: 0 auto 8px auto !important;
-    width: 100% !important;
+  display: inline-block !important;
+  text-align: center ;
+  margin: 0 auto var(--space-2) auto !important;
+  width: 100% !important;
   }
 
   /* 3. UNIVERSAL MASCOT CENTERING: Strict Viewport Centering */
@@ -667,14 +661,14 @@
   .question-header-banner,
   .game-header-banner,
   .crossword-header-banner {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center ;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   }
 
   .mascot-button,
@@ -691,20 +685,20 @@
   .settings-mascot,
   .progress-mascot-btn,
   .mascot {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: var(--transparent) ;
+  border: 0 ;
+  box-shadow: none ;
+  border-radius: 0 ;
   }
 
   .mascot-button .mascot {
-    display: block !important;
-    margin: 0 auto !important;
+  display: block !important;
+  margin: 0 auto !important;
   }
 
   /* Mascot Speech Bubbles & Listen Pills strictly centered */
@@ -719,198 +713,198 @@
   .mascot-listen-pill,
   .welcome-bubble-listen-btn,
   .progress-listen-btn {
-    width: min(100%, 380px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    text-align: center !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
+  width: min(100%, 380px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center ;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
   }
 
   .dialog-bubble-tail {
-    left: 50% !important;
-    transform: translateX(-50%) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
   }
 
   /* 4. Screen-specific Mobile Refinements */
   /* Screen 1: Welcome */
   .welcome-hero-zone {
-    gap: 16px !important;
+  gap: var(--space-3) !important;
   }
   .welcome-routine-grid {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
   }
   .voice-cards-grid {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
   }
 
   /* Screen 3: Tutorial */
   .tutorial-header-modern {
-    gap: 12px !important;
+  gap: 12px !important;
   }
   .tutorial-mascot {
-    width: 80px !important;
-    height: 94px !important;
+  width: 80px !important;
+  height: 94px !important;
   }
   .tutorial-header-text {
-    width: 100% !important;
-    text-align: center !important;
+  width: 100% !important;
+  text-align: center ;
   }
 
   /* Screen 4: Profile */
   .level-list {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
   }
   .level-choice {
-    width: 100% !important;
-    min-height: 64px !important;
-    padding: 14px 16px !important;
-    box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  padding: 14px var(--space-3) !important;
+  box-sizing: border-box !important;
   }
 
   /* Screen 5: Modules (Mapa de Aventuras) */
   .module-picker-head {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    gap: 16px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center ;
+  gap: var(--space-3) !important;
+  width: 100% !important;
   }
   .picker-title-group {
-    text-align: center !important;
-    width: 100% !important;
+  text-align: center ;
+  width: 100% !important;
   }
   .overall-progress-card {
-    width: 100% !important;
-    max-width: 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
   }
   .category-grid {
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
   }
   .hero-adventure-card {
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    padding: 18px 14px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center ;
+  padding: 18px 14px !important;
   }
   .hero-adv-info {
-    text-align: center !important;
-    width: 100% !important;
+  text-align: center ;
+  width: 100% !important;
   }
   .hero-adv-meta {
-    justify-content: center !important;
+  justify-content: center !important;
   }
   .hero-adv-action,
   .hero-play-btn {
-    width: 100% !important;
+  width: 100% !important;
   }
 
   /* Screen 6: Lesson */
   .lesson-header {
-    gap: 12px !important;
+  gap: 12px !important;
   }
   .lesson-header-mascot {
-    width: 76px !important;
-    height: 90px !important;
-    order: -1 !important;
+  width: 76px !important;
+  height: 90px !important;
+  order: -1 !important;
   }
   .lesson-header-text {
-    width: 100% !important;
-    text-align: center !important;
+  width: 100% !important;
+  text-align: center ;
   }
   .lesson-photo-frame {
-    width: 100% !important;
-    margin: 14px auto !important;
+  width: 100% !important;
+  margin: 14px auto !important;
   }
 
   /* Screen 7, 8, 9: Activity, Game, Crossword Headers */
   .question-header-banner,
   .game-header-banner,
   .crossword-header-banner {
-    gap: 10px !important;
+  gap: 10px !important;
   }
   .activity-mascot,
   .game-mascot,
   .crossword-mascot {
-    width: 74px !important;
-    height: 86px !important;
-    order: -1 !important;
+  width: 74px !important;
+  height: 86px !important;
+  order: -1 !important;
   }
   .question-header-text {
-    width: 100% !important;
-    text-align: center !important;
+  width: 100% !important;
+  text-align: center ;
   }
   .question-header-banner .module-badge,
   .question-header-banner .image-badge {
-    display: none !important;
+  display: none !important;
   }
   .quiz-options {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
   }
   .answer-option {
-    width: 100% !important;
-    min-height: 64px !important;
+  width: 100% !important;
+  min-height: 64px !important;
   }
 
   /* Screen 10: Complete */
   .completion-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center ;
   }
   .completion-mascot-zone {
-    margin: 10px auto 16px auto !important;
+  margin: 10px auto var(--space-3) auto !important;
   }
 
   /* Screen 11: Settings */
   .settings-page-header {
-    text-align: center !important;
-    width: 100% !important;
+  text-align: center ;
+  width: 100% !important;
   }
   .setting-row {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-    text-align: center !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  text-align: center ;
   }
   .setting-row .toggle {
-    margin: 0 auto !important;
-    width: min(100%, 200px) !important;
+  margin: 0 auto !important;
+  width: min(100%, 200px) !important;
   }
   .setting-row input[type="range"] {
-    width: 100% !important;
+  width: 100% !important;
   }
 
   /* Screen 12: Adult / Progress */
   .progress-hero-banner {
-    padding: 20px 16px !important;
-    gap: 14px !important;
+  padding: 20px var(--space-3) !important;
+  gap: 14px !important;
   }
   .progress-hero-mascot {
-    order: -1 !important;
-    width: 100% !important;
+  order: -1 !important;
+  width: 100% !important;
   }
   .progress-hero-mascot .mascot-button {
-    width: 88px !important;
-    height: 102px !important;
-    margin: 0 auto !important;
+  width: 88px !important;
+  height: 102px !important;
+  margin: 0 auto !important;
   }
   .progress-metrics-grid {
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
   }
 
   /* 5. Mobile Thumb Zone: Action Buttons Docked & Spaced */
@@ -923,11 +917,11 @@
   .game-solved-actions,
   .tutorial-actions-modern,
   .next-step-actions {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-    padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
   }
 
   .primary,
@@ -939,251 +933,251 @@
   .hero-unlock-button,
   .hint-btn,
   .listen-button {
-    min-height: 52px !important;
-    touch-action: manipulation !important;
-    border-radius: 18px !important;
+  min-height: 52px !important;
+  touch-action: manipulation !important;
+  border-radius: var(--radius-button) ;
   }
 
   /* 6. Navigation Bar on Mobile (Fixed Bottom Dock) */
   .nav.app-navigation {
-    position: fixed !important;
-    z-index: 100 !important;
-    inset: auto 0 0 0 !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 2px !important;
-    margin: 0 !important;
-    padding: 6px max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)) !important;
-    background: #ffffff !important;
-    border: 0 !important;
-    border-top: 2px solid #ded6f0 !important;
-    border-radius: 18px 18px 0 0 !important;
-    box-shadow: 0 -4px 16px rgba(37, 49, 77, 0.08) !important;
-    box-sizing: border-box !important;
+  position: fixed !important;
+  z-index: 100 !important;
+  inset: auto 0 0 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 2px !important;
+  margin: 0 !important;
+  padding: 6px max(6px, env(safe-area-inset-right)) max(var(--space-2), env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)) !important;
+  background: var(--surface) ;
+  border: 0 ;
+  border-top: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-card) ;
+  box-shadow: var(--shadow-soft) ;
+  box-sizing: border-box !important;
   }
 
   .nav.app-navigation .nav-destination {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
-    min-height: 56px !important;
-    padding: 6px 2px !important;
-    border-radius: 12px !important;
-    font-size: 0.78rem !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    color: #4b5563 !important;
-    background: transparent !important;
-    border: 2px solid transparent !important;
-    touch-action: manipulation !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-height: 56px !important;
+  padding: 6px 2px !important;
+  border-radius: var(--radius-card) ;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  line-height: 1.2 ;
+  color: var(--ink-2) ;
+  background: var(--transparent) ;
+  border: 1.5px solid var(--transparent) ;
+  touch-action: manipulation !important;
+  text-align: center ;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: 100% !important;
   }
 
   .nav.app-navigation .nav-destination[aria-current="page"] {
-    color: #43238d !important;
-    background: #f0eaff !important;
-    border-color: #d6c6f8 !important;
+  color: var(--primary) ;
+  background: var(--primary-soft) ;
+  border-color: var(--line) ;
   }
 
   .nav.app-navigation .sym.nav-icon {
-    font-size: 22px !important;
-    width: 22px !important;
-    height: 22px !important;
-    margin: 0 !important;
-    line-height: 1 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
+  font-size: 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  line-height: 1 ;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
   }
 
   .nav.app-navigation .nav-label {
-    display: block !important;
-    font-size: 0.76rem !important;
-    font-weight: 800 !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
+  display: block !important;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  line-height: 1.15 ;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
   }
 
   /* 7. Topbar & Voice Reading Bar on Mobile */
   .topbar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    min-height: 48px !important;
-    margin-bottom: 12px !important;
-    width: 100% !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+  margin-bottom: 12px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
   }
 
   .topbar .brand {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: 4px 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: var(--space-1) 0 !important;
   }
 
   .topbar .brand-logo {
-    width: 96px !important;
-    height: 42px !important;
-    object-fit: contain !important;
+  width: 96px !important;
+  height: 42px !important;
+  object-fit: contain !important;
   }
 
   .voice-panel {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    min-height: 38px !important;
-    height: 38px !important;
-    padding: 3px 10px !important;
-    margin: 0 auto 10px auto !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    border-radius: 999px !important;
-    gap: 6px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+  height: 38px !important;
+  padding: 3px 10px !important;
+  margin: 0 auto 10px auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: var(--radius-card) ;
+  gap: 6px !important;
   }
 
   .voice-panel-left {
-    display: inline-flex !important;
-    flex: 1 1 auto !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    min-width: 0 !important;
-    gap: 6px !important;
+  display: inline-flex !important;
+  flex: 1 1 auto !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 6px !important;
   }
 
   .voice-panel-indicator {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 22px !important;
-    height: 22px !important;
-    flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0 !important;
   }
 
   .voice-panel-indicator .sym {
-    font-size: 14px !important;
-    margin: 0 !important;
+  font-size: 14px !important;
+  margin: 0 !important;
   }
 
   .voice-panel-info {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    min-width: 0 !important;
-    gap: 6px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 6px !important;
   }
 
   .voice-panel-status {
-    font-size: 0.78rem !important;
-    font-weight: 750 !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    flex-shrink: 1 !important;
+  font-size: var(--text-body);
+  font-weight: 750 ;
+  line-height: 1.2 ;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  flex-shrink: 1 !important;
   }
 
   .voice-panel-notice {
-    display: none !important;
+  display: none !important;
   }
 
   .voice-panel-actions {
-    display: inline-flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    flex: 0 0 auto !important;
-    gap: 4px !important;
-    margin: 0 !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: var(--space-1) !important;
+  margin: 0 !important;
   }
 
   .voice-panel-actions .voice-control-button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 auto !important;
-    min-height: 30px !important;
-    height: 30px !important;
-    padding: 2px 8px !important;
-    border-radius: 999px !important;
-    font-size: 0.75rem !important;
-    font-weight: 750 !important;
-    gap: 4px !important;
-    white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-height: 48px !important;
+  height: 30px !important;
+  padding: 2px var(--space-2) !important;
+  border-radius: var(--radius-button) ;
+  font-size: var(--text-body);
+  font-weight: 750 ;
+  gap: var(--space-1) !important;
+  white-space: nowrap !important;
   }
 
   .voice-panel-actions .voice-control-button .sym {
-    font-size: 15px !important;
-    margin: 0 !important;
+  font-size: 15px !important;
+  margin: 0 !important;
   }
 
   .voice-panel-actions .voice-control-button:disabled {
-    display: none !important;
+  display: none !important;
   }
 
   .voice-panel-mode {
-    display: none !important;
+  display: none !important;
   }
 
   /* 8. Internal Screen Header Bars */
   .activity-top,
   .question-nav-bar {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    width: 100% !important;
-    min-height: 48px !important;
-    margin-bottom: 14px !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--space-2) !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  margin-bottom: 14px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
   }
 
   .activity-top .back-link,
   .question-nav-bar .back-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    min-height: 44px !important;
-    padding: 6px 10px !important;
-    border-radius: 14px !important;
-    font-size: 0.84rem !important;
-    font-weight: 800 !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-height: 48px !important;
+  padding: 6px 10px !important;
+  border-radius: var(--radius-button) ;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
   }
 
   .lesson-stage-pill,
   .question-badge-pill,
   .game-badge-pill,
   .timer-box {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    min-height: 44px !important;
-    padding: 6px 10px !important;
-    border-radius: 99px !important;
-    font-size: 0.82rem !important;
-    font-weight: 800 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    flex-shrink: 0 !important;
-    white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-height: 48px !important;
+  padding: 6px 10px !important;
+  border-radius: var(--radius-card) ;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
   }
 
   .activity-top .back-link .sym,
@@ -1192,107 +1186,107 @@
   .question-badge-pill .sym,
   .game-badge-pill .sym,
   .timer-box .sym {
-    margin: 0 !important;
-    line-height: 1 !important;
-    font-size: 20px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
+  margin: 0 !important;
+  line-height: 1 ;
+  font-size: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
   }
 
   /* 9. Module Journey Bar on Mobile */
   .has-journey .module-journey.slim-journey {
-    position: static !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 14px auto 16px auto !important;
-    padding: 6px 8px 8px 8px !important;
-    border-radius: 16px !important;
-    box-sizing: border-box !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 14px auto var(--space-3) auto !important;
+  padding: 6px var(--space-2) var(--space-2) var(--space-2) !important;
+  border-radius: var(--radius-card) ;
+  box-sizing: border-box !important;
   }
 
   .journey-compact-body {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
   }
 
   .journey-progress-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    padding: 3px 6px !important;
-    margin: 0 !important;
-    font-size: 0.78rem !important;
-    flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-1) !important;
+  padding: 3px 6px !important;
+  margin: 0 !important;
+  font-size: var(--text-body);
+  flex-shrink: 0 !important;
   }
 
   .journey-macro-steps {
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 3px !important;
-    flex: 1 1 auto !important;
-    flex-basis: auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 3px !important;
+  flex: 1 1 auto !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
   }
 
   .macro-step-pill {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 2px !important;
-    min-height: 42px !important;
-    padding: 3px 2px !important;
-    border-radius: 8px !important;
-    font-size: 0.72rem !important;
-    text-align: center !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-height: 48px !important;
+  padding: 3px 2px !important;
+  border-radius: var(--radius-card) ;
+  font-size: var(--text-body);
+  text-align: center ;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   }
 
   .macro-step-pill .step-icon {
-    font-size: 18px !important;
-    width: 18px !important;
-    height: 18px !important;
-    margin: 0 !important;
-    line-height: 1 !important;
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  line-height: 1 ;
   }
 
   .macro-step-pill .step-text {
-    font-size: 0.72rem !important;
-    font-weight: 800 !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  line-height: 1.15 ;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
   }
 
   .macro-step-pill .step-count-badge,
   .macro-step-pill .step-indicator-icon {
-    display: none !important;
+  display: none !important;
   }
 
   /* 10. Universal Icon-to-Name Alignment in Mobile */
   .sym,
   .material-symbols-rounded {
-    line-height: 1 !important;
-    vertical-align: middle !important;
-    flex-shrink: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+  line-height: 1 ;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   }
 
   /* Action Buttons with Icons */
@@ -1306,11 +1300,11 @@
   .welcome-start-btn,
   .next-step-actions button,
   .tutorial-actions-modern button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    text-align: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-2) !important;
+  text-align: center ;
   }
 
   .primary .sym,
@@ -1319,110 +1313,110 @@
   .listen-button .sym,
   .hero-play-btn .sym,
   .mascot-listen-pill .sym {
-    margin: 0 !important;
-    line-height: 1 !important;
-    flex-shrink: 0 !important;
+  margin: 0 !important;
+  line-height: 1 ;
+  flex-shrink: 0 !important;
   }
 
   /* Category Cards in Modules */
   .category-card {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 12px !important;
-    padding: 12px 14px !important;
-    min-height: 64px !important;
-    text-align: left !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  min-height: 64px !important;
+  text-align: left ;
   }
 
   .cat-card-icon-wrap {
-    display: grid !important;
-    place-items: center !important;
-    width: 44px !important;
-    height: 44px !important;
-    flex-shrink: 0 !important;
-    border-radius: 12px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: var(--radius-card) ;
   }
 
   .cat-card-details {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-    gap: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  gap: var(--space-1) !important;
   }
 
   .cat-card-details b {
-    font-size: 0.95rem !important;
-    line-height: 1.2 !important;
+  font-size: var(--text-body);
+  line-height: 1.2 ;
   }
 
   .cat-star-done {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
   }
 
   /* Lesson Stepper Tabs */
   .lesson-step-tab {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 10px 12px !important;
-    text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  text-align: left ;
   }
 
   .lesson-step-tab .step-badge {
-    display: grid !important;
-    place-items: center !important;
-    width: 34px !important;
-    height: 34px !important;
-    flex-shrink: 0 !important;
-    border-radius: 10px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  flex-shrink: 0 !important;
+  border-radius: var(--radius-card) ;
   }
 
   .lesson-step-tab .step-info {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    gap: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 2px !important;
   }
 
   .lesson-step-tab .step-title {
-    font-size: 0.9rem !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
+  font-size: var(--text-body);
+  font-weight: 650 ;
+  line-height: 1.2 ;
   }
 
   /* Metric Cards in Progress/Adult */
   .progress-metric-card {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    padding: 14px 16px !important;
-    min-height: 68px !important;
-    text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 14px var(--space-3) !important;
+  min-height: 68px !important;
+  text-align: left ;
   }
 
   .metric-icon-wrap {
-    display: grid !important;
-    place-items: center !important;
-    width: 44px !important;
-    height: 44px !important;
-    flex-shrink: 0 !important;
-    border-radius: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: var(--radius-card) ;
   }
 
   .metric-info {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    gap: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 2px !important;
   }
 
   /* Headings with Icons */
@@ -1430,190 +1424,190 @@
   .category-section-title h3,
   .trail-header h3,
   .progress-section-header h3 {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    text-align: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-2) !important;
+  text-align: center ;
   }
 
   .eyebrow .sym,
   .section-title-icon {
-    margin: 0 !important;
-    line-height: 1 !important;
-    font-size: 20px !important;
+  margin: 0 !important;
+  line-height: 1 ;
+  font-size: 20px !important;
   }
 
   /* 11. Redefined Screens Mobile Enhancements (Settings, Activity, Game) */
   /* Settings Screen on Mobile */
   .settings-comfort-hero {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    text-align: center !important;
-    padding: 18px 16px !important;
-    gap: 14px !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  text-align: center ;
+  padding: 18px var(--space-3) !important;
+  gap: 14px !important;
   }
   .comfort-hero-content {
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    gap: 10px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center ;
+  gap: 10px !important;
   }
   .comfort-preset-btn {
-    width: 100% !important;
-    min-height: 52px !important;
-    justify-content: center !important;
+  width: 100% !important;
+  min-height: 52px !important;
+  justify-content: center !important;
   }
   .settings-section-card {
-    padding: 16px 14px !important;
-    gap: 14px !important;
+  padding: var(--space-3) 14px !important;
+  gap: 14px !important;
   }
   .voice-speed-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
   }
   .voice-speed-card {
-    padding: 10px 4px !important;
-    min-height: 82px !important;
-    border-radius: 14px !important;
+  padding: 10px var(--space-1) !important;
+  min-height: 82px !important;
+  border-radius: var(--radius-card) ;
   }
   .speed-card-img {
-    width: 32px !important;
-    height: 32px !important;
+  width: 32px !important;
+  height: 32px !important;
   }
   .voice-speed-card strong {
-    font-size: 0.78rem !important;
+  font-size: var(--text-body);
   }
   .voice-speed-card small {
-    font-size: 0.68rem !important;
+  font-size: var(--text-body);
   }
   .settings-preview-row {
-    justify-content: center !important;
-    width: 100% !important;
+  justify-content: center !important;
+  width: 100% !important;
   }
   .preview-btn,
   .test-mascot-voice-btn {
-    width: 100% !important;
-    min-height: 48px !important;
-    justify-content: center !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  justify-content: center !important;
   }
 
   /* Activity Screen (Quiz) on Mobile */
   .answer-option-row {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: var(--space-2) !important;
+  width: 100% !important;
   }
   .answer-option-row .answer-option {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    min-height: 60px !important;
-    padding: 12px 14px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 60px !important;
+  padding: 12px 14px !important;
   }
   .answer-speaker-btn {
-    width: 52px !important;
-    min-width: 52px !important;
-    min-height: 60px !important;
-    flex-shrink: 0 !important;
-    border-radius: 16px !important;
+  width: 52px !important;
+  min-width: 52px !important;
+  min-height: 60px !important;
+  flex-shrink: 0 !important;
+  border-radius: var(--radius-card) ;
   }
   .question-dots-track {
-    gap: 6px !important;
-    margin: 4px auto 12px auto !important;
+  gap: 6px !important;
+  margin: var(--space-1) auto 12px auto !important;
   }
   .dot-star {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 0.75rem !important;
+  width: 28px !important;
+  height: 28px !important;
+  font-size: var(--text-body);
   }
   .hint-spotlight-card {
-    padding: 14px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+  padding: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   }
   .hint-listen-pill {
-    width: 100% !important;
-    min-height: 48px !important;
-    justify-content: center !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  justify-content: center !important;
   }
 
   /* Game Screen on Mobile */
   .slot-puzzle-stage {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  width: 100% !important;
   }
   .game-drop-zone {
-    min-height: 90px !important;
-    padding: 16px 12px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+  min-height: 90px !important;
+  padding: var(--space-3) 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   }
   .game-cards {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
   }
   .game-choice {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    min-height: 68px !important;
-    padding: 12px 16px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    gap: 12px !important;
-    text-align: left !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  min-height: 68px !important;
+  padding: 12px var(--space-3) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 12px !important;
+  text-align: left ;
   }
   .game-choice b {
-    flex: 1 1 auto !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    font-size: 1rem !important;
-    line-height: 1.35 !important;
+  flex: 1 1 auto !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  font-size: var(--text-body);
+  line-height: 1.35 ;
   }
   .game-choice .answer-letter {
-    flex: 0 0 44px !important;
-    width: 44px !important;
-    height: 44px !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
   }
   .game-choice .choice-icon {
-    flex: 0 0 40px !important;
-    width: 40px !important;
-    height: 40px !important;
-    object-fit: contain !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain !important;
   }
   .sim-stage {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   }
   .sim-stage button {
-    min-height: 52px !important;
-    width: 100% !important;
+  min-height: 52px !important;
+  width: 100% !important;
   }
   .color-chips-row,
   .color-options-row,
   .number-buttons-row,
   .theme-chips-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-    justify-content: center !important;
-    width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: var(--space-2) !important;
+  justify-content: center !important;
+  width: 100% !important;
   }
   .color-chip-btn,
   .color-choice-btn,
   .theme-chip-btn,
   .num-btn {
-    min-height: 48px !important;
-    flex: 1 1 90px !important;
+  min-height: 48px !important;
+  flex: 1 1 90px !important;
   }
 }
 
@@ -1625,7 +1619,7 @@ body.reduce-motion *::before,
 body.reduce-motion *::after,
 html:has(body.reduce-motion) {
   animation: none !important;
-  transition: none !important;
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast) !important;
   scroll-behavior: auto !important;
 }
 
@@ -1637,32 +1631,32 @@ body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+  animation: none !important;
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast) !important;
+  scroll-behavior: auto !important;
   }
 
   button:hover:not(.dragging):not(.game-dragging),
   button:active:not(.dragging):not(.game-dragging),
   button:focus-visible:not(.dragging):not(.game-dragging) {
-    transform: none !important;
+  transform: none !important;
   }
 }
 
 @media (max-width: 480px) {
   .activity-top,
   .question-nav-bar {
-    flex-wrap: wrap !important;
+  flex-wrap: wrap !important;
   }
 
   .lesson-stage-pill,
   .question-badge-pill,
   .game-badge-pill,
   .timer-box {
-    max-width: 100% !important;
-    flex-shrink: 1 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    text-align: center !important;
+  max-width: 100% !important;
+  flex-shrink: 1 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-align: center ;
   }
 }
