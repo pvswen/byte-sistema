@@ -2155,3 +2155,4 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 2026-09-23: node --check, git diff --check, desktop 72 layouts, mobile 60 layouts + 9 grupos e ambas as suítes de voz aprovados.
 2026-09-23: textos auditados com contraste >=4.5:1 em telas e jogos, incluindo modo calmo; sem screenshots.
 2026-09-23: escolha conservadora — células do caça-palavras mantêm dimensões compactas para preservar a grade 10×10 e o desktop sem rolagem.
+23/09/2026 — Bloco C concluído; próximo: D; pendências: Módulos, Progresso, Ajustes e fechamento. Fundação e A–B preservados; desktop/mobile OK.

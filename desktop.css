@@ -1,6 +1,56 @@
 /* Desktop workspace: predictable controls, no page or card scrolling. */
 
 @media (min-width: 992px) {
+  .shell button:not(.puzzle-cell),
+  .shell a.nav-destination {
+    min-width: var(--control-min-size);
+    min-height: var(--control-min-size);
+  }
+
+  .shell :is(.primary, .secondary-button, .back-link, .text-button, .help) {
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    gap: var(--control-icon-gap);
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .shell :is(button, a, input, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .shell button > .sym { flex-shrink: 0; }
+  .shell .mascot-button { flex-shrink: 0; isolation: isolate; }
+  .shell .byte-eyes { animation: var(--desktop-blink-animation); }
+  .shell .mascot-button.mascot-jumping .byte-character {
+    animation: var(--desktop-jump-animation);
+  }
+  .shell .mascot-button.mascot-jumping .mascot { animation: none; }
+  body.byte-is-speaking .shell .mascot-button .byte-character,
+  body.byte-is-speaking .shell .mascot-button .mascot { animation: none; }
+  body.byte-is-speaking .shell .byte-mouth-speaking {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: var(--byte-speaking-animation);
+  }
+  body:not(.byte-is-speaking) .shell .byte-mouth-speaking { animation: none; }
+  main#main-content.page { animation: var(--page-enter-animation); }
+  .shell .feedback:not(:empty) { animation: var(--feedback-enter-animation); }
+
+  @keyframes desktop-fade-in {
+    from { opacity: .92; }
+    to { opacity: 1; }
+  }
+  @keyframes byte-desktop-jump {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-4px); }
+  }
+  @keyframes byte-desktop-talk {
+    0%, 16%, 100% { transform: scaleY(.35); }
+    33%, 49% { transform: scaleY(.7); }
+    66%, 82% { transform: scaleY(1); }
+  }
+
   :root {
     --desktop-rail: clamp(148px, 13vw, 176px);
     --desktop-edge: clamp(8px, .65vw, 10px);
@@ -417,8 +467,8 @@
 
   .welcome-mascot-avatar,
   .welcome-mascot-avatar .mascot {
-    width: 132px;
-    height: 150px;
+    width: var(--byte-size-hero);
+    height: calc(var(--byte-size-hero) * 1.14);
   }
 
   .welcome-dialog-bubble {
@@ -435,8 +485,12 @@
   }
 
   .welcome-bubble-listen-btn {
-    min-height: 48px;
-  }
+    min-height: var(--control-min-size);
+
+    padding: var(--control-padding-block) var(--control-padding-compact);
+
+    gap: var(--control-icon-gap);
+}
 
   .welcome-routine-title {
     margin: 0 0 7px;
@@ -467,7 +521,9 @@
     min-height: 0;
     display: grid;
     grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
+
+    gap: var(--control-group-gap);
+}
 
   .routine-card {
     min-width: 0;
@@ -499,7 +555,7 @@
   }
 
   .voice-cards-grid {
-    gap: var(--space-2);
+    gap: var(--control-group-gap);
   }
 
   .voice-option-card {
@@ -610,14 +666,14 @@
 
   .hero-station-mascot-zone {
     display: grid;
-    grid-template-columns: minmax(160px, 190px) minmax(240px, 340px);
+    grid-template-columns: var(--byte-size-hero) minmax(0, 340px);
     justify-content: center;
     align-items: center;
-    gap: 22px;
+    gap: var(--control-group-gap);
     background: var(--surface);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
-    padding: 14px 18px;
+    padding: var(--space-3);
     box-shadow: var(--shadow-soft);
     position: relative;
     min-height: 0;
@@ -626,8 +682,8 @@
 
   .home-mascot,
   .home-mascot .mascot {
-    width: clamp(160px, 10vw, 190px);
-    height: clamp(180px, 11vw, 214px);
+    width: var(--byte-size-hero);
+    height: calc(var(--byte-size-hero) * 1.14);
   }
 
   .hero-station-mascot-zone .mascot-speech-container {
@@ -686,14 +742,14 @@
   .hero-station-mascot-zone .mascot-listen-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--control-icon-gap);
     justify-content: center;
     background: var(--primary);
     color: var(--surface);
     border: none;
     border-radius: var(--radius-button);
-    min-height: 48px;
-    padding: 6px 14px;
+    min-height: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-compact);
     font-size: var(--text-body);
     font-weight: 700;
     cursor: pointer;
@@ -1138,14 +1194,14 @@
 
   .profile-mascot,
   .profile-mascot .mascot {
-    width: 104px;
-    height: 118px;
+    width: var(--byte-size-compact);
+    height: calc(var(--byte-size-compact) * 1.14);
   }
 
   .completion-mascot,
   .completion-mascot .mascot {
-    width: 132px;
-    height: 150px;
+    width: var(--byte-size-hero);
+    height: calc(var(--byte-size-hero) * 1.14);
   }
 
   .level-list {
@@ -1154,7 +1210,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 9px;
+    gap: var(--control-group-gap);
   }
 
   .profile-right-col .level-list {
@@ -1171,7 +1227,9 @@
   .complete-right-col {
     display: flex;
     flex-direction: column;
-  }
+
+    gap: var(--control-group-gap);
+}
 
   .complete-right-col > .primary,
   .complete-right-col > .hero-unlock-button {
@@ -1317,8 +1375,8 @@
 
   .tutorial-mascot,
   .tutorial-mascot .mascot {
-    width: 104px;
-    height: 118px;
+    width: var(--byte-size-helper);
+    height: calc(var(--byte-size-helper) * 1.14);
   }
 
   .tutorial-header-text .tutorial-eyebrow {
@@ -1533,14 +1591,14 @@
     background: var(--surface);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-button);
-    min-height: 48px;
-    padding: 6px 14px;
+    min-height: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-compact);
     font-size: var(--text-body);
     font-weight: 700;
     color: var(--ink);
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--control-icon-gap);
     justify-content: center;
     width: 100%;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
@@ -1555,7 +1613,7 @@
 
   .tutorial-actions-modern .tutorial-next-btn {
     width: 100%;
-    min-height: 52px;
+    min-height: var(--control-min-size);
     font-size: var(--text-body);
     font-weight: 650;
     border-radius: var(--radius-button);
@@ -1568,8 +1626,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
-  }
+    gap: var(--control-icon-gap);
+
+    padding: var(--control-padding-block) var(--control-padding-compact);
+}
 
   .tutorial-actions-modern .tutorial-next-btn:hover {
     background: var(--primary);
@@ -2000,8 +2060,10 @@
   .lesson-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
+    gap: var(--control-group-gap);
+
+    min-height: var(--control-min-size);
+}
 
   .lesson-actions .next-lesson-btn:only-child {
     grid-column: 1 / -1;
@@ -2344,19 +2406,25 @@
   }
 
   .question-actions.activity-options-actions {
-    height: 48px;
-    min-height: 48px;
+    height: auto;
+    min-height: var(--control-min-size);
     margin: 0;
     padding: 0;
     flex: 0 0 48px;
-  }
+
+    gap: var(--control-group-gap);
+}
 
   .question-actions.activity-options-actions button {
     height: 48px;
-    min-height: 48px;
+    min-height: var(--control-min-size);
     padding-top: 6px;
     padding-bottom: 6px;
-  }
+
+    padding: var(--control-padding-block) var(--control-padding-compact);
+
+    gap: var(--control-icon-gap);
+}
 
   /* Game */
   .activity-card.game-card {
@@ -2407,13 +2475,13 @@
   .game-controls-bar {
     margin: 0;
     display: flex;
-    gap: 7px;
+    gap: var(--control-toolbar-gap);
   }
 
   .game-controls-bar button {
     min-height: 48px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: var(--control-padding-block);
+    padding-bottom: var(--control-padding-block);
   }
 
   .game-arena-stage {
@@ -2655,7 +2723,7 @@
   .question-card .activity-support-actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: var(--space-2);
+    gap: var(--control-toolbar-gap);
     flex: 0 0 auto;
   }
 
@@ -2741,9 +2809,9 @@
     margin: 0;
     padding: var(--space-2) 14px;
     display: grid;
-    grid-template-columns: 54px minmax(0, 1fr) 66px;
+    grid-template-columns: 48px minmax(0, 1fr);
     align-items: center;
-    gap: 14px;
+    gap: var(--space-3);
     background: var(--surface);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
@@ -2777,10 +2845,10 @@
   .game-guide-panel {
     min-width: 0;
     min-height: 0;
-    padding: 14px;
+    padding: var(--space-3);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--space-3);
     background: var(--bg);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-card);
@@ -2795,7 +2863,7 @@
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     align-content: start;
-    gap: 10px !important;
+    gap: var(--space-3) !important;
     background: var(--color-clear);
     border: 0;
     border-radius: 0;
@@ -2827,15 +2895,17 @@
   .game-card .game-controls-bar {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+    gap: var(--control-toolbar-gap);
   }
 
   .game-card .game-controls-bar button {
     width: 100%;
     min-height: 48px !important;
     justify-content: flex-start;
-    padding: 7px 10px !important;
-  }
+    padding: var(--control-padding-block) var(--control-padding-compact) !important;
+
+    gap: var(--control-icon-gap);
+}
 
   .game-guide-steps {
     min-height: 0;
@@ -3155,12 +3225,16 @@
     margin: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    gap: var(--control-group-gap);
   }
 
   .crossword-actions button {
-    min-height: 48px;
-  }
+    min-height: var(--control-min-size);
+
+    padding: var(--control-padding-block) var(--control-padding-compact);
+
+    gap: var(--control-icon-gap);
+}
 
   .crossword-actions .primary {
     grid-column: 1 / -1;
@@ -3773,6 +3847,7 @@
 }
 
 @media (min-width: 992px) and (max-width: 1100px) {
+  body { --byte-size-hero: 120px; --byte-size-helper: 96px; }
   .active-cat-badge {
     display: none;
   }
@@ -3828,8 +3903,8 @@
   }
 
   .game-card > .game-header-banner {
-    grid-template-columns: 46px minmax(0, 1fr) 58px;
-    gap: 10px;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: var(--space-3);
     padding: 6px 10px;
   }
 
@@ -3884,16 +3959,18 @@
   }
 
   .hero-station-mascot-zone {
-    grid-template-columns: 116px minmax(0, 184px);
+    grid-template-columns: var(--byte-size-hero) minmax(0, 340px);
     justify-content: center;
-    gap: 10px;
+    gap: var(--control-group-gap);
     padding-inline: 10px;
-  }
+
+    padding: var(--space-3);
+}
 
   .home-mascot,
   .home-mascot .mascot {
-    width: 116px;
-    height: 132px;
+    width: var(--byte-size-hero);
+    height: calc(var(--byte-size-hero) * 1.14);
   }
 
   .quiz-options {
@@ -3925,10 +4002,12 @@
 
   .question-actions.activity-options-actions {
     display: flex;
-    height: 42px;
-    min-height: 42px;
+    height: auto;
+    min-height: var(--control-min-size);
     flex-basis: 42px;
-  }
+
+    gap: var(--control-group-gap);
+}
 
   .principles-bar {
     min-height: 0;
@@ -3957,6 +4036,7 @@
 }
 
 @media (min-width: 992px) and (max-height: 740px) {
+  body { --byte-size-hero: 120px; --byte-size-helper: 96px; }
   .shell {
     padding-top: 7px;
     padding-bottom: 7px;
@@ -3977,8 +4057,8 @@
   .home-mascot .mascot,
   .welcome-mascot-avatar,
   .welcome-mascot-avatar .mascot {
-    width: 116px;
-    height: 132px;
+    width: var(--byte-size-hero);
+    height: calc(var(--byte-size-hero) * 1.14);
   }
 
   .principle-item small,
@@ -4014,9 +4094,9 @@
   }
 
   .hero-station-mascot-zone {
-    padding: var(--space-2) 12px;
-    gap: 10px;
-    grid-template-columns: 116px minmax(0, 190px);
+    padding: var(--space-3);
+    gap: var(--control-group-gap);
+    grid-template-columns: var(--byte-size-hero) minmax(0, 340px);
     justify-content: center;
     border-radius: var(--radius-card);
   }
@@ -4027,10 +4107,12 @@
   }
 
   .hero-station-mascot-zone .mascot-listen-pill {
-    min-height: 48px;
-    padding: var(--space-1) 10px;
+    min-height: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-compact);
     font-size: var(--text-body);
-  }
+
+    gap: var(--control-icon-gap);
+}
 
   .principles-bar {
     gap: var(--space-1);
@@ -4159,8 +4241,8 @@
 
   .tutorial-mascot,
   .tutorial-mascot .mascot {
-    width: 78px;
-    height: 90px;
+    width: var(--byte-size-helper);
+    height: calc(var(--byte-size-helper) * 1.14);
   }
 
   .tutorial-header-text h1 {
@@ -4223,17 +4305,23 @@
   }
 
   .tutorial-audio-bar .listen-button {
-    min-height: 48px;
-    padding: var(--space-1) 10px;
+    min-height: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-compact);
     font-size: var(--text-body);
     border-radius: var(--radius-button);
-  }
+
+    gap: var(--control-icon-gap);
+}
 
   .tutorial-actions-modern .tutorial-next-btn {
-    min-height: 48px;
+    min-height: var(--control-min-size);
     font-size: var(--text-body);
     border-radius: var(--radius-button);
-  }
+
+    padding: var(--control-padding-block) var(--control-padding-compact);
+
+    gap: var(--control-icon-gap);
+}
 
   .tutorial-actions-modern .tutorial-waiting-pill {
     min-height: 38px;
@@ -4393,7 +4481,9 @@
 
 @media (min-width: 992px) {
   .activity-desktop-split { position: relative; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: var(--space-2); }
-  .activity-options-col { position: static; }
+  .activity-options-col { position: static;
+    gap: var(--control-toolbar-gap);
+}
   .activity-desktop-split:has(.feedback.has-spotlight) .activity-visual-col { padding-bottom: 236px; }
   .activity-desktop-split .feedback.has-spotlight { position: absolute; left: 10px; bottom: 10px; width: calc((100% - 8px) * .44 - 20px); height: 216px; min-height: 0; margin: 0; padding: 0; }
   #main-content .activity-desktop-split .hint-spotlight-card { width: 100%; height: 100%; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 48px; gap: var(--space-2); }
@@ -4406,4 +4496,40 @@
 @media (min-width: 992px) {
   #main-content .slot-puzzle-stage .game-choice { flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-3); min-width: 0; }
   #main-content .slot-puzzle-stage .game-choice > span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+}
+
+@media (min-width: 992px) {
+  .lesson-copy-card { position: relative; }
+  .lesson-copy-card > .lesson-header-mascot { position: absolute; inset: var(--space-3) auto auto var(--space-3); width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; }
+  .lesson-copy-card > .lesson-main-text { padding-left: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); }
+  .lesson-copy-card .lesson-header-mascot .mascot { width: 100%; height: 100%; }
+  .activity-visual-col { position: relative; }
+  .activity-visual-col > .question-mascot-zone { position: absolute; inset: 54px 10px auto auto; width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; margin: 0; }
+  .activity-visual-col .question-mascot-zone .activity-mascot { width: 100%; height: 100%; padding: 0; }
+  .activity-visual-col .activity-mascot .mascot { width: 100%; height: 100%; }
+  .activity-visual-col > .question-prompt-text { padding-right: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); height: auto; max-height: none; }
+  .activity-options-col > .feedback:empty { display: none; }
+
+  .game-guide-panel .game-mascot,
+  .crossword-header-banner .crossword-mascot {
+    width: var(--byte-size-helper);
+    height: calc(var(--byte-size-helper) * 1.14);
+    padding: 0;
+  }
+
+  .game-guide-panel .game-mascot .mascot,
+  .crossword-header-banner .crossword-mascot .mascot {
+    width: 100%;
+    height: 100%;
+  }
+
+  .game-guide-panel .game-mascot { justify-self: center; }
+
+  .crossword-header-banner {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) var(--byte-size-helper);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
 }

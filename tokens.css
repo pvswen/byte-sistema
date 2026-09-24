@@ -27,6 +27,17 @@
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
+  --control-min-size: 48px;
+  --control-padding-block: var(--space-2);
+  --control-padding-inline: var(--space-4);
+  --control-padding-compact: var(--space-3);
+  --control-icon-gap: var(--space-2);
+  --control-group-gap: var(--space-3);
+  --control-toolbar-gap: var(--space-2);
+  --control-section-gap: var(--space-4);
+  --byte-size-hero: 144px;
+  --byte-size-helper: 104px;
+  --byte-size-compact: 80px;
   --text-body: 18px;
   --font-body: 18px;
   --text-title: 24px;
@@ -42,6 +53,11 @@
   --ease-spring: ease-out;
   --byte-blink-animation: byte-blink 5s ease-in-out infinite;
   --byte-jump-animation: byte-jump 500ms ease-out;
+  --desktop-blink-animation: byte-blink 8s ease-in-out infinite;
+  --desktop-jump-animation: byte-desktop-jump 200ms ease-out;
+  --byte-speaking-animation: byte-desktop-talk 720ms ease-in-out infinite;
+  --page-enter-animation: desktop-fade-in 180ms ease-out;
+  --feedback-enter-animation: desktop-fade-in 150ms ease-out;
   --calm-primary: oklch(from #2B64C8 l calc(c * .7) h);
   --calm-primary-soft: oklch(from #E8F0FD l calc(c * .7) h);
   --calm-ok: oklch(from #23795A l calc(c * .7) h);
@@ -70,17 +86,32 @@ body[data-calm="1"] {
   --dur-m: 0ms;
   --byte-blink-animation: none;
   --byte-jump-animation: none;
+  --desktop-blink-animation: none;
+  --desktop-jump-animation: none;
+  --byte-speaking-animation: none;
+  --page-enter-animation: none;
+  --feedback-enter-animation: none;
 }
 
 body.reduce-motion {
   --byte-blink-animation: none;
   --byte-jump-animation: none;
+  --desktop-blink-animation: none;
+  --desktop-jump-animation: none;
+  --byte-speaking-animation: none;
+  --page-enter-animation: none;
+  --feedback-enter-animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --byte-blink-animation: none;
     --byte-jump-animation: none;
+    --desktop-blink-animation: none;
+    --desktop-jump-animation: none;
+    --byte-speaking-animation: none;
+    --page-enter-animation: none;
+    --feedback-enter-animation: none;
     --motion-fast: 0ms;
     --dur-xs: 0ms;
     --dur-s: 0ms;

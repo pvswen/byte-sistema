@@ -1742,9 +1742,11 @@ function syncVoiceSnapshot(snapshot) {
     page.classList.toggle("speech-locked", state.speaking);
     page.setAttribute("aria-busy", state.speaking ? "true" : "false");
   }
-  document.body.classList.toggle("byte-is-speaking", Boolean(value.active));
+  const mascotSpeaking = Boolean(value.active && value.status === "speaking" && prefs.mode !== "off" &&
+    value.request && value.request.screenId === state.page && value.request.visitId === currentVoiceVisit);
+  document.body.classList.toggle("byte-is-speaking", mascotSpeaking);
   document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
-    el.classList.toggle("mascot-speaking", Boolean(value.active));
+    el.classList.toggle("mascot-speaking", mascotSpeaking);
   });
   if (voiceControlsBinding && typeof voiceControlsBinding.refresh === "function") voiceControlsBinding.refresh(value);
 }
@@ -1811,21 +1813,7 @@ function speakOnce(text, key, callbacks) {
 }
 
 function speakMascot(text, key) {
-  const callbacks = {
-    onStart: function () {
-      document.body.classList.add("byte-is-speaking");
-      document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (btn) {
-        btn.classList.add("mascot-speaking");
-      });
-    },
-    onEnd: function () {
-      document.body.classList.remove("byte-is-speaking");
-      document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (btn) {
-        btn.classList.remove("mascot-speaking");
-      });
-    }
-  };
-  return readVoiceContent("manual", text, key || "mascot-" + state.page, { force: true, onStart: callbacks.onStart, onEnd: callbacks.onEnd });
+  return readVoiceContent("manual", text, key || "mascot-" + state.page, { force: true });
 }
 
 function formatTime(seconds) {
@@ -3013,7 +3001,6 @@ function lessonPage() {
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
             "<h1>" + esc(lesson.title) + ": " + esc(module.topic.name) + "</h1>" +
           "</div>" +
-          mascotButton("lesson-header-mascot") +
         "</div>" +
 
         "<div class=\"lesson-desktop-split\">" +
@@ -3032,6 +3019,7 @@ function lessonPage() {
           "</div>" +
           "<div class=\"lesson-content-col\">" +
             "<div class=\"lesson-copy lesson-copy-card\">" +
+              mascotButton("lesson-header-mascot") +
               "<p class=\"instruction lesson-main-text\">" + esc(lesson.text) + "</p>" +
               "<div class=\"lesson-support-box lesson-byte-tip\">" +
                 "<div class=\"byte-tip-header\">" +
@@ -3116,13 +3104,13 @@ function activity() {
             "<div class=\"question-progress-copy\"><b>Seu caminho</b><span>" + currentNum + " de " + totalNum + "</span></div>" +
             "<div class=\"question-progress-meter\"><i style=\"width:" + qPercent + "%\"></i></div>" +
           "</div>" +
-          "<div class=\"question-mascot-zone\">" +
-            mascotButton("activity-mascot") +
-          "</div>" +
         "</div>" +
         qDotsHtml +
         "<div class=\"activity-desktop-split\">" +
           "<div class=\"activity-visual-col\">" +
+            "<div class=\"question-mascot-zone\">" +
+              mascotButton("activity-mascot") +
+            "</div>" +
             "<div class=\"question-panel-heading question-observe-heading\">" +
               "<span class=\"question-panel-number\">1</span>" +
               "<span><b>Observe com calma</b><small>Veja a imagem e leia a pergunta.</small></span>" +
@@ -3944,12 +3932,12 @@ function game() {
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · DESAFIO LÚDICO</span>" +
             "<h1>" + esc(gameData.title) + "</h1>" +
           "</div>" +
-          mascotButton("game-mascot") +
         "</div>" +
 
         "<div class=\"game-desktop-workspace\">" +
           "<aside class=\"game-guide-panel\" aria-label=\"Orientações do desafio\">" +
             "<div class=\"game-prompt-container\">" +
+              mascotButton("game-mascot") +
               "<span class=\"game-guide-eyebrow\">" + sym("flag", "game-guide-icon") + " SUA MISSÃO</span>" +
               "<p class=\"instruction game-prompt-text\">" + esc(gameData.text) + "</p>" +
               ((!isDone && (state.voiceMode !== "off" || !state.gameHintActive)) ?
