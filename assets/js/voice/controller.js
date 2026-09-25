@@ -181,7 +181,11 @@
 
       var callbacks = {
         onstart: function () {
-          if (item.ended || itemToken !== token || segmentStarted) return;
+          if (item.ended || itemToken !== token) {
+            if (engine && typeof engine.cancel === "function") { try { engine.cancel(); } catch (error) {} }
+            return;
+          }
+          if (segmentStarted) return;
           segmentStarted = true;
           if (startTimer !== null) timers.clearTimeout(startTimer);
           startTimer = null;
@@ -283,6 +287,7 @@
 
     function stop(reason) {
       if (!current) {
+        if (engine && typeof engine.cancel === "function") { try { engine.cancel(); } catch (error) {} }
         if (state.active || state.status !== "idle") setState({ status: "idle", reason: reason || "cancelled", active: false, locked: false, request: null, segmentIndex: -1, segmentId: "", text: "", error: null, preferences: currentPreferences(), canRepeat: Boolean(lastRequest) });
         return false;
       }

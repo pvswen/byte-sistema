@@ -34,6 +34,10 @@
     animation: var(--byte-speaking-animation);
   }
   body:not(.byte-is-speaking) .shell .byte-mouth-speaking { animation: none; }
+  body:is([data-calm="1"], .reduce-motion).byte-is-speaking .shell .byte-mouth-speaking {
+    animation: none;
+    transform: scaleY(0.75);
+  }
   main#main-content.page { animation: var(--page-enter-animation); }
   .shell .feedback:not(:empty) { animation: var(--feedback-enter-animation); }
 

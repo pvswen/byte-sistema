@@ -1141,6 +1141,8 @@ const voiceController = window.ByteVoice.controller.createController({
   durationTimeoutMs: 30000
 });
 let voiceControlsBinding = null;
+window.voiceController = voiceController;
+let mascotJumpTimer = null;
 let currentVoiceVisit = "";
 const initialVoicePreferences = voicePreferences.get();
 state.voiceMode = initialVoicePreferences.mode;
@@ -1744,9 +1746,14 @@ function syncVoiceSnapshot(snapshot) {
   }
   const mascotSpeaking = Boolean(value.active && value.status === "speaking" && prefs.mode !== "off" &&
     value.request && value.request.screenId === state.page && value.request.visitId === currentVoiceVisit);
+  if (mascotSpeaking && mascotJumpTimer) {
+    clearTimeout(mascotJumpTimer);
+    mascotJumpTimer = null;
+  }
   document.body.classList.toggle("byte-is-speaking", mascotSpeaking);
   document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
     el.classList.toggle("mascot-speaking", mascotSpeaking);
+    if (mascotSpeaking) el.classList.remove("mascot-jumping");
   });
   if (voiceControlsBinding && typeof voiceControlsBinding.refresh === "function") voiceControlsBinding.refresh(value);
 }
@@ -2291,9 +2298,19 @@ function mascotInteract() {
     void bubble.offsetWidth;
     bubble.classList.add("mascot-bubble-change");
   }
+  if (mascotJumpTimer) {
+    clearTimeout(mascotJumpTimer);
+    mascotJumpTimer = null;
+  }
   button.classList.remove("mascot-jumping");
   void button.offsetWidth;
-  if (!motionIsReduced()) button.classList.add("mascot-jumping");
+  if (!motionIsReduced() && !state.speaking && !document.body.classList.contains("byte-is-speaking")) {
+    button.classList.add("mascot-jumping");
+    mascotJumpTimer = setTimeout(function () {
+      button.classList.remove("mascot-jumping");
+      mascotJumpTimer = null;
+    }, 200);
+  }
   playSound("reward");
   speakMascot(message);
 }
@@ -2838,7 +2855,7 @@ function modulesPage() {
     "<div class=\"desktop-pager module-pager\" role=\"group\" aria-label=\"Páginas de fases\">" +
       "<button class=\"secondary-button\" " + action("setModulePage", [state.modulePage - 1]) + (state.modulePage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Página anterior</span></button>" +
       "<div class=\"pager-dots\" aria-hidden=\"true\">" + Array.from({ length: modulePageCount }, function (_, index) { return "<i class=\"" + (index === state.modulePage ? "current" : "") + "\"></i>"; }).join("") + "</div>" +
-      "<button class=\"primary\" " + action("setModulePage", [state.modulePage + 1]) + (state.modulePage >= modulePageCount - 1 ? " disabled" : "") + "><span>Próxima página</span>" + sym("arrow_forward") + "</button>" +
+      "<button class=\"secondary-button\" " + action("setModulePage", [state.modulePage + 1]) + (state.modulePage >= modulePageCount - 1 ? " disabled" : "") + "><span>Próxima página</span>" + sym("arrow_forward") + "</button>" +
     "</div>" +
   "</div>";
 
@@ -4922,7 +4939,7 @@ function progressCategoryPanel() {
   }).join("") + "</div>";
   return "<section class=\"progress-category-panel card\">" + tabs +
     "<div class=\"progress-category-summary\"><div><span class=\"eyebrow\">ÁREA SELECIONADA</span><h3>" + esc(active.title) + "</h3></div><strong>" + completedCount + "/" + active.modules.length + " · " + percent + "%</strong></div>" + cards +
-    "<div class=\"desktop-pager progress-pager\" role=\"group\" aria-label=\"Páginas do progresso\"><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage - 1]) + (state.progressPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Anterior</span></button><span class=\"pager-status\">Página " + (state.progressPage + 1) + " de " + pageCount + "</span><button class=\"primary\" " + action("setProgressPage", [state.progressPage + 1]) + (state.progressPage >= pageCount - 1 ? " disabled" : "") + "><span>Próxima</span>" + sym("arrow_forward") + "</button></div>" +
+    "<div class=\"desktop-pager progress-pager\" role=\"group\" aria-label=\"Páginas do progresso\"><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage - 1]) + (state.progressPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Anterior</span></button><span class=\"pager-status\">Página " + (state.progressPage + 1) + " de " + pageCount + "</span><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage + 1]) + (state.progressPage >= pageCount - 1 ? " disabled" : "") + "><span>Próxima</span>" + sym("arrow_forward") + "</button></div>" +
   "</section>";
 }
 
@@ -5339,6 +5356,14 @@ function restoreElementFocus(sig) {
 function go(page, options) {
   navigationVersion += 1;
   stopTimer();
+  if (mascotJumpTimer) {
+    clearTimeout(mascotJumpTimer);
+    mascotJumpTimer = null;
+  }
+  document.body.classList.remove("byte-is-speaking");
+  document.querySelectorAll(".mascot-jumping, .mascot-speaking").forEach(function (el) {
+    el.classList.remove("mascot-jumping", "mascot-speaking");
+  });
   cancelSpeech("navigation");
   if (!state.introDone && page !== "welcome") page = "welcome";
   if (page === "modules" && !state.completed["computer-0"]) {
