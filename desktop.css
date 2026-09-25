@@ -215,9 +215,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: var(--control-icon-gap);
     min-height: 48px;
-    padding: 7px 12px;
+    padding: var(--control-padding-block) var(--control-padding-compact);
     color: var(--primary);
     background: var(--bg);
     border: 1.5px solid var(--line);
@@ -354,20 +354,20 @@
 
   .desktop-pager {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     display: grid;
-    grid-template-columns: minmax(132px, auto) 1fr minmax(132px, auto);
+    grid-template-columns: minmax(132px, auto) minmax(0, 1fr) minmax(132px, auto);
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
   }
 
   .desktop-pager button {
     min-height: 48px;
-    padding: 7px 14px;
+    padding: var(--space-2);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: var(--space-2);
     border-radius: var(--radius-button);
   }
 
@@ -469,7 +469,9 @@
   .welcome-mascot-avatar .mascot {
     width: var(--byte-size-hero);
     height: calc(var(--byte-size-hero) * 1.14);
-  }
+
+    border: 0;
+}
 
   .welcome-dialog-bubble {
     padding: 12px var(--space-3);
@@ -574,7 +576,7 @@
     min-height: 54px;
   }
 
-  /* Home - Estação de Aprendizado do Byte */
+  /* Home - EstaÃ§Ã£o de Aprendizado do Byte */
   .hero-station-card {
     height: 100%;
     padding: var(--space-3) 22px;
@@ -1007,8 +1009,10 @@
   }
 
   .mission-focus-actions {
-    margin-top: var(--space-1);
-  }
+    margin-top: var(--control-section-gap);
+
+    gap: var(--control-group-gap);
+}
 
   .mission-play-btn {
     width: 100%;
@@ -1022,11 +1026,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: var(--control-icon-gap);
     box-shadow: none;
     cursor: pointer;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
+
+    padding: var(--control-padding-block) var(--control-padding-inline);
+}
 
   .mission-play-btn:hover {
     background: var(--primary);
@@ -1237,7 +1243,7 @@
     margin-top: auto;
   }
 
-  /* Tutorial - Arena Lúdica de Gestos */
+  /* Tutorial - Arena LÃºdica de Gestos */
   .tutorial-card-modern {
     height: 100%;
     padding: var(--space-3) var(--space-4);
@@ -1666,25 +1672,60 @@
   }
 
   .module-picker-head {
-    min-height: 46px;
+    min-height: 80px;
     margin: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     justify-content: flex-start;
-    gap: 14px;
+    gap: var(--space-3);
   }
 
-  .module-picker-head .modules-mascot-zone,
   .module-picker-head .picker-title-group > p {
     display: none;
   }
 
+  .module-picker-head .picker-title-group {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .module-picker-head .modules-mascot-zone {
+    grid-column: 1;
+    grid-row: 1;
+    width: 80px;
+    height: 80px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .module-picker-head .modules-mascot,
+  .module-picker-head .modules-mascot .mascot {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .module-picker-head .modules-speech-bubble {
+    display: none;
+  }
+
   .module-picker-head h1 {
+    grid-column: 2;
+    grid-row: 1;
     margin: 2px 0 0;
   }
 
   .overall-progress-card {
-    width: min(310px, 38%);
+    width: clamp(160px, 20vw, 240px);
+    min-width: 0;
     padding: 7px 10px;
   }
 
@@ -2533,7 +2574,7 @@
     padding: 6px 12px;
   }
 
-  /* Questionário reconstruído: contexto, escolha e retorno em dois painéis. */
+  /* QuestionÃ¡rio reconstruÃ­do: contexto, escolha e retorno em dois painÃ©is. */
   .activity-card.question-card {
     grid-template-columns: 132px minmax(0, 1fr);
     grid-template-rows: 92px minmax(0, 1fr);
@@ -2770,7 +2811,7 @@
     padding: 0 !important;
   }
 
-  /* Jogos reconstruídos: orientação fixa à esquerda e arena ampla à direita. */
+  /* Jogos reconstruÃ­dos: orientaÃ§Ã£o fixa Ã  esquerda e arena ampla Ã  direita. */
   .activity-card.game-card {
     grid-template-columns: 132px minmax(0, 1fr);
     grid-template-rows: 92px minmax(0, 1fr);
@@ -2871,7 +2912,7 @@
 
   .game-guide-eyebrow {
     width: fit-content;
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 6px;
     padding: 5px 9px;
@@ -2909,7 +2950,7 @@
 
   .game-guide-steps {
     min-height: 0;
-    display: grid;
+    display: none;
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
   }
@@ -3133,21 +3174,27 @@
   .crossword-grid-col {
     align-items: center !important;
     gap: 0 !important;
-  }
+
+    container-type: size;
+
+    display: grid;
+
+    place-items: center;
+}
 
   .crossword-touch-preview {
     display: none !important;
   }
 
   .word-grid {
-    width: min(100%, calc(100dvh - 232px)) !important;
-    height: min(100%, calc(100dvh - 232px)) !important;
+    width: min(100cqw, 100cqh) !important;
+    height: min(100cqw, 100cqh) !important;
     max-width: none !important;
     max-height: none !important;
     aspect-ratio: 1;
     flex: 1 1 auto;
-    min-width: 280px;
-    min-height: 280px;
+    min-width: 0;
+    min-height: 0;
     margin: 0;
     padding: 5px !important;
     gap: 2px !important;
@@ -3248,12 +3295,13 @@
   }
 
   .settings-page-header {
-    min-height: 44px;
+    min-height: 80px;
     margin: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px;
     align-items: center;
     justify-content: flex-start;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .settings-page-header > p {
@@ -3277,11 +3325,11 @@
   }
 
   .settings-page-header .settings-mascot-zone {
-    display: flex;
+    display: grid;
     align-items: center;
     margin: 0;
-    width: auto;
-    height: auto;
+    width: 80px;
+    height: 80px;
   }
 
   .settings-speech-bubble {
@@ -3289,15 +3337,15 @@
   }
 
   .settings-mascot {
-    width: 50px;
-    height: 56px;
+    width: 80px;
+    height: 80px;
     margin: 0;
     padding: 0;
   }
 
   .settings-mascot .mascot {
-    width: 48px;
-    height: 54px;
+    width: 80px;
+    height: 80px;
     margin: 0;
   }
 
@@ -3570,13 +3618,30 @@
   }
 
   .progress-hero-banner {
-    min-height: 58px;
+    min-height: 80px;
     margin: 0;
-    padding: 7px 12px;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px;
+    align-items: center;
+    gap: var(--space-3);
   }
 
   .progress-hero-mascot {
-    display: none;
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+  }
+
+  .progress-hero-mascot .progress-mascot-btn,
+  .progress-hero-mascot .mascot {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    margin: 0;
+    padding: 0;
   }
 
   .progress-hero-banner h1,
@@ -3838,16 +3903,107 @@
   }
 
   .progress-footer-actions button {
-    height: 44px;
+    height: 48px;
     min-height: 48px;
     padding-top: 5px;
     padding-bottom: 5px;
     box-sizing: border-box;
   }
+
+  /* Progress grid and power cards â€” image hiding and layout */
+  .progress-page-card > img, .progress-category-tab > img, .power-card > :first-child { display: none; }
+  .progress-page-card > span { grid-column: 1; grid-row: 1; }
+  .progress-page-card > .sym { grid-column: 2; grid-row: 1; }
+  .power-card > :last-child { grid-column: 1; grid-row: 1; }
+
+  /* Settings voice panel â€” two-column layout */
+  #settings-panel .settings-card-voice { grid-template-columns: minmax(0, .4fr) minmax(0, .6fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
+  #settings-panel .settings-card-voice > .settings-section-header { grid-column: 1; grid-row: 1; }
+  #settings-panel .settings-card-voice > .voice-speed-block { grid-column: 1; grid-row: 2; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
+  #settings-panel .voice-speed-block .voice-speed-grid { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  #settings-panel .voice-speed-card { min-height: 48px; height: auto; flex-direction: row; justify-content: flex-start; padding: var(--space-2); gap: var(--space-2); }
+  #settings-panel .settings-card-voice > .voice-settings { grid-column: 2; grid-row: 1 / -1; height: 100%; margin: 0; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto 48px; gap: var(--space-2); }
+  #settings-panel .settings-card-voice .voice-settings-heading { grid-column: 1; grid-row: 1; }
+  #settings-panel .settings-card-voice .voice-mode-options { grid-column: 1; grid-row: 2; }
+  #settings-panel .settings-card-voice .voice-setting-fields { grid-column: 1; grid-row: 3; gap: var(--space-1); }
+  #settings-panel .settings-card-voice .voice-settings > [data-voice-action="test"] { grid-column: 1; grid-row: 4; }
+
+  /* Activity split â€” hint spotlight overlay */
+  .activity-desktop-split { position: relative; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: var(--space-2); }
+  .activity-options-col { position: static; gap: var(--control-toolbar-gap); }
+  .activity-desktop-split:has(.feedback.has-spotlight) .activity-visual-col { padding-bottom: 236px; }
+  .activity-desktop-split .feedback.has-spotlight { position: absolute; left: 10px; bottom: 10px; width: calc((100% - 8px) * .44 - 20px); height: 216px; min-height: 0; margin: 0; padding: 0; }
+  #main-content .activity-desktop-split .hint-spotlight-card { width: 100%; height: 100%; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 48px; gap: var(--space-2); }
+  #main-content .activity-desktop-split .hint-spotlight-header { display: none; }
+  #main-content .activity-desktop-split .hint-spotlight-text { grid-column: 1; grid-row: 1; margin: 0; line-height: 1.5; align-self: start; min-width: 0; }
+  #main-content .activity-desktop-split .hint-listen-pill { grid-column: 1; grid-row: 2; min-height: 48px; height: 48px; width: 100%; align-self: stretch; }
+  .activity-desktop-split:has(.feedback.has-spotlight) .question-visual-frame img { object-fit: contain; }
+
+  /* Slot puzzle game choices */
+  #main-content .slot-puzzle-stage .game-choice { flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-3); min-width: 0; }
+  #main-content .slot-puzzle-stage .game-choice > span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+
+  /* Lesson and activity mascot positioning */
+  .lesson-copy-card { position: relative; }
+  .lesson-copy-card > .lesson-header-mascot { position: absolute; inset: var(--space-3) auto auto var(--space-3); width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; }
+  .lesson-copy-card > .lesson-main-text { padding-left: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); }
+  .lesson-copy-card .lesson-header-mascot .mascot { width: 100%; height: 100%; }
+  .activity-visual-col { position: relative; }
+  .activity-visual-col > .question-mascot-zone { position: absolute; inset: 54px 10px auto auto; width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; margin: 0; }
+  .activity-visual-col .question-mascot-zone .activity-mascot { width: 100%; height: 100%; padding: 0; }
+  .activity-visual-col .activity-mascot .mascot { width: 100%; height: 100%; }
+  .activity-visual-col > .question-prompt-text { padding-right: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); height: auto; max-height: none; }
+  .activity-options-col > .feedback:empty { display: none; }
+
+  /* Game and crossword mascot positioning */
+  .game-guide-panel .game-mascot,
+  .crossword-header-banner .crossword-mascot {
+    width: var(--byte-size-helper);
+    height: calc(var(--byte-size-helper) * 1.14);
+    padding: 0;
+  }
+
+  .game-guide-panel .game-mascot .mascot,
+  .crossword-header-banner .crossword-mascot .mascot {
+    width: 100%;
+    height: 100%;
+  }
+
+  .game-guide-panel .game-mascot { justify-self: center; }
+
+  .game-prompt-container > .mascot-floating-bubble,
+  .crossword-header-banner > .mascot-floating-bubble {
+    position: static;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    align-self: start;
+  }
+
+  .crossword-header-banner > .module-badge { grid-column: 1; grid-row: 1 / 3; }
+  .crossword-header-banner > .question-header-text { grid-column: 2; grid-row: 1; }
+  .crossword-header-banner > .question-header-text .eyebrow { display: none; }
+  .crossword-header-banner > .crossword-mascot { grid-column: 3; grid-row: 1 / 3; }
+  .crossword-header-banner > .mascot-floating-bubble { grid-column: 2; grid-row: 2; }
+
+  .crossword-header-banner {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) var(--byte-size-helper);
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    grid-template-rows: auto 80px;
+    margin: 0;
+  }
 }
 
 @media (min-width: 992px) and (max-width: 1100px) {
-  body { --byte-size-hero: 120px; --byte-size-helper: 96px; }
+  body { --byte-size-hero: 120px; --byte-size-helper: 96px; --control-section-gap: var(--space-3); }
   .active-cat-badge {
     display: none;
   }
@@ -3914,7 +4070,7 @@
   }
 
   .game-desktop-workspace {
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: minmax(230px, .31fr) minmax(0, .69fr);
     gap: var(--space-2);
   }
 
@@ -3927,7 +4083,9 @@
 
   .game-guide-steps {
     gap: 5px;
-  }
+
+    display: none;
+}
 
   .game-guide-steps > div {
     padding: 6px;
@@ -4036,7 +4194,7 @@
 }
 
 @media (min-width: 992px) and (max-height: 740px) {
-  body { --byte-size-hero: 120px; --byte-size-helper: 96px; }
+  body { --byte-size-hero: 120px; --byte-size-helper: 96px; --control-section-gap: var(--space-3); }
   .shell {
     padding-top: 7px;
     padding-bottom: 7px;
@@ -4177,7 +4335,11 @@
     min-height: 48px;
     font-size: var(--text-body);
     border-radius: var(--radius-button);
-  }
+
+    gap: var(--control-icon-gap);
+
+    padding: var(--control-padding-block) var(--control-padding-inline);
+}
 
   .home-support-grid {
     gap: var(--space-2);
@@ -4411,14 +4573,14 @@
   }
 
   .word-grid {
-    width: min(100%, calc(100dvh - 225px)) !important;
-    height: min(100%, calc(100dvh - 225px)) !important;
-    min-width: 250px;
-    min-height: 250px;
+    width: min(100cqw, 100cqh) !important;
+    height: min(100cqw, 100cqh) !important;
+    min-width: 0;
+    min-height: 0;
   }
 
   main#main-content > .settings-section {
-    grid-template-rows: 44px 46px minmax(0, 1fr) 46px;
+    grid-template-rows: minmax(80px, auto) 50px minmax(0, 1fr) 48px;
   }
 
   .settings-page-header .eyebrow,
@@ -4434,7 +4596,7 @@
   }
 
   .progress-dashboard {
-    grid-template-rows: 52px 56px minmax(0, 1fr) 44px;
+    grid-template-rows: minmax(80px, auto) 56px minmax(0, 1fr) 48px;
   }
 
   .progress-category-panel {
@@ -4457,79 +4619,4 @@
     height: auto;
     min-height: 100dvh;
   }
-}
-
-@media (min-width: 992px) {
-  .progress-page-card > img, .progress-category-tab > img, .power-card > :first-child { display: none; }
-  .progress-page-card > span { grid-column: 1; grid-row: 1; }
-  .progress-page-card > .sym { grid-column: 2; grid-row: 1; }
-  .power-card > :last-child { grid-column: 1; grid-row: 1; }
-}
-
-@media (min-width: 992px) {
-  #settings-panel .settings-card-voice { grid-template-columns: minmax(0, .4fr) minmax(0, .6fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
-  #settings-panel .settings-card-voice > .settings-section-header { grid-column: 1; grid-row: 1; }
-  #settings-panel .settings-card-voice > .voice-speed-block { grid-column: 1; grid-row: 2; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
-  #settings-panel .voice-speed-block .voice-speed-grid { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  #settings-panel .voice-speed-card { min-height: 48px; height: auto; flex-direction: row; justify-content: flex-start; padding: var(--space-2); gap: var(--space-2); }
-  #settings-panel .settings-card-voice > .voice-settings { grid-column: 2; grid-row: 1 / -1; height: 100%; margin: 0; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto 48px; gap: var(--space-2); }
-  #settings-panel .settings-card-voice .voice-settings-heading { grid-column: 1; grid-row: 1; }
-  #settings-panel .settings-card-voice .voice-mode-options { grid-column: 1; grid-row: 2; }
-  #settings-panel .settings-card-voice .voice-setting-fields { grid-column: 1; grid-row: 3; gap: var(--space-1); }
-  #settings-panel .settings-card-voice .voice-settings > [data-voice-action="test"] { grid-column: 1; grid-row: 4; }
-}
-
-@media (min-width: 992px) {
-  .activity-desktop-split { position: relative; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: var(--space-2); }
-  .activity-options-col { position: static;
-    gap: var(--control-toolbar-gap);
-}
-  .activity-desktop-split:has(.feedback.has-spotlight) .activity-visual-col { padding-bottom: 236px; }
-  .activity-desktop-split .feedback.has-spotlight { position: absolute; left: 10px; bottom: 10px; width: calc((100% - 8px) * .44 - 20px); height: 216px; min-height: 0; margin: 0; padding: 0; }
-  #main-content .activity-desktop-split .hint-spotlight-card { width: 100%; height: 100%; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 48px; gap: var(--space-2); }
-  #main-content .activity-desktop-split .hint-spotlight-header { display: none; }
-  #main-content .activity-desktop-split .hint-spotlight-text { grid-column: 1; grid-row: 1; margin: 0; line-height: 1.5; align-self: start; min-width: 0; }
-  #main-content .activity-desktop-split .hint-listen-pill { grid-column: 1; grid-row: 2; min-height: 48px; height: 48px; width: 100%; align-self: stretch; }
-  .activity-desktop-split:has(.feedback.has-spotlight) .question-visual-frame img { object-fit: contain; }
-}
-
-@media (min-width: 992px) {
-  #main-content .slot-puzzle-stage .game-choice { flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-3); min-width: 0; }
-  #main-content .slot-puzzle-stage .game-choice > span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
-}
-
-@media (min-width: 992px) {
-  .lesson-copy-card { position: relative; }
-  .lesson-copy-card > .lesson-header-mascot { position: absolute; inset: var(--space-3) auto auto var(--space-3); width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; }
-  .lesson-copy-card > .lesson-main-text { padding-left: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); }
-  .lesson-copy-card .lesson-header-mascot .mascot { width: 100%; height: 100%; }
-  .activity-visual-col { position: relative; }
-  .activity-visual-col > .question-mascot-zone { position: absolute; inset: 54px 10px auto auto; width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; margin: 0; }
-  .activity-visual-col .question-mascot-zone .activity-mascot { width: 100%; height: 100%; padding: 0; }
-  .activity-visual-col .activity-mascot .mascot { width: 100%; height: 100%; }
-  .activity-visual-col > .question-prompt-text { padding-right: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); height: auto; max-height: none; }
-  .activity-options-col > .feedback:empty { display: none; }
-
-  .game-guide-panel .game-mascot,
-  .crossword-header-banner .crossword-mascot {
-    width: var(--byte-size-helper);
-    height: calc(var(--byte-size-helper) * 1.14);
-    padding: 0;
-  }
-
-  .game-guide-panel .game-mascot .mascot,
-  .crossword-header-banner .crossword-mascot .mascot {
-    width: 100%;
-    height: 100%;
-  }
-
-  .game-guide-panel .game-mascot { justify-self: center; }
-
-  .crossword-header-banner {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr) var(--byte-size-helper);
-    align-items: center;
-    gap: var(--space-3);
-  }
-
 }
