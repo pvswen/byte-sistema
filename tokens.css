@@ -1,17 +1,43 @@
 :root {
+  /* ==========================================================================
+     PSICOLOGIA DAS CORES E CONFORTO VISUAL (CRIANÇAS & NEURODIVERSIDADE / TEA)
+     - Fundo acolhedor (--bg): off-white suave, reduz ofuscamento e fadiga visual.
+     - Superfícies (--surface): cartões neutros com contraste suave e foco previsível.
+     - Texto ardósia (--ink, --ink-2): contraste >= 4.5:1 sem a dureza do preto puro.
+     - Ação primária (--primary): azul focado e consistente, exclusivo para avançar/agir.
+     - Sucesso / acerto (--ok): verde floresta suave, relaxante e não fluorescente.
+     - Dica cognitiva (--hint): amarelo acolhedor para pistas, sem gerar ansiedade.
+     - Nova tentativa (--retry-ink): terracota amigável, sem vermelho punitivo em erros.
+     - Alerta crítico (--color-error): reservado estritamente para falhas reais do sistema.
+     ========================================================================== */
   --bg: #FAF8F5;
   --surface: #FFFFFF;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --ink: #1E2A3A;
   --ink-2: #55637A;
   --line: #E3E7EE;
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-2);
+  --color-border: var(--line);
   --primary: #2B64C8;
   --primary-soft: #E8F0FD;
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
   --ok: #23795A;
   --ok-soft: #E6F5EC;
+  --color-success: var(--ok);
+  --color-success-soft: var(--ok-soft);
   --hint: #F5C14F;
   --hint-soft: #FFF6DF;
+  --color-hint: var(--hint);
+  --color-hint-soft: var(--hint-soft);
   --retry-soft: #FDEFE6;
   --retry-ink: #7A3E1F;
+  --color-retry: var(--retry-ink);
+  --color-retry-soft: var(--retry-soft);
+  --color-error: #B3261E;
+  --color-error-soft: #FDF2F2;
   --transparent: transparent;
   --color-clear: transparent;
   --on-primary: var(--surface);
@@ -72,12 +98,20 @@
 body[data-calm="1"] {
   --primary: var(--calm-primary);
   --primary-soft: var(--calm-primary-soft);
+  --color-primary: var(--calm-primary);
+  --color-primary-soft: var(--calm-primary-soft);
   --ok: var(--calm-ok);
   --ok-soft: var(--calm-ok-soft);
+  --color-success: var(--calm-ok);
+  --color-success-soft: var(--calm-ok-soft);
   --hint: var(--calm-hint);
   --hint-soft: var(--calm-hint-soft);
+  --color-hint: var(--calm-hint);
+  --color-hint-soft: var(--calm-hint-soft);
   --retry-ink: var(--calm-retry-ink);
   --retry-soft: var(--calm-retry-soft);
+  --color-retry: var(--calm-retry-ink);
+  --color-retry-soft: var(--calm-retry-soft);
   --shadow-soft: none;
   --focus-ring: 3px solid var(--primary);
   --motion-fast: 0ms;

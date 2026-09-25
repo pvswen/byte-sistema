@@ -1,4 +1,13 @@
-/* Desktop workspace: predictable controls, no page or card scrolling. */
+/* ==========================================================================
+   DESKTOP WORKSPACE: ORGANIZAÇÃO VISUAL PREVISÍVEL (CRIANÇAS & AUTISMO / TEA)
+   - Trilho fixo à esquerda: navegação estável e sempre no mesmo lugar (.topbar/.nav).
+   - Zona do Byte estável: mascote e balão em área própria, sem cobrir controles ou imagens.
+   - Ponto de foco único: um único botão primário (.primary) por estado da tela.
+   - Espaçamentos semânticos: 8px (ícone/rótulo), 16px (grupos), 24px (seções/ações).
+   - Previsibilidade tátil: botões >= 48px, raio de borda uniforme, foco de 3px sem corte.
+   - Estados multimodais: sinalização inequívoca por cor + ícone + texto (nunca só cor).
+   - Sem surpresas: zero animações piscantes, zero pressão temporal, zero rolagem desktop.
+   ========================================================================== */
 
 @media (min-width: 992px) {
   .shell button:not(.puzzle-cell),
