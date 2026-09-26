@@ -2159,3 +2159,4 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 24/09/2026 — Bloco D + Fechamento concluídos; 5 media-blocks duplicados consolidados no bloco principal; whitespace limpo; todas as suítes aprovadas (desktop 72, mobile 60+9, voice unit+browser, git diff --check).
 25/09/2026 — Frentes 1–4 concluídas (animações, bugs visuais, áudio/voz e UI); bugs corrigidos: 4; pendências: nenhuma; todas as suítes 100% aprovadas.
 25/09/2026 — Padronização de cores/organização concluída; telas revisadas: 12; pendências: nenhuma
+23/09/2026 — Bloco D concluído; próximo: Fechamento; pendências: consolidação final. Botões, balões e sliders validados em desktop/mobile e estados dinâmicos.
