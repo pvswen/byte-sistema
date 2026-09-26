@@ -769,7 +769,7 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: none;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
     width: fit-content;
   }
 
@@ -802,7 +802,7 @@
     min-height: 82px;
     padding: 10px 12px;
     box-shadow: var(--shadow-soft);
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
     height: 100%;
   }
 
@@ -880,7 +880,7 @@
     font-weight: 700;
     font-size: var(--text-body);
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .trophy-map-btn:hover {
@@ -942,10 +942,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .mission-focus-card:hover .mission-focus-visual img {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .mission-focus-info {
@@ -1042,7 +1039,7 @@
     gap: var(--control-icon-gap);
     box-shadow: none;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
 
     padding: var(--control-padding-block) var(--control-padding-inline);
 }
@@ -1057,10 +1054,7 @@
   }
 
   .mission-play-btn .arrow-icon {
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .mission-play-btn:hover .arrow-icon {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .home-support-grid {
@@ -1082,7 +1076,7 @@
     min-height: 60px;
     box-shadow: var(--shadow-soft);
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
     text-align: left;
     width: 100%;
     height: 100%;
@@ -1136,7 +1130,7 @@
   .support-chevron {
     color: var(--primary);
     font-size: 1.25rem;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .home-support-card:hover .support-chevron {
@@ -1338,7 +1332,7 @@
     justify-content: center;
     font-size: var(--text-body);
     font-weight: 700;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .tutorial-stepper-node.current .stepper-circle {
@@ -1470,7 +1464,7 @@
     justify-content: center;
     gap: 12px;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .magic-touch-btn:hover {
@@ -1512,7 +1506,7 @@
     justify-content: center;
     text-align: center;
     padding: 12px;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .drag-target b {
@@ -1551,10 +1545,7 @@
     align-items: center;
     justify-content: center;
     cursor: grab;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .drag-star:hover {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .drag-star.dragging {
@@ -1620,7 +1611,7 @@
     gap: var(--control-icon-gap);
     justify-content: center;
     width: 100%;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
     cursor: pointer;
   }
 
@@ -1641,7 +1632,7 @@
     color: var(--surface);
     border: none;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1727,12 +1718,11 @@
   }
 
   .module-picker-head .modules-speech-bubble {
-    display: none;
+
   }
 
   .module-picker-head h1 {
-    grid-column: 2;
-    grid-row: 1;
+
     margin: 2px 0 0;
   }
 
@@ -2004,14 +1994,7 @@
     border: 0;
     padding: 0;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .lesson-header-mascot:hover,
-  .question-header-mascot:hover,
-  .game-mascot:hover,
-  .crossword-mascot:hover,
-  .activity-mascot:hover {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .lesson-header-mascot .mascot,
@@ -2203,32 +2186,16 @@
   }
 
   .question-mascot-zone .activity-mascot {
-    width: 82px;
-    height: 90px;
+
     background: var(--color-clear);
     border: 0;
     padding: 0;
     cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .question-mascot-zone .activity-mascot:hover {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .question-mascot-zone .activity-mascot .mascot {
-    width: 80px;
-    height: 88px;
-  }
 
-  .question-mascot-zone .mascot-floating-bubble {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    left: auto;
-    width: max-content;
-    max-width: 320px;
-    z-index: 50;
-    box-shadow: none;
   }
 
   .question-dots-track {
@@ -2240,10 +2207,7 @@
     width: 22px;
     height: 22px;
     font-size: var(--text-body);
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
-  }
-
-  .q-dot.current {
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .activity-desktop-split {
@@ -2326,14 +2290,12 @@
     min-height: 68px;
     padding: 9px 10px;
     font-size: var(--text-body);
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
   }
 
   .answer-option:hover:not(:disabled) {
     box-shadow: none;
   }
-
-
 
   .answer-option.wrong {
     animation: none;
@@ -3338,15 +3300,14 @@
   }
 
   .settings-page-header .settings-mascot-zone {
-    display: grid;
-    align-items: center;
+
     margin: 0;
     width: 80px;
     height: 80px;
   }
 
   .settings-speech-bubble {
-    display: none;
+
   }
 
   .settings-mascot {
@@ -4013,9 +3974,7 @@
     grid-template-rows: auto 80px;
     margin: 0;
   }
-}
 
-@media (min-width: 992px) {
   .page-tutorial .tutorial-left-col:has(.mascot-floating-bubble) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4127,7 +4086,6 @@
     line-height: 1.5;
   }
 
-
   .page-activity .activity-desktop-split .feedback.has-spotlight {
     left: var(--space-2);
     bottom: var(--space-2);
@@ -4143,8 +4101,7 @@
     grid-column: 2;
     grid-row: 1;
   }
-}
-@media (min-width: 992px) {
+
   .page-activity .question-card > .question-header-banner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
@@ -4168,8 +4125,7 @@
     flex-direction: row;
     gap: var(--space-2);
   }
-}
-@media (min-width: 992px) {
+
   .page-activity .activity-card.question-card {
     grid-template-rows: 110px minmax(0, 1fr);
   }
@@ -4230,10 +4186,7 @@
   body:has(.desktop-voice-toggle[aria-checked="false"]) .modules-speech-bubble .mascot-listen-pill,
   body:has(.desktop-voice-toggle[aria-checked="false"]) .settings-speech-bubble .mascot-listen-pill,
   body:has(.desktop-voice-toggle[aria-checked="false"]) .progress-speech-bubble .mascot-listen-pill { display: none; }
-}
 
-
-@media (min-width: 992px) {
   .settings-card-sound .volume-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(180px, 1fr);
@@ -4253,9 +4206,7 @@
   .progress-metrics-grid .metric-icon-wrap { display: none; }
   .progress-metrics-grid .metric-info { gap: 0; }
   .progress-metrics-grid .metric-info span { text-transform: none; letter-spacing: normal; }
-}
 
-@media (min-width: 992px) {
   .page-tutorial .mascot-floating-bubble,
   .page-lesson .mascot-floating-bubble { font-size: var(--text-body); line-height: 1.5; }
 }
@@ -4803,13 +4754,11 @@
   }
 
   .question-mascot-zone .activity-mascot {
-    width: 70px;
-    height: 78px;
+
   }
 
   .question-mascot-zone .activity-mascot .mascot {
-    width: 68px;
-    height: 76px;
+
   }
 
   #feedback.success .next-step-actions {
