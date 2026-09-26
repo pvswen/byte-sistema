@@ -15,40 +15,47 @@
 </head>
 <body>
   <template id="byte-mascot-template"><svg class="mascot byte-mascot-minimal byte-mascot-cartoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250" aria-hidden="true" focusable="false">
-    <ellipse class="byte-shadow" cx="110" cy="234" rx="58" ry="9" fill="var(--ink)" opacity="0.18"/>
+    <ellipse class="byte-shadow" cx="110" cy="234" rx="48" ry="5" fill="var(--ink)" opacity="0.10"/>
     <g class="byte-character">
       <g class="byte-antenna">
-        <path class="byte-antenna-stem" d="M110 54 V28" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
-        <circle class="byte-antenna-orb" cx="110" cy="22" r="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
+        <path class="byte-antenna-stem" d="M110 58 V36" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+        <circle class="byte-antenna-orb" cx="110" cy="29" r="9" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/>
       </g>
       <g class="byte-legs">
-        <rect x="99" y="186" width="22" height="22" rx="6" fill="var(--primary)"/>
-        <ellipse class="byte-feet" cx="110" cy="216" rx="44" ry="12" fill="var(--primary)" stroke="var(--primary)" stroke-width="3"/>
+        <rect x="100" y="180" width="20" height="32" rx="8" fill="var(--primary)"/>
+        <rect class="byte-feet" x="70" y="208" width="80" height="16" rx="8" fill="var(--primary)"/>
       </g>
-      <rect x="18" y="98" width="8" height="34" rx="4" fill="var(--primary)"/>
-      <rect x="194" y="98" width="8" height="34" rx="4" fill="var(--primary)"/>
-      <rect class="byte-chassis" x="24" y="48" width="172" height="138" rx="32" fill="var(--primary)" stroke="var(--primary)" stroke-width="4"/>
-      <rect x="34" y="58" width="152" height="118" rx="24" fill="var(--primary)"/>
-      <rect class="byte-face-screen" x="42" y="66" width="136" height="102" rx="18" fill="var(--primary-soft)"/>
-      <path d="M52 74 Q80 72 115 75 Q85 86 54 90 Z" fill="var(--surface)" opacity="0.45"/>
+      <g class="byte-body">
+        <rect class="byte-chassis" x="24" y="50" width="172" height="140" rx="40" fill="var(--primary)"/>
+        <rect class="byte-face-screen" x="36" y="62" width="148" height="112" rx="29" fill="var(--primary-soft)"/>
+        <circle cx="110" cy="182" r="3" fill="var(--primary-soft)"/>
+      </g>
       <g class="byte-eyes">
         <g class="byte-eye-left">
-          <ellipse cx="80" cy="112" rx="12" ry="15" fill="var(--ink)"/>
-          <circle cx="76" cy="106" r="4.5" fill="var(--surface)"/>
+          <ellipse cx="81" cy="109" rx="12" ry="16" fill="var(--ink)"/>
+          <circle cx="77" cy="103" r="4.5" fill="var(--surface)"/>
+          <circle cx="85" cy="116" r="2" fill="var(--surface)"/>
         </g>
         <g class="byte-eye-right">
-          <ellipse cx="140" cy="112" rx="12" ry="15" fill="var(--ink)"/>
-          <circle cx="136" cy="106" r="4.5" fill="var(--surface)"/>
+          <ellipse cx="139" cy="109" rx="12" ry="16" fill="var(--ink)"/>
+          <circle cx="135" cy="103" r="4.5" fill="var(--surface)"/>
+          <circle cx="143" cy="116" r="2" fill="var(--surface)"/>
         </g>
       </g>
-      <circle class="byte-blush" cx="64" cy="130" r="8" fill="var(--primary-soft)" opacity="0.75"/>
-      <circle class="byte-blush" cx="156" cy="130" r="8" fill="var(--primary-soft)" opacity="0.75"/>
+      <g class="byte-eyelids" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity="0">
+        <path d="M70 111 Q81 118 92 111"/>
+        <path d="M128 111 Q139 118 150 111"/>
+      </g>
+      <g class="byte-blush" fill="var(--primary)" opacity="0.18">
+        <ellipse cx="60" cy="132" rx="9" ry="5"/>
+        <ellipse cx="160" cy="132" rx="9" ry="5"/>
+      </g>
       <g class="byte-mouth-group">
-        <path class="byte-mouth byte-mouth-closed" d="M94 130 Q110 148 126 130" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="byte-mouth byte-mouth-closed" d="M96 137 Q110 155 124 137" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
         <g class="byte-mouth-speaking">
-          <path class="byte-mouth-cavity" d="M94 130 Q110 128 126 130 Q110 156 94 130 Z" fill="var(--ink)"/>
-          <path class="byte-tongue" d="M102 147 Q110 142 118 147 Q110 156 102 147 Z" fill="var(--primary-soft)"/>
-          <path class="byte-mouth-lip" d="M94 130 Q110 128 126 130 Q110 156 94 130 Z" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse class="byte-mouth-cavity" cx="110" cy="143" rx="14" ry="11" fill="var(--ink)"/>
+          <path class="byte-tongue" d="M103 149 Q110 143 117 149 Q110 154 103 149" fill="var(--primary-soft)"/>
+          <ellipse class="byte-mouth-lip" cx="110" cy="143" rx="14" ry="11" fill="none" stroke="var(--ink)" stroke-width="2"/>
         </g>
       </g>
     </g>

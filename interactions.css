@@ -177,8 +177,7 @@
 }
 
 /* Byte moves only after a click. */
-.mascot-button.mascot-jumping .byte-character,
-.mascot-button.mascot-jumping .mascot {
+.mascot-button.mascot-jumping .byte-character {
   animation: var(--byte-jump-animation);
 }
 
@@ -187,114 +186,82 @@
   animation: none;
 }
 
-/* 4. Speaking Animation & Mouth Movement */
-.byte-mouth-speaking {
-  display: none;
-}
-
-.mascot-speaking .byte-mouth-closed,
-body.byte-is-speaking .byte-mouth-closed {
-  display: none !important;
-}
-
-.mascot-speaking .byte-mouth-speaking,
-body.byte-is-speaking .byte-mouth-speaking {
-  display: block !important;
+/* One motion system for every interactive Byte; icons remain still. */
+.byte-shadow { opacity: var(--byte-shadow-opacity); }
+.byte-mouth-speaking { display: none; }
+.mascot-speaking .mascot .byte-mouth-closed { display: none; }
+.mascot-speaking .mascot .byte-mouth-speaking {
+  display: block;
   transform-box: fill-box;
-  transform-origin: 50% 12%;
-  animation: none;
+  transform-origin: center;
+  animation: var(--byte-speaking-animation);
+  animation-duration: var(--byte-talk-duration, 720ms);
 }
-
-.mascot-speaking .byte-tongue,
-body.byte-is-speaking .byte-tongue {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: none;
-}
-
-.mascot-button.mascot-speaking .byte-character,
-body.byte-is-speaking .mascot-button .byte-character,
-.welcome-mascot-avatar.mascot-speaking .byte-character,
-body.byte-is-speaking .welcome-mascot-avatar .byte-character,
-.welcome-mascot-pod.mascot-speaking .byte-character,
-body.byte-is-speaking .welcome-mascot-pod .byte-character {
-  animation: none;
-}
-
-.mascot-button.mascot-speaking .byte-antenna-orb,
-body.byte-is-speaking .mascot-button .byte-antenna-orb,
-.welcome-mascot-avatar.mascot-speaking .byte-antenna-orb,
-body.byte-is-speaking .welcome-mascot-avatar .byte-antenna-orb,
-.welcome-mascot-pod.mascot-speaking .byte-antenna-orb,
-body.byte-is-speaking .welcome-mascot-pod .byte-antenna-orb {
-  animation: none;
-}
-
-/* Quiet blinking. */
-.byte-eyes {
+.mascot-speaking .byte-character { animation: none; }
+.mascot .byte-eyes {
   transform-box: fill-box;
   transform-origin: center;
   animation: var(--byte-blink-animation);
 }
+.mascot .byte-eyelids { animation: var(--byte-eyelid-animation); }
+.byte-static { display: block; flex-shrink: 0; }
+[data-byte-motion="off"] .mascot :is(.byte-eyes, .byte-eyelids) { animation: none; }
 
-.byte-antenna-orb {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: none;
+/* Brief idle gestures share a long rest period and stop before reading. */
+:is(.mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod)[data-byte-state="idle"][data-byte-motion="on"] .byte-character {
+  transform-origin: 110px 220px;
+  animation: var(--byte-idle-animation);
 }
 
-/* Keyframe Definitions */
+@keyframes byte-idle {
+  0%, 60%, 84%, 100% { transform: translateY(0) rotate(0); }
+  68% { transform: translateY(-2px) rotate(-1deg); }
+  76% { transform: translateY(-1px) rotate(1deg); }
+}
+
 @keyframes byte-jump {
   0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
 }
-
-
 @keyframes byte-blink {
-  0%, 88%, 96%, 100% {
-  transform: scaleY(1);
+  0%, 96%, 98%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.08); }
 }
-  92% {
-  transform: scaleY(0.08);
+@keyframes byte-eyelid-blink {
+  0%, 96%, 98%, 100% { opacity: 0; }
+  97% { opacity: 1; }
 }
+@keyframes byte-talk {
+  0%, 100% { transform: scale(.9, .18); }
+  16% { transform: scale(1, .78); }
+  32% { transform: scale(.92, .4); }
+  48% { transform: scale(1, 1); }
+  64% { transform: scale(.95, .3); }
+  80% { transform: scale(1, .65); }
 }
-
 
 .lesson-visual > .mascot-button.lesson-mascot { width: 130px; height: 150px; padding: 0; background: var(--transparent); border: 0; box-shadow: none; }
 .lesson-mascot .mascot { width: 125px; height: 145px; }
 .tutorial-heading .tutorial-mascot { width: 96px; height: 112px; flex: 0 0 96px; }
 .tutorial-mascot .mascot { width: 96px; height: 112px; }
-.reduce-motion .mascot-button *,
-.reduce-motion .mascot-button,
-.reduce-motion .welcome-mascot-avatar *,
-.reduce-motion .welcome-mascot-avatar {
-  animation: none !important;
-  transition: none !important;
+
+body:is([data-calm="1"], .reduce-motion) .mascot * {
+  animation: none;
+  transition: none;
+  transform: none;
 }
-.reduce-motion .byte-mouth-speaking,
-body.reduce-motion .byte-mouth-speaking {
-  animation: none !important;
-  transform: scaleY(0.75) !important;
-}
-.reduce-motion .byte-tongue,
-body.reduce-motion .byte-tongue,
-.reduce-motion .byte-antenna-orb,
-body.reduce-motion .byte-antenna-orb {
-  animation: none !important;
-}
+body:is([data-calm="1"], .reduce-motion) .mascot .byte-mouth-speaking { display: none; }
+body:is([data-calm="1"], .reduce-motion) .mascot .byte-mouth-closed { display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .mascot-speaking .byte-mouth-speaking,
-  body.byte-is-speaking .byte-mouth-speaking {
-  animation: none;
-  transform: scaleY(0.75);
+  .mascot-button .mascot *, .welcome-mascot-avatar .mascot *, .welcome-mascot-pod .mascot * {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+  .mascot-speaking .mascot .byte-mouth-speaking { display: none; }
+  .mascot-speaking .mascot .byte-mouth-closed { display: block; }
 }
-  .mascot-speaking .byte-tongue,
-  body.byte-is-speaking .byte-tongue,
-  .mascot-button.mascot-speaking .byte-antenna-orb,
-  body.byte-is-speaking .mascot-button .byte-antenna-orb {
-  animation: none;
-}
-}
+
 @media (max-width: 600px) {
   .module-journey.slim-journey {
   bottom: max(6px, env(safe-area-inset-bottom));
@@ -324,11 +291,8 @@ body.reduce-motion .byte-antenna-orb {
   .module-journey.slim-journey { position: static; transform: none; width: 100%; margin: var(--space-2) auto 0; }
   .has-journey { padding-bottom: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mascot-button *, .mascot-button { animation: none; transition: none; }
-}
 
-    @media (prefers-reduced-motion: reduce) { .byte-eyes { animation: none; } }
+
 
 
 /* Keep activity content in its own scroll area: the journey never covers controls. */
@@ -5837,4 +5801,3 @@ button,
   justify-content: center;
   margin: 0;
 }
-

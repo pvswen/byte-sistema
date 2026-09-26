@@ -1807,6 +1807,28 @@ function stopBackgroundMusic() {
   if (musicSchedulerTimer) { clearTimeout(musicSchedulerTimer); musicSchedulerTimer = null; }
   updateMusicVolume();
 }
+function syncMascotPresentation(snapshot) {
+  const value = snapshot || voiceController.getSnapshot();
+  const prefs = value.preferences || voicePreferences.get();
+  const current = Boolean(value.active && value.request && value.request.screenId === state.page &&
+    value.request.visitId === currentVoiceVisit && prefs.mode !== "off" && Number(prefs.volume) > 0 && !document.hidden);
+  const status = current && value.status === "speaking" ? "speaking" : current && value.status === "preparing" ? "preparing" : "idle";
+  const quiet = motionIsReduced() || document.body.dataset.calm === "1" || document.hidden;
+  if ((status !== "idle" || quiet) && mascotJumpTimer) {
+    clearTimeout(mascotJumpTimer);
+    mascotJumpTimer = null;
+  }
+  document.body.classList.toggle("byte-is-speaking", status === "speaking");
+  const duration = Math.round(Math.max(480, Math.min(900, 720 * 1.08 / (Number(prefs.rate) || 1.08))));
+  document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
+    if (status !== "idle" || quiet) el.classList.remove("mascot-jumping");
+    el.dataset.byteState = status === "idle" && el.classList.contains("mascot-jumping") ? "interacting" : status;
+    el.dataset.byteMotion = quiet ? "off" : "on";
+    el.classList.toggle("mascot-speaking", status === "speaking");
+    el.style.setProperty("--byte-talk-duration", duration + "ms");
+  });
+}
+
 function syncVoiceSnapshot(snapshot) {
   const value = snapshot || voiceController.getSnapshot();
   const prefs = value.preferences || voicePreferences.get();
@@ -1821,17 +1843,7 @@ function syncVoiceSnapshot(snapshot) {
     page.classList.toggle("speech-locked", state.speaking);
     page.setAttribute("aria-busy", state.speaking ? "true" : "false");
   }
-  const mascotSpeaking = Boolean(value.active && value.status === "speaking" && prefs.mode !== "off" &&
-    value.request && value.request.screenId === state.page && value.request.visitId === currentVoiceVisit);
-  if (mascotSpeaking && mascotJumpTimer) {
-    clearTimeout(mascotJumpTimer);
-    mascotJumpTimer = null;
-  }
-  document.body.classList.toggle("byte-is-speaking", mascotSpeaking);
-  document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
-    el.classList.toggle("mascot-speaking", mascotSpeaking);
-    if (mascotSpeaking) el.classList.remove("mascot-jumping");
-  });
+  syncMascotPresentation(value);
   if (voiceControlsBinding && typeof voiceControlsBinding.refresh === "function") voiceControlsBinding.refresh(value);
 }
 
@@ -2022,8 +2034,14 @@ function toggleComfort() {
   go(state.page, { preserveScroll: true, skipNarration: true });
 }
 
+function mascotGraphic(className) {
+  const graphic = document.getElementById("byte-mascot-template").content.firstElementChild.cloneNode(true);
+  if (className) graphic.setAttribute("class", "byte-static " + className);
+  return graphic.outerHTML;
+}
+
 function mascotButton(className) {
-  return "<button class=\"mascot-button " + (className || "") + "\" data-no-sound=\"true\" " + action("mascotInteract", []) + " aria-label=\"Fazer o Byte pular e receber uma dica\">" + document.getElementById("byte-mascot-template").innerHTML + "</button>";
+  return "<button class=\"mascot-button " + (className || "") + "\" data-no-sound=\"true\" " + action("mascotInteract", []) + " aria-label=\"Fazer o Byte pular e receber uma dica\">" + mascotGraphic() + "</button>";
 }
 
 function startLearning() {
@@ -2217,7 +2235,7 @@ function home() {
 }
 
 function welcome() {
-  const mascot = document.getElementById("byte-mascot-template").innerHTML;
+  const mascot = mascotGraphic();
   const greetingText = getMascotMessageForScreen("welcome", false);
   const musicActive = Boolean(state.music);
 
@@ -2375,17 +2393,13 @@ function mascotInteract() {
     void bubble.offsetWidth;
     bubble.classList.add("mascot-bubble-change");
   }
-  if (mascotJumpTimer) {
-    clearTimeout(mascotJumpTimer);
-    mascotJumpTimer = null;
-  }
-  button.classList.remove("mascot-jumping");
-  void button.offsetWidth;
-  if (!motionIsReduced() && !state.speaking && !document.body.classList.contains("byte-is-speaking")) {
+  if (!mascotJumpTimer && !motionIsReduced() && document.body.dataset.calm !== "1" && !state.speaking && !document.body.classList.contains("byte-is-speaking")) {
     button.classList.add("mascot-jumping");
+    button.dataset.byteState = "interacting";
     mascotJumpTimer = setTimeout(function () {
       button.classList.remove("mascot-jumping");
       mascotJumpTimer = null;
+      syncMascotPresentation();
     }, 200);
   }
   playSound("reward");
@@ -4741,7 +4755,7 @@ function settings() {
   const voiceCard =
     "<div class=\"settings-section-card settings-card-voice\">" +
       "<div class=\"settings-section-header\">" +
-        "<img src=\"assets/images/context/byte-normal.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/characters/byte-mascot.svg'\">" +
+        mascotGraphic("settings-card-icon-img") +
         "<div><h2>Voz e Leitura do Byte</h2><p>Escolha o ritmo da fala do Byte e teste em tempo real.</p></div>" +
       "</div>" +
       "<div class=\"voice-speed-block\">" +
@@ -4753,7 +4767,7 @@ function settings() {
             "<small>Calmo · 0.85×</small>" +
           "</button>" +
           "<button type=\"button\" class=\"voice-speed-card" + (currentRate > 0.9 && currentRate <= 1.15 ? " active" : "") + "\" " + action("setVoiceRateDirect", [1.08]) + " aria-label=\"Ritmo Byte: Padrão Confortável\">" +
-            "<img src=\"assets/images/context/byte-normal.svg\" alt=\"\" class=\"speed-card-img\">" +
+            mascotGraphic("speed-card-img") +
             "<strong>Byte Amigo</strong>" +
             "<small>Padrão · 1.08×</small>" +
           "</button>" +
@@ -5507,6 +5521,7 @@ function go(page, options) {
   document.body.dataset.density = state.visualDensity;
   const isCalmActive = Boolean(state.comfortBefore || (state.reduceMotion && state.visualDensity === "low"));
   document.body.dataset.calm = isCalmActive ? "1" : "0";
+  syncMascotPresentation();
 
   if (shouldPreserveScroll) {
     window.scrollTo({ left: savedScrollX, top: savedScrollY, behavior: "instant" });
@@ -5623,8 +5638,12 @@ document.addEventListener("click", function (event) {
 }, true);
 
 window.addEventListener("resize", centerModuleJourney);
+window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", function () {
+  syncMascotPresentation();
+});
 document.addEventListener("visibilitychange", function () {
   if (document.hidden) cancelSpeech("hidden");
+  syncMascotPresentation();
 });
 window.addEventListener("pagehide", function () {
   cancelSpeech("pagehide");

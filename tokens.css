@@ -77,11 +77,12 @@
   --dur-m: 200ms;
   --ease-out: ease-out;
   --ease-spring: ease-out;
-  --byte-blink-animation: byte-blink 5s ease-in-out infinite;
-  --byte-jump-animation: byte-jump 500ms ease-out;
-  --desktop-blink-animation: byte-blink 8s ease-in-out infinite;
-  --desktop-jump-animation: byte-desktop-jump 200ms ease-out;
-  --byte-speaking-animation: byte-desktop-talk 720ms ease-in-out infinite;
+  --byte-idle-animation: byte-idle 16s ease-in-out infinite;
+  --byte-shadow-opacity: .10;
+  --byte-blink-animation: byte-blink 8s ease-in-out infinite;
+  --byte-eyelid-animation: byte-eyelid-blink 8s ease-in-out infinite;
+  --byte-jump-animation: byte-jump 200ms ease-in-out;
+  --byte-speaking-animation: byte-talk 720ms ease-in-out infinite;
   --page-enter-animation: desktop-fade-in 180ms ease-out;
   --feedback-enter-animation: desktop-fade-in 150ms ease-out;
   --calm-primary: oklch(from #2B64C8 l calc(c * .7) h);
@@ -118,20 +119,22 @@ body[data-calm="1"] {
   --dur-xs: 0ms;
   --dur-s: 0ms;
   --dur-m: 0ms;
+  --byte-idle-animation: none;
   --byte-blink-animation: none;
+  --byte-eyelid-animation: none;
+  --byte-shadow-opacity: 0;
   --byte-jump-animation: none;
-  --desktop-blink-animation: none;
-  --desktop-jump-animation: none;
   --byte-speaking-animation: none;
   --page-enter-animation: none;
   --feedback-enter-animation: none;
 }
 
 body.reduce-motion {
+  --byte-idle-animation: none;
   --byte-blink-animation: none;
+  --byte-eyelid-animation: none;
+  --byte-shadow-opacity: 0;
   --byte-jump-animation: none;
-  --desktop-blink-animation: none;
-  --desktop-jump-animation: none;
   --byte-speaking-animation: none;
   --page-enter-animation: none;
   --feedback-enter-animation: none;
@@ -139,10 +142,11 @@ body.reduce-motion {
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --byte-idle-animation: none;
     --byte-blink-animation: none;
+  --byte-eyelid-animation: none;
+  --byte-shadow-opacity: 0;
     --byte-jump-animation: none;
-    --desktop-blink-animation: none;
-    --desktop-jump-animation: none;
     --byte-speaking-animation: none;
     --page-enter-animation: none;
     --feedback-enter-animation: none;

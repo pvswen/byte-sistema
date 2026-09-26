@@ -30,23 +30,6 @@
 
   .shell button > .sym { flex-shrink: 0; }
   .shell .mascot-button { flex-shrink: 0; isolation: isolate; }
-  .shell .byte-eyes { animation: var(--desktop-blink-animation); }
-  .shell .mascot-button.mascot-jumping .byte-character {
-    animation: var(--desktop-jump-animation);
-  }
-  .shell .mascot-button.mascot-jumping .mascot { animation: none; }
-  body.byte-is-speaking .shell .mascot-button .byte-character,
-  body.byte-is-speaking .shell .mascot-button .mascot { animation: none; }
-  body.byte-is-speaking .shell .byte-mouth-speaking {
-    transform-box: fill-box;
-    transform-origin: center top;
-    animation: var(--byte-speaking-animation);
-  }
-  body:not(.byte-is-speaking) .shell .byte-mouth-speaking { animation: none; }
-  body:is([data-calm="1"], .reduce-motion).byte-is-speaking .shell .byte-mouth-speaking {
-    animation: none;
-    transform: scaleY(0.75);
-  }
   main#main-content.page { animation: var(--page-enter-animation); }
   .shell .feedback:not(:empty) { animation: var(--feedback-enter-animation); }
 
@@ -54,16 +37,6 @@
     from { opacity: .92; }
     to { opacity: 1; }
   }
-  @keyframes byte-desktop-jump {
-    0%, 100% { transform: translateY(0); }
-    45% { transform: translateY(-4px); }
-  }
-  @keyframes byte-desktop-talk {
-    0%, 16%, 100% { transform: scaleY(.35); }
-    33%, 49% { transform: scaleY(.7); }
-    66%, 82% { transform: scaleY(1); }
-  }
-
   :root {
     --desktop-rail: clamp(148px, 13vw, 176px);
     --desktop-edge: clamp(8px, .65vw, 10px);
