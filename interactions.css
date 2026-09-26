@@ -90,6 +90,13 @@
   cursor: pointer;
   transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, opacity var(--motion-fast) ease;
 }
+.macro-step-pill.locked:disabled {
+  opacity: 1;
+  color: var(--ink-2);
+  background: var(--bg);
+  cursor: not-allowed;
+}
+.macro-step-pill.locked .step-icon { color: var(--ink-2); }
 .macro-step-pill:hover {
   background: var(--bg);
   border-color: var(--primary);

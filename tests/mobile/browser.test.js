@@ -26,6 +26,10 @@ async function settle(page) {
 
 async function resetSession(page) {
   await page.evaluate(() => {
+    Object.keys(moduleProgress).forEach(key => delete moduleProgress[key]);
+    progressModuleKey = null;
+    localStorage.removeItem("byte-module-progress");
+    localStorage.removeItem("byte-active-module");
     state.activeModulePage = null;
     state.activeModule = null;
     state.activeCategory = "computer";
@@ -47,7 +51,7 @@ async function resetSession(page) {
 }
 
 async function route(page, name) {
-  await page.evaluate((destination) => go(destination, { skipNarration: true }), name);
+  await page.evaluate((destination) => go(prepareModuleStage(destination), { skipNarration: true }), name);
   await settle(page);
   assert.strictEqual(await page.evaluate(() => state.page), name, "A rota " + name + " deve permanecer acessível");
 }
@@ -299,6 +303,7 @@ async function main() {
       window.__hapticCalls = [];
       Object.defineProperty(navigator, "vibrate", { configurable: true, value: (pattern) => { window.__hapticCalls.push(pattern); return true; } });
     });
+    await context.addInitScript(require("../helpers/module-stage-fixture"));
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     page.on("pageerror", (error) => report.pageErrors.push(String(error.stack || error)));

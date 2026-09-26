@@ -1,0 +1,118 @@
+"use strict";
+
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const { pathToFileURL } = require("url");
+let chromium;
+for (const candidate of [process.env.BYTE_PLAYWRIGHT, "playwright", "C:/Users/Pedro/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js"].filter(Boolean)) {
+  try { chromium = require(candidate).chromium; break; } catch (_) {}
+}
+
+async function main() {
+  assert.ok(chromium, "Playwright obrigatório");
+  const executablePath = [process.env.BYTE_BROWSER, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].filter(Boolean).find(file => fs.existsSync(file));
+  const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
+    await context.addInitScript(() => {
+      localStorage.setItem("byte-intro-done", "1");
+      localStorage.setItem("byte-tutorial-done", "1");
+      localStorage.setItem("byte-level", "1");
+      localStorage.setItem("byte-voice-settings", JSON.stringify({ version: 1, mode: "off", voiceURI: "", language: "pt-BR", rate: 1.08, volume: 0.75 }));
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(String(error)));
+    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await page.goto(pathToFileURL(path.resolve(__dirname, "../../index.html")).href);
+    await page.evaluate(() => openModule("computer", 0));
+    const unlocked = () => page.locator(".macro-step-pill").evaluateAll(buttons => buttons.map(button => !button.disabled));
+    assert.deepStrictEqual(await unlocked(), [true, false, false, false]);
+    assert.strictEqual(await page.locator(".macro-step-pill[disabled][title]").count(), 3);
+    for (const destination of ["activity", "game", "crossword", "complete"]) {
+      assert.strictEqual(await page.evaluate(destination => { go(destination); return state.page; }, destination), "lesson", "rota bloqueada: " + destination);
+    }
+    assert.strictEqual(await page.evaluate(() => { gameAction(); gameChoose(0); finishModule(); return Boolean(state.completed["computer-0"] || state.gameSolved); }), false);
+    await page.evaluate(() => { setLessonStep(2); nextLesson(); });
+    assert.strictEqual(await page.evaluate(() => state.page), "lesson", "última aba não libera as anteriores");
+    await page.evaluate(() => { nextLesson(); nextLesson(); nextLesson(); });
+    assert.strictEqual(await page.evaluate(() => state.page), "activity");
+    assert.deepStrictEqual(await unlocked(), [true, true, false, false]);
+    await page.evaluate(() => answer(encodeURIComponent("resposta incorreta"), document.querySelector(".answer-option")));
+    assert.strictEqual(await page.evaluate(() => state.questionsCompleted.length), 0);
+    // Use the answer handler with the actual answer and a real answer control.
+    async function correctAnswer() {
+      await page.evaluate(() => {
+        const item = currentModule().questions[state.questionIndex];
+        const buttons = Array.from(document.querySelectorAll(".answer-option"));
+        const button = buttons.find(element => (element.getAttribute("onclick") || "").includes(encodeURIComponent(item.answer))) || buttons.find(element => !element.disabled);
+        answer(encodeURIComponent(item.answer), button);
+      });
+    }
+    for (let i = 0; i < 4; i++) { await correctAnswer(); await page.evaluate(() => nextQuestion()); }
+    await page.reload();
+    await page.evaluate(() => resumeSession());
+    assert.deepStrictEqual(await page.evaluate(() => [state.page, state.questionIndex, state.questionsCompleted.length]), ["activity", 4, 4], "retoma perguntas após recarregar");
+    const count = await page.evaluate(() => currentModule().questions.length);
+    for (let i = 4; i < count; i++) {
+      await correctAnswer();
+      if (i < count - 1) {
+        assert.strictEqual(await page.locator(".macro-step-pill").nth(2).isDisabled(), true);
+        await page.evaluate(() => nextQuestion());
+      }
+    }
+    assert.deepStrictEqual(await unlocked(), [true, true, true, false]);
+    await page.locator(".macro-step-pill").nth(2).click();
+    assert.strictEqual(await page.evaluate(() => { go("crossword"); return state.page; }), "game");
+    await page.locator('[onclick*="gameAction"]').first().click();
+    assert.deepStrictEqual(await unlocked(), [true, true, true, true]);
+    await page.locator(".macro-step-pill").nth(3).click();
+    assert.strictEqual(await page.evaluate(() => { finishModule(); return Boolean(state.completed["computer-0"]); }), false);
+    await page.evaluate(() => evaluateCrosswordSelection(state.puzzle.placements[currentModule().words[0]]));
+    await page.reload();
+    await page.evaluate(() => resumeSession());
+    assert.deepStrictEqual(await page.evaluate(() => [state.page, state.foundWords.length]), ["crossword", 1]);
+    await page.evaluate(() => {
+      currentModule().words.filter(word => !state.foundWords.includes(word)).forEach(word => evaluateCrosswordSelection(state.puzzle.placements[word]));
+      finishModule();
+    });
+    assert.deepStrictEqual(await page.evaluate(() => [state.page, state.completed["computer-0"]]), ["complete", true]);
+    await page.evaluate(() => openModule("computer", 1));
+    assert.deepStrictEqual(await unlocked(), [true, false, false, false], "progresso separado por módulo");
+    await page.evaluate(() => openModule("computer", 0));
+    for (let i = 0; i < 4; i++) {
+      await page.locator(".macro-step-pill").nth(i).click();
+      assert.strictEqual(await page.evaluate(() => state.page), ["lesson", "activity", "game", "crossword"][i]);
+    }
+    // Invalid/duplicate persisted indices cannot satisfy the prerequisites.
+    await page.evaluate(() => {
+      localStorage.setItem("byte-module-progress", JSON.stringify({ "computer-1": { lessons: [0, 0, 99], questions: [0, 99], gameSolved: true, page: "crossword" } }));
+      localStorage.setItem("byte-active-module", JSON.stringify({ categoryKey: "computer", index: 1 }));
+    });
+    await page.reload();
+    await page.evaluate(() => resumeSession());
+    assert.deepStrictEqual(await unlocked(), [true, false, false, false]);
+    assert.strictEqual(await page.evaluate(() => state.page), "lesson");
+    for (const width of [320, 390, 480, 700, 701, 991, 992, 1024, 1280]) {
+      await page.setViewportSize({ width, height: width >= 992 ? 768 : 900 });
+      const failures = await page.locator(".module-journey").evaluate(bar => {
+        const bounds = bar.getBoundingClientRect();
+        const failures = [];
+        for (const button of bar.querySelectorAll(".macro-step-pill")) {
+          const rect = button.getBoundingClientRect();
+          if (rect.width < 48 || rect.height < 48) failures.push("alvo menor que 48px");
+          if (rect.left < bounds.left + 3 || rect.right > bounds.right - 3 || rect.top < bounds.top + 3 || rect.bottom > bounds.bottom - 3) failures.push("alvo/foco fora da barra");
+          const label = button.querySelector(".step-label");
+          if (label && label.scrollWidth > label.clientWidth + 1) failures.push("rótulo cortado");
+        }
+        if (document.documentElement.scrollWidth > innerWidth + 1) failures.push("overflow horizontal");
+        return failures;
+      });
+      assert.deepStrictEqual(failures, [], "barra em " + width + "px");
+    }
+    assert.deepStrictEqual(errors, [], "console sem erros");
+    console.log("OK: desbloqueio, guardas, persistência, revisão e barra responsiva");
+  } finally { await browser.close(); }
+}
+main().catch(error => { console.error("FAIL: " + error.stack); process.exitCode = 1; });

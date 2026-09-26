@@ -281,7 +281,7 @@
   }
 
   main#main-content.page.has-journey {
-    grid-template-rows: minmax(0, 1fr) 54px;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   main#main-content > .section,
@@ -311,25 +311,31 @@
     position: static;
     inset: auto;
     width: 100%;
-    height: 54px;
-    min-height: 54px;
+    height: auto;
+    min-height: 0;
     margin: 0;
-    padding: 5px 10px;
+    padding: var(--space-2);
     border-radius: var(--radius-card);
     display: grid;
-    grid-template-rows: 5px 1fr;
-    gap: var(--space-1);
+    grid-template-rows: var(--space-1) auto;
+    gap: var(--space-2);
   }
 
   .journey-bar-slim {
-    height: 5px;
+    height: var(--space-1);
     margin: 0;
   }
 
   .journey-compact-body {
     min-height: 0;
     gap: var(--space-2);
-  }
+
+    display: grid;
+
+    grid-template-columns: auto minmax(0, 1fr);
+
+    align-items: center;
+}
 
   .journey-progress-pill {
     min-height: 36px;
@@ -340,17 +346,23 @@
   .journey-macro-steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: var(--space-2);
   }
 
   .macro-step-pill {
     width: 100%;
     min-width: 0;
-    min-height: 36px;
-    padding: var(--space-1) var(--space-2);
+    min-height: var(--control-min-size);
+    padding: var(--space-2);
     justify-content: center;
     font-size: var(--text-body);
-  }
+
+    gap: var(--space-2);
+
+    line-height: 1.5;
+
+    white-space: normal;
+}
 
   .macro-step-pill .step-count-badge {
     padding: 1px 5px;
@@ -2384,7 +2396,7 @@
     flex: 0 0 auto;
   }
 
-  .activity-options-col:has(#feedback.success) .activity-options-actions {
+  .activity-desktop-split:has(#feedback.success) .activity-options-actions {
     display: none;
   }
 
@@ -2426,6 +2438,7 @@
     min-height: var(--control-min-size);
     margin: 0;
     padding: 0;
+    border: 0;
     flex: 0 0 48px;
 
     gap: var(--control-group-gap);
@@ -2674,7 +2687,8 @@
     min-height: 44px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
+    text-align: left;
     flex: 0 0 auto;
   }
 
@@ -2682,10 +2696,13 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 1px;
   }
 
   .question-panel-heading b {
+    margin: 0;
+    text-align: left;
     color: var(--ink);
     font-size: var(--text-body);
   }
@@ -2741,6 +2758,29 @@
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     gap: var(--control-toolbar-gap);
     flex: 0 0 auto;
+  }
+
+  .activity-support-actions:has(.listen-button) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-support-actions > .listen-button,
+  .activity-support-actions > .activity-options-actions {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .activity-support-actions > .listen-button {
+    grid-row: 1;
+  }
+
+  .activity-support-actions > .activity-options-actions button {
+    width: 100%;
+  }
+
+  .activity-support-actions:has(#helpButton[hidden]) > .listen-button,
+  .activity-support-actions:has(#helpButton[hidden]) > .activity-options-actions {
+    grid-column: 1 / -1;
   }
 
   .question-card .quiz-options {
@@ -3553,15 +3593,6 @@
     margin: 0;
   }
 
-  .settings-card-voice .voice-speed-grid {
-    height: 78px;
-  }
-
-  .settings-card-voice .voice-speed-card {
-    height: 78px;
-    min-height: 78px;
-  }
-
   .settings-actions {
     margin: 0;
     display: grid;
@@ -3891,14 +3922,15 @@
   .power-card > :last-child { grid-column: 1; grid-row: 1; }
 
   /* Settings voice panel â€” two-column layout */
-  #settings-panel .settings-card-voice { grid-template-columns: minmax(0, .4fr) minmax(0, .6fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
+  #settings-panel .settings-card-voice { grid-template-columns: minmax(0, .32fr) minmax(0, .68fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
   #settings-panel .settings-card-voice > .settings-section-header { grid-column: 1; grid-row: 1; }
-  #settings-panel .settings-card-voice > .voice-speed-block { grid-column: 1; grid-row: 2; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
-  #settings-panel .voice-speed-block .voice-speed-grid { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  #settings-panel .settings-card-voice > .voice-speed-block { grid-column: 1; grid-row: 2; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; align-items: start; gap: var(--space-3); }
+  #settings-panel .voice-speed-block .voice-speed-grid { height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(var(--control-min-size), auto)); gap: var(--space-2); }
   #settings-panel .voice-speed-card { min-height: 48px; height: auto; flex-direction: row; justify-content: flex-start; padding: var(--space-2); gap: var(--space-2); }
-  #settings-panel .settings-card-voice > .voice-settings { grid-column: 2; grid-row: 1 / -1; height: 100%; margin: 0; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto 48px; gap: var(--space-2); }
+  #settings-panel .settings-card-voice > .voice-settings { grid-column: 2; grid-row: 1 / -1; height: 100%; margin: 0; padding: var(--space-2); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 48px; align-content: start; gap: var(--space-2); }
   #settings-panel .settings-card-voice .voice-settings-heading { grid-column: 1; grid-row: 1; }
   #settings-panel .settings-card-voice .voice-mode-options { grid-column: 1; grid-row: 2; }
+  #settings-panel .voice-mode-option { align-content: start; gap: var(--space-2); }
   #settings-panel .settings-card-voice .voice-setting-fields { grid-column: 1; grid-row: 3; gap: var(--space-1); }
   #settings-panel .settings-card-voice .voice-settings > [data-voice-action="test"] { grid-column: 1; grid-row: 4; }
 
@@ -3989,7 +4021,7 @@
     min-width: 0;
   }
   .page-tutorial .tutorial-header-modern.has-floating-bubble > .mascot-floating-bubble,
-  .page-lesson .lesson-copy.has-floating-bubble > .mascot-floating-bubble,
+  .page-lesson .lesson-copy > .mascot-floating-bubble,
   .page-activity .question-mascot-zone.has-floating-bubble > .mascot-floating-bubble {
     position: static;
     inset: auto;
@@ -4005,11 +4037,11 @@
   .page-activity .mascot-floating-bubble::before {
     display: none;
   }
-  .page-lesson .lesson-content-col:has(.mascot-floating-bubble) {
+  .page-lesson .lesson-content-col {
     gap: var(--space-2);
     padding: var(--space-2);
   }
-  .page-lesson .lesson-copy.has-floating-bubble {
+  .page-lesson .lesson-copy {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -4017,24 +4049,24 @@
     padding: 0;
     margin: 0;
   }
-  .page-lesson .lesson-copy.has-floating-bubble > .lesson-header-mascot {
+  .page-lesson .lesson-copy > .lesson-header-mascot {
     top: 0;
     left: 0;
   }
-  .page-lesson .lesson-copy.has-floating-bubble > .lesson-main-text {
+  .page-lesson .lesson-copy > .lesson-main-text {
     margin: 0;
   }
-  .page-lesson .lesson-copy.has-floating-bubble > .lesson-byte-tip {
+  .page-lesson .lesson-copy > .lesson-byte-tip {
     margin: 0;
     padding: 0;
     border: 0;
     background: var(--transparent);
     gap: 4px;
   }
-  .page-lesson .lesson-copy.has-floating-bubble > .mascot-floating-bubble {
+  .page-lesson .lesson-copy > .mascot-floating-bubble {
     padding: var(--space-2);
   }
-  .page-lesson .lesson-content-col:has(.mascot-floating-bubble) > .lesson-actions {
+  .page-lesson .lesson-content-col > .lesson-actions {
     margin-top: 0;
   }
   .page-activity .activity-desktop-split {
@@ -4070,9 +4102,8 @@
     height: 110px;
   }
   .page-activity .activity-visual-col > .question-prompt-text {
-    padding-right: 12px;
-    padding-left: 108px;
-    min-height: 110px;
+    padding: var(--space-3) var(--space-3) var(--space-3) calc(96px + var(--space-5));
+    min-height: calc(110px + var(--space-3));
   }
   .page-activity .question-mascot-zone.has-floating-bubble > .mascot-floating-bubble {
     position: absolute;
@@ -4143,6 +4174,10 @@
   }
 }
 @media (min-width: 992px) and (max-width: 1100px) {
+  #settings-panel .settings-card-voice > .voice-settings { padding: var(--space-1); gap: var(--space-1); }
+  #settings-panel .voice-settings-heading h2 { font-size: 20px; }
+  #settings-panel .voice-mode-option { padding: var(--space-1); gap: var(--space-1); }
+  #settings-panel .voice-setting-fields select { margin-top: 0; }
   .page-activity .question-mascot-zone .activity-mascot {
     top: 54px;
   }

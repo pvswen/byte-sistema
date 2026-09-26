@@ -30,6 +30,7 @@ async function main() {
   const executablePath = browserCandidates.find((candidate) => fs.existsSync(candidate));
   const browser = await chromium.launch(Object.assign({ headless: true }, executablePath ? { executablePath } : {}));
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.addInitScript(require("../helpers/module-stage-fixture"));
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error && error.stack || error)));
   const file = path.resolve(__dirname, "..", "..", "index.html").replace(/\\/g, "/");
@@ -72,7 +73,7 @@ async function main() {
   await page.waitForTimeout(20);
   assert.strictEqual(await page.locator("[data-voice-volume-value]").textContent(), "50%");
   for (const route of ["home", "profile", "lesson", "activity", "game", "crossword", "complete", "settings", "adult", "tutorial"]) {
-    await page.evaluate((name) => go(name, { skipNarration: true }), route);
+    await page.evaluate((name) => go(prepareModuleStage(name), { skipNarration: true }), route);
     assert.ok(await page.locator(".page").count(), "rota " + route + " não renderizou");
   }
   assert.strictEqual(errors.length, 0, errors.join("\n"));

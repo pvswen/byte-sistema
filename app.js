@@ -1072,6 +1072,9 @@ function action(name, args) {
 
 const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
+const moduleProgress = readStoredObject("byte-module-progress", {});
+const moduleStages = ["lesson", "activity", "game", "crossword"];
+let progressModuleKey = null;
 const state = {
   page: "home",
   activeCategory: "computer",
@@ -1161,15 +1164,85 @@ function currentModule() {
   return category.modules[state.moduleIndex] || category.modules[0];
 }
 
+function moduleProgressKey() {
+  return state.activeCategory + "-" + state.moduleIndex;
+}
+
+function moduleAccess() {
+  const module = currentModule();
+  const done = Boolean(state.completed[moduleProgressKey()]);
+  const lessons = done || module.lessons.every(function (_, index) { return state.lessonsCompleted.includes(index); });
+  const questions = lessons && (done || module.questions.every(function (_, index) { return state.questionsCompleted.includes(index); }));
+  return { lesson: true, activity: lessons, game: questions, crossword: questions && (done || state.gameSolved), complete: done };
+}
+
+function accessibleModulePage(page) {
+  const access = moduleAccess();
+  if (access[page]) return page;
+  return !access.activity ? "lesson" : !access.game ? "activity" : !access.crossword ? "game" : "crossword";
+}
+
+function saveModuleProgress() {
+  const key = moduleProgressKey();
+  if (progressModuleKey !== key) return;
+  moduleProgress[key] = {
+    lessons: state.lessonsCompleted.slice(), questions: state.questionsCompleted.slice(),
+    lessonIndex: state.lessonIndex, questionIndex: state.questionIndex,
+    gameStep: state.gameStep, gameSolved: state.gameSolved,
+    foundWords: state.foundWords.slice(), round: state.round,
+    crosswordStartedAt: state.crosswordStartedAt,
+    page: state.activeModulePage || "lesson"
+  };
+  try {
+    localStorage.setItem("byte-module-progress", JSON.stringify(moduleProgress));
+    if (state.activeModule && state.activeModulePage) {
+      localStorage.setItem("byte-active-module", JSON.stringify(state.activeModule));
+    }
+  } catch (_) { /* The current session remains usable when storage is unavailable. */ }
+}
+
+function restoreModuleProgress() {
+  const module = currentModule();
+  const saved = moduleProgress[moduleProgressKey()] || {};
+  const indices = function (list, count) {
+    return Array.isArray(list) ? Array.from(new Set(list.filter(function (index) { return Number.isInteger(index) && index >= 0 && index < count; }))) : [];
+  };
+  const index = function (value, count) { return Number.isInteger(value) ? Math.max(0, Math.min(count - 1, value)) : 0; };
+  state.lessonsCompleted = indices(saved.lessons, module.lessons.length);
+  state.questionsCompleted = moduleAccess().activity ? indices(saved.questions, module.questions.length) : [];
+  state.lessonIndex = index(saved.lessonIndex, module.lessons.length);
+  state.questionIndex = moduleAccess().activity ? index(saved.questionIndex, module.questions.length) : 0;
+  state.gameSolved = moduleAccess().game && saved.gameSolved === true;
+  const steps = (module.game.data || {}).steps || [];
+  state.gameStep = moduleAccess().game ? index(saved.gameStep, steps.length + 1) : 0;
+  state.foundWords = moduleAccess().crossword && Array.isArray(saved.foundWords) ? Array.from(new Set(saved.foundWords.filter(function (word) { return module.words.includes(word); }))) : [];
+  state.round = Number.isSafeInteger(saved.round) && saved.round >= 0 ? saved.round : 0;
+  state.crosswordStartedAt = Number.isFinite(saved.crosswordStartedAt) && saved.crosswordStartedAt > 0 ? saved.crosswordStartedAt : 0;
+  progressModuleKey = moduleProgressKey();
+  return moduleStages.includes(saved.page) ? accessibleModulePage(saved.page) : "lesson";
+}
+
+function restoreActiveModule() {
+  const saved = readStoredObject("byte-active-module", null);
+  const category = saved && categories.find(function (item) { return item.key === saved.categoryKey; });
+  if (!category || !Number.isInteger(saved.index) || !category.modules[saved.index]) return;
+  if (!state.completed["computer-0"] && (category.key !== "computer" || saved.index !== 0)) return;
+  state.activeCategory = category.key;
+  state.moduleIndex = saved.index;
+  state.activeModule = { categoryKey: category.key, index: saved.index };
+  state.activeModulePage = restoreModuleProgress();
+}
+
 function moduleJourney(phase) {
   const module = currentModule();
-  const lessonDone = state.lessonsCompleted.length === module.lessons.length;
-  const questionsDone = state.questionsCompleted.length === module.questions.length;
-  const gameDone = Boolean(state.gameSolved);
+  const access = moduleAccess();
+  const lessonDone = access.activity;
+  const questionsDone = access.game;
+  const gameDone = access.crossword;
   const crosswordDone = state.foundWords.length === module.words.length;
 
-  const lessonProgress = module.lessons.length ? (state.lessonsCompleted.length / module.lessons.length) : 0;
-  const questionProgress = module.questions.length ? (state.questionsCompleted.length / module.questions.length) : 0;
+  const lessonProgress = lessonDone ? 1 : module.lessons.length ? (state.lessonsCompleted.length / module.lessons.length) : 0;
+  const questionProgress = questionsDone ? 1 : module.questions.length ? (state.questionsCompleted.length / module.questions.length) : 0;
   const gameProgress = gameDone ? 1 : 0;
   const wordsProgress = module.words.length ? (state.foundWords.length / module.words.length) : 0;
   const percentage = Math.round((lessonProgress + questionProgress + gameProgress + wordsProgress) / 4 * 100);
@@ -1224,10 +1297,13 @@ function moduleJourney(phase) {
       "</div>" +
       "<div class=\"journey-macro-steps\" role=\"group\" aria-label=\"Etapas da missão\">" +
         steps.map(function (step) {
-          const statusClass = (step.current ? " current" : "") + (step.done ? " done" : "");
+          const locked = !access[step.target];
+          const previous = steps[steps.indexOf(step) - 1];
+          const prerequisite = locked ? "Conclua " + previous.label + " para liberar " + step.label + "." : "";
+          const statusClass = (locked ? " locked" : "") + (step.current ? " current" : "") + (step.done ? " done" : "");
           const statusIcon = step.done ? sym("check_circle", "step-indicator-icon done-check") : (step.current ? sym("arrow_right", "step-indicator-icon") : "");
-          return "<button class=\"macro-step-pill" + statusClass + "\" " + action("go", [step.target]) + (step.current ? " aria-current=\"step\"" : "") + " aria-label=\"Etapa " + esc(step.label) + (step.done ? ", concluída" : step.current ? ", etapa atual" : ", a fazer") + "\">" +
-            sym(step.icon, "step-icon") +
+          return "<button class=\"macro-step-pill" + statusClass + "\" " + (locked ? "disabled title=\"" + esc(prerequisite) + "\"" : action("go", [step.target])) + (step.current ? " aria-current=\"step\"" : "") + " aria-label=\"Etapa " + esc(step.label) + (locked ? ", bloqueada. " + esc(prerequisite) : step.done ? ", concluída" : step.current ? ", etapa atual" : ", a fazer") + "\">" +
+            sym(locked ? "lock" : step.icon, "step-icon") +
             "<span class=\"step-text\">" + esc(step.label) + "</span>" +
             "<span class=\"step-count-badge\">" + esc(step.badge) + "</span>" +
             statusIcon +
@@ -1247,6 +1323,7 @@ function centerModuleJourney() {}
 function syncModuleJourney() {}
 
 function refreshModuleJourney() {
+  saveModuleProgress();
   const journey = document.querySelector(".module-journey");
   if (!journey) return;
   journey.outerHTML = moduleJourney(state.page);
@@ -2874,6 +2951,7 @@ function modulesPage() {
 }
 
 function setCategory(key) {
+  saveModuleProgress();
   state.activeCategory = key;
   state.moduleIndex = 0;
   state.modulePage = 0;
@@ -2887,6 +2965,10 @@ function setModulePage(page) {
 }
 
 function openModule(categoryKey, index) {
+  saveModuleProgress();
+  const category = categories.find(function (item) { return item.key === categoryKey; });
+  if (!category || !Number.isInteger(index) || !category.modules[index]) return;
+  if (!state.completed["computer-0"] && (categoryKey !== "computer" || index !== 0)) return openModule("computer", 0);
   if (!state.tutorialDone) {
     state.pendingModule = { categoryKey: categoryKey, index: index };
     return go("tutorial");
@@ -2912,6 +2994,7 @@ function openModule(categoryKey, index) {
   state.round = 0;
   state.crosswordStartedAt = 0;
   state.lastMessage = "";
+  restoreModuleProgress();
   state.activeModulePage = "lesson";
   go("lesson");
 }
@@ -3063,13 +3146,15 @@ function lessonPage() {
 }
 
 function nextLesson() {
-  if (state.speaking) return;
+  if (state.speaking || state.page !== "lesson") return;
   if (!state.lessonsCompleted.includes(state.lessonIndex)) state.lessonsCompleted.push(state.lessonIndex);
   if (state.lessonIndex < currentModule().lessons.length - 1) {
     state.lessonIndex += 1;
     go("lesson");
+  } else if (!moduleAccess().activity) {
+    state.lessonIndex = currentModule().lessons.findIndex(function (_, index) { return !state.lessonsCompleted.includes(index); });
+    go("lesson");
   } else {
-    state.questionIndex = 0;
     go("activity");
   }
 }
@@ -3111,7 +3196,7 @@ function activity() {
         "</div>" +
         "<div class=\"question-header-banner\">" +
           "<div class=\"question-header-info\">" +
-            "<div class=\"module-badge question-topic-badge\"><img src=\"" + (module.icon || category.logo) + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
+            "<div class=\"module-badge question-topic-badge\"><img src=\"" + module.photo + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
             "<div class=\"question-header-text\">" +
               "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
               "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
@@ -3144,6 +3229,12 @@ function activity() {
               (state.voiceMode !== "off" ? "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
                 sym("hearing", "control-icon") + "Ouvir pergunta" +
               "</button>" : "") +
+            (state.voiceMode !== "off" ?
+              "<div class=\"question-actions activity-options-actions\">" +
+                "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
+                  sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
+                "</button>" +
+              "</div>" : "") +
             "</div>" +
           "</div>" +
           "<div class=\"activity-options-col\">" +
@@ -3177,12 +3268,7 @@ function activity() {
             "<div id=\"feedback\" class=\"feedback" + (answered ? " success" : "") + "\" aria-live=\"polite\">" +
               (answered ? nextQuestionButton() : "") +
             "</div>" +
-            (state.voiceMode !== "off" ?
-              "<div class=\"question-actions activity-options-actions\">" +
-                "<button class=\"help listen-button alternatives-listen-button\" data-voice-control " + action("readAlternatives", []) + ">" +
-                  sym("format_list_numbered", "control-icon") + "Ouvir alternativas" +
-                "</button>" +
-              "</div>" : "") +
+
           "</div>" +
         "</div>" +
       "</div>" +
@@ -3225,6 +3311,7 @@ function showHint(encoded) {
 }
 
 function answer(encoded, element) {
+  if (state.page !== "activity" || !moduleAccess().activity) return;
   if (state.speaking) {
     cancelSpeech("answer");
   }
@@ -3271,6 +3358,7 @@ function nextQuestionButton() {
 }
 
 function nextQuestion() {
+  if (state.page !== "activity" || !moduleAccess().activity) return;
   if (state.speaking || !state.questionsCompleted.includes(state.questionIndex) || state.questionIndex >= currentModule().questions.length - 1) return;
   state.questionIndex += 1;
   go("activity");
@@ -3944,7 +4032,7 @@ function game() {
         "</div>" +
 
         "<div class=\"question-header-banner game-header-banner\">" +
-          "<img class=\"module-badge image-badge\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+          "<img class=\"module-badge image-badge\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
           "<div class=\"question-header-text\">" +
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · DESAFIO LÚDICO</span>" +
             "<h1>" + esc(gameData.title) + "</h1>" +
@@ -3996,6 +4084,7 @@ function game() {
 }
 
 function gameAction(actionType, value) {
+  if (state.page !== "game" || !moduleAccess().game) return;
   if (state.speaking || state.gameSolved) return;
   state.gameSolved = true;
   state.gameHintActive = false;
@@ -4018,6 +4107,7 @@ function gameProvideHint() {
 }
 
 function gameChoose(index) {
+  if (state.page !== "game" || !moduleAccess().game) return;
   const gameData = currentModule().game;
   const def = gameData.data || {};
   if (state.speaking || state.gameSolved || !Number.isInteger(index)) return;
@@ -4218,7 +4308,7 @@ function crossword() {
           "</div>" +
         "</div>" +
         "<div class=\"question-header-banner crossword-header-banner\">" +
-          "<img class=\"module-badge image-badge\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+          "<img class=\"module-badge image-badge\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
           "<div class=\"question-header-text\">" +
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · MÓDULO " + String(state.moduleIndex + 1).padStart(2, "0") + "</span>" +
             "<h1>Caça-palavras Divertido</h1>" +
@@ -4408,6 +4498,7 @@ function handleCrosswordCellTap(row, col) {
 }
 
 function evaluateCrosswordSelection(cells) {
+  if (state.page !== "crossword" || !moduleAccess().crossword) return;
   if (!cells || cells.length < 2) {
     state.lastMessage = "Seleção incompleta. Toque ou deslize por pelo menos duas letras.";
     state.lastMessageClass = "incomplete";
@@ -4424,6 +4515,7 @@ function evaluateCrosswordSelection(cells) {
   });
   if (match && !state.foundWords.includes(match)) {
     state.foundWords.push(match);
+    saveModuleProgress();
     state.crosswordHintWord = "";
     const wordLabel = crosswordLabels[match] || match.toLowerCase();
     const allWordsFound = state.foundWords.length === module.words.length;
@@ -4535,6 +4627,7 @@ function newRound() {
 }
 
 function finishModule() {
+  if (state.page !== "crossword" || !moduleAccess().crossword || !currentModule().words.every(function (word) { return state.foundWords.includes(word); })) return;
   const seconds = elapsedTime();
   state.completed[state.activeCategory + "-" + state.moduleIndex] = true;
   saveProgress();
@@ -4575,7 +4668,7 @@ function complete() {
             mascotCelebration +
             "<div class=\"completion-badges-row\">" +
               sym("emoji_events", "completion-trophy") +
-              "<img class=\"completion-icon\" src=\"" + module.icon + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+              "<img class=\"completion-icon\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
             "</div>" +
           "</div>" +
           "<div class=\"complete-right-col\">" +
@@ -5354,6 +5447,14 @@ function restoreElementFocus(sig) {
 }
 
 function go(page, options) {
+  saveModuleProgress();
+  if (moduleStages.includes(page) || page === "complete") {
+    if (!state.tutorialDone) return go("tutorial", options);
+    if (!state.completed["computer-0"] && (state.activeCategory !== "computer" || state.moduleIndex !== 0)) return openModule("computer", 0);
+    if (progressModuleKey !== moduleProgressKey()) restoreModuleProgress();
+    state.activeModule = { categoryKey: state.activeCategory, index: state.moduleIndex };
+    page = accessibleModulePage(page);
+  }
   navigationVersion += 1;
   stopTimer();
   if (mascotJumpTimer) {
@@ -5393,7 +5494,9 @@ function go(page, options) {
   } else if (page === "complete") {
     state.activeModulePage = null;
     state.activeModule = null;
+    try { localStorage.removeItem("byte-active-module"); } catch (_) {}
   }
+  saveModuleProgress();
 
   currentVoiceVisit = state.page + "-" + navigationVersion;
   voiceController.setContext(state.page, currentVoiceVisit);
@@ -5541,4 +5644,5 @@ document.addEventListener("keydown", function (event) {
   cancelSpeech("escape");
 }, true);
 
+restoreActiveModule();
 go(state.introDone ? "home" : "welcome");

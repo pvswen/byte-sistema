@@ -44,7 +44,8 @@ async function settle(page) {
 async function openRoute(page, name) {
   await page.evaluate((destination) => {
     if (destination === "lesson") openModule("computer", 0);
-    go(destination, { skipNarration: true });
+    if (destination === "activity") { state.questionsCompleted = []; state.questionIndex = 0; }
+    go(prepareModuleStage(destination), { skipNarration: true });
   }, name);
   await settle(page);
   assert.strictEqual(await page.evaluate(() => state.page), name, "Rota desktop inacessível: " + name);
@@ -250,10 +251,10 @@ async function dynamicStates(page) {
   }
   report.dynamicChecks.push(progressPages + " páginas de progresso em 5 áreas");
 
-  await page.evaluate(() => { openModule("computer", 0); go("activity", { skipNarration: true }); });
+  await page.evaluate(() => { openModule("computer", 0); state.questionsCompleted = []; state.questionIndex = 0; go(prepareModuleStage("activity"), { skipNarration: true }); });
   assert.strictEqual(await page.locator(".question-dots-track").isVisible(), false, "Trilha de 16 pontos deve ser removida do desktop");
   assert.strictEqual(await page.locator(".activity-options-actions").count(), 0, "Área de áudio vazia não deve ocupar espaço");
-  await page.evaluate(() => { state.voiceMode = "manual"; go("activity", { skipNarration: true }); });
+  await page.evaluate(() => { state.voiceMode = "manual"; go(prepareModuleStage("activity"), { skipNarration: true }); });
   assert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 80, "Mascote do questionário deve ficar maior no desktop");
   assert.strictEqual(await page.locator(".answer-speaker-btn").count(), 4, "Áudios individuais continuam disponíveis no mobile");
   assert.strictEqual(await page.locator(".answer-speaker-btn:visible").count(), 0, "Áudios individuais redundantes ficam ocultos no desktop");
@@ -281,9 +282,9 @@ async function dynamicStates(page) {
   for (const key of categoryKeys) {
     await page.evaluate((value) => { openModule(value, 0); go("lesson", { skipNarration: true }); }, key);
     await geometry(page, "lição / " + key, true);
-    await page.evaluate(() => go("game", { skipNarration: true }));
+    await page.evaluate(() => go(prepareModuleStage("game"), { skipNarration: true }));
     await geometry(page, "jogo / " + key, true);
-    await page.evaluate(() => go("crossword", { skipNarration: true }));
+    await page.evaluate(() => go(prepareModuleStage("crossword"), { skipNarration: true }));
     assert.strictEqual(await page.locator(".crossword-touch-preview").isVisible(), false, "Instrução de toque redundante deve ficar oculta no desktop");
     const remainingTag = page.locator(".words-remaining-tag");
     if (await remainingTag.count()) assert.strictEqual(await remainingTag.isVisible(), false, "Contador redundante não deve competir com o progresso principal");
@@ -316,7 +317,7 @@ async function dynamicStates(page) {
       state.gameHintActive = false;
       state.lastMessage = "";
       state.lastMessageClass = "";
-      go("game", { skipNarration: true });
+      go(prepareModuleStage("game"), { skipNarration: true });
     }, archetype);
     assert.ok(await page.locator(".game-guide-panel").isVisible(), "Painel-guia visível em " + archetype.type);
     assert.ok(await page.locator(".game-arena-stage").isVisible(), "Arena visível em " + archetype.type);
@@ -384,7 +385,7 @@ async function screenshots(page) {
       state.gameHintActive = false;
       state.lastMessage = "";
       state.lastMessageClass = "";
-      go("game", { skipNarration: true });
+      go(prepareModuleStage("game"), { skipNarration: true });
     }, archetype);
     await settle(page);
     await page.screenshot({ path: path.join(validationDirectory, "desktop-game-redesign-" + archetype.type + ".png"), fullPage: false });
@@ -413,6 +414,7 @@ async function main() {
       localStorage.setItem("byte-completed", JSON.stringify({ "computer-0": true }));
       localStorage.setItem("byte-voice-settings", JSON.stringify({ version: 1, mode: "off", voiceURI: "", language: "pt-BR", rate: 1.08, volume: 0.75 }));
     });
+    await context.addInitScript(require("../helpers/module-stage-fixture"));
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     page.on("pageerror", (error) => report.pageErrors.push(String(error.stack || error)));
