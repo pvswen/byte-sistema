@@ -186,6 +186,49 @@
   animation: none;
 }
 
+/* Shared catalog and progress cards. */
+.module-browser-card {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+.module-browser-card > .trail-icon { width: 64px; height: 48px; flex-shrink: 0; object-fit: contain; border-radius: var(--space-2); }
+.module-card-copy { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.module-card-copy b, .module-card-copy small { font-size: var(--text-body); line-height: 1.5; text-align: left; }
+.module-stage-detail, .module-card-status { color: var(--ink-2); }
+.module-card-status { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-body); }
+.module-browser-card.is-done .module-card-status { color: var(--ok); }
+.module-browser-card:disabled { opacity: 1; background: var(--bg); cursor: not-allowed; }
+.catalog-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2); }
+.catalog-tools input, .catalog-tools select { min-width: 0; min-height: var(--control-min-size); flex: 1 1 160px; padding: var(--space-2); border: 1.5px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); font: inherit; }
+.catalog-tools input:focus-visible, .catalog-tools select:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+.catalog-empty { grid-column: 1 / -1; padding: var(--space-3); text-align: center; }
+.catalog-next { border: 1.5px solid var(--line); border-radius: var(--radius-card); background: var(--surface); padding: var(--space-3); }
+.catalog-next h2, .catalog-next p { margin: 0; }
+.catalog-next .hero-adv-info { display: flex; flex-direction: column; gap: var(--space-2); }
+.catalog-redesign .cat-card-details { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.catalog-redesign .cat-card-details small { font-size: var(--text-body); color: var(--ink-2); }
+.progress-redesign .progress-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.progress-redesign .progress-powers-col { display: flex; flex-direction: column; gap: var(--space-2); }
+.progress-resume-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); }
+.progress-resume-card img { width: 100%; max-height: 160px; object-fit: contain; border-radius: var(--radius-card); }
+.progress-resume-card h2, .progress-resume-card h3, .progress-resume-card p { margin: 0; }
+.progress-resume-card h2, .progress-resume-card h3 { font-size: var(--text-body); }
+.progress-resume-card p { color: var(--ink-2); }
+.progress-redesign .progress-view-toggle { width: 100%; }
+.progress-redesign .progress-categories-col[hidden] { display: none; }
+.progress-redesign .progress-category-tab small { display: block; font-size: var(--text-body); }
+.progress-redesign .achievement-pager { display: flex; align-items: center; justify-content: center; gap: var(--space-2); flex-wrap: wrap; }
+.progress-redesign .progress-category-summary h2 { margin: 0; font-size: var(--text-body); }
+
 /* One motion system for every interactive Byte; icons remain still. */
 .byte-shadow { opacity: var(--byte-shadow-opacity); }
 .byte-mouth-speaking { display: none; }
@@ -193,7 +236,7 @@
 .mascot-speaking .mascot .byte-mouth-speaking {
   display: block;
   transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: center top;
   animation: var(--byte-speaking-animation);
   animation-duration: var(--byte-talk-duration, 720ms);
 }

@@ -4819,6 +4819,64 @@
   }
 }
 
+@media (min-width: 992px) {
+  .catalog-redesign .module-picker-head { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-2); }
+  .catalog-redesign .catalog-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-2); }
+  .catalog-redesign .hero-adv-info > span { display: none; }
+  .catalog-redesign .hero-adv-info p { display: block; font-size: var(--text-body); line-height: 1.5; }
+  .catalog-redesign .catalog-next h2 { font-size: var(--text-body); line-height: 1.5; }
+  .catalog-redesign .catalog-next .hero-play-btn { width: auto; min-height: var(--control-min-size); padding: var(--space-2); }
+  .catalog-redesign .map-desktop-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .catalog-redesign .map-sidebar-col { display: block; height: auto; }
+  .catalog-redesign .category-section-wrap { margin: 0; }
+  .catalog-redesign .category-section-wrap > h2, .catalog-redesign .cat-card-details small { display: none; }
+  .catalog-redesign .category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto; min-height: 0; gap: var(--space-2); }
+  .catalog-redesign .category-card { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; min-height: 48px; padding: var(--space-2); gap: var(--space-2); }
+  .catalog-redesign .cat-card-icon-wrap { width: 32px; height: 32px; flex: 0 0 32px; padding: 0; background: none; }
+  .catalog-redesign .cat-card-logo { display: block; width: 32px; height: 32px; object-fit: contain; }
+  .catalog-redesign .adventure-trail-wrap { grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--space-2); }
+  .catalog-redesign .trail-header { min-height: 0; flex-wrap: wrap; }
+  .catalog-redesign .trail-header h2 { margin: 0; font-size: var(--text-body); }
+  .catalog-redesign .catalog-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) auto; margin: 0; }
+  .catalog-redesign .catalog-tools button { padding: var(--space-2); }
+  .catalog-redesign .adventure-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); padding: 0; }
+  .catalog-redesign .module-browser-card { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto auto auto; padding: var(--space-2); gap: 0 var(--space-2); align-content: center; color: var(--ink); background: var(--surface); border-color: var(--line); }
+  .catalog-redesign .module-browser-card > .trail-icon { display: block; grid-column: 1; grid-row: 1; width: 48px; height: 36px; align-self: center; }
+  .catalog-redesign .module-card-copy { display: contents; }
+  .catalog-redesign .module-card-copy b { grid-column: 2; grid-row: 1; font-weight: 700; }
+  .catalog-redesign .module-stage-detail { display: block; grid-column: 1 / -1; grid-row: 2; }
+  .catalog-redesign .module-card-status { grid-column: 1 / -1; grid-row: 3; }
+  .catalog-redesign .module-browser-card .trail-action-btn { grid-column: 1 / -1; grid-row: 4; display: flex; justify-content: flex-start; align-items: center; gap: var(--space-2); padding: 0; min-height: 0; height: auto; background: none; color: var(--ink-2); }
+  .catalog-redesign .module-pager { min-height: var(--control-min-size); }
+}
+
+@media (min-width: 992px) {
+  .progress-redesign .progress-dashboard { grid-template-rows: auto 64px minmax(0, 1fr) 48px; gap: var(--space-2); }
+  .progress-redesign .progress-desktop-body { grid-template-columns: minmax(0, .72fr) minmax(0, .28fr); }
+  .progress-redesign .progress-category-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .progress-redesign .progress-category-tab { padding: var(--space-1); }
+  .progress-redesign .progress-category-summary { min-width: 0; flex-wrap: wrap; gap: var(--space-2); }
+  .progress-redesign .progress-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .progress-redesign .module-browser-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; gap: 0 var(--space-1); padding: var(--space-1) var(--space-2); align-content: center; }
+  .progress-redesign .module-card-copy { display: contents; }
+  .progress-redesign .module-browser-card > .trail-icon { display: none; }
+  .progress-redesign .module-card-copy b { grid-column: 1 / -1; grid-row: 1; }
+  .progress-redesign .module-stage-detail { grid-column: 1 / -1; grid-row: 2; }
+  .progress-redesign .module-card-status { display: flex; grid-column: 1; grid-row: 3; align-items: center; gap: var(--space-1); }
+  .progress-redesign .module-browser-card .trail-action-btn { display: flex; grid-column: 2; grid-row: 3; align-items: center; min-height: 0; height: auto; padding: 0; gap: var(--space-1); color: var(--ink-2); background: none; }
+  .progress-redesign .progress-powers-col { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .progress-redesign .progress-resume-card { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: var(--space-2); padding: var(--space-2); }
+  .progress-redesign .progress-resume-card img { width: 100%; height: 100%; min-height: 0; max-height: none; }
+  .progress-redesign .progress-resume-card button { width: 100%; padding: var(--space-2); }
+  .progress-redesign.show-achievements .progress-desktop-body { grid-template-columns: minmax(0, 1fr); }
+  .progress-redesign.show-achievements .progress-powers-col { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .progress-redesign .progress-powers-section { display: grid; grid-template-rows: auto minmax(0, 1fr); padding: var(--space-2); gap: var(--space-2); }
+  .progress-redesign .progress-powers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: var(--space-2); }
+  .progress-redesign .power-card { display: flex; align-items: flex-start; padding: var(--space-3); }
+  .progress-redesign .power-text { display: flex; flex-direction: column; gap: var(--space-2); }
+  .progress-redesign .power-text p, .progress-redesign .power-status-tag { display: block; font-size: var(--text-body); line-height: 1.5; }
+}
+
 /* Accessibility fallback: enlarged text and very short windows may reflow vertically. */
 @media (min-width: 992px) and (max-height: 599px) {
   html,

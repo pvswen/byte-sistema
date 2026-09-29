@@ -1074,6 +1074,7 @@ const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
 const moduleProgress = readStoredObject("byte-module-progress", {});
 const moduleStages = ["lesson", "activity", "game", "crossword"];
+const savedBrowse = readStoredObject("byte-browse", {});
 let progressModuleKey = null;
 const state = {
   page: "home",
@@ -1106,10 +1107,15 @@ const state = {
   comfortBefore: readStoredObject("byte-comfort-before", null),
   activeModulePage: null,
   activeModule: null,
-  modulePage: 0,
+  modulePage: Number.isInteger(savedBrowse.page) ? savedBrowse.page : 0,
+  catalogCategory: categories.some(function (item) { return item.key === savedBrowse.category; }) ? savedBrowse.category : "computer",
+  moduleQuery: typeof savedBrowse.query === "string" ? savedBrowse.query.slice(0, 80) : "",
+  moduleFilter: ["all", "available", "started", "done"].includes(savedBrowse.filter) ? savedBrowse.filter : "all",
+  progressView: "summary",
+  achievementPage: 0,
   settingsPanel: "visual",
-  progressCategory: "computer",
-  progressPage: 0,
+  progressCategory: categories.some(function (item) { return item.key === savedBrowse.progressCategory; }) ? savedBrowse.progressCategory : "computer",
+  progressPage: Number.isInteger(savedBrowse.progressPage) ? savedBrowse.progressPage : 0,
   speaking: false,
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
@@ -2747,6 +2753,93 @@ function chooseLevel(level) {
   } else go("modules");
 }
 
+function moduleOverview(category, index) {
+  const module = category.modules[index];
+  const key = category.key + "-" + index;
+  const saved = moduleProgress[key];
+  const done = Boolean(state.completed[key]);
+  const locked = !state.completed["computer-0"] && key !== "computer-0";
+  const progress = saved && typeof saved === "object" ? saved : {};
+  const count = function (values, total) {
+    return Array.isArray(values) ? new Set(values.filter(function (value) { return Number.isInteger(value) && value >= 0 && value < total; })).size : 0;
+  };
+  const lessons = count(progress.lessons, module.lessons.length);
+  const questions = lessons === module.lessons.length ? count(progress.questions, module.questions.length) : 0;
+  const solved = questions === module.questions.length && progress.gameSolved === true;
+  const words = solved && Array.isArray(progress.foundWords) ? new Set(progress.foundWords.filter(function (word) { return module.words.includes(word); })).size : 0;
+  const unlocked = { lesson: true, activity: lessons === module.lessons.length, game: questions === module.questions.length, crossword: solved };
+  const next = !unlocked.activity ? "lesson" : !unlocked.game ? "activity" : !solved ? "game" : "crossword";
+  const page = moduleStages.includes(progress.page) && unlocked[progress.page] ? progress.page : next;
+  const started = Boolean(saved) && !done && !locked;
+  const details = {
+    lesson: "Veja · " + lessons + "/" + module.lessons.length + " etapas",
+    activity: "Pratique · " + questions + "/" + module.questions.length + " respostas",
+    game: "Jogo · " + (solved ? "concluído" : "em andamento"),
+    crossword: "Palavras · " + words + "/" + module.words.length + " encontradas"
+  };
+  return {
+    category: category, module: module, index: index, done: done, locked: locked, started: started, page: page,
+    status: locked ? "Bloqueado" : done ? "Concluído" : started ? "Em andamento" : "Disponível",
+    icon: locked ? "lock" : done ? "check_circle" : started ? "play_circle" : "radio_button_unchecked",
+    action: done ? "Revisar" : started ? "Continuar" : "Começar",
+    detail: locked ? "Conclua o primeiro módulo." : done ? "Todas as etapas concluídas" : started ? details[page] : "Veja · 3 etapas para começar"
+  };
+}
+
+function catalogCategory() {
+  return categories.find(function (item) { return item.key === state.catalogCategory; }) || categories[0];
+}
+
+function catalogEntries() {
+  const category = catalogCategory();
+  const normalize = function (text) { return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  const query = normalize(state.moduleQuery).trim();
+  return category.modules.map(function (_, index) { return moduleOverview(category, index); }).filter(function (entry) {
+    const matches = !query || normalize(entry.module.title + " " + entry.module.topic.name).includes(query);
+    const status = state.moduleFilter === "all" || (state.moduleFilter === "done" && entry.done) ||
+      (state.moduleFilter === "started" && entry.started) || (state.moduleFilter === "available" && !entry.done && !entry.started && !entry.locked);
+    return matches && status;
+  });
+}
+
+function saveBrowse() {
+  try {
+    localStorage.setItem("byte-browse", JSON.stringify({ category: state.catalogCategory, query: state.moduleQuery,
+      filter: state.moduleFilter, page: state.modulePage, progressCategory: state.progressCategory, progressPage: state.progressPage }));
+  } catch (_) { /* Browsing remains available without persistence. */ }
+}
+
+function setModuleSearch(query, filter) {
+  state.moduleQuery = String(query || "").slice(0, 80).trim();
+  state.moduleFilter = ["all", "available", "started", "done"].includes(filter) ? filter : "all";
+  state.modulePage = 0;
+  saveBrowse();
+  go("modules", { preserveScroll: true, skipNarration: true });
+}
+
+function recommendedModule(categoryKey) {
+  const entries = categories.filter(function (category) { return !categoryKey || category.key === categoryKey; }).flatMap(function (category) {
+    return category.modules.map(function (_, index) { return moduleOverview(category, index); });
+  }).filter(function (entry) { return !entry.locked; });
+  const active = state.activeModule;
+  return entries.find(function (entry) { return !entry.done && active && entry.category.key === active.categoryKey && entry.index === active.index; }) ||
+    entries.find(function (entry) { return entry.started; }) || entries.find(function (entry) { return !entry.done; }) || entries[0];
+}
+
+function moduleCard(entry, compact) {
+  const statusClass = entry.done ? "is-done" : entry.started ? "is-current" : "is-available";
+  const number = String(entry.index + 1).padStart(2, "0");
+  const content = "<img class=\"trail-icon\" src=\"" + entry.module.photo + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+    "<span class=\"module-card-copy\"><b>" + number + ". " + esc(entry.module.title) + "</b>" +
+    "<small class=\"module-stage-detail\">" + esc(entry.detail) + "</small>" +
+    "<span class=\"module-card-status\">" + sym(entry.icon) + esc(entry.status) + "</span></span>" +
+    "<span class=\"trail-action-btn\">" + (entry.locked ? "" : entry.action) + sym(entry.locked ? "lock" : "arrow_forward") + "</span>";
+  const button = "<button class=\"module-browser-card " + (compact ? "progress-page-card" : "trail-card") + " " + statusClass + (entry.done ? " done" : "") + "\" " +
+    (entry.locked ? "disabled title=\"Conclua o primeiro módulo para liberar.\"" : action("openModule", [entry.category.key, entry.index, true])) +
+    " aria-label=\"" + esc((entry.locked ? "Bloqueado" : entry.action) + ": " + entry.module.title + ". " + entry.detail) + "\">" + content + "</button>";
+  return compact ? button : "<div class=\"trail-node " + statusClass + "\" role=\"listitem\">" + button + "</div>";
+}
+
 function findNextAdventure(category) {
   for (let i = 0; i < category.modules.length; i++) {
     if (!state.completed[category.key + "-" + i]) {
@@ -2757,228 +2850,65 @@ function findNextAdventure(category) {
 }
 
 function modulesPage() {
-  if (!state.completed["computer-0"]) {
-    openModule("computer", 0);
-    return "";
-  }
-
-  const category = currentCategory();
-  const completedCount = Object.keys(state.completed).length;
-  const completedCategory = category.modules.filter(function (_, index) { return state.completed[category.key + "-" + index]; }).length;
-  const nextAdv = findNextAdventure(category);
-  const overallPct = Math.round((completedCount / totalModules) * 100);
-  const catPct = Math.round((completedCategory / category.modules.length) * 100);
-  const modulePageSize = 6;
-  const modulePageCount = Math.max(1, Math.ceil(category.modules.length / modulePageSize));
-  state.modulePage = Math.max(0, Math.min(modulePageCount - 1, state.modulePage || 0));
-  const modulePageStart = state.modulePage * modulePageSize;
-  const visibleModules = category.modules.map(function (module, index) {
-    return { module: module, index: index };
-  }).slice(modulePageStart, modulePageStart + modulePageSize);
-
-  const mascotSpeech = getMascotMessageForScreen("modules", false);
-  const mascotHeader = "<div class=\"modules-mascot-zone\">" +
-    mascotButton("modules-mascot") +
-    "<div class=\"modules-speech-bubble\" id=\"mascotBubble\">" +
-      "<b>" + esc(mascotSpeech) + "</b>" +
-      "<button class=\"mascot-listen-pill\" " + action("speak", [mascotSpeech]) + " aria-label=\"Ouvir dica do Byte\">" +
-        sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
-      "</button>" +
-    "</div>" +
-  "</div>";
-
-  const headHtml = "<div class=\"module-picker-head\">" +
-    "<div class=\"picker-title-group\">" +
-      "<span class=\"eyebrow\">" + sym("explore", "inline-icon") + " MAPA DE AVENTURAS</span>" +
-      mascotHeader +
-      "<h1>Escolha sua próxima aventura</h1>" +
-      "<p>Explore com calma e no seu próprio ritmo. Siga a missão recomendada em destaque ou escolha qualquer fase da trilha abaixo.</p>" +
-    "</div>" +
-    "<div class=\"overall-progress-card\">" +
-      "<div class=\"progress-info\">" +
-        "<span>Progresso geral</span>" +
-        "<strong>" + overallPct + "%</strong>" +
-      "</div>" +
-      "<div class=\"progress\"><i style=\"width:" + overallPct + "%\"></i></div>" +
-      "<small>" + sym("emoji_events", "mini-icon") + " " + completedCount + " de " + totalModules + " aventuras concluídas</small>" +
-    "</div>" +
-  "</div>";
-
-  const heroBadgeText = nextAdv.isDone ? "ÁREA COMPLETA! ⭐" : "SUA PRÓXIMA MISSÃO";
-  const heroButtonLabel = nextAdv.isDone ? "Jogar Novamente" : "Continuar Esta Aventura";
-  const heroIcon = nextAdv.isDone ? "refresh" : "play_arrow";
-  const heroDesc = nextAdv.isDone ? "Você já completou todos os módulos desta área! Pode jogar novamente para reforçar com tranquilidade." : nextAdv.module.description;
-
-  const heroCardHtml = "<div class=\"hero-adventure-card\" style=\"--cat-color:" + category.color + "\">" +
-    "<div class=\"hero-adv-visual\">" +
-      "<span class=\"hero-adv-badge\">" + sym("star", "mini-star") + " " + heroBadgeText + "</span>" +
-      "<div class=\"hero-icon-container\"><img class=\"hero-adv-icon\" src=\"" + (nextAdv.module.photo || nextAdv.module.icon) + "\" alt=\"Imagem de " + esc(nextAdv.module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\"></div>" +
-    "</div>" +
-    "<div class=\"hero-adv-info\">" +
-      "<span class=\"hero-adv-tag\" style=\"background:" + category.color + "18; color:" + category.color + "\">" + esc(category.label) + " · Fase " + String(nextAdv.index + 1).padStart(2, "0") + "</span>" +
-      "<h2>" + esc(nextAdv.module.title) + "</h2>" +
-      "<p>" + esc(heroDesc) + "</p>" +
-      "<div class=\"hero-adv-meta\">" +
-        "<span>" + sym("visibility", "meta-icon") + " 3 Etapas</span>" +
-        "<span>" + sym("touch_app", "meta-icon") + " 16 Perguntas</span>" +
-        "<span>" + sym("extension", "meta-icon") + " Jogo</span>" +
-        "<span>" + sym("manage_search", "meta-icon") + " Caça-Palavras</span>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"hero-adv-action\">" +
-      "<button class=\"primary hero-play-btn\" " + action("openModule", [category.key, nextAdv.index]) + ">" +
-        sym(heroIcon, "hero-btn-icon") +
-        "<span>" + heroButtonLabel + "</span>" +
-        sym("arrow_forward", "hero-btn-arrow") +
-      "</button>" +
-    "</div>" +
-  "</div>";
-
-  const categoriesHtml = "<div class=\"category-section-wrap\">" +
-    "<div class=\"category-section-title\">" +
-      "<h3>" + sym("category", "section-title-icon") + " Escolha uma Área de Aprendizado</h3>" +
-      "<span class=\"category-hint\">Toque em um cartão para trocar de tema</span>" +
-    "</div>" +
-    "<div class=\"category-grid\" role=\"tablist\" aria-label=\"Áreas de aprendizagem\">" +
-      categories.map(function (item) {
-        const isSelected = state.activeCategory === item.key;
-        const count = item.modules.filter(function (_, index) { return state.completed[item.key + "-" + index]; }).length;
-        const itemPct = Math.round((count / item.modules.length) * 100);
-        const isFullyDone = count === item.modules.length;
-        return "<button class=\"category-card " + (isSelected ? "selected" : "") + "\" style=\"--category:" + item.color + "\" role=\"tab\" aria-selected=\"" + isSelected + "\" " + action("setCategory", [item.key]) + ">" +
-          "<div class=\"cat-card-icon-wrap\" style=\"background:" + item.color + "18\">" +
-            (item.logo ? "<img class=\"cat-card-logo\" src=\"" + item.logo + "\" alt=\"\">" : "") +
-          "</div>" +
-          "<div class=\"cat-card-details\">" +
-            "<b>" + esc(item.label) + "</b>" +
-            "<div class=\"cat-progress-mini\">" +
-              "<div class=\"mini-bar\"><i style=\"width:" + itemPct + "%\"></i></div>" +
-              "<small>" + count + "/" + item.modules.length + " concluídos</small>" +
-            "</div>" +
-          "</div>" +
-          (isFullyDone ? "<span class=\"cat-star-done\" title=\"Área concluída!\">" + sym("verified", "cat-done-icon") + "</span>" : "") +
-        "</button>";
-      }).join("") +
-    "</div>" +
-  "</div>";
-
-  const activeBannerHtml = "<div class=\"active-category-banner\" style=\"--category:" + category.color + "\">" +
-    "<div class=\"active-cat-left\">" +
-      "<span class=\"active-cat-logo-wrap\">" + (category.logo ? "<img class=\"active-cat-logo\" src=\"" + category.logo + "\" alt=\"\">" : "") + "</span>" +
-      "<div>" +
-        "<span class=\"eyebrow\">ÁREA ATIVA</span>" +
-        "<h2>" + esc(category.title) + "</h2>" +
-        "<p>" + esc(category.intro) + "</p>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"active-cat-badge\">" +
-      sym("emoji_events", "active-badge-trophy") +
-      "<div>" +
-        "<strong>" + completedCategory + " de " + category.modules.length + "</strong>" +
-        "<span>fases concluídas (" + catPct + "%)</span>" +
-      "</div>" +
-    "</div>" +
-  "</div>";
-
-  const trailHtml = "<div class=\"adventure-trail-wrap\">" +
-    "<div class=\"trail-header\">" +
-      "<div>" +
-        "<h3>" + sym("timeline", "section-title-icon") + " Trilha de Fases</h3>" +
-        "<p>Escolha uma das fases desta página. Todas ficam disponíveis sem rolar a tela.</p>" +
-      "</div>" +
-      "<span class=\"pager-status\" aria-live=\"polite\">Página " + (state.modulePage + 1) + " de " + modulePageCount + "</span>" +
-    "</div>" +
-    "<div class=\"adventure-trail\" role=\"list\">" +
-      visibleModules.map(function (entry) {
-        const module = entry.module;
-        const index = entry.index;
-        const id = category.key + "-" + index;
-        const done = Boolean(state.completed[id]);
-        const isNext = index === nextAdv.index && !nextAdv.isDone;
-        const phaseNum = String(index + 1).padStart(2, "0");
-
-        let statusClass = "is-available";
-        let statusBadge = "";
-        let btnText = "Começar";
-        let btnIcon = "arrow_forward";
-
-        if (done) {
-          statusClass = "is-done";
-          statusBadge = "<span class=\"trail-tag-done\">" + sym("emoji_events", "tag-icon") + " Concluído</span>";
-          btnText = "Jogar de novo";
-          btnIcon = "refresh";
-        } else if (isNext) {
-          statusClass = "is-current";
-          statusBadge = "<span class=\"trail-tag-current\">" + sym("star", "tag-icon") + " Recomendado Agora</span>";
-          btnText = "Jogar agora";
-          btnIcon = "play_arrow";
-        }
-
-        const stageName = module.stage || "Conhecer";
-        const stageIndex = module.stageIndex !== undefined ? module.stageIndex : 0;
-        const stageBadgeClass = "stage-badge-" + (stageIndex % 3);
-
-        return "<div class=\"trail-node " + statusClass + "\" role=\"listitem\">" +
-          "<div class=\"trail-step-circle\">" +
-            (done ? sym("check", "circle-icon") : isNext ? sym("play_arrow", "circle-icon") : "<span>" + (index + 1) + "</span>") +
-          "</div>" +
-          "<button class=\"trail-card " + statusClass + "\" " + action("openModule", [category.key, index]) + ">" +
-            "<div class=\"trail-icon-box\">" +
-              "<img class=\"trail-icon\" src=\"" + (module.photo || module.icon) + "\" alt=\"Imagem de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-            "</div>" +
-            "<div class=\"trail-info\">" +
-              "<div class=\"trail-title-row\">" +
-                "<span class=\"trail-phase-tag\">Fase " + phaseNum + "</span>" +
-                "<span class=\"trail-stage-pill " + stageBadgeClass + "\">" + stageName + "</span>" +
-                statusBadge +
-              "</div>" +
-              "<h4>" + esc(module.title) + "</h4>" +
-              "<p>" + (done ? "Missão concluída! Toque para revisar e se divertir quando quiser." : "3 etapas de explicação · 16 perguntas · jogo · caça-palavras") + "</p>" +
-            "</div>" +
-            "<div class=\"trail-action-btn\">" +
-              "<span>" + btnText + "</span>" +
-              sym(btnIcon, "trail-btn-icon") +
-            "</div>" +
-          "</button>" +
-        "</div>";
-      }).join("") +
-    "</div>" +
-    "<div class=\"desktop-pager module-pager\" role=\"group\" aria-label=\"Páginas de fases\">" +
-      "<button class=\"secondary-button\" " + action("setModulePage", [state.modulePage - 1]) + (state.modulePage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Página anterior</span></button>" +
-      "<div class=\"pager-dots\" aria-hidden=\"true\">" + Array.from({ length: modulePageCount }, function (_, index) { return "<i class=\"" + (index === state.modulePage ? "current" : "") + "\"></i>"; }).join("") + "</div>" +
-      "<button class=\"secondary-button\" " + action("setModulePage", [state.modulePage + 1]) + (state.modulePage >= modulePageCount - 1 ? " disabled" : "") + "><span>Próxima página</span>" + sym("arrow_forward") + "</button>" +
-    "</div>" +
-  "</div>";
-
-  const desktopBody = "<div class=\"map-desktop-grid\">" +
-    "<div class=\"map-sidebar-col\">" +
-      heroCardHtml +
-      categoriesHtml +
-      activeBannerHtml +
-    "</div>" +
-    "<div class=\"map-trail-col\">" +
-      trailHtml +
-    "</div>" +
-  "</div>";
-
-  return layout("<section class=\"section module-picker\"><div class=\"map-card card\">" + headHtml + desktopBody + "</div></section>");
+  if (!state.completed["computer-0"]) { openModule("computer", 0); return ""; }
+  const category = catalogCategory();
+  const entries = catalogEntries();
+  const pageCount = Math.max(1, Math.ceil(entries.length / 6));
+  state.modulePage = Math.max(0, Math.min(pageCount - 1, state.modulePage));
+  const visible = entries.slice(state.modulePage * 6, state.modulePage * 6 + 6);
+  const next = recommendedModule(category.key);
+  const message = "Escolha um tema ou continue de onde parou.";
+  const head = "<div class=\"module-picker-head\"><div class=\"picker-title-group\">" +
+    "<div class=\"modules-mascot-zone\">" + mascotButton("modules-mascot") +
+    "<div class=\"modules-speech-bubble\" id=\"mascotBubble\"><b>" + message + "</b>" +
+    (state.voiceMode !== "off" ? "<button class=\"mascot-listen-pill\" " + action("speak", [message]) + " aria-label=\"Ouvir dica do Byte\">" + sym("hearing") + "<span>Ouvir o Byte</span></button>" : "") +
+    "</div></div><h1>Escolher módulo</h1></div>";
+  const nextCard = "<section class=\"hero-adventure-card catalog-next\"><div class=\"hero-adv-info\">" +
+    "<span>" + (next.done ? "Área concluída" : next.started ? "Continue de onde parou" : "Sugestão para começar") + "</span>" +
+    "<h2>" + esc(next.module.title) + "</h2><p>" + esc(next.detail) + "</p></div>" +
+    "<button class=\"primary hero-play-btn\" " + action("openModule", [category.key, next.index, true]) + ">" + sym(next.done ? "replay" : "play_arrow") + "<span>" + next.action + " módulo</span></button></section>";
+  const categoryList = "<div class=\"category-section-wrap\"><h2>Áreas</h2><div class=\"category-grid\" role=\"tablist\" aria-label=\"Áreas de aprendizagem\">" +
+    categories.map(function (item) {
+      const selected = category.key === item.key;
+      const count = item.modules.filter(function (_, index) { return state.completed[item.key + "-" + index]; }).length;
+      return "<button class=\"category-card " + (selected ? "selected" : "") + "\" role=\"tab\" aria-selected=\"" + selected + "\" " + action("setCategory", [item.key]) + ">" +
+        "<span class=\"cat-card-icon-wrap\"><img class=\"cat-card-logo\" src=\"" + item.logo + "\" alt=\"\"></span><span class=\"cat-card-details\"><b>" + esc(item.label) + "</b><small>" + count + " de " + item.modules.length + " concluídos</small></span></button>";
+    }).join("") + "</div></div>";
+  const filters = "<form class=\"catalog-tools\" role=\"search\" aria-label=\"Buscar módulos\" onsubmit=\"event.preventDefault();setModuleSearch(this.elements.query.value,this.elements.status.value)\">" +
+    "<input id=\"module-search\" name=\"query\" type=\"search\" maxlength=\"80\" value=\"" + esc(state.moduleQuery) + "\" placeholder=\"Buscar tema nesta área\" aria-label=\"Buscar tema nesta área\">" +
+    "<select id=\"module-status\" name=\"status\" aria-label=\"Situação dos módulos\" onchange=\"setModuleSearch(this.form.elements.query.value,this.value)\">" +
+    [["all", "Todos"], ["available", "Disponíveis"], ["started", "Em andamento"], ["done", "Concluídos"]].map(function (option) {
+      return "<option value=\"" + option[0] + "\"" + (state.moduleFilter === option[0] ? " selected" : "") + ">" + option[1] + "</option>";
+    }).join("") + "</select><button type=\"submit\" class=\"secondary-button\">" + sym("search") + "<span>Buscar</span></button></form>";
+  const results = visible.length ? visible.map(function (entry) { return moduleCard(entry, false); }).join("") :
+    "<div class=\"catalog-empty\"><b>Nenhum módulo encontrado</b><p>Tente outro tema ou limpe os filtros.</p><button class=\"secondary-button\" " + action("setModuleSearch", ["", "all"]) + ">Limpar filtros</button></div>";
+  const trail = "<div class=\"adventure-trail-wrap\"><div class=\"trail-header\"><h2>" + esc(category.label) + "</h2><span role=\"status\" aria-live=\"polite\">" + entries.length + " módulos encontrados</span></div>" + filters +
+    "<div class=\"adventure-trail\" role=\"list\">" + results + "</div>" +
+    "<div class=\"desktop-pager module-pager\" role=\"group\" aria-label=\"Páginas de fases\"><button class=\"secondary-button\" " + action("setModulePage", [state.modulePage - 1]) + (state.modulePage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Anterior</span></button>" +
+    "<span class=\"pager-status\">Página " + (state.modulePage + 1) + " de " + pageCount + "</span><button class=\"secondary-button\" " + action("setModulePage", [state.modulePage + 1]) + (state.modulePage >= pageCount - 1 ? " disabled" : "") + "><span>Próxima</span>" + sym("arrow_forward") + "</button></div></div>";
+  return layout("<section class=\"section module-picker catalog-redesign\"><div class=\"map-card card\">" + head + nextCard + "</div>" +
+    "<div class=\"map-desktop-grid\"><div class=\"map-sidebar-col\">" + categoryList + "</div><div class=\"map-trail-col\">" + trail + "</div></div></div></section>");
 }
 
 function setCategory(key) {
+  if (!categories.some(function (category) { return category.key === key; })) return;
   saveModuleProgress();
+  state.catalogCategory = key;
   state.activeCategory = key;
   state.moduleIndex = 0;
   state.modulePage = 0;
-  go("modules", { preserveScroll: true });
-}
-
-function setModulePage(page) {
-  const total = Math.max(1, Math.ceil(currentCategory().modules.length / 6));
-  state.modulePage = Math.max(0, Math.min(total - 1, Number(page) || 0));
+  saveBrowse();
   go("modules", { preserveScroll: true, skipNarration: true });
 }
 
-function openModule(categoryKey, index) {
+function setModulePage(page) {
+  const total = Math.max(1, Math.ceil(catalogEntries().length / 6));
+  state.modulePage = Math.max(0, Math.min(total - 1, Math.floor(Number(page) || 0)));
+  saveBrowse();
+  go("modules", { preserveScroll: true, skipNarration: true });
+}
+
+function openModule(categoryKey, index, resume) {
   saveModuleProgress();
   const category = categories.find(function (item) { return item.key === categoryKey; });
   if (!category || !Number.isInteger(index) || !category.modules[index]) return;
@@ -3008,9 +2938,9 @@ function openModule(categoryKey, index) {
   state.round = 0;
   state.crosswordStartedAt = 0;
   state.lastMessage = "";
-  restoreModuleProgress();
-  state.activeModulePage = "lesson";
-  go("lesson");
+  const restoredPage = restoreModuleProgress();
+  state.activeModulePage = resume && !state.completed[categoryKey + "-" + index] ? restoredPage : "lesson";
+  go(state.activeModulePage);
 }
 
 function setLessonStep(step) {
@@ -5034,18 +4964,13 @@ function progressCategoryPanel() {
   const percent = Math.round(completedCount / active.modules.length * 100);
   const tabs = "<div class=\"progress-category-tabs\" role=\"group\" aria-label=\"Áreas do progresso\">" + categories.map(function (category) {
     const selected = category.key === active.key;
-    return "<button aria-pressed=\"" + selected + "\" class=\"progress-category-tab" + (selected ? " selected" : "") + "\" " + action("setProgressCategory", [category.key]) + ">" + (category.logo ? "<img src=\"" + category.logo + "\" alt=\"\">" : sym("category")) + "<span>" + esc(category.label) + "</span></button>";
+    return "<button aria-pressed=\"" + selected + "\" class=\"progress-category-tab" + (selected ? " selected" : "") + "\" " + action("setProgressCategory", [category.key]) + ">" + (category.logo ? "<img src=\"" + category.logo + "\" alt=\"\">" : sym("category")) + "<span>" + esc(category.label) + "<small>" + category.modules.filter(function (_, index) { return state.completed[category.key + "-" + index]; }).length + "/" + category.modules.length + "</small></span></button>";
   }).join("") + "</div>";
   const cards = "<div class=\"progress-page-grid\" role=\"group\" aria-label=\"Fases da área selecionada\">" + items.map(function (entry) {
-    const done = Boolean(state.completed[active.key + "-" + entry.index]);
-    const module = entry.module;
-    return "<button class=\"progress-page-card" + (done ? " done" : "") + "\" " + action("openModule", [active.key, entry.index]) + ">" +
-      "<img src=\"" + (module.photo || module.icon) + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-      "<span><small>Fase " + String(entry.index + 1).padStart(2, "0") + (done ? " · concluída" : " · a fazer") + "</small><b>" + esc(module.title) + "</b></span>" +
-      sym(done ? "check_circle" : "arrow_forward") + "</button>";
+    return moduleCard(moduleOverview(active, entry.index), true);
   }).join("") + "</div>";
   return "<section class=\"progress-category-panel card\">" + tabs +
-    "<div class=\"progress-category-summary\"><div><span class=\"eyebrow\">ÁREA SELECIONADA</span><h3>" + esc(active.title) + "</h3></div><strong>" + completedCount + "/" + active.modules.length + " · " + percent + "%</strong></div>" + cards +
+    "<div class=\"progress-category-summary\"><h2>" + esc(active.label) + "</h2><span>" + completedCount + " de " + active.modules.length + " concluídos</span></div>" + cards +
     "<div class=\"desktop-pager progress-pager\" role=\"group\" aria-label=\"Páginas do progresso\"><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage - 1]) + (state.progressPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "<span>Anterior</span></button><span class=\"pager-status\">Página " + (state.progressPage + 1) + " de " + pageCount + "</span><button class=\"secondary-button\" " + action("setProgressPage", [state.progressPage + 1]) + (state.progressPage >= pageCount - 1 ? " disabled" : "") + "><span>Próxima</span>" + sym("arrow_forward") + "</button></div>" +
   "</section>";
 }
@@ -5054,148 +4979,46 @@ function setProgressCategory(key) {
   if (!categories.some(function (category) { return category.key === key; })) return;
   state.progressCategory = key;
   state.progressPage = 0;
+  saveBrowse();
   go("adult", { preserveScroll: true, skipNarration: true });
 }
 
 function setProgressPage(page) {
   const active = categories.find(function (category) { return category.key === state.progressCategory; }) || categories[0];
   const pageCount = Math.max(1, Math.ceil(active.modules.length / 6));
-  state.progressPage = Math.max(0, Math.min(pageCount - 1, Number(page) || 0));
+  state.progressPage = Math.max(0, Math.min(pageCount - 1, Math.floor(Number(page) || 0)));
+  saveBrowse();
+  go("adult", { preserveScroll: true, skipNarration: true });
+}
+
+function setProgressView(view) {
+  state.progressView = view === "achievements" ? "achievements" : "summary";
+  go("adult", { preserveScroll: true, skipNarration: true });
+}
+
+function setAchievementPage(page) {
+  state.achievementPage = Math.max(0, Math.min(1, Math.floor(Number(page) || 0)));
   go("adult", { preserveScroll: true, skipNarration: true });
 }
 
 function adult() {
-  const completedCount = Object.keys(state.completed).length;
-  const overallPct = Math.round((completedCount / totalModules) * 100);
-  const wordsCount = completedCount * 3;
-
-  let mascotMessage = "Olá! Toda grande jornada começa com um passo tranquilo. Explore no seu ritmo e divirta-se!";
-  if (completedCount >= totalModules) {
-    mascotMessage = "Sensacional! Você concluiu 100% de todas as " + totalModules + " aventuras do Byte! Você é um verdadeiro mestre da informática!";
-  } else if (completedCount >= 30) {
-    mascotMessage = "Espetacular! Você já domina muitos programas e recursos do computador. Continue brilhando no seu tempo!";
-  } else if (completedCount >= 10) {
-    mascotMessage = "Que incrível! Você já conhece várias ferramentas importantes e está aprendendo com autonomia e calma!";
-  } else if (completedCount >= 1) {
-    mascotMessage = "Muito bem! Você já completou suas primeiras missões e ganhou suas primeiras medalhas! Cada passo conta.";
-  }
-
-  const heroBannerHtml = "<div class=\"progress-hero-banner card\">" +
-    "<div class=\"progress-hero-left\">" +
-      "<h1>Seu Progresso e Medalhas</h1>" +
-      "<p>Uma visão calma, clara e alegre de tudo o que você já conquistou na informática com o Byte!</p>" +
-      "<div class=\"progress-speech-bubble\" id=\"mascotBubble\">" +
-        "<b>" + esc(mascotMessage) + "</b>" +
-        "<button class=\"mascot-listen-pill progress-listen-btn\" " + action("speak", [mascotMessage]) + " aria-label=\"Ouvir mensagem do Byte\">" +
-          sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
-        "</button>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"progress-hero-mascot\">" +
-      mascotButton("progress-mascot-btn") +
-    "</div>" +
-  "</div>";
-
-  const metricsGridHtml = "<div class=\"progress-metrics-grid\">" +
-    "<div class=\"progress-metric-card metric-adventures\">" +
-      "<div class=\"metric-icon-wrap m-blue\">" + sym("task_alt", "metric-icon") + "</div>" +
-      "<div class=\"metric-info\">" +
-        "<span>Aventuras Feitas</span>" +
-        "<strong>" + completedCount + " de " + totalModules + "</strong>" +
-        "<div class=\"metric-bar\"><i style=\"width:" + overallPct + "%\"></i></div>" +
-        "<small>" + overallPct + "% da jornada percorrida</small>" +
-      "</div>" +
-    "</div>" +
-
-    "<div class=\"progress-metric-card metric-trophies\">" +
-      "<div class=\"metric-icon-wrap m-gold\">" + sym("emoji_events", "metric-icon") + "</div>" +
-      "<div class=\"metric-info\">" +
-        "<span>Troféus de Ouro</span>" +
-        "<strong>" + completedCount + " " + (completedCount === 1 ? "Troféu" : "Troféus") + "</strong>" +
-        "<small>Cada missão concluída dá 1 troféu!</small>" +
-      "</div>" +
-    "</div>" +
-
-    "<div class=\"progress-metric-card metric-words\">" +
-      "<div class=\"metric-icon-wrap m-teal\">" + sym("manage_search", "metric-icon") + "</div>" +
-      "<div class=\"metric-info\">" +
-        "<span>Palavras Descobertas</span>" +
-        "<strong>" + wordsCount + " Palavras</strong>" +
-        "<small>Termos fixados no caça-palavras</small>" +
-      "</div>" +
-    "</div>" +
-
-    "<div class=\"progress-metric-card metric-peace\">" +
-      "<div class=\"metric-icon-wrap m-rose\">" + sym("favorite", "metric-icon") + "</div>" +
-      "<div class=\"metric-info\">" +
-        "<span>Seu Ritmo Próprio</span>" +
-        "<strong>100% Tranquilo</strong>" +
-        "<small>Sem pressa e sem erros chatos</small>" +
-      "</div>" +
-    "</div>" +
-  "</div>";
-
-  const legacyCategoriesHtml = "<div class=\"progress-categories-section\">" +
-    "<div class=\"progress-section-header\">" +
-      "<div>" +
-        "<h3>" + sym("category", "section-title-icon") + " Conquistas por Área de Aprendizado</h3>" +
-        "<p>Veja as fases de cada tema. Toque em qualquer fase para jogar agora ou repetir com tranquilidade.</p>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"progress-categories-grid\">" +
-      categories.map(function (cat) {
-        const catCompleted = cat.modules.filter(function (_, mIdx) {
-          return state.completed[cat.key + "-" + mIdx];
-        }).length;
-        const catTotal = cat.modules.length;
-        const catPct = Math.round((catCompleted / catTotal) * 100);
-        const isDone = catCompleted === catTotal;
-
-        const badgeHtml = isDone ?
-          "<span class=\"progress-cat-done-badge\">" + sym("verified") + " 100% Completo <span class=\"sym\" aria-hidden=\"true\">star</span></span>" :
-          "<span class=\"progress-cat-progress-badge\">" + catCompleted + " de " + catTotal + " (" + catPct + "%)</span>";
-
-        const thumbsHtml = cat.modules.map(function (mod, mIdx) {
-          const modDone = Boolean(state.completed[cat.key + "-" + mIdx]);
-          const phaseStr = String(mIdx + 1).padStart(2, "0");
-          const modPhoto = mod.photo || mod.icon;
-          const statusClass = modDone ? "thumb-done" : "thumb-pending";
-          const stageName = mod.stage || "Conhecer";
-          const stageShort = stageName.slice(0, 3).toUpperCase();
-          const sIdx = mod.stageIndex !== undefined ? mod.stageIndex : 0;
-
-          return "<button class=\"progress-mod-thumb " + statusClass + "\" " + action("openModule", [cat.key, mIdx]) + " title=\"" + esc(mod.title) + "\">" +
-            "<div class=\"thumb-img-box\">" +
-              "<img src=\"" + modPhoto + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-              (modDone ? "<span class=\"thumb-check\">" + sym("check_circle") + "</span>" : "<span class=\"thumb-phase-num\">" + phaseStr + "</span>") +
-              "<span class=\"thumb-stage-corner stage-" + sIdx + "\">" + stageShort + "</span>" +
-            "</div>" +
-            "<span class=\"thumb-label\"><small class=\"thumb-stage-micro\">" + stageName + "</small>" + esc(mod.topic.name) + "</span>" +
-          "</button>";
-        }).join("");
-
-        return "<div class=\"progress-cat-card card\" style=\"--category:" + cat.color + "\">" +
-          "<div class=\"progress-cat-top\">" +
-            "<div class=\"progress-cat-left\">" +
-              "<div class=\"progress-cat-logo-wrap\" style=\"background:" + cat.color + "18\">" +
-                (cat.logo ? "<img class=\"progress-cat-logo\" src=\"" + cat.logo + "\" alt=\"\">" : "") +
-              "</div>" +
-              "<div>" +
-                "<h4>" + esc(cat.title) + "</h4>" +
-                "<small>" + esc(cat.intro) + "</small>" +
-              "</div>" +
-            "</div>" +
-            badgeHtml +
-          "</div>" +
-          "<div class=\"progress-cat-bar-wrap\">" +
-            "<div class=\"progress-cat-bar\"><i style=\"width:" + catPct + "%\"></i></div>" +
-          "</div>" +
-          "<div class=\"progress-mod-thumb-grid\">" + thumbsHtml + "</div>" +
-        "</div>";
-      }).join("") +
-    "</div>" +
-  "</div>";
-
+  const entries = categories.flatMap(function (category) { return category.modules.map(function (_, index) { return moduleOverview(category, index); }); });
+  const completedCount = entries.filter(function (entry) { return entry.done; }).length;
+  const startedCount = entries.filter(function (entry) { return entry.started; }).length;
+  const next = recommendedModule();
+  const allDone = completedCount === totalModules;
+  const achievements = state.progressView === "achievements";
+  const message = allDone ? "Você concluiu todos os módulos. Escolha um para revisar." : "Cada etapa conta. Continue no seu ritmo.";
+  const hero = "<div class=\"progress-hero-banner card\"><div class=\"progress-hero-left\"><h1>Meu progresso</h1>" +
+    "<div class=\"progress-speech-bubble\" id=\"mascotBubble\"><b>" + message + "</b>" +
+    (state.voiceMode !== "off" ? "<button class=\"mascot-listen-pill progress-listen-btn\" " + action("speak", [message]) + " aria-label=\"Ouvir mensagem do Byte\">" + sym("hearing") + "<span>Ouvir o Byte</span></button>" : "") +
+    "</div></div><div class=\"progress-hero-mascot\">" + mascotButton("progress-mascot-btn") + "</div></div>";
+  const metrics = "<div class=\"progress-metrics-grid\"><div class=\"progress-metric-card\">" + sym("check_circle") +
+    "<div class=\"metric-info\"><span>Módulos concluídos</span><strong>" + completedCount + " de " + totalModules + "</strong></div></div>" +
+    "<div class=\"progress-metric-card\">" + sym("play_circle") + "<div class=\"metric-info\"><span>Em andamento</span><strong>" + startedCount + " " + (startedCount === 1 ? "módulo" : "módulos") + "</strong></div></div></div>";
+  const continuation = "<section class=\"progress-resume-card card\"><div><h2>" + (allDone ? "Tudo concluído" : next.started ? "Continue de onde parou" : "Seu próximo módulo") + "</h2>" +
+    "<p>" + esc(next.category.label) + "</p></div><img src=\"" + next.module.photo + "\" alt=\"\"><div><h3>" + esc(next.module.title) + "</h3><p>" + esc(next.detail) + "</p></div>" +
+    "<button class=\"primary progress-continue\" " + action("openModule", [next.category.key, next.index, true]) + ">" + sym(next.done ? "replay" : "play_arrow") + "<span>" + next.action + " módulo</span></button></section>";
   const powers = [
     { title: "Mestre do Mouse", desc: "Clicar com precisão e arrastar no computador", catKey: "computer", icon: "mouse" },
     { title: "Digitador Ágil", desc: "Localizar letras e digitar no teclado físico", catKey: "computer", icon: "keyboard" },
@@ -5208,12 +5031,12 @@ function adult() {
   const powersHtml = "<div class=\"progress-powers-section card\">" +
     "<div class=\"progress-section-header\">" +
       "<div>" +
-        "<h3>" + sym("auto_awesome", "section-title-icon") + " Seus Superpoderes Digitais</h3>" +
-        "<p>Habilidades práticas que você conquista a cada fase jogada.</p>" +
+        "<h3>" + sym("auto_awesome", "section-title-icon") + " Suas conquistas</h3>" +
+        "<p>Reconheça cada etapa da sua jornada.</p>" +
       "</div>" +
     "</div>" +
     "<div class=\"progress-powers-grid\">" +
-      powers.map(function (p) {
+      powers.slice(state.achievementPage * 3, state.achievementPage * 3 + 3).map(function (p) {
         const catItem = categories.find(function (c) { return c.key === p.catKey; });
         const catDoneCount = catItem ? catItem.modules.filter(function (_, i) {
           return state.completed[p.catKey + "-" + i];
@@ -5235,31 +5058,12 @@ function adult() {
     "</div>" +
   "</div>";
 
-  const footerActionsHtml = "<div class=\"progress-footer-actions\">" +
-    "<button class=\"primary progress-nav-btn\" " + action("go", ["modules"]) + ">" +
-      sym("explore", "btn-icon") +
-      "<span>Explorar Mapa de Aventuras</span>" +
-      sym("arrow_forward", "btn-arrow") +
-    "</button>" +
-    "<button class=\"secondary-button icon-button progress-home-btn\" " + action("go", ["home"]) + ">" +
-      sym("home", "btn-icon") +
-      "<span>Voltar ao Início</span>" +
-    "</button>" +
-  "</div>";
-
-  return layout(
-    "<section class=\"section progress-dashboard-section\">" +
-      "<div class=\"progress-dashboard\">" +
-        heroBannerHtml +
-        metricsGridHtml +
-        "<div class=\"progress-desktop-body\">" +
-          "<div class=\"progress-categories-col\">" + progressCategoryPanel() + "</div>" +
-          "<div class=\"progress-powers-col\">" + powersHtml + "</div>" +
-        "</div>" +
-        footerActionsHtml +
-      "</div>" +
-    "</section>"
-  );
+  const achievementPager = "<div class=\"desktop-pager achievement-pager\" role=\"group\" aria-label=\"Páginas de conquistas\"><button class=\"secondary-button\" " + action("setAchievementPage", [state.achievementPage - 1]) + (state.achievementPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "Anterior</button><span>Página " + (state.achievementPage + 1) + " de 2</span><button class=\"secondary-button\" " + action("setAchievementPage", [state.achievementPage + 1]) + (state.achievementPage === 1 ? " disabled" : "") + ">Próxima" + sym("arrow_forward") + "</button></div>";
+  const switchView = "<button class=\"secondary-button progress-view-toggle\" aria-controls=\"progress-detail\" aria-expanded=\"" + achievements + "\" " + action("setProgressView", [achievements ? "summary" : "achievements"]) + ">" + sym(achievements ? "arrow_back" : "emoji_events") + "<span>" + (achievements ? "Voltar ao progresso" : "Ver conquistas") + "</span></button>";
+  const footer = "<div class=\"progress-footer-actions\"><button class=\"secondary-button progress-nav-btn\" " + action("go", ["modules"]) + ">" + sym("apps") + "<span>Escolher módulo</span></button><button class=\"secondary-button progress-home-btn\" " + action("go", ["home"]) + ">" + sym("home") + "<span>Voltar ao início</span></button></div>";
+  return layout("<section class=\"section progress-dashboard-section progress-redesign" + (achievements ? " show-achievements" : "") + "\"><div class=\"progress-dashboard\">" + hero + metrics +
+    "<div class=\"progress-desktop-body\"><div class=\"progress-categories-col\"" + (achievements ? " hidden" : "") + ">" + progressCategoryPanel() + "</div>" +
+    "<div class=\"progress-powers-col\" id=\"progress-detail\">" + (achievements ? powersHtml + achievementPager : continuation) + switchView + "</div></div>" + footer + "</div></section>");
 }
 
 function voicePageContent(page) {
