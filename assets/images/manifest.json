@@ -23,15 +23,15 @@
       "outputs": [
         {
           "file": "assets/images/characters/byte-mascot.webp",
-          "width": 660,
-          "height": 750,
-          "bytes": 40338
+          "width": 512,
+          "height": 512,
+          "bytes": 27820
         },
         {
           "file": "assets/images/characters/byte-mascot.png",
-          "width": 660,
-          "height": 750,
-          "bytes": 59210
+          "width": 512,
+          "height": 512,
+          "bytes": 42005
         }
       ]
     },
@@ -55,15 +55,15 @@
       "outputs": [
         {
           "file": "assets/images/characters/byte-mascot-speaking.webp",
-          "width": 660,
-          "height": 750,
-          "bytes": 40878
+          "width": 512,
+          "height": 512,
+          "bytes": 29482
         },
         {
           "file": "assets/images/characters/byte-mascot-speaking.png",
-          "width": 660,
-          "height": 750,
-          "bytes": 60223
+          "width": 512,
+          "height": 512,
+          "bytes": 42595
         }
       ]
     },
@@ -606,15 +606,15 @@
       "outputs": [
         {
           "file": "assets/images/logos/byte-cia.webp",
-          "width": 640,
-          "height": 263,
-          "bytes": 11210
+          "width": 560,
+          "height": 160,
+          "bytes": 4250
         },
         {
           "file": "assets/images/logos/byte-cia.png",
-          "width": 640,
-          "height": 263,
-          "bytes": 7705
+          "width": 560,
+          "height": 160,
+          "bytes": 6858
         }
       ]
     },
@@ -635,15 +635,15 @@
       "outputs": [
         {
           "file": "assets/images/logos/byte.webp",
-          "width": 640,
-          "height": 239,
-          "bytes": 26072
+          "width": 560,
+          "height": 160,
+          "bytes": 2488
         },
         {
           "file": "assets/images/logos/byte.png",
-          "width": 640,
-          "height": 239,
-          "bytes": 16715
+          "width": 560,
+          "height": 160,
+          "bytes": 4607
         }
       ]
     },
