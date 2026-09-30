@@ -2173,3 +2173,11 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 29/09/2026: Bloco 4F concluído: celebração de conclusão com troféu raster e mensagem positiva.
 29/09/2026: Fase 5 concluída: correção de alinhamento em cartões de progresso desktop, limpeza de whitespace e conformidade estrita com contratos de zero-scroll.
 29/09/2026 — Todas as etapas concluídas; próximo: nenhum; pendências: nenhuma. Suítes aprovadas: node --check, desktop (72 layouts), redesign (131 módulos), voice unit, voice browser, mascot (24 telas), journey e git diff --check.
+
+## 2026-09-29 / 2026-09-30 — Refino visual 720p, 480p e transparência de assets
+30/09/2026: Auditoria de canal alfa executada em todos os 322 arquivos de imagem; test-chip.png e test-chip.webp regenerados com fundo transparente limpo; 0 imagens opacas em contexto de transparência; 0 SVGs residuais no disco e no DOM.
+30/09/2026: Diagnóstico e correção do bug de quebra de texto na tela de Progresso (adult) em <992px e 480p: adicionada estrutura base com cards de altura estável (~75px vs 1394px anteriores), reduzindo a altura do documento de 11.653px para ~2.085px.
+30/09/2026: Resolução da dead-zone responsiva (701px a 991px) e 480p landscape (854x480): toolbar e topbar compactadas (mainTop reduzido de 338px para 104-156px), ocultação de rótulos redundantes no mobile e preservação obrigatória do voice-panel.
+30/09/2026: Refino da tela de Atividades em 720p desktop (1280x720): foto redimensionada de 4px para ~107px acolhedores e nítidos, com preenchimento natural da coluna visual e zero scroll em todos os 72 layouts desktop.
+30/09/2026: Telas de Módulos (modules) e Ajustes (settings) estruturadas para mobile com abas por teclado, áreas de toque >=44px e responsividade fluida em 1 e 2 colunas.
+30/09/2026 — Todas as correções concluídas; pendências: nenhuma. Suítes aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), redesign.test.js (131 módulos), voice.unit.test.js, voice.browser.test.js, mascot.browser.test.js (24 telas), journey.browser.test.js e git diff --check.
