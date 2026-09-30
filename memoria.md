@@ -2210,3 +2210,8 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
   - Estado de fala (byte-mascot-speaking) com cavidade bucal expressiva, linguinha amigável e realce de sinal na antena.
   - Resolução de alta fidelidade (660×750, densidade 3x) com canal alfa transparente limpo (channels: 4, hasAlpha: true); manifest.json atualizado com tamanhos de arquivo exatos.
 30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes 100% aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.browser.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.browser.test.js (131 módulos) e git diff --check.
+
+## 2026-09-30 — Remoção do Mascote da Logo e Mascote da Tela Inicial Idêntico ao Favicon
+30/09/2026: Logo horizontal (byte.png, byte.webp, byte-cia.png, byte-cia.webp) remodelada sem a ilustração do mascote, exibindo exclusivamente a tipografia oficial "byte." com ponto esmeralda em verde oficial (--primary: #28665f, #10b981), com proporção elegante e canal alfa transparente.
+30/09/2026: Mascote Byte da interface (tela inicial e todas as rotas: byte-mascot.webp, byte-mascot.png, byte-mascot-speaking.webp, byte-mascot-speaking.png) refeito com base vetorial quadrada rigorosamente idêntica ao favicon (viewBox 0 0 256 256, 512×512px), garantindo correspondência 1:1 absoluta de proporção, enquadramento, chassi squircle, olhos vivazes, bochechinhas e anteninha.
+30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes 100% aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.browser.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.browser.test.js (131 módulos) e git diff --check.
