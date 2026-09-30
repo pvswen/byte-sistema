@@ -2181,3 +2181,10 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 30/09/2026: Refino da tela de Atividades em 720p desktop (1280x720): foto redimensionada de 4px para ~107px acolhedores e nítidos, com preenchimento natural da coluna visual e zero scroll em todos os 72 layouts desktop.
 30/09/2026: Telas de Módulos (modules) e Ajustes (settings) estruturadas para mobile com abas por teclado, áreas de toque >=44px e responsividade fluida em 1 e 2 colunas.
 30/09/2026 — Todas as correções concluídas; pendências: nenhuma. Suítes aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), redesign.test.js (131 módulos), voice.unit.test.js, voice.browser.test.js, mascot.browser.test.js (24 telas), journey.browser.test.js e git diff --check.
+
+## 2026-09-30 — Logo, Favicon, Mascote Ocioso e Balão de Fala Interativo
+30/09/2026: Nova logo completa (byte.png, byte.webp) e novo favicon (favicon.png, favicon.webp, byte-icon) renderizados com Sharp em alta densidade com canal alfa transparente rigoroso (channels: 4, hasAlpha: true); index.html e asset.logo atualizados.
+30/09/2026: Animação ociosa (idle breathe) implementada via CSS e timer inteligente de inatividade (2.8s) no contêiner do mascote, conferindo respiração suave e acolhedora sem alterar o fluxo do layout; supressão automática instantânea sob prefers-reduced-motion e modo calmo.
+30/09/2026: Salto alegre (byte-cheerful-jump) configurado no clique do mascote com microinteração de balanço e feedback sonoro.
+30/09/2026: Balão de fala remodelado com interatividade total: role="button", tabindex="0", foco acessível e clique para reouvir a síntese de voz (repeatMascotSpeech) com chip visual de alto-falante (volume_up).
+30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.test.js (131 módulos) e git diff --check.
