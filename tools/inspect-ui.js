@@ -19,7 +19,7 @@ const path = require("path");
   await page.evaluate(async()=> {await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
   const metrics = await page.evaluate(()=>{
     const box=el=>{const r=el.getBoundingClientRect();return {class:el.className,text:el.textContent.trim().slice(0,65),x:r.x,y:r.y,w:r.width,h:r.height};};
-    return {page:state.page,root:{w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight},panels:[...document.querySelectorAll('main > *, main .card')].map(box),outside:[...document.querySelectorAll('main button, main input, main select')].filter(el=>{const r=el.getBoundingClientRect();return r.width && (r.right>innerWidth+1||r.bottom>innerHeight+1||r.x<0||r.y<0);}).map(box)};
+    return {page:state.page,root:{w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight},mascots:[...document.querySelectorAll('img.mascot')].map(el=>({...box(el),parent:el.parentElement.className})),panels:[...document.querySelectorAll('main > *, main .card')].map(box),outside:[...document.querySelectorAll('main button, main input, main select')].filter(el=>{const r=el.getBoundingClientRect();return r.width && (r.right>innerWidth+1||r.bottom>innerHeight+1||r.x<0||r.y<0);}).map(box)};
   });
   console.log(JSON.stringify({errors,...metrics},null,2));
   await page.screenshot({path:path.resolve(__dirname,'../validation/remodel-'+route+'-'+width+'.png'),fullPage:true});

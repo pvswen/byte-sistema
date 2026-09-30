@@ -28,17 +28,19 @@ async function main() {
     await page.goto(pathToFileURL(path.resolve(__dirname, "../../index.html")).href);
     await page.evaluate(() => openModule("computer", 0));
     const unlocked = () => page.locator(".macro-step-pill").evaluateAll(buttons => buttons.map(button => !button.disabled));
-    assert.deepStrictEqual(await unlocked(), [true, false, false, false]);
-    assert.strictEqual(await page.locator(".macro-step-pill[disabled][title]").count(), 3);
-    for (const destination of ["activity", "game", "crossword", "complete"]) {
+    assert.deepStrictEqual(await unlocked(), [true, false, false]);
+    assert.strictEqual(await page.locator(".macro-step-pill[disabled][title]").count(), 2);
+    for (const destination of ["activity", "crossword", "complete"]) {
       assert.strictEqual(await page.evaluate(destination => { go(destination); return state.page; }, destination), "lesson", "rota bloqueada: " + destination);
     }
-    assert.strictEqual(await page.evaluate(() => { gameAction(); gameChoose(0); finishModule(); return Boolean(state.completed["computer-0"] || state.gameSolved); }), false);
+    assert.strictEqual(await page.evaluate(() => { finishModule(); return Boolean(state.completed["computer-0"]); }), false);
+    assert.deepStrictEqual(await page.evaluate(() => Object.keys(state).filter(key => /^game/i.test(key))), [], "Sem estado de jogos");
+    assert.strictEqual(await page.evaluate(() => typeof gameAction), "undefined", "Ações de jogos removidas");
     await page.evaluate(() => { setLessonStep(2); nextLesson(); });
     assert.strictEqual(await page.evaluate(() => state.page), "lesson", "última aba não libera as anteriores");
     await page.evaluate(() => { nextLesson(); nextLesson(); nextLesson(); });
     assert.strictEqual(await page.evaluate(() => state.page), "activity");
-    assert.deepStrictEqual(await unlocked(), [true, true, false, false]);
+    assert.deepStrictEqual(await unlocked(), [true, true, false]);
     await page.evaluate(() => answer(encodeURIComponent("resposta incorreta"), document.querySelector(".answer-option")));
     assert.strictEqual(await page.evaluate(() => state.questionsCompleted.length), 0);
     // Use the answer handler with the actual answer and a real answer control.
@@ -62,12 +64,9 @@ async function main() {
         await page.evaluate(() => nextQuestion());
       }
     }
-    assert.deepStrictEqual(await unlocked(), [true, true, true, false]);
+    assert.deepStrictEqual(await unlocked(), [true, true, true]);
     await page.locator(".macro-step-pill").nth(2).click();
-    assert.strictEqual(await page.evaluate(() => { go("crossword"); return state.page; }), "game");
-    await page.locator('[onclick*="gameAction"]').first().click();
-    assert.deepStrictEqual(await unlocked(), [true, true, true, true]);
-    await page.locator(".macro-step-pill").nth(3).click();
+    assert.strictEqual(await page.evaluate(() => state.page), "crossword", "Perguntas liberam diretamente o caça-palavras");
     assert.strictEqual(await page.evaluate(() => { finishModule(); return Boolean(state.completed["computer-0"]); }), false);
     await page.evaluate(() => evaluateCrosswordSelection(state.puzzle.placements[currentModule().words[0]]));
     await page.reload();
@@ -79,11 +78,34 @@ async function main() {
     });
     assert.deepStrictEqual(await page.evaluate(() => [state.page, state.completed["computer-0"]]), ["complete", true]);
     await page.evaluate(() => openModule("computer", 1));
-    assert.deepStrictEqual(await unlocked(), [true, false, false, false], "progresso separado por módulo");
+    assert.deepStrictEqual(await unlocked(), [true, false, false], "progresso separado por módulo");
     await page.evaluate(() => openModule("computer", 0));
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       await page.locator(".macro-step-pill").nth(i).click();
-      assert.strictEqual(await page.evaluate(() => state.page), ["lesson", "activity", "game", "crossword"][i]);
+      assert.strictEqual(await page.evaluate(() => state.page), ["lesson", "activity", "crossword"][i]);
+    }
+    // Old game progress becomes crossword progress whether or not the old game was solved.
+    for (const solved of [false, true]) {
+      await page.evaluate(gameSolved => {
+        const module = categories[0].modules[1];
+        localStorage.setItem("byte-module-progress", JSON.stringify({ "computer-1": {
+          lessons: [0, 1, 2], questions: module.questions.map((_, index) => index),
+          lessonIndex: 2, questionIndex: 15, gameSolved, gameStep: 2,
+          page: "game", foundWords: [module.words[0]], round: 2
+        } }));
+        localStorage.setItem("byte-active-module", JSON.stringify({ categoryKey: "computer", index: 1, page: "game" }));
+      }, solved);
+      await page.reload();
+      await page.evaluate(() => resumeSession());
+      assert.deepStrictEqual(await page.evaluate(() => [state.page, state.lessonsCompleted.length, state.questionsCompleted.length, state.foundWords.length, state.round]), ["crossword", 3, 16, 1, 2], "Sessão antiga migra e preserva progresso; gameSolved=" + solved);
+      assert.deepStrictEqual(await unlocked(), [true, true, true]);
+      assert.strictEqual(await page.evaluate(() => {
+        const word = currentModule().words[0];
+        return JSON.stringify(state.foundPaths[word]) === JSON.stringify(state.puzzle.placements[word]) && state.foundPaths[word].every(cell => document.querySelector('.puzzle-cell[data-row="' + cell.row + '"][data-col="' + cell.col + '"]').classList.contains("found-cell"));
+      }), true, "Sessão antiga na rota de jogo recupera o trajeto e as marcações da palavra encontrada");
+      const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem("byte-module-progress"))["computer-1"]);
+      assert.strictEqual(persisted.page, "crossword", "Rota migrada gravada no armazenamento");
+      assert.ok(!Object.keys(persisted).some(key => /^game/i.test(key)), "Campos antigos de jogos eliminados ao salvar");
     }
     // Invalid/duplicate persisted indices cannot satisfy the prerequisites.
     await page.evaluate(() => {
@@ -92,7 +114,7 @@ async function main() {
     });
     await page.reload();
     await page.evaluate(() => resumeSession());
-    assert.deepStrictEqual(await unlocked(), [true, false, false, false]);
+    assert.deepStrictEqual(await unlocked(), [true, false, false]);
     assert.strictEqual(await page.evaluate(() => state.page), "lesson");
     for (const width of [320, 390, 480, 700, 701, 991, 992, 1024, 1280]) {
       await page.setViewportSize({ width, height: width >= 992 ? 768 : 900 });
@@ -112,7 +134,7 @@ async function main() {
       assert.deepStrictEqual(failures, [], "barra em " + width + "px");
     }
     assert.deepStrictEqual(errors, [], "console sem erros");
-    console.log("OK: desbloqueio, guardas, persistência, revisão e barra responsiva");
+    console.log("OK: três etapas, desbloqueio, guardas, persistência, migração de jogos, revisão e barra responsiva");
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error("FAIL: " + error.stack); process.exitCode = 1; });

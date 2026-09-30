@@ -19,6 +19,23 @@ function files(directory) {
 async function main() {
   assert.ok(chromium, "Playwright obrigatório");
   assert.deepStrictEqual(files(root).filter(file => /\.svg$/i.test(file)), [], "Nenhum SVG deve permanecer no projeto");
+  const imageManifest = JSON.parse(fs.readFileSync(path.join(root, "assets/images/manifest.json"), "utf8"));
+  const iconAssets = imageManifest.assets.filter(item => item.name.startsWith("icons/"));
+  assert.strictEqual(iconAssets.length, 92, "92 ícones preservados");
+  for (const icon of iconAssets) assert.ok(JSON.stringify(icon.source).includes("google/material-design-icons"), "Ícone oficial sem emoji: " + icon.name);
+  const photoAssets = imageManifest.assets.filter(item => item.role === "educational-photo");
+  const photoPaths = new Set(photoAssets.flatMap(item => item.outputs.map(output => output.file)));
+  assert.strictEqual(photoAssets.length, 21, "21 fontes reais verificadas");
+  for (const asset of photoAssets) {
+    assert.strictEqual(asset.generated, false, "Sem imagem educativa gerada por IA");
+    assert.ok(["photograph", "screenshot"].includes(asset.kind));
+    assert.ok(asset.source.url.startsWith("https://") && asset.license.author && asset.license.url, "Fonte, autor e licença individuais");
+    for (const output of asset.outputs) {
+      const buffer = fs.readFileSync(path.join(root, output.file));
+      assert.strictEqual(buffer.length, output.bytes, "Peso registrado: " + output.file);
+      assert.strictEqual(crypto.createHash("sha256").update(buffer).digest("hex"), output.sha256, "Integridade da foto: " + output.file);
+    }
+  }
   const executablePath = [process.env.BYTE_BROWSER, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].filter(Boolean).find(file => fs.existsSync(file));
   const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   const report = { status: "running", routes: [], contrast: [], errors: [] };
@@ -38,18 +55,25 @@ async function main() {
     page.on("requestfailed", request => { if (!request.failure().errorText.includes("ERR_ABORTED")) report.errors.push(request.url() + ": " + request.failure().errorText); });
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
 
+    const educationalImages = await page.evaluate(() => categories.flatMap(category => category.modules.flatMap(module => [module.photo, ...module.lessons.map(lesson => lesson.image), ...module.questions.map(question => question.image)])));
+    assert.strictEqual(educationalImages.length, 2620, "Capas, 393 lições e 2096 perguntas cobertas");
+    for (const src of educationalImages) assert.ok(photoPaths.has(src), "Imagem real com licença: " + src);
+    const softwareLogos = await page.evaluate(() => categories.filter(category => category.key !== "computer").map(category => [category.key, category.logo]));
+    for (const [key, src] of softwareLogos) assert.ok(src.startsWith("assets/images/logos/"), "Logomarca restaurada: " + key);
+
     const catalog = await page.evaluate(() => categories.map(category => ({ key: category.key, modules: category.modules.map(module => ({
       id: module.id, title: module.title,
       topic: (({ name, term, meaning, action, example, safe }) => ({ name, term, meaning, action, example, safe }))(module.topic),
       lessons: module.lessons.map(({ title, text }) => ({ title, text })),
       questions: module.questions.map(({ text, options, answer, hint, topicName }) => ({ text, options, answer, hint, topicName })),
-      words: module.words, gameType: module.game?.data?.type
+      words: module.words
     })) })));
     assert.strictEqual(catalog.reduce((sum, category) => sum + category.modules.length, 0), 131, "131 módulos preservados");
     for (const category of catalog) for (const module of category.modules) {
       const expected = baseline.categories.find(item => item.key === category.key).modules.find(item => item.id === module.id);
       assert.ok(expected, "Módulo esperado: " + module.id);
       assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(module)).digest("hex"), expected.hash, "Conteúdo pedagógico preservado: " + module.id);
+      assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify({ ...module, gameType: expected.excludedGameType })).digest("hex"), expected.legacyHash, "Projeção anterior auditada: " + module.id);
       assert.strictEqual(module.lessons.length, 3);
       assert.strictEqual(module.questions.length, 16);
       assert.strictEqual(module.words.length, 5);
@@ -59,8 +83,15 @@ async function main() {
       }
     }
     assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(catalog)).digest("hex"), baseline.hash, "Ordem e conteúdo do catálogo preservados");
+    const legacyCatalog = catalog.map(category => ({ ...category, modules: category.modules.map(module => {
+      const expected = baseline.categories.find(item => item.key === category.key).modules.find(item => item.id === module.id);
+      return { ...module, gameType: expected.excludedGameType };
+    }) }));
+    assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(legacyCatalog)).digest("hex"), baseline.legacyCatalogHash, "Catálogo anterior reconstruído; somente gameType excluído");
+    assert.deepStrictEqual(await page.evaluate(() => categories.flatMap(category => category.modules.filter(module => Object.prototype.hasOwnProperty.call(module, "game")).map(module => module.id))), [], "Jogos removidos de todos os módulos");
+    assert.deepStrictEqual(await page.evaluate(() => Object.keys(state).filter(key => /^game/i.test(key))), [], "Estado de jogos removido");
 
-    const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "game", "crossword", "complete", "settings", "adult"];
+    const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "crossword", "complete", "settings", "adult"];
     for (const width of [1366, 390]) {
       await page.setViewportSize({ width, height: width === 1366 ? 768 : 844 });
       for (const route of routes) {
@@ -70,49 +101,56 @@ async function main() {
           const visible = element => { const box = element.getBoundingClientRect(); return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== "hidden"; };
           const images = Array.from(document.images);
           return {
-            svg: document.querySelectorAll("svg, img[src$='.svg'], use").length,
+            svg: document.querySelectorAll("svg:not(.mascot):not(.byte-static):not(#byte-mascot-template *), img[src$='.svg'], use").length,
             broken: images.filter(image => !image.naturalWidth).map(image => image.getAttribute("src")),
             missingAlt: images.filter(image => !(image.getAttribute("alt") || "").trim()).map(image => image.getAttribute("src")),
             primary: Array.from(document.querySelectorAll("main button.primary, main a.primary")).filter(visible).map(button => button.textContent.trim()),
             removedMenu: Boolean(document.querySelector(".progress-powers-col, .power-card, .progress-view-toggle")),
-            mascot: Boolean(document.querySelector("img.mascot")),
+            mascot: Boolean(document.querySelector(".mascot")),
             grid: state.page === "crossword" ? document.querySelectorAll(".puzzle-cell").length : null
           };
         });
-        assert.strictEqual(result.svg, 0, "Nenhum SVG no DOM: " + route);
+        assert.strictEqual(result.svg, 0, "Nenhum SVG pedagógico no DOM: " + route);
         assert.deepStrictEqual(result.broken, [], "Imagens carregadas: " + route);
         assert.deepStrictEqual(result.missingAlt, [], "Imagens com texto alternativo: " + route);
         assert.ok(result.primary.length <= 1, "Uma ação primária por estado: " + route + ": " + result.primary.join(" / "));
         if (route === "home") assert.strictEqual(result.primary.length, 1, "Início tem continuidade clara");
         assert.strictEqual(result.removedMenu, false, "Menu removido: " + route);
-        assert.ok(result.mascot, "Mascote raster presente: " + route);
+        assert.ok(result.mascot, "Mascote presente: " + route);
         if (result.grid !== null) assert.strictEqual(result.grid, 100, "Grade 10×10 preservada");
         report.routes.push({ width, route, primary: result.primary.length });
       }
     }
 
     await page.setViewportSize({ width: 1366, height: 768 });
-    // Every authored game variant must load its artwork in both start and end states.
-    const games = await page.evaluate(() => categories.flatMap(category => category.modules.map((module, index) => ({ category: category.key, index }))));
-    for (const entry of games) {
+    // Every module keeps five playable words and intact raster resources.
+    const modules = await page.evaluate(() => categories.flatMap(category => category.modules.map((module, index) => ({ category: category.key, index }))));
+    for (const entry of modules) {
       for (const solved of [false, true]) {
         const outcome = await page.evaluate(async ({ entry, solved }) => {
           openModule(entry.category, entry.index);
-          state.gameSolved = solved;
-          go(prepareModuleStage("game"), { skipNarration: true });
+          state.foundWords = solved ? currentModule().words.slice() : [];
+          go(prepareModuleStage("crossword"), { skipNarration: true });
           await Promise.all(Array.from(document.images).map(image => image.decode().catch(() => {})));
           return {
             images: Array.from(document.images).filter(image => !image.naturalWidth).map(image => image.src),
             primary: document.querySelectorAll("main button.primary").length,
-            arena: Boolean(document.querySelector(".game-arena-stage"))
+            cells: document.querySelectorAll(".puzzle-cell").length,
+            words: document.querySelectorAll(".word-chip").length,
+            invalidPlacements: currentModule().words.filter(word => {
+              const cells = state.puzzle.placements[word] || [];
+              return cells.length !== word.length || cells.some(cell => cell.row < 0 || cell.row >= 10 || cell.col < 0 || cell.col >= 10) || cells.map(cell => state.puzzle.grid[cell.row][cell.col]).join("") !== word;
+            })
           };
         }, { entry, solved });
-        assert.deepStrictEqual(outcome.images, [], "Recursos do jogo " + entry.category + ":" + entry.index);
-        assert.ok(outcome.primary <= 1, "Uma ação primária no jogo " + entry.category + ":" + entry.index);
-        assert.ok(outcome.arena, "Arena preservada em todos os módulos");
+        assert.deepStrictEqual(outcome.images, [], "Recursos do caça-palavras " + entry.category + ":" + entry.index);
+        assert.ok(outcome.primary <= 1, "Uma ação primária no caça-palavras " + entry.category + ":" + entry.index);
+        assert.strictEqual(outcome.cells, 100, "Grade 10×10 em todos os módulos");
+        assert.strictEqual(outcome.words, 5, "Cinco palavras em todos os módulos");
+        assert.deepStrictEqual(outcome.invalidPlacements, [], "Todas as palavras podem ser encontradas");
       }
     }
-    report.gameStates = games.length * 2;
+    report.crosswordStates = modules.length * 2;
     await page.evaluate(() => go("settings", { skipNarration: true }));
     await page.locator("#settings-tab-visual").focus();
     await page.keyboard.press("ArrowRight");
@@ -142,7 +180,7 @@ async function main() {
     }
     assert.deepStrictEqual(report.errors, [], "Sem erros de execução, console ou recurso");
     report.status = "passed";
-    console.log("redesign browser test: ok (131 módulos íntegros, 24 telas raster, ações primárias, contraste e abas por teclado)");
+    console.log("redesign browser test: ok (131 módulos íntegros, 2620 imagens educativas reais, 22 telas raster, 262 estados do caça-palavras, contraste e teclado)");
   } catch (error) { report.status = "failed"; report.failure = String(error.stack || error); throw error; }
   finally { await browser.close(); fs.writeFileSync(path.join(root, "validation/remodelagem-report.json"), JSON.stringify(report, null, 2) + "\n"); }
 }

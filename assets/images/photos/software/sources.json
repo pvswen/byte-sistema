@@ -1,0 +1,556 @@
+{
+  "version": 1,
+  "importedAt": "2026-09-30T22:04:46.300Z",
+  "assets": [
+    {
+      "id": "windows-desktop",
+      "sourceUrl": "https://unsplash.com/photos/hands-holding-a-modern-laptop-with-windows-11-MBm5AtVdiVY",
+      "imageUrl": "https://images.unsplash.com/photo-1760604359590-0f0dc7dbbf3c?fm=jpg&fit=max&w=1600&q=85",
+      "author": "Daniel Romero",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "purpose": [
+        "windows",
+        "desktop",
+        "taskbar",
+        "computer-workspace"
+      ],
+      "alt": "Notebook real com a área de trabalho e barra de tarefas do Windows na tela",
+      "realEvidence": "Unsplash classifica como fotografia: Hands holding a modern laptop with windows 11; autor Daniel Romero; publicada em 16 de outubro de 2025. Inspeção visual confirma notebook físico, mãos, área de trabalho e barra de tarefas. A versão do Windows não é inferida somente pelo papel de parede.",
+      "path": "assets/images/photos/software/windows-desktop.webp",
+      "fallbackPath": "assets/images/photos/software/windows-desktop.jpg",
+      "originalPath": "assets/images/photos/software/windows-desktop.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 575,
+      "bytes": 43464,
+      "originalWidth": 1600,
+      "originalHeight": 959,
+      "originalBytes": 208243,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/windows-desktop.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 575,
+          "bytes": 43464
+        },
+        {
+          "path": "assets/images/photos/software/windows-desktop.jpg",
+          "format": "jpeg",
+          "width": 1600,
+          "height": 959,
+          "bytes": 208243
+        }
+      ],
+      "sha256": "82ba4a6552b3a28fa7c1bfa7229b4a3382e770369cae3b636ebe3d661effc517",
+      "originalSha256": "43201c0feb62e78949f4a8e7357537b7d9657f1546cc7916d3e837092b4b2198",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "windows-laptop",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP_Compaq_TC4400.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/HP_Compaq_TC4400.jpg",
+      "author": "Ashley Pomeroy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "purpose": [
+        "windows",
+        "desktop",
+        "windows-apps"
+      ],
+      "alt": "Notebook HP Compaq real executando Windows 10",
+      "realEvidence": "Commons identifica a foto como HP Compaq TC4400 running Windows 10; trabalho próprio; EXIF FUJIFILM FinePix S5Pro, 3 de janeiro de 2016, 0,7 s, f/8.",
+      "path": "assets/images/photos/software/windows-laptop.webp",
+      "fallbackPath": "assets/images/photos/software/windows-laptop.jpg",
+      "originalPath": "assets/images/photos/software/windows-laptop.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 910,
+      "bytes": 70900,
+      "originalWidth": 1000,
+      "originalHeight": 948,
+      "originalBytes": 172044,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/windows-laptop.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 910,
+          "bytes": 70900
+        },
+        {
+          "path": "assets/images/photos/software/windows-laptop.jpg",
+          "format": "jpeg",
+          "width": 1000,
+          "height": 948,
+          "bytes": 172044
+        }
+      ],
+      "sha256": "702a68938fc546e78a416252a6b92bd46986f69ca3744b39b4cfb68e1e86d84e",
+      "originalSha256": "671c260b082d89b532a1006485deab3f9ede3be6a5f7551c993b86343a875683",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "windows-windows",
+      "sourceUrl": "https://unsplash.com/photos/black-laptop-computer-turned-on-displaying-microsoft-word--R-mVjSc828",
+      "imageUrl": "https://images.unsplash.com/photo-1599338838409-c6ccdf0c5ef9?fm=jpg&fit=max&w=1600&q=85",
+      "author": "Will Ulmer",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "purpose": [
+        "windows",
+        "windows-multitasking",
+        "folders",
+        "file-explorer"
+      ],
+      "alt": "Notebook real com janelas de editor, Explorador de Arquivos e navegador abertas",
+      "realEvidence": "Fotografia Apple iPhone 7 Plus, autor Will Ulmer, publicada em 5 de setembro de 2020. Inspeção visual confirma editor de código, Explorador de Arquivos e navegador reais; o título automático da fonte diz Word incorretamente. Não usar como Word.",
+      "path": "assets/images/photos/software/windows-windows.webp",
+      "fallbackPath": "assets/images/photos/software/windows-windows.jpg",
+      "originalPath": "assets/images/photos/software/windows-windows.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 78960,
+      "originalWidth": 1600,
+      "originalHeight": 1200,
+      "originalBytes": 401383,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/windows-windows.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 78960
+        },
+        {
+          "path": "assets/images/photos/software/windows-windows.jpg",
+          "format": "jpeg",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 401383
+        }
+      ],
+      "sha256": "262674aa1504e977543b4ea8322a872868952d4797941e14073466959fa98850",
+      "originalSha256": "9efd379c722cf308ec23b1963e7e1329eee332ab63cab9ca18fd6649be2ebcd1",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "word-document",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Editing_in_Microsoft_Word.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Editing_in_Microsoft_Word.png",
+      "author": "ManuelJünior7000; texto: colaboradores da Simple English Wikipedia; foto no documento: Pelle Wessman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "componentCredits": [
+        {
+          "author": "Pelle Wessman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Microsoft_Word_for_Macintosh_-86_(2954945081).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "author": "Colaboradores da Simple English Wikipedia",
+          "sourceUrl": "https://simple.wikipedia.org/wiki/Microsoft_Word",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "purpose": [
+        "word",
+        "document",
+        "text",
+        "page",
+        "image-in-document"
+      ],
+      "alt": "Captura real do Word com documento, texto e foto inserida na página",
+      "kind": "screenshot",
+      "extension": "png",
+      "realEvidence": "Commons declara captura real de edição em Microsoft Word, 29 de janeiro de 2026, sem elementos protegíveis da interface; composição licenciada CC BY-SA 4.0. Contém texto livre da Simple English Wikipedia e fotografia livre de Pelle Wessman.",
+      "path": "assets/images/photos/software/word-document.webp",
+      "fallbackPath": "assets/images/photos/software/word-document.jpg",
+      "originalPath": "assets/images/photos/software/word-document.png",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 677,
+      "height": 517,
+      "bytes": 32330,
+      "originalWidth": 677,
+      "originalHeight": 517,
+      "originalBytes": 107439,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/word-document.webp",
+          "format": "webp",
+          "width": 677,
+          "height": 517,
+          "bytes": 32330
+        },
+        {
+          "path": "assets/images/photos/software/word-document.jpg",
+          "format": "jpeg",
+          "width": 677,
+          "height": 517,
+          "bytes": 61752
+        }
+      ],
+      "sha256": "c301d977cccd95336348cb5ca7ffdfa9fec17d172c5244851b3f0e0ca90dffe4",
+      "originalSha256": "da35f2f512ffa28d96839aaecaa42c48c1982aaaab321508a6d857fa8cc6da56",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "word-formatting",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Examples_of_formatting.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Examples_of_formatting.png",
+      "author": "Dibbydib",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "purpose": [
+        "word",
+        "bold",
+        "italic",
+        "underline",
+        "text-formatting",
+        "font-colour"
+      ],
+      "alt": "Captura real de texto no Word com exemplos de negrito, itálico, sublinhado e cores",
+      "kind": "screenshot",
+      "extension": "png",
+      "realEvidence": "Commons descreve captura de exemplos de formatação criada em Microsoft Word por Dibbydib em 17 de outubro de 2019: Bold, Italic, Underline, Superscript, Subscript, Strikethrough, Font Colour, Highlighting; CC BY-SA 4.0.",
+      "path": "assets/images/photos/software/word-formatting.webp",
+      "fallbackPath": "assets/images/photos/software/word-formatting.jpg",
+      "originalPath": "assets/images/photos/software/word-formatting.png",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 362,
+      "bytes": 20740,
+      "originalWidth": 1025,
+      "originalHeight": 387,
+      "originalBytes": 23291,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/word-formatting.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 362,
+          "bytes": 20740
+        },
+        {
+          "path": "assets/images/photos/software/word-formatting.jpg",
+          "format": "jpeg",
+          "width": 960,
+          "height": 362,
+          "bytes": 39816
+        }
+      ],
+      "sha256": "fa875b4ed3ec1803f4729593c183cb25ccf86b6546509a2cb3be820eeafbc4be",
+      "originalSha256": "2d0dfdbb736544c729ecf8dd4995aa4fa65d6f146d3816aeda6b93bfb50718e5",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "word-typing",
+      "sourceUrl": "https://www.pexels.com/photo/hands-typing-on-a-laptop-6405641/",
+      "imageUrl": "https://images.pexels.com/photos/6405641/pexels-photo-6405641.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "purpose": [
+        "word",
+        "typing",
+        "keyboard",
+        "text-entry"
+      ],
+      "alt": "Mãos digitando no teclado de um notebook sobre uma mesa de madeira",
+      "realEvidence": "Pexels fornece EXIF Nikon D610, 35 mm, f/2.5, ISO 500, 1/160 s; captura em 24 de dezembro de 2020, publicada em 5 de janeiro de 2021.",
+      "path": "assets/images/photos/software/word-typing.webp",
+      "fallbackPath": "assets/images/photos/software/word-typing.jpg",
+      "originalPath": "assets/images/photos/software/word-typing.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 641,
+      "bytes": 75440,
+      "originalWidth": 1600,
+      "originalHeight": 1068,
+      "originalBytes": 242336,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/word-typing.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 641,
+          "bytes": 75440
+        },
+        {
+          "path": "assets/images/photos/software/word-typing.jpg",
+          "format": "jpeg",
+          "width": 1600,
+          "height": 1068,
+          "bytes": 242336
+        }
+      ],
+      "sha256": "6fd4e5049fcba6b969bcc939665294b5938b39780e4cd74f3fafdafd5700d222",
+      "originalSha256": "bf97e958bff0212645da7c8c08675fdc96f2096b527a5087674eb6c665d2fe16",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "powerpoint-slides",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slideshow.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Slideshow.jpg",
+      "author": "Gareth Saunders",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "purpose": [
+        "powerpoint",
+        "slides",
+        "presentation",
+        "slide-layout"
+      ],
+      "alt": "Foto de um slide de PowerPoint projetado em uma tela de apresentação",
+      "realEvidence": "Foto original Flickr Welcome to Powerpoint on PowerPoint, 15 de junho de 2007; licença revisada por FlickreviewR; EXIF Fujifilm FinePix S5600, 1/50 s, f/3.2, ISO 400.",
+      "path": "assets/images/photos/software/powerpoint-slides.webp",
+      "fallbackPath": "assets/images/photos/software/powerpoint-slides.jpg",
+      "originalPath": "assets/images/photos/software/powerpoint-slides.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 24512,
+      "originalWidth": 800,
+      "originalHeight": 600,
+      "originalBytes": 57621,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/powerpoint-slides.webp",
+          "format": "webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 24512
+        },
+        {
+          "path": "assets/images/photos/software/powerpoint-slides.jpg",
+          "format": "jpeg",
+          "width": 800,
+          "height": 600,
+          "bytes": 57621
+        }
+      ],
+      "sha256": "7c3449f2abbb30506c348b332d1164419738b74e9beab2cc75fcf3674ae7feea",
+      "originalSha256": "8fad756f07de3b17e179332c234faf09094b69eeeaad7742dc6d0609ec9fbf67",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "presentation-laptop",
+      "sourceUrl": "https://www.pexels.com/photo/person-in-front-of-his-laptop-3184170/",
+      "imageUrl": "https://images.pexels.com/photos/3184170/pexels-photo-3184170.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "purpose": [
+        "powerpoint",
+        "presentation",
+        "presenter",
+        "slides"
+      ],
+      "alt": "Pessoa acompanhando uma apresentação real na tela de um notebook",
+      "realEvidence": "Fotografia do banco Pexels, autor fauxels; descrição publicada: A person viewing a business presentation on a laptop screen, ideal for online learning and work settings.",
+      "path": "assets/images/photos/software/presentation-laptop.webp",
+      "fallbackPath": "assets/images/photos/software/presentation-laptop.jpg",
+      "originalPath": "assets/images/photos/software/presentation-laptop.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 52010,
+      "originalWidth": 1600,
+      "originalHeight": 1067,
+      "originalBytes": 165909,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/presentation-laptop.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 52010
+        },
+        {
+          "path": "assets/images/photos/software/presentation-laptop.jpg",
+          "format": "jpeg",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 165909
+        }
+      ],
+      "sha256": "32a903ace03460ba7aaa0ec19b288ed7551077ac2331f53eec739706940e4666",
+      "originalSha256": "9023afbb5dabcbc0ac1751e6fab02d6e6b2d893c1f05e41200d08b502fec0c7c",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "excel-spreadsheet",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Closeup_of_Excel_Spreadsheet_template_to_track_printouts_%2829911005444%29.jpg/1280px-Closeup_of_Excel_Spreadsheet_template_to_track_printouts_%2829911005444%29.jpg",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "purpose": [
+        "excel",
+        "spreadsheet",
+        "table",
+        "rows",
+        "columns",
+        "cells"
+      ],
+      "alt": "Foto aproximada de uma planilha do Excel com linhas, colunas e células preenchidas",
+      "realEvidence": "Foto institucional da Texas State Library publicada no Flickr em 18 de outubro de 2016, título Closeup of Excel Spreadsheet template to track printouts; licença confirmada no Commons por FlickreviewR.",
+      "path": "assets/images/photos/software/excel-spreadsheet.webp",
+      "fallbackPath": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "originalPath": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 110474,
+      "originalWidth": 1280,
+      "originalHeight": 960,
+      "originalBytes": 307800,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/excel-spreadsheet.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 110474
+        },
+        {
+          "path": "assets/images/photos/software/excel-spreadsheet.jpg",
+          "format": "jpeg",
+          "width": 1280,
+          "height": 960,
+          "bytes": 307800
+        }
+      ],
+      "sha256": "b37134da9f941d904277596a3a230a7f373b6f93a2c3c1ff61106262fb9c88a8",
+      "originalSha256": "295932646fd9221df52fd83480a05d223321bce500926fd394de87eade204469",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "excel-laptop",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teleworking_-_P060782-39376.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Teleworking_-_P060782-39376.jpg",
+      "author": "European Commission / Christophe Licoppe",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "purpose": [
+        "excel",
+        "spreadsheet",
+        "data-entry",
+        "cells",
+        "table"
+      ],
+      "alt": "Notebook Dell real mostrando uma planilha do Microsoft Excel",
+      "realEvidence": "Foto da Comissão Europeia, série P-060782; Commons categoriza Microsoft Excel e Dell laptops; EXIF Canon EOS R3, RF70-200mm F2.8, 77 mm, 1/100 s, f/4, ISO 200, 30 de março de 2023. Inspeção confirma planilha e gráfico no Excel. Política original CC BY 4.0 verificada em https://audiovisual.ec.europa.eu/en/conditions-of-use.",
+      "path": "assets/images/photos/software/excel-laptop.webp",
+      "fallbackPath": "assets/images/photos/software/excel-laptop.jpg",
+      "originalPath": "assets/images/photos/software/excel-laptop.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 640,
+      "height": 960,
+      "bytes": 26486,
+      "originalWidth": 2667,
+      "originalHeight": 4000,
+      "originalBytes": 722552,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/excel-laptop.webp",
+          "format": "webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 26486
+        },
+        {
+          "path": "assets/images/photos/software/excel-laptop.jpg",
+          "format": "jpeg",
+          "width": 2667,
+          "height": 4000,
+          "bytes": 722552
+        }
+      ],
+      "sha256": "0bc71b08c69a953120157af582af38739e49454b25712a2cb62ab6aeeea0de4a",
+      "originalSha256": "4772da12fab957abd07fe9d1cc3fc55283aa09e72cbb595762c8a5dcd6d4e19d",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    },
+    {
+      "id": "folders-documents",
+      "sourceUrl": "https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE",
+      "imageUrl": "https://images.unsplash.com/photo-1583521214690-73421a1829a9?fm=jpg&fit=max&w=1600&q=85",
+      "author": "Wesley Tingey",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "purpose": [
+        "windows",
+        "folders",
+        "files",
+        "documents",
+        "organization"
+      ],
+      "alt": "Pastas físicas e documentos de papel empilhados para organização",
+      "realEvidence": "Página Unsplash identifica fotografia de pilhas de documentos e pastas; EXIF Fujifilm X-T2; publicada em 6 de março de 2020. Contexto físico de organização, não interface do Windows.",
+      "path": "assets/images/photos/software/folders-documents.webp",
+      "fallbackPath": "assets/images/photos/software/folders-documents.jpg",
+      "originalPath": "assets/images/photos/software/folders-documents.jpg",
+      "kind": "photograph",
+      "generated": false,
+      "visuallyVerified": true,
+      "format": "webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 61534,
+      "originalWidth": 1600,
+      "originalHeight": 1067,
+      "originalBytes": 308064,
+      "outputs": [
+        {
+          "path": "assets/images/photos/software/folders-documents.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 61534
+        },
+        {
+          "path": "assets/images/photos/software/folders-documents.jpg",
+          "format": "jpeg",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 308064
+        }
+      ],
+      "sha256": "1c85c074051df87f146baf37d5a86065d1167377bd09d551ded6c589ff7a2c61",
+      "originalSha256": "96695fdfe8d5941c8366b76a1686d8a1fcd33d0bfed30c4c7fad613c0f0629a8",
+      "modifications": "WebP: auto-orientação, redimensionamento proporcional dentro de 960×960 e qualidade 82. Capturas PNG também recebem fallback JPEG proporcional de qualidade 92; originais preservados. Sem recorte, desenho ou geração."
+    }
+  ]
+}

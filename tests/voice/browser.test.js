@@ -72,7 +72,7 @@ async function main() {
   await page.locator("#voice-volume").fill("0.5");
   await page.waitForTimeout(20);
   assert.strictEqual(await page.locator("[data-voice-volume-value]").textContent(), "50%");
-  for (const route of ["home", "profile", "lesson", "activity", "game", "crossword", "complete", "settings", "adult", "tutorial"]) {
+  for (const route of ["home", "profile", "lesson", "activity", "crossword", "complete", "settings", "adult", "tutorial"]) {
     await page.evaluate((name) => go(prepareModuleStage(name), { skipNarration: true }), route);
     assert.ok(await page.locator(".page").count(), "rota " + route + " não renderizou");
   }

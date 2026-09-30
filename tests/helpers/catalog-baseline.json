@@ -7,67 +7,89 @@
           "id": "computer-0",
           "title": "Conhecer: Monitor",
           "topic": "Monitor",
-          "hash": "b7d174616ac358c361cc6f89f4be6980de8e0c3b7a95e2872c6fbf90e1799735"
+          "hash": "690b0bfe19c12a99c8ac4f02a74e29f98dd88a2aa8e9d263ceab1f5ca4119894",
+          "legacyHash": "b7d174616ac358c361cc6f89f4be6980de8e0c3b7a95e2872c6fbf90e1799735",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-1",
           "title": "Conhecer: Mouse",
           "topic": "Mouse",
-          "hash": "47a4857e326ca0b2d8b8f161ab4acfad2155b3a7e8e6e78aba3e8eba66667519"
+          "hash": "d71b82935be7a828701e771d941d0db56cdbe4e0cbc14adc7ddef63309455450",
+          "legacyHash": "47a4857e326ca0b2d8b8f161ab4acfad2155b3a7e8e6e78aba3e8eba66667519",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "computer-2",
           "title": "Conhecer: Teclado",
           "topic": "Teclado",
-          "hash": "46d70bc59f631c603b6a84bdc6e1632a3e4e049537951c5b6a6bb1f4da9f9adc"
+          "hash": "ce6768a8d77b9b89a8f9aba1892eeb72a99ee7a54749d04d1695266c5f76c1cc",
+          "legacyHash": "46d70bc59f631c603b6a84bdc6e1632a3e4e049537951c5b6a6bb1f4da9f9adc",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-3",
           "title": "Conhecer: Clicar",
           "topic": "Clicar",
-          "hash": "fafbfd5cc77fd757756f3528acd2ff86aa20fa945677b21eade634004c2a831c"
+          "hash": "c85057d2fe2e2ab8332c8337d82fa0089198fd05caaa8c717575fe4bd2668f3d",
+          "legacyHash": "fafbfd5cc77fd757756f3528acd2ff86aa20fa945677b21eade634004c2a831c",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-4",
           "title": "Conhecer: Arrastar",
           "topic": "Arrastar",
-          "hash": "1db7a80a341c7d805d9c63db6f0d964a06a95a4c7376c5d4123195c5b78cf29b"
+          "hash": "9cfda43802e325873099ab2eb01fbaac42c788a8c9102420bea140f108e619e6",
+          "legacyHash": "1db7a80a341c7d805d9c63db6f0d964a06a95a4c7376c5d4123195c5b78cf29b",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "computer-5",
           "title": "Conhecer: Ligar",
           "topic": "Ligar",
-          "hash": "d98c50c37f6bccd94b87c10e5634a12aef363e576c2521a689fb8bc12ca71cd9"
+          "hash": "0f8c5a0a431e51a342766eeb88dcf264aa24e9b77da7aa085632bd32122870f1",
+          "legacyHash": "d98c50c37f6bccd94b87c10e5634a12aef363e576c2521a689fb8bc12ca71cd9",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-6",
           "title": "Conhecer: Fones de ouvido",
           "topic": "Fones de ouvido",
-          "hash": "dcebb95cc3da336abbe92cd709a1c4331bad7e023d37a18fb8e4db30b8628021"
+          "hash": "abcdd55cb14c68078e86d9cf84cb0a6f892238350160f581ac1d31595373e630",
+          "legacyHash": "dcebb95cc3da336abbe92cd709a1c4331bad7e023d37a18fb8e4db30b8628021",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "computer-7",
           "title": "Conhecer: Webcam",
           "topic": "Webcam",
-          "hash": "99afd6976f94fed979c7de5b7350f7d773065c25bc237e96488a1abacbf2de96"
+          "hash": "62652d0607920596ea819c12ccd527b6b6327f4f6d7609f5fdd66c23e85c23ab",
+          "legacyHash": "99afd6976f94fed979c7de5b7350f7d773065c25bc237e96488a1abacbf2de96",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-8",
           "title": "Conhecer: Microfone",
           "topic": "Microfone",
-          "hash": "b274b3dbdbf90ee8995e9686cfcfce6060b0e8e081a7eec7e83124c19a485c06"
+          "hash": "b4360926f73379a7e941fa77b9444a040de04157a0d444e74600b183d09a4895",
+          "legacyHash": "b274b3dbdbf90ee8995e9686cfcfce6060b0e8e081a7eec7e83124c19a485c06",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-9",
           "title": "Conhecer: Impressora",
           "topic": "Impressora",
-          "hash": "b3811134a16fdcbfdac67a92f5e1fbc9fafa3ac297117118ae89dd0fc95e499b"
+          "hash": "a96e92199ffc56e8c4a885a28ab4f91537f0fcc163b172c3e17dfc2d83046660",
+          "legacyHash": "b3811134a16fdcbfdac67a92f5e1fbc9fafa3ac297117118ae89dd0fc95e499b",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "computer-10",
           "title": "Conhecer: Dispositivo USB",
           "topic": "Dispositivo USB",
-          "hash": "cafb5f14e9e8f038008ba01048a72f1f1ab4c9845a3221e2723733f4472644f7"
+          "hash": "e9241cc17a74e0f6b6627afbcfabbf141ed913e8f36c7aeae1c7e2416ea0ec9d",
+          "legacyHash": "cafb5f14e9e8f038008ba01048a72f1f1ab4c9845a3221e2723733f4472644f7",
+          "excludedGameType": "slot-puzzle"
         }
       ]
     },
@@ -78,181 +100,241 @@
           "id": "windows-0",
           "title": "Conhecer: Área de trabalho",
           "topic": "Área de trabalho",
-          "hash": "e76ed6ae8a3c6dbe286b7bec16c71fbccb0048a40f3761fc6996d8d19effa622"
+          "hash": "7d93c0f5c4229040d0f16b42cb6334de6d4c83f5d3b124cfb9c8418f4173b076",
+          "legacyHash": "e76ed6ae8a3c6dbe286b7bec16c71fbccb0048a40f3761fc6996d8d19effa622",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-1",
           "title": "Conhecer: Ícones",
           "topic": "Ícones",
-          "hash": "779a17a92bfff478c917728a21ad540d0279c767ba810efedb63cbc3eeae56fd"
+          "hash": "f687a832063dd8c108a97850a8ee2090e6b065bbf3a9c46df67229ca8f03481a",
+          "legacyHash": "779a17a92bfff478c917728a21ad540d0279c767ba810efedb63cbc3eeae56fd",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-2",
           "title": "Conhecer: Papel de parede",
           "topic": "Papel de parede",
-          "hash": "953bab45375b50eb6e3997d643cc7e1251ff96e442f4068e28a4a8052853759c"
+          "hash": "a1e9f00a28e7dab4dd602a511bc3126f99d431cf99d85d36e47f4fc1893a0776",
+          "legacyHash": "953bab45375b50eb6e3997d643cc7e1251ff96e442f4068e28a4a8052853759c",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-3",
           "title": "Conhecer: Barra de tarefas",
           "topic": "Barra de tarefas",
-          "hash": "b753ea1bf2a933281b15cacc3ab472a04f29e3b47b1b2f334eb7cd5fec8420ac"
+          "hash": "77aa3fee2f8cf29e79c582d3c162d96422c0d3ed4ba5a73c454c71ef7d956f7b",
+          "legacyHash": "b753ea1bf2a933281b15cacc3ab472a04f29e3b47b1b2f334eb7cd5fec8420ac",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-4",
           "title": "Conhecer: Menu Iniciar",
           "topic": "Menu Iniciar",
-          "hash": "518063a635e64e1d4504f3353b08c68ba0cd1955186ea10d36903d1a221e8c5b"
+          "hash": "4e9c049ae86f2e81cd49ed7a9b0f00731fc4f606ddf801d3870542f2c8c47988",
+          "legacyHash": "518063a635e64e1d4504f3353b08c68ba0cd1955186ea10d36903d1a221e8c5b",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-5",
           "title": "Conhecer: Programas",
           "topic": "Programas",
-          "hash": "946cc68e3efe8a06cea94cf5e8f639031327b2bf1c8d07d9727bab07ca72e6f5"
+          "hash": "234aad4e13fab95c7a6a8f735fb7f769e9c77123a9053d4581d9a3d5661d8c22",
+          "legacyHash": "946cc68e3efe8a06cea94cf5e8f639031327b2bf1c8d07d9727bab07ca72e6f5",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-6",
           "title": "Conhecer: Janelas",
           "topic": "Janelas",
-          "hash": "3676b46fea094d3dc7a1ab9219705fa258459fc601f6e221a93473285f3c5f82"
+          "hash": "14228b7b8f4256bb72e22a0dea65504bec048d9854787a8900cc7d61ac309a80",
+          "legacyHash": "3676b46fea094d3dc7a1ab9219705fa258459fc601f6e221a93473285f3c5f82",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-7",
           "title": "Conhecer: Pastas",
           "topic": "Pastas",
-          "hash": "9e9f7cd6037f38257f12d7af81000d8b27e0fa3fef8ce223328f9b44ac2f7574"
+          "hash": "7fd8748d9b49d2fa2f9cdd3d750d392370165ed669ec93b90c88114510b47a9d",
+          "legacyHash": "9e9f7cd6037f38257f12d7af81000d8b27e0fa3fef8ce223328f9b44ac2f7574",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-8",
           "title": "Conhecer: Arquivos",
           "topic": "Arquivos",
-          "hash": "45fd1f5671d81dcdcf7d743fd5c4f3fddba452f203b594710c38c435aaa70147"
+          "hash": "7e8c5bac7f305e1436af9fcb8bb2d47ac9afb948f1393d8e03974b3271eb9271",
+          "legacyHash": "45fd1f5671d81dcdcf7d743fd5c4f3fddba452f203b594710c38c435aaa70147",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-9",
           "title": "Conhecer: Desligar",
           "topic": "Desligar",
-          "hash": "507c91f457fcc9783690022a8348fc3bab6f90eef17cf3f26ee68209a3c21b0d"
+          "hash": "77692c285e0daf5a1c66d1979276f01b79d42a05c9686569b7a5cacc6b4319ee",
+          "legacyHash": "507c91f457fcc9783690022a8348fc3bab6f90eef17cf3f26ee68209a3c21b0d",
+          "excludedGameType": "step-sequence"
         },
         {
           "id": "windows-10",
           "title": "Praticar: Área de trabalho",
           "topic": "Área de trabalho",
-          "hash": "0d34b007d5e97337030c566f0d1e4a1a7a46592c0b9f8528650b4fd53bbd0f43"
+          "hash": "5230b4157b47d0e0870954c965421345539d258f5ae029d6b67ad32d2e2c1504",
+          "legacyHash": "0d34b007d5e97337030c566f0d1e4a1a7a46592c0b9f8528650b4fd53bbd0f43",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-11",
           "title": "Praticar: Ícones",
           "topic": "Ícones",
-          "hash": "b94fd62453f01b5891603fcbefcf66627c9c464f8db8a85a5c565f59e55d0859"
+          "hash": "e83e5c19b61559bb1c5e9467af07d1c5539868c375ea775cd4927bde3e9d5ef7",
+          "legacyHash": "b94fd62453f01b5891603fcbefcf66627c9c464f8db8a85a5c565f59e55d0859",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-12",
           "title": "Praticar: Papel de parede",
           "topic": "Papel de parede",
-          "hash": "a5c3a38508ce95e7608665eaf4fe14fc051f1d535ce7f95f254dc9ce35761cce"
+          "hash": "3ce853eb504da43bd1b1c58c4a301316c76d59d0e86901683c1576f987a5d03e",
+          "legacyHash": "a5c3a38508ce95e7608665eaf4fe14fc051f1d535ce7f95f254dc9ce35761cce",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-13",
           "title": "Praticar: Barra de tarefas",
           "topic": "Barra de tarefas",
-          "hash": "9449090c6112796853dafb6177be01041a24ac77019f5f76fd3a8ce35f201b81"
+          "hash": "866dd4f2f755bb14c858d5582f7bd4bc8fd464d2f7e5ec336467870205af6365",
+          "legacyHash": "9449090c6112796853dafb6177be01041a24ac77019f5f76fd3a8ce35f201b81",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-14",
           "title": "Praticar: Menu Iniciar",
           "topic": "Menu Iniciar",
-          "hash": "c23f220bc400090eacbe53d44f94aac020dbeea9e26e76f7751ff343bebbbece"
+          "hash": "6cb7337d6ea4bde8b37d8e0f2ed6f6ae9a8d3dc98df3bd579cbfbaaca3d80a70",
+          "legacyHash": "c23f220bc400090eacbe53d44f94aac020dbeea9e26e76f7751ff343bebbbece",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-15",
           "title": "Praticar: Programas",
           "topic": "Programas",
-          "hash": "30e130e63a4c1bc20532391f63008b624790b02b26411d8fef6696f53827699f"
+          "hash": "90fa3ee1ffdff64b790e0a56876486c3c491f1800c9babaa997f22ab770aad90",
+          "legacyHash": "30e130e63a4c1bc20532391f63008b624790b02b26411d8fef6696f53827699f",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-16",
           "title": "Praticar: Janelas",
           "topic": "Janelas",
-          "hash": "0f1f88c84c0ca0e990751e4588aa861a9b749b25e1b6ec30a7adf43ae8981313"
+          "hash": "f4d093adebbb8edae61f8aab44d3e2e9f364344d92b2659327619fe294584941",
+          "legacyHash": "0f1f88c84c0ca0e990751e4588aa861a9b749b25e1b6ec30a7adf43ae8981313",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-17",
           "title": "Praticar: Pastas",
           "topic": "Pastas",
-          "hash": "af11ae972157f8e6eacab1e2e09e5d75724b27f9acf399256d50cbb3657d6011"
+          "hash": "1ba9fb4838201be7fcaa35105796c80d596a37a19963876e7e171981cdc19968",
+          "legacyHash": "af11ae972157f8e6eacab1e2e09e5d75724b27f9acf399256d50cbb3657d6011",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-18",
           "title": "Praticar: Arquivos",
           "topic": "Arquivos",
-          "hash": "9877d988db0f75aa0031e7b11a1c146c2df668fda1dc864529fc76e7046d4fe4"
+          "hash": "74113474558adcbbea8c57296e6b8808209f22ab069dec04de5bbf5bf5eaa677",
+          "legacyHash": "9877d988db0f75aa0031e7b11a1c146c2df668fda1dc864529fc76e7046d4fe4",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-19",
           "title": "Praticar: Desligar",
           "topic": "Desligar",
-          "hash": "ee353974d663e669d5b1a97118858c850e01540b6249304fb145a47d5371afd6"
+          "hash": "8dbd0f626460f69db808f9fc950762c0c92865bb3bef2d536b21a1355a860364",
+          "legacyHash": "ee353974d663e669d5b1a97118858c850e01540b6249304fb145a47d5371afd6",
+          "excludedGameType": "step-sequence"
         },
         {
           "id": "windows-20",
           "title": "Revisar: Área de trabalho",
           "topic": "Área de trabalho",
-          "hash": "38092435dabd2f3b34c0348bf47fe1ad2c24f562a72770e0eb4ce9db137892d3"
+          "hash": "d6daa0b6fa5f17199dd21d815735c57e0b0da5f9fd928bd28497ff18b58eb6d2",
+          "legacyHash": "38092435dabd2f3b34c0348bf47fe1ad2c24f562a72770e0eb4ce9db137892d3",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-21",
           "title": "Revisar: Ícones",
           "topic": "Ícones",
-          "hash": "f7f326045f92958c0c909dcdde3d501564953e9f395fb12078d4c3a61eb0d411"
+          "hash": "76eebf6b976a862200d9a29f04c59a337c5a7c835edda68cf74c9b1c9734c9c2",
+          "legacyHash": "f7f326045f92958c0c909dcdde3d501564953e9f395fb12078d4c3a61eb0d411",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-22",
           "title": "Revisar: Papel de parede",
           "topic": "Papel de parede",
-          "hash": "f657f0539dd848a867a21a9a0bb0650764d7c8f34e448e3b701f980a5ef9dee1"
+          "hash": "7fb8f8184e2f6cbf1cd47a3005954460d1173da36d2a579bfb62352a4de46ae6",
+          "legacyHash": "f657f0539dd848a867a21a9a0bb0650764d7c8f34e448e3b701f980a5ef9dee1",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-23",
           "title": "Revisar: Barra de tarefas",
           "topic": "Barra de tarefas",
-          "hash": "30af6d0d81910c342e4a961a29a8ddab11d95b243fa8046a5d83a83f938cf8f2"
+          "hash": "8a4684a20358e588112d1c2ef43f4b4792af37dd8a0055bc9c7f20234693e885",
+          "legacyHash": "30af6d0d81910c342e4a961a29a8ddab11d95b243fa8046a5d83a83f938cf8f2",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "windows-24",
           "title": "Revisar: Menu Iniciar",
           "topic": "Menu Iniciar",
-          "hash": "de5f670b44dec079d1116c60dc7b3875f04f4daffde32de1ff4161dff7d87f85"
+          "hash": "ce99de8ee4ed4317b36dbeaa8f0951eff88b2ea83ffe0af81897cf62655385f5",
+          "legacyHash": "de5f670b44dec079d1116c60dc7b3875f04f4daffde32de1ff4161dff7d87f85",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-25",
           "title": "Revisar: Programas",
           "topic": "Programas",
-          "hash": "86714f103f623b051834d962f2b0976c20de4e9ac49bff1316a41042603fdf6d"
+          "hash": "1b98028ad9f7259d57b4e826df0748e892cbc9dfbecee5e596a2326f3ccfd013",
+          "legacyHash": "86714f103f623b051834d962f2b0976c20de4e9ac49bff1316a41042603fdf6d",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-26",
           "title": "Revisar: Janelas",
           "topic": "Janelas",
-          "hash": "f8303eacc17e43f25658e6bb5feac06c83a76908bc4d1324cdc4cee0b0830e6a"
+          "hash": "6e7aca32bc2f2f35ef4c42c993937eeb1c06a2bf769638f4d94da33b6d3ab3ec",
+          "legacyHash": "f8303eacc17e43f25658e6bb5feac06c83a76908bc4d1324cdc4cee0b0830e6a",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "windows-27",
           "title": "Revisar: Pastas",
           "topic": "Pastas",
-          "hash": "cc005b7af3ccadc3e959994c7a80c71e361e515a8f6ab6664c45a93058134b20"
+          "hash": "b94c2ea8a4cc6df5eeb1ce2028e3e2fd97fd9cc8e7aea5caf6f459262d1c72dc",
+          "legacyHash": "cc005b7af3ccadc3e959994c7a80c71e361e515a8f6ab6664c45a93058134b20",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-28",
           "title": "Revisar: Arquivos",
           "topic": "Arquivos",
-          "hash": "c6a8a7853900571d7ba12d4f5b3be846ce983c5b7dff644876b015ed61e03c33"
+          "hash": "d556f84007d1bb41ffa1621365cb7807751d613689f1f9e34594f851ae05685d",
+          "legacyHash": "c6a8a7853900571d7ba12d4f5b3be846ce983c5b7dff644876b015ed61e03c33",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "windows-29",
           "title": "Revisar: Desligar",
           "topic": "Desligar",
-          "hash": "a515575762dae199096bb8a72721754d3a15c5a4b908baf25a4254b109dd09ed"
+          "hash": "0ec4cf37139041f297f02092e4324d84ce45436568870026fa315c0dec5235f5",
+          "legacyHash": "a515575762dae199096bb8a72721754d3a15c5a4b908baf25a4254b109dd09ed",
+          "excludedGameType": "step-sequence"
         }
       ]
     },
@@ -263,181 +345,241 @@
           "id": "word-0",
           "title": "Conhecer: Word",
           "topic": "Word",
-          "hash": "4d9667b8b3b96852718c9405605e36430569f6b9ea5e08a0a3778b51c127c05d"
+          "hash": "16077215d2a07162fb87f9979d11ac191eb3e060c8ae03016a48761bb8e648e2",
+          "legacyHash": "4d9667b8b3b96852718c9405605e36430569f6b9ea5e08a0a3778b51c127c05d",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "word-1",
           "title": "Conhecer: Abrir o Word",
           "topic": "Abrir o Word",
-          "hash": "52300d012f5bc1634eba65b4e5749d920a8bbe5a9b286f682e3e27165f325d61"
+          "hash": "89631d4ccc824f6955d287c7aa816ead17f7eb94e9565e4e56c5a156ac6c1f02",
+          "legacyHash": "52300d012f5bc1634eba65b4e5749d920a8bbe5a9b286f682e3e27165f325d61",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-2",
           "title": "Conhecer: Página",
           "topic": "Página",
-          "hash": "aa45b003eceb67066a8a5ea6a662463d81dbbcc7b4bd372c940c76d63d1f5c19"
+          "hash": "dc494ebb206c63a89fc6581b2e9a3b940cd44421dbefe4dae5ede34ac6e4eb7e",
+          "legacyHash": "aa45b003eceb67066a8a5ea6a662463d81dbbcc7b4bd372c940c76d63d1f5c19",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "word-3",
           "title": "Conhecer: Cursor",
           "topic": "Cursor",
-          "hash": "2d95cb02f3bf11126adaef1ebb518857019d7ef797d789b2ca50fb67b85e92d5"
+          "hash": "c1d0f90550facb23b86bc12a769564d01d8fe929b3a052ecd019755c33c27405",
+          "legacyHash": "2d95cb02f3bf11126adaef1ebb518857019d7ef797d789b2ca50fb67b85e92d5",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-4",
           "title": "Conhecer: Digitar",
           "topic": "Digitar",
-          "hash": "a448237bc6a1d7abda207682b4291d5cf11a660d4a8b160b4fef2b890d7d987d"
+          "hash": "1d0d1c578355c6ba809545458d078fd570833753e2539d69a8b8186a1fe9c813",
+          "legacyHash": "a448237bc6a1d7abda207682b4291d5cf11a660d4a8b160b4fef2b890d7d987d",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-5",
           "title": "Conhecer: Apagar",
           "topic": "Apagar",
-          "hash": "f86eb37e5e55b68767d45ed271b5c1a3c6c99f430f15e3572f4e70adfbe2a075"
+          "hash": "dcd654c5f6bc0c3da04c6b2f884470a9e1d436533431763ad2e99ab3cba67b07",
+          "legacyHash": "f86eb37e5e55b68767d45ed271b5c1a3c6c99f430f15e3572f4e70adfbe2a075",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-6",
           "title": "Conhecer: Negrito",
           "topic": "Negrito",
-          "hash": "956ec3b9c6dd8323d7fa14a75283b6282f4e635aa3561eed9b6e4586ba6e894d"
+          "hash": "e67ad8172604e5be714e8560caf735d13c2a0b9509f754e638ffffd5cbbf9000",
+          "legacyHash": "956ec3b9c6dd8323d7fa14a75283b6282f4e635aa3561eed9b6e4586ba6e894d",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-7",
           "title": "Conhecer: Cor",
           "topic": "Cor",
-          "hash": "1ad0286f0a9429345da685843bd0e02afbb0b77fb144942b6db71607f6bfe925"
+          "hash": "e8d534ebbf5acdc63d1a85557e3a413a34cfab7b278f8e218322309719ebdc01",
+          "legacyHash": "1ad0286f0a9429345da685843bd0e02afbb0b77fb144942b6db71607f6bfe925",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-8",
           "title": "Conhecer: Tamanho",
           "topic": "Tamanho",
-          "hash": "6abff22b3a0bece5b5376b934e3c306f0ca4d3061260aa9d826c01336a2130f3"
+          "hash": "c279017c5c109ab1f1e9a608680822a921d9c80fff80b87a58d17b97748e4276",
+          "legacyHash": "6abff22b3a0bece5b5376b934e3c306f0ca4d3061260aa9d826c01336a2130f3",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-9",
           "title": "Conhecer: Salvar",
           "topic": "Salvar",
-          "hash": "f51f2bd1eaf9cc998827bbcd159626c2f62c41581e578e5c4aedae3ddff50945"
+          "hash": "2e9b0d33dc7427bdcf7c840268ffeccd5de56eb23251a2848a3c2a34e026dff8",
+          "legacyHash": "f51f2bd1eaf9cc998827bbcd159626c2f62c41581e578e5c4aedae3ddff50945",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-10",
           "title": "Praticar: Word",
           "topic": "Word",
-          "hash": "1b1a03cd6a9d52544e292d6a7d514379bd8052b37f77e5ca8c7518edc92621b7"
+          "hash": "c33e9e60bc4611bd9a9a190bd19bd40e87dbd1eca825c75f4e3c7347093eea22",
+          "legacyHash": "1b1a03cd6a9d52544e292d6a7d514379bd8052b37f77e5ca8c7518edc92621b7",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "word-11",
           "title": "Praticar: Abrir o Word",
           "topic": "Abrir o Word",
-          "hash": "9f2ffca4e0e770a38d985fac81881ec663caf24293071a0c4e19f8e0ab3d0e94"
+          "hash": "d4955b280463c55e84a27d56ee39c76cbe13703b32bbd85af9d6d2b1f636d9a1",
+          "legacyHash": "9f2ffca4e0e770a38d985fac81881ec663caf24293071a0c4e19f8e0ab3d0e94",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-12",
           "title": "Praticar: Página",
           "topic": "Página",
-          "hash": "f1ff92332b6db7b972703987696ec82bf93205ad2e8755fb5d88e11fabb07bd0"
+          "hash": "ba557704bbed9622920728b952d5c655b65b7082074711c81806b7fb48f55d22",
+          "legacyHash": "f1ff92332b6db7b972703987696ec82bf93205ad2e8755fb5d88e11fabb07bd0",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "word-13",
           "title": "Praticar: Cursor",
           "topic": "Cursor",
-          "hash": "b64cd7b69c3ba988ee6220c4661d56b71085d0a4c9eed668b7f6b719184668b2"
+          "hash": "3c6db501c549b46662f064c1a6d5cc10610fbd45bfc9b03b6c6f4231bf9be4e3",
+          "legacyHash": "b64cd7b69c3ba988ee6220c4661d56b71085d0a4c9eed668b7f6b719184668b2",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-14",
           "title": "Praticar: Digitar",
           "topic": "Digitar",
-          "hash": "b165b97af765a770fc4e40dd731079b1458cd744c5b9ba0339e6a6fb68812321"
+          "hash": "f8b65aa0fce7f97d7cf2a5d751be6ded6663a11439f4519ff3971d6c084d4a18",
+          "legacyHash": "b165b97af765a770fc4e40dd731079b1458cd744c5b9ba0339e6a6fb68812321",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-15",
           "title": "Praticar: Apagar",
           "topic": "Apagar",
-          "hash": "9b0045ccaeced234aba1d33fdc795399eb9b2a07b08b26db1c22c33d24bf6b6e"
+          "hash": "bd7d62deb83e75674fb72e5117c35b0a16b2a6e2c84c4c7b256b418ef036992a",
+          "legacyHash": "9b0045ccaeced234aba1d33fdc795399eb9b2a07b08b26db1c22c33d24bf6b6e",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-16",
           "title": "Praticar: Negrito",
           "topic": "Negrito",
-          "hash": "80b4c663f29102c139ac47aab4db5fd27cdc3d82b748237c64b159775fb55268"
+          "hash": "e7eb5c2dd49d732c9d7d442dbdf862ff222593df996bb383c4b2a03f03c09930",
+          "legacyHash": "80b4c663f29102c139ac47aab4db5fd27cdc3d82b748237c64b159775fb55268",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-17",
           "title": "Praticar: Cor",
           "topic": "Cor",
-          "hash": "9b2e11b10969498c3ed1c2c549465d54e963bedc9de6f603002673dd2c7cdbad"
+          "hash": "28a50c1168fb20b231a2e6397992bbfb48b7042538586c366507660a0fd96f5c",
+          "legacyHash": "9b2e11b10969498c3ed1c2c549465d54e963bedc9de6f603002673dd2c7cdbad",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-18",
           "title": "Praticar: Tamanho",
           "topic": "Tamanho",
-          "hash": "69cf9cb09d043c76b08b78fb79a8917e846d84e0c322959628dd4a8c9201774c"
+          "hash": "cb51489236df2378afc298c7253eeb2998a0c74421c2e74c5057c676db7d1f3b",
+          "legacyHash": "69cf9cb09d043c76b08b78fb79a8917e846d84e0c322959628dd4a8c9201774c",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-19",
           "title": "Praticar: Salvar",
           "topic": "Salvar",
-          "hash": "55cfdd52df79da02f5e6f28b2318f1f60770c9c753f751e5fa1e7a539876185d"
+          "hash": "245466b698275d4e764265f5b643ce649ac5ffa067a6bf8e7e2b0f7abec36371",
+          "legacyHash": "55cfdd52df79da02f5e6f28b2318f1f60770c9c753f751e5fa1e7a539876185d",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-20",
           "title": "Revisar: Word",
           "topic": "Word",
-          "hash": "0c477b4edb9ecbf1cbf97b65c54e719b87ac94c2c6c80b89b53cd914543f1c74"
+          "hash": "2a71748ec0dc4959c51ee1f980f78e6306f2a9c26f8f5bf52243d4fa0f7f017f",
+          "legacyHash": "0c477b4edb9ecbf1cbf97b65c54e719b87ac94c2c6c80b89b53cd914543f1c74",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "word-21",
           "title": "Revisar: Abrir o Word",
           "topic": "Abrir o Word",
-          "hash": "f61bbfef40bc3add5eb4fb1fcb74dc1f1cdbfe814a5965aaff0d777eafc499bf"
+          "hash": "482d06d2cb8feb034ea6471cd110de5a35ae8db2d46ea45e93a5975e92c30d77",
+          "legacyHash": "f61bbfef40bc3add5eb4fb1fcb74dc1f1cdbfe814a5965aaff0d777eafc499bf",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-22",
           "title": "Revisar: Página",
           "topic": "Página",
-          "hash": "d8fca29a749a13259c659360ccfb41cf0285d0f9d1834fac4347e9cf24d3d1a5"
+          "hash": "92b76d8646a4ec43371d621ea353810c7fcf128c89547474dfb35c27e6018583",
+          "legacyHash": "d8fca29a749a13259c659360ccfb41cf0285d0f9d1834fac4347e9cf24d3d1a5",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "word-23",
           "title": "Revisar: Cursor",
           "topic": "Cursor",
-          "hash": "7c4fa3420a3827998d0037e151cd889661316f0ddb05cb33f4d53a48a3bc808e"
+          "hash": "18806b61a2b942c2a733ba76a59d7a1434c4719bd90f2c5f34e35181d870a71a",
+          "legacyHash": "7c4fa3420a3827998d0037e151cd889661316f0ddb05cb33f4d53a48a3bc808e",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-24",
           "title": "Revisar: Digitar",
           "topic": "Digitar",
-          "hash": "2e881865eadd30c0d0b41adff209eef320523a74d4c8af49f5d34755d7767c9a"
+          "hash": "3afe1f2069d9c8de79130feaba1099e931ae60ed2990e2488fa7cb8df030938c",
+          "legacyHash": "2e881865eadd30c0d0b41adff209eef320523a74d4c8af49f5d34755d7767c9a",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-25",
           "title": "Revisar: Apagar",
           "topic": "Apagar",
-          "hash": "cc87ecc363186ae5491ddff97166d2be6048a79299f990933f97547efa20f3bc"
+          "hash": "5f342b19cd7e12c9d5cd15843de342470c99c05368ed2518190c28dbb9b8ce46",
+          "legacyHash": "cc87ecc363186ae5491ddff97166d2be6048a79299f990933f97547efa20f3bc",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-26",
           "title": "Revisar: Negrito",
           "topic": "Negrito",
-          "hash": "79934be4732af8c65616db717db11705182654ef510f9540f8aec40fc490156e"
+          "hash": "1947c85e3bafe78f0a1750e70b22936381812166dd400ad2c30a6d9348b6e826",
+          "legacyHash": "79934be4732af8c65616db717db11705182654ef510f9540f8aec40fc490156e",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-27",
           "title": "Revisar: Cor",
           "topic": "Cor",
-          "hash": "51cd8af337276f53f028358f631e3b6bc2008cd9a5d15ec39a404a350714f1f5"
+          "hash": "9d6e056765f802efa39259a68730cd63489384db2f74ee672c91d50285d7b777",
+          "legacyHash": "51cd8af337276f53f028358f631e3b6bc2008cd9a5d15ec39a404a350714f1f5",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-28",
           "title": "Revisar: Tamanho",
           "topic": "Tamanho",
-          "hash": "d70e5ca905c2108d5a0c948870367147026c39afff33d9a669ef2006a045d8be"
+          "hash": "d0781a98ac73ef7d463bcacdd78892820cabd3cfb010355262b70e76f6a534b4",
+          "legacyHash": "d70e5ca905c2108d5a0c948870367147026c39afff33d9a669ef2006a045d8be",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "word-29",
           "title": "Revisar: Salvar",
           "topic": "Salvar",
-          "hash": "46b3b671ab42f5e4b3b27f8ea47cdf1c3e6440470735d262cc5b8079c66c2e83"
+          "hash": "dbf3b09941d99eaf65e0a972964fde03539a084c530b52288a15109a1b77fefe",
+          "legacyHash": "46b3b671ab42f5e4b3b27f8ea47cdf1c3e6440470735d262cc5b8079c66c2e83",
+          "excludedGameType": "sim-action"
         }
       ]
     },
@@ -448,181 +590,241 @@
           "id": "powerpoint-0",
           "title": "Conhecer: PowerPoint",
           "topic": "PowerPoint",
-          "hash": "c9603fcae94886afa794388cabc26d28765da577db12921069a45b3168e4a1fa"
+          "hash": "830c627b7dab6d75e67a08aed7b2a902d77f7785b63f096ce8d7d917afa2fa54",
+          "legacyHash": "c9603fcae94886afa794388cabc26d28765da577db12921069a45b3168e4a1fa",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-1",
           "title": "Conhecer: Apresentação",
           "topic": "Apresentação",
-          "hash": "091dcc6907ecffb37c993d6f03479fd9248866b4aa025ca655e628ddd0856dc2"
+          "hash": "001c76cfe68faba100de0e6f0b0e7e7f7b2fc8b447ca8caf5574f42364feb1a8",
+          "legacyHash": "091dcc6907ecffb37c993d6f03479fd9248866b4aa025ca655e628ddd0856dc2",
+          "excludedGameType": "step-sequence"
         },
         {
           "id": "powerpoint-2",
           "title": "Conhecer: Slide",
           "topic": "Slide",
-          "hash": "246792d99c9a5b04ef8f0d3e4ed3ca39bb276be4e1976387a846811965ab5dfd"
+          "hash": "e9df639f972ba0d76b7efab4f5ca76b79c3ba59f223e7ba40a579e3ca46d84be",
+          "legacyHash": "246792d99c9a5b04ef8f0d3e4ed3ca39bb276be4e1976387a846811965ab5dfd",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "powerpoint-3",
           "title": "Conhecer: Texto",
           "topic": "Texto",
-          "hash": "3c69e30eb2ec83e327df2be3ddf28f8eebf1f5092362ff81713d8fcbe4dd4489"
+          "hash": "b44db7177bf85dc0de1f0e8be4bffbf79000d44ce2f1316944425d35eea347a7",
+          "legacyHash": "3c69e30eb2ec83e327df2be3ddf28f8eebf1f5092362ff81713d8fcbe4dd4489",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-4",
           "title": "Conhecer: Imagem",
           "topic": "Imagem",
-          "hash": "7ec3787aeef5a3c2f79860c4e2484de7e4b519f6b426c7bfdbcd1003be8d6b60"
+          "hash": "30e128811835d1628b6ee70f1a0871eb55f37063ba998624e1940c4ff06ef1c5",
+          "legacyHash": "7ec3787aeef5a3c2f79860c4e2484de7e4b519f6b426c7bfdbcd1003be8d6b60",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-5",
           "title": "Conhecer: Novo slide",
           "topic": "Novo slide",
-          "hash": "2ec4b9c11ee1be1ef6c8647e69822d8d8c9fca0dd78c2e72ba54b669827b19ae"
+          "hash": "61f0193630204869ad8225011754a9c52c0f19c1828171ebe9dee300805184eb",
+          "legacyHash": "2ec4b9c11ee1be1ef6c8647e69822d8d8c9fca0dd78c2e72ba54b669827b19ae",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-6",
           "title": "Conhecer: Tema",
           "topic": "Tema",
-          "hash": "99d3cc5e6f370d999e67ae05012d3a154ced49cbebeebee70d801992dc6ef182"
+          "hash": "ff9810824794f63388d9377aebe66bec7ef979b4ca1c2309d9a73e71fb2615de",
+          "legacyHash": "99d3cc5e6f370d999e67ae05012d3a154ced49cbebeebee70d801992dc6ef182",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-7",
           "title": "Conhecer: Layout",
           "topic": "Layout",
-          "hash": "ac3e38173f5b22a3ff7b694ee3bf72c8dd375c114659f2017fd077f9c25179b9"
+          "hash": "a544ff188f2325d67985080c7f12a2e40be3f6ed330343bc1bec14adc375b712",
+          "legacyHash": "ac3e38173f5b22a3ff7b694ee3bf72c8dd375c114659f2017fd077f9c25179b9",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-8",
           "title": "Conhecer: Passar slides",
           "topic": "Passar slides",
-          "hash": "6eb451d94976b4bd657991bac44d4475d162b06e2c58f203b5cd6a66b8263da1"
+          "hash": "e759a843d115a32371d22b3a26e4bc24fbb50dd605fa2d2e3bd070dfbd079e34",
+          "legacyHash": "6eb451d94976b4bd657991bac44d4475d162b06e2c58f203b5cd6a66b8263da1",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-9",
           "title": "Conhecer: Modo apresentação",
           "topic": "Modo apresentação",
-          "hash": "1fd54a582b948dc9ad1282d780ee1bb497612719124fb3ebaa07b8d7fe0fde94"
+          "hash": "7fc522a0f53e3203f4ced307f368c6059da38dbdf5ad69a3d5c98e8075f05d83",
+          "legacyHash": "1fd54a582b948dc9ad1282d780ee1bb497612719124fb3ebaa07b8d7fe0fde94",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-10",
           "title": "Praticar: PowerPoint",
           "topic": "PowerPoint",
-          "hash": "471c5fcec74febc819d781818d0fddb6c863b6180cfc1314af3b7022b34005c8"
+          "hash": "40b0c0418fd2b92942e277f1f34fe4d8bdfa70288f803a4075c7c86a4673ec7e",
+          "legacyHash": "471c5fcec74febc819d781818d0fddb6c863b6180cfc1314af3b7022b34005c8",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-11",
           "title": "Praticar: Apresentação",
           "topic": "Apresentação",
-          "hash": "9f38e3cdcd2defa9936eb861c730af5cfd480d6467df672a7a69233eb5616f0d"
+          "hash": "08c8ac8413fa318085219d669e005c5c4600c60fa20d4b6446aeb6729f02bef8",
+          "legacyHash": "9f38e3cdcd2defa9936eb861c730af5cfd480d6467df672a7a69233eb5616f0d",
+          "excludedGameType": "step-sequence"
         },
         {
           "id": "powerpoint-12",
           "title": "Praticar: Slide",
           "topic": "Slide",
-          "hash": "6f0ff25ccaef1d091937e943d18e0ff0a3ae24e542cb1b9f92688d60de7a088d"
+          "hash": "9dcb8eb0325d48365366f09221895cffe8bb34b34d4a13d892534865aa74452d",
+          "legacyHash": "6f0ff25ccaef1d091937e943d18e0ff0a3ae24e542cb1b9f92688d60de7a088d",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "powerpoint-13",
           "title": "Praticar: Texto",
           "topic": "Texto",
-          "hash": "272d4f06632933ef7bec5bd64e95ffc1c76295c1b96c9670a3b37b9b81797c59"
+          "hash": "0724c6ebf1eccf1cd927a0c411229152ffd48048b499ab597993e33b9ed5b5b8",
+          "legacyHash": "272d4f06632933ef7bec5bd64e95ffc1c76295c1b96c9670a3b37b9b81797c59",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-14",
           "title": "Praticar: Imagem",
           "topic": "Imagem",
-          "hash": "3b8acf23f0497ee2e125d8b78e782335948dee463aeee12757ce74232a75397c"
+          "hash": "1a7c0152666def2d7ccdd21f6edfdfd420721d33ff52e98c3e809d50e8526978",
+          "legacyHash": "3b8acf23f0497ee2e125d8b78e782335948dee463aeee12757ce74232a75397c",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-15",
           "title": "Praticar: Novo slide",
           "topic": "Novo slide",
-          "hash": "8f9fecfc7a5d30a084152aef8544006b10c1b79a22eb09d991fbf62e2f8dc236"
+          "hash": "8e758d4c441f103e6ba6595d9e2d66c7ad81e95a2040f8c9281fcdf8173af456",
+          "legacyHash": "8f9fecfc7a5d30a084152aef8544006b10c1b79a22eb09d991fbf62e2f8dc236",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-16",
           "title": "Praticar: Tema",
           "topic": "Tema",
-          "hash": "36e3f9cb99affb68011a5140cec8115b67622b06c0dfae4e1eaf9be7db214fac"
+          "hash": "88177e0463b41ca172067314c969449bbe60a213bed7d60f22930f8fee47fdb5",
+          "legacyHash": "36e3f9cb99affb68011a5140cec8115b67622b06c0dfae4e1eaf9be7db214fac",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-17",
           "title": "Praticar: Layout",
           "topic": "Layout",
-          "hash": "38401185e4a98ea61ae50c5efec2d026c76e0c9ae50861dc7f36804c6ea83b0f"
+          "hash": "7f49c6a0e244c3f57e635c15a976db8764d7f73e242488cfe6329ee53450d953",
+          "legacyHash": "38401185e4a98ea61ae50c5efec2d026c76e0c9ae50861dc7f36804c6ea83b0f",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-18",
           "title": "Praticar: Passar slides",
           "topic": "Passar slides",
-          "hash": "5c9b80fd7a3271b9e85a99b3aebeb623ee25c845440390a88966d00cfdaafb28"
+          "hash": "f9d1da6cabd4d9b3686f0c5f472fedaedc8b7a8b4d7841dd3746b49ed5d0c614",
+          "legacyHash": "5c9b80fd7a3271b9e85a99b3aebeb623ee25c845440390a88966d00cfdaafb28",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-19",
           "title": "Praticar: Modo apresentação",
           "topic": "Modo apresentação",
-          "hash": "a37ea473b90ffea81d931c31cc2dbd8f3f7857da856e0117071b1a9fe99b6f3b"
+          "hash": "9d444a863bf82ddd4255aadb13322087433830611b27e1deadc3743d3b132850",
+          "legacyHash": "a37ea473b90ffea81d931c31cc2dbd8f3f7857da856e0117071b1a9fe99b6f3b",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-20",
           "title": "Revisar: PowerPoint",
           "topic": "PowerPoint",
-          "hash": "4380e5357743c2aced0db8dc4873d8c47ffa56cea8bd429c6a5a9a7d632448c8"
+          "hash": "757526ae0c52b6978ec96e6f70424906cd0ddbbc4369eb5c7eb232b14a558a5f",
+          "legacyHash": "4380e5357743c2aced0db8dc4873d8c47ffa56cea8bd429c6a5a9a7d632448c8",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-21",
           "title": "Revisar: Apresentação",
           "topic": "Apresentação",
-          "hash": "0efe4031ff4ae849083280102ee5f5b5866bc97722b3d8a4b7589c127edf884f"
+          "hash": "366d97539a5e0396d099cba8cea5d6b7bc777b2692c41fb1ccc24244f8ddb40b",
+          "legacyHash": "0efe4031ff4ae849083280102ee5f5b5866bc97722b3d8a4b7589c127edf884f",
+          "excludedGameType": "step-sequence"
         },
         {
           "id": "powerpoint-22",
           "title": "Revisar: Slide",
           "topic": "Slide",
-          "hash": "d834c9235d0b0123ea9aca128d93ceb776687efd5be7ba1421a9c9e98f9eefd2"
+          "hash": "54f6606ee38d8dfb1c7c10d935bf24841ce0c0413d3787f2c2081635e6a0df1a",
+          "legacyHash": "d834c9235d0b0123ea9aca128d93ceb776687efd5be7ba1421a9c9e98f9eefd2",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "powerpoint-23",
           "title": "Revisar: Texto",
           "topic": "Texto",
-          "hash": "a7f2155a50799ccdbb84d840ac672321828b1b3d46a743a8ae477bd2d6da7b73"
+          "hash": "25c7c6493062977bd199225dc37675ac1c3afa9457d08dabcbe719b370dc2abe",
+          "legacyHash": "a7f2155a50799ccdbb84d840ac672321828b1b3d46a743a8ae477bd2d6da7b73",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-24",
           "title": "Revisar: Imagem",
           "topic": "Imagem",
-          "hash": "a4ea1f0643dc3ba2cdb981634fcb1bd1b9c9eb1a7d65bfe1941e46317e6174a4"
+          "hash": "77395441175205093eb5987500be505e188465bb70650ea8b136dff363726653",
+          "legacyHash": "a4ea1f0643dc3ba2cdb981634fcb1bd1b9c9eb1a7d65bfe1941e46317e6174a4",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-25",
           "title": "Revisar: Novo slide",
           "topic": "Novo slide",
-          "hash": "1cf45c189edf0fdf661fbbe98994c581093d13463d60408b7f4e9923ec42776c"
+          "hash": "f484455f62b208f28aab414ea49fdcb456a8aedf7eaf27cee92eaeb43277baab",
+          "legacyHash": "1cf45c189edf0fdf661fbbe98994c581093d13463d60408b7f4e9923ec42776c",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-26",
           "title": "Revisar: Tema",
           "topic": "Tema",
-          "hash": "a4c587f1786692d750483997d7f00fdcb446258058232c77e5cf36d2bfe20b40"
+          "hash": "8bb06759c66236599808303e4a1d356c23754c38128c54157a376835028d48bf",
+          "legacyHash": "a4c587f1786692d750483997d7f00fdcb446258058232c77e5cf36d2bfe20b40",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-27",
           "title": "Revisar: Layout",
           "topic": "Layout",
-          "hash": "cf0225551c31d17d035330d173968adb22967f2e1cdbd431e1e8be1209ca5748"
+          "hash": "842ba1a04eb6f970e5db9eadda3024558d1564780dd2bf727dce88483933f278",
+          "legacyHash": "cf0225551c31d17d035330d173968adb22967f2e1cdbd431e1e8be1209ca5748",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "powerpoint-28",
           "title": "Revisar: Passar slides",
           "topic": "Passar slides",
-          "hash": "4319136d33b9f8b71f4bca824c902120c9321f1c5891443957112ba41a3a9eb6"
+          "hash": "bd69570f0a73f05e564673b21838ff9b94ed8f639ac8080df16d58a65a8adbd0",
+          "legacyHash": "4319136d33b9f8b71f4bca824c902120c9321f1c5891443957112ba41a3a9eb6",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "powerpoint-29",
           "title": "Revisar: Modo apresentação",
           "topic": "Modo apresentação",
-          "hash": "f424c17033db2b1315c82692392ac5550aa6ddd68326935b02cbe0492668c627"
+          "hash": "4b430867e1d5b3c99c09313351b14eb2cae5c8a42b3d2afab342000274737689",
+          "legacyHash": "f424c17033db2b1315c82692392ac5550aa6ddd68326935b02cbe0492668c627",
+          "excludedGameType": "sim-action"
         }
       ]
     },
@@ -633,184 +835,250 @@
           "id": "excel-0",
           "title": "Conhecer: Excel",
           "topic": "Excel",
-          "hash": "94af8ed3b5a4c0158f6423f7b63b8f7c7591f772789b9f4ead1ff4beedaab0c9"
+          "hash": "df3dea0eab0b495355a6c8a568fb64b1e93d18471b22a2debb00c8ea19cfc899",
+          "legacyHash": "94af8ed3b5a4c0158f6423f7b63b8f7c7591f772789b9f4ead1ff4beedaab0c9",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-1",
           "title": "Conhecer: Planilha",
           "topic": "Planilha",
-          "hash": "b309af4b08b226bb8d37f93156e20720e15af90099ff10998a57f8fb104f7ff3"
+          "hash": "ae1a6c975796f602471c8b1d8c82b63515bb2967070e525e744a3a23bb450ba2",
+          "legacyHash": "b309af4b08b226bb8d37f93156e20720e15af90099ff10998a57f8fb104f7ff3",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-2",
           "title": "Conhecer: Célula",
           "topic": "Célula",
-          "hash": "be58a9951cd67034480079988211fcb8c6ed1dea86b147a40312b7de38df1ce5"
+          "hash": "5661ff0c28602ade3b60676a13b8b60408f3c705b1b0b4cde97fcc5e078d0fac",
+          "legacyHash": "be58a9951cd67034480079988211fcb8c6ed1dea86b147a40312b7de38df1ce5",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-3",
           "title": "Conhecer: Linhas",
           "topic": "Linhas",
-          "hash": "30887b6ff2fee5c490b7b851619afb3e390a8fc1fb9dd88ba564e9a270bf36e3"
+          "hash": "ae010b988e54363eb432e629717ec65040d12f98c8dc21edc8bbe9ab77f2cb1a",
+          "legacyHash": "30887b6ff2fee5c490b7b851619afb3e390a8fc1fb9dd88ba564e9a270bf36e3",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-4",
           "title": "Conhecer: Colunas",
           "topic": "Colunas",
-          "hash": "fde7b11caf6b87dfaaf8bd5f4b55cdab17bff61a29393b3e3530cb4813c274a8"
+          "hash": "b0b1c0ae46eccbff0c0d936515d8c30c400f5db8f9d8434e2c4856509aa304e7",
+          "legacyHash": "fde7b11caf6b87dfaaf8bd5f4b55cdab17bff61a29393b3e3530cb4813c274a8",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-5",
           "title": "Conhecer: Dados",
           "topic": "Dados",
-          "hash": "73b4856064e3f1d320f47c4b83538202406205f21034ad9e043dd38e4dbca0a0"
+          "hash": "1607e537e314bd24169bbf73023c58d8e347e58d432282cc80a69d8aa71a27da",
+          "legacyHash": "73b4856064e3f1d320f47c4b83538202406205f21034ad9e043dd38e4dbca0a0",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-6",
           "title": "Conhecer: Números",
           "topic": "Números",
-          "hash": "5190f66515fe634a27e2863c07a953e6dd87c3ab078d32e13b6f8e653064059b"
+          "hash": "8a67fd499551d8f19dcc7eeebc35fb02c984786776cfb001ab414405416ccc19",
+          "legacyHash": "5190f66515fe634a27e2863c07a953e6dd87c3ab078d32e13b6f8e653064059b",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-7",
           "title": "Conhecer: Tabela",
           "topic": "Tabela",
-          "hash": "27a5bd09626b0c76a6f8634588227a92d6ca0b60b68b8d34ed539982e6eeb491"
+          "hash": "4127a39541ca65901240071ad91ebe5bac48c25c57828fe7abd8749a42fe8d7e",
+          "legacyHash": "27a5bd09626b0c76a6f8634588227a92d6ca0b60b68b8d34ed539982e6eeb491",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-8",
           "title": "Conhecer: Selecionar célula",
           "topic": "Selecionar célula",
-          "hash": "e1ced05061c1abf214aea2f84456d47a7903858982898ad1a43a9491ab267c7c"
+          "hash": "315fd1637d263873dd388b829d6416f5aa3d30dd7d47de92c2215358790b5c83",
+          "legacyHash": "e1ced05061c1abf214aea2f84456d47a7903858982898ad1a43a9491ab267c7c",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-9",
           "title": "Conhecer: Soma",
           "topic": "Soma",
-          "hash": "f64e1f3dc8d47c3636de7a8756f6b0a00d1f4c6027e3c5e67d64eb4ada7e13d5"
+          "hash": "322d9e3ef88813f5a1864d93b3afa3a478562018f4a4be1fc8838a671ab55fff",
+          "legacyHash": "f64e1f3dc8d47c3636de7a8756f6b0a00d1f4c6027e3c5e67d64eb4ada7e13d5",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-10",
           "title": "Praticar: Excel",
           "topic": "Excel",
-          "hash": "3cc064517b46c30064d32e4924b48a353ce8966d810ed5a3be71ee928af12569"
+          "hash": "0d815e2b9ad6a4d7064ddb65c5527a02e83cb8c53a96fd6485bc4a3fa9a31a4c",
+          "legacyHash": "3cc064517b46c30064d32e4924b48a353ce8966d810ed5a3be71ee928af12569",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-11",
           "title": "Praticar: Planilha",
           "topic": "Planilha",
-          "hash": "fd2455b3abaa6c56d9670332df315162e01ec5890c762503d44da2407c872dea"
+          "hash": "2b5c31887ee9d6e5625f34fafd9ba5d14021aa711dba1ef645a8e434165fb938",
+          "legacyHash": "fd2455b3abaa6c56d9670332df315162e01ec5890c762503d44da2407c872dea",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-12",
           "title": "Praticar: Célula",
           "topic": "Célula",
-          "hash": "52d78350f018687f736af41f4d79a49fd5da13e3ac7e3e71a36cab313c6cbdca"
+          "hash": "deecea2e44d694dcf4acca3c2a687db9e20ae3e6e1ff6fc9a555777534b68053",
+          "legacyHash": "52d78350f018687f736af41f4d79a49fd5da13e3ac7e3e71a36cab313c6cbdca",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-13",
           "title": "Praticar: Linhas",
           "topic": "Linhas",
-          "hash": "33809f38e6149c311bca2060eca575daf8eb9201ac69897d1e1e73285c17af36"
+          "hash": "e8d142148ebf36d15fe2fb4a9c8e066bef032720f91011723b0b0e2e80c5760a",
+          "legacyHash": "33809f38e6149c311bca2060eca575daf8eb9201ac69897d1e1e73285c17af36",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-14",
           "title": "Praticar: Colunas",
           "topic": "Colunas",
-          "hash": "8cef4a7fe656d2a7cd5d2137f6778a1b69c84b43f7a274d9d518440bf21bbd0c"
+          "hash": "56f5dff4f3b0f4a5bcd3075b37bb887ccb26ea4b903cc1b5aff081343ec5da90",
+          "legacyHash": "8cef4a7fe656d2a7cd5d2137f6778a1b69c84b43f7a274d9d518440bf21bbd0c",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-15",
           "title": "Praticar: Dados",
           "topic": "Dados",
-          "hash": "e2d930ac5f6d37c0be548759d63d706189ed9a7281e41d043c1d0e016698d4e5"
+          "hash": "2b32c38b0cc7ff69af21fa9e907ea65317f3a517a1170a2ee092adf38ba9b724",
+          "legacyHash": "e2d930ac5f6d37c0be548759d63d706189ed9a7281e41d043c1d0e016698d4e5",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-16",
           "title": "Praticar: Números",
           "topic": "Números",
-          "hash": "bec7a4f8d576d45db824d0152c944f3ec7b52bc18b9fc3a9f29276a8038e9184"
+          "hash": "2058e8250e7843946a15533ceb34323252bd1646b658f29549f323547737baf8",
+          "legacyHash": "bec7a4f8d576d45db824d0152c944f3ec7b52bc18b9fc3a9f29276a8038e9184",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-17",
           "title": "Praticar: Tabela",
           "topic": "Tabela",
-          "hash": "da9cb7657c4e0b8334f44d12773e26b84172da9230a5df2904a21b0b7351925c"
+          "hash": "efb6b9687bb6a46e0719912f0897b2e1a227d2d88eb9d394aae88052ac2aeed8",
+          "legacyHash": "da9cb7657c4e0b8334f44d12773e26b84172da9230a5df2904a21b0b7351925c",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-18",
           "title": "Praticar: Selecionar célula",
           "topic": "Selecionar célula",
-          "hash": "b98873e3d3c87515971b78ac06b554d8932cfdf453daac5b21f8c87a2f5cc900"
+          "hash": "e9b7dcaf0e122d3d1c255b2a1a46004762651620336cc51f2c3c166076297ca2",
+          "legacyHash": "b98873e3d3c87515971b78ac06b554d8932cfdf453daac5b21f8c87a2f5cc900",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-19",
           "title": "Praticar: Soma",
           "topic": "Soma",
-          "hash": "97172716eec9c07c5e3c5dc09fe79af8b7d3602e04095e1898af307a250493b0"
+          "hash": "af87287689335aa37497292c8478efdeaf8257f6234fbdf399e9b0d69a612664",
+          "legacyHash": "97172716eec9c07c5e3c5dc09fe79af8b7d3602e04095e1898af307a250493b0",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-20",
           "title": "Revisar: Excel",
           "topic": "Excel",
-          "hash": "955f6a3417c12e4c59588d6f22e4d92faffcca9ec616fa170f6f44280080adbe"
+          "hash": "30862d65e477ffd464517eb0f60581db0c52de1b4cf3980827c822cffbcb9248",
+          "legacyHash": "955f6a3417c12e4c59588d6f22e4d92faffcca9ec616fa170f6f44280080adbe",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-21",
           "title": "Revisar: Planilha",
           "topic": "Planilha",
-          "hash": "17223fe9c694a4b70fe49e67ac5e8c493d40d6b8d9f8bed36bd2bb2339b0f2a6"
+          "hash": "4dba7236dd030f5f190598f39958106d138c1c41adec50a605b70d470ab947a3",
+          "legacyHash": "17223fe9c694a4b70fe49e67ac5e8c493d40d6b8d9f8bed36bd2bb2339b0f2a6",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-22",
           "title": "Revisar: Célula",
           "topic": "Célula",
-          "hash": "8c164f1ec047ce7f40345dd7479bba3598a7080e0e5db35745b501e53c636058"
+          "hash": "2d3c9310302ac143140272edeeefd8d4c9d8f78530f08e8044dcec342fe60368",
+          "legacyHash": "8c164f1ec047ce7f40345dd7479bba3598a7080e0e5db35745b501e53c636058",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-23",
           "title": "Revisar: Linhas",
           "topic": "Linhas",
-          "hash": "bed259482db1c00594b072e97ddb288aa441e213d79f29f6a8851b653d181870"
+          "hash": "84a7df43465b9bacb9318cae409d0219cfa8c5d32488985ae899f4151672b555",
+          "legacyHash": "bed259482db1c00594b072e97ddb288aa441e213d79f29f6a8851b653d181870",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-24",
           "title": "Revisar: Colunas",
           "topic": "Colunas",
-          "hash": "27aa767a2897de3804e55b3d932d074c262dc143d63a813d8f8e20cd998e641d"
+          "hash": "fd7df61f01c02fdc366d2e2eb3b57bacd3d165c6f9902b63f732394c762c45f2",
+          "legacyHash": "27aa767a2897de3804e55b3d932d074c262dc143d63a813d8f8e20cd998e641d",
+          "excludedGameType": "spot-finder"
         },
         {
           "id": "excel-25",
           "title": "Revisar: Dados",
           "topic": "Dados",
-          "hash": "79f5a1735e35978634ee8e13a7819a9372b8bb402d1f6e5e580519a2a5e1df3b"
+          "hash": "2ed18705ec894d996a0591f116e3a240b6ca800fdddfd67139c57834e00dbd8a",
+          "legacyHash": "79f5a1735e35978634ee8e13a7819a9372b8bb402d1f6e5e580519a2a5e1df3b",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-26",
           "title": "Revisar: Números",
           "topic": "Números",
-          "hash": "cc90d72ec8dfdb4e48cb51444c25d923363661c705deecd8ebb91faa66db5e4d"
+          "hash": "a3815ff3e6b5329bd12753a6f95885b24bf1c940c9cbeaecbf3afa599b7e2d3b",
+          "legacyHash": "cc90d72ec8dfdb4e48cb51444c25d923363661c705deecd8ebb91faa66db5e4d",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-27",
           "title": "Revisar: Tabela",
           "topic": "Tabela",
-          "hash": "2fc42f1fd1472cf41fa40408f898aba693a74bd8221038c993bbfef9936477cb"
+          "hash": "e121c9ba1d0ffb2c4cb9ae3fc3e012516655f565a57108d6f07f0488189db181",
+          "legacyHash": "2fc42f1fd1472cf41fa40408f898aba693a74bd8221038c993bbfef9936477cb",
+          "excludedGameType": "slot-puzzle"
         },
         {
           "id": "excel-28",
           "title": "Revisar: Selecionar célula",
           "topic": "Selecionar célula",
-          "hash": "24dcf84ff7c528a5f20958eb3675150efb11fcd5877e066197f73247dbc12f35"
+          "hash": "30d0df6cb00180335c0da0a6e627c82d2d5ec71ce9504b491166caa0400998da",
+          "legacyHash": "24dcf84ff7c528a5f20958eb3675150efb11fcd5877e066197f73247dbc12f35",
+          "excludedGameType": "sim-action"
         },
         {
           "id": "excel-29",
           "title": "Revisar: Soma",
           "topic": "Soma",
-          "hash": "574bad4daa065f212a504f356161ba43b41b842a682200f42e91576b2930493f"
+          "hash": "9f5b1a883dbc5b15fee2822724d8ecc11d2edd3a0a86a6452074ecc190f29766",
+          "legacyHash": "574bad4daa065f212a504f356161ba43b41b842a682200f42e91576b2930493f",
+          "excludedGameType": "sim-action"
         }
       ]
     }
   ],
-  "hash": "8d53e1ca2b1b6c35d17a7b6c2b5da2febda79f2f1630d475956a1869e24fb41a"
+  "hash": "1292178dd356bcaa125c77c992e4f6aa031f6a94cf04041604cba37768d55257",
+  "legacyCatalogHash": "8d53e1ca2b1b6c35d17a7b6c2b5da2febda79f2f1630d475956a1869e24fb41a",
+  "projectionVersion": 2,
+  "excludedFields": [
+    "gameType"
+  ],
+  "migrationNote": "Antes de remover jogos, os 131 módulos e o catálogo completo foram confrontados com a linha de base original. Apenas gameType foi excluído da projeção; legacyHash e excludedGameType permitem reconstruir e validar os hashes anteriores."
 }

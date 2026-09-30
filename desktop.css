@@ -9,7 +9,7 @@
    - Sem surpresas: zero animações piscantes, zero pressão temporal, zero rolagem desktop.
    ========================================================================== */
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .shell button:not(.puzzle-cell),
   .shell a.nav-destination {
     min-width: var(--control-min-size);
@@ -466,7 +466,7 @@
   .welcome-mascot-avatar,
   .welcome-mascot-avatar .mascot {
     width: var(--byte-size-hero);
-    height: calc(var(--byte-size-hero) * 1.14);
+    height: var(--byte-size-hero);
 
     border: 0;
 }
@@ -681,7 +681,8 @@
 
   .home-feature-companion .home-mascot {
     width: clamp(110px, 8.5vw, 130px);
-    height: clamp(115px, 9.5vw, 140px);
+    height: clamp(110px, 8.5vw, 130px);
+    aspect-ratio: 1 / 1;
     flex-shrink: 0;
     border: 0;
     background: transparent;
@@ -691,6 +692,7 @@
   .home-feature-companion .home-mascot .mascot {
     width: 100%;
     height: 100%;
+    aspect-ratio: 1 / 1;
     object-fit: contain;
   }
 
@@ -904,13 +906,13 @@
   .profile-mascot,
   .profile-mascot .mascot {
     width: var(--byte-size-compact);
-    height: calc(var(--byte-size-compact) * 1.14);
+    height: var(--byte-size-compact);
   }
 
   .completion-mascot,
   .completion-mascot .mascot {
     width: var(--byte-size-hero);
-    height: calc(var(--byte-size-hero) * 1.14);
+    height: var(--byte-size-hero);
   }
 
   .level-list {
@@ -1085,7 +1087,7 @@
   .tutorial-mascot,
   .tutorial-mascot .mascot {
     width: var(--byte-size-helper);
-    height: calc(var(--byte-size-helper) * 1.14);
+    height: var(--byte-size-helper);
   }
 
   .tutorial-header-text .tutorial-eyebrow {
@@ -1610,7 +1612,7 @@
   .trail-icon-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .trail-info {
@@ -1684,8 +1686,9 @@
   .game-mascot,
   .crossword-mascot,
   .activity-mascot {
-    width: 64px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
+    aspect-ratio: 1 / 1;
     background: var(--color-clear);
     border: 0;
     padding: 0;
@@ -1698,8 +1701,9 @@
   .game-mascot .mascot,
   .crossword-mascot .mascot,
   .activity-mascot .mascot {
-    width: 62px;
-    height: 70px;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
   }
 
   .lesson-desktop-split {
@@ -1753,7 +1757,7 @@
     height: 100%;
     max-height: none;
     aspect-ratio: unset;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .lesson-content-col .lesson-copy-card {
@@ -3635,21 +3639,21 @@
 
   /* Lesson and activity mascot positioning */
   .lesson-copy-card { position: relative; }
-  .lesson-copy-card > .lesson-header-mascot { position: absolute; inset: var(--space-3) auto auto var(--space-3); width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; }
-  .lesson-copy-card > .lesson-main-text { padding-left: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); }
+  .lesson-copy-card > .lesson-header-mascot { position: absolute; inset: var(--space-3) auto auto var(--space-3); width: var(--byte-size-helper); height: var(--byte-size-helper); padding: 0; }
+  .lesson-copy-card > .lesson-main-text { padding-left: calc(var(--byte-size-helper) + var(--space-3)); min-height: var(--byte-size-helper); }
   .lesson-copy-card .lesson-header-mascot .mascot { width: 100%; height: 100%; }
   .activity-visual-col { position: relative; }
-  .activity-visual-col > .question-mascot-zone { position: absolute; inset: 54px 10px auto auto; width: var(--byte-size-helper); height: calc(var(--byte-size-helper) * 1.14); padding: 0; margin: 0; }
+  .activity-visual-col > .question-mascot-zone { position: absolute; inset: 54px 10px auto auto; width: var(--byte-size-helper); height: var(--byte-size-helper); padding: 0; margin: 0; }
   .activity-visual-col .question-mascot-zone .activity-mascot { width: 100%; height: 100%; padding: 0; }
   .activity-visual-col .activity-mascot .mascot { width: 100%; height: 100%; }
-  .activity-visual-col > .question-prompt-text { padding-right: calc(var(--byte-size-helper) + var(--space-3)); min-height: calc(var(--byte-size-helper) * 1.14); height: auto; max-height: none; }
+  .activity-visual-col > .question-prompt-text { padding-right: calc(var(--byte-size-helper) + var(--space-3)); min-height: var(--byte-size-helper); height: auto; max-height: none; }
   .activity-options-col > .feedback:empty { display: none; }
 
   /* Game and crossword mascot positioning */
   .game-guide-panel .game-mascot,
   .crossword-header-banner .crossword-mascot {
     width: var(--byte-size-helper);
-    height: calc(var(--byte-size-helper) * 1.14);
+    height: var(--byte-size-helper);
     padding: 0;
   }
 
@@ -3779,11 +3783,13 @@
     top: 72px;
     left: var(--space-2);
     width: 96px;
-    height: 110px;
+    height: 96px;
+    aspect-ratio: 1 / 1;
   }
   .page-activity .question-mascot-zone .activity-mascot .mascot {
     width: 96px;
-    height: 110px;
+    height: 96px;
+    aspect-ratio: 1 / 1;
   }
   .page-activity .activity-visual-col > .question-prompt-text {
     padding: var(--space-3) var(--space-3) var(--space-3) calc(96px + var(--space-5));
@@ -3857,7 +3863,7 @@
     line-height: 1.5;
   }
 }
-@media (min-width: 992px) and (max-width: 1100px) {
+@media (min-width: 1200px) and (max-width: 1279px) {
   #settings-panel .settings-card-voice > .voice-settings { padding: var(--space-1); gap: var(--space-1); }
   #settings-panel .voice-settings-heading h2 { font-size: 20px; }
   #settings-panel .voice-mode-option { padding: var(--space-1); gap: var(--space-1); }
@@ -3867,7 +3873,7 @@
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .module-picker-head .picker-title-group > .eyebrow { display: none; }
   .module-picker-head .picker-title-group { grid-template-rows: auto auto; row-gap: var(--space-2); }
   .module-picker-head .modules-mascot-zone { display: contents; }
@@ -3930,7 +3936,7 @@
   .page-lesson .mascot-floating-bubble { font-size: var(--text-body); line-height: 1.5; }
 }
 
-@media (min-width: 992px) and (max-width: 1100px) {
+@media (min-width: 1200px) and (max-width: 1279px) {
   body { --byte-size-hero: 120px; --byte-size-helper: 96px; --control-section-gap: var(--space-3); }
   .active-cat-badge {
     display: none;
@@ -4056,7 +4062,7 @@
   .home-mascot,
   .home-mascot .mascot {
     width: var(--byte-size-hero);
-    height: calc(var(--byte-size-hero) * 1.14);
+    height: var(--byte-size-hero);
   }
 
   .quiz-options {
@@ -4121,7 +4127,7 @@
   }
 }
 
-@media (min-width: 992px) and (max-height: 740px) {
+@media (min-width: 1200px) and (max-height: 740px) {
   body { --byte-size-hero: 120px; --byte-size-helper: 96px; --control-section-gap: var(--space-3); }
   .shell {
     padding-top: 7px;
@@ -4144,7 +4150,7 @@
   .welcome-mascot-avatar,
   .welcome-mascot-avatar .mascot {
     width: var(--byte-size-hero);
-    height: calc(var(--byte-size-hero) * 1.14);
+    height: var(--byte-size-hero);
   }
 
   .principle-item small,
@@ -4177,7 +4183,8 @@
 
   .home-feature-companion .home-mascot {
     width: 110px;
-    height: 122px;
+    height: 110px;
+    aspect-ratio: 1 / 1;
   }
 
   .home-path-card {
@@ -4231,7 +4238,7 @@
   .tutorial-mascot,
   .tutorial-mascot .mascot {
     width: var(--byte-size-helper);
-    height: calc(var(--byte-size-helper) * 1.14);
+    height: var(--byte-size-helper);
   }
 
   .tutorial-header-text h1 {
@@ -4366,35 +4373,98 @@
     padding: var(--space-2) var(--space-2) var(--space-2) calc(80px + var(--space-3)) !important;
   }
 
-  .activity-photo-frame {
+  .page-activity .activity-photo-frame {
+    aspect-ratio: 16 / 9 !important;
+    width: auto !important;
+    max-width: 100% !important;
     height: auto !important;
-    min-height: 110px !important;
-    max-height: 160px !important;
-    flex: 1 1 auto !important;
+    max-height: 210px !important;
+    margin: 0 auto !important;
+    display: block !important;
+    overflow: hidden !important;
+    flex: 0 1 auto !important;
+    border-radius: var(--radius-card) !important;
   }
 
-  .activity-photo-frame .activity-photo-img {
+  .page-activity .activity-photo-frame .activity-photo-img {
+    width: 100% !important;
     height: 100% !important;
-    max-height: 160px !important;
-    object-fit: contain !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 210px !important;
+    object-fit: cover !important;
+    display: block !important;
   }
 
-  .answer-option,
+  .page-lesson .lesson-photo-frame {
+    aspect-ratio: 16 / 9 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 220px !important;
+    margin: 0 auto !important;
+    display: block !important;
+    overflow: hidden !important;
+    flex: 0 1 auto !important;
+    border-radius: var(--radius-card) !important;
+  }
+
+  .page-lesson .lesson-photo-frame .lesson-photo-img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 220px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  /* 720p Alternatives font size reduction */
+  .answer-option {
+    font-size: 15px !important;
+    min-height: 52px !important;
+    padding: 7px 12px !important;
+  }
+
+  .answer-text {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+
+  .answer-letter {
+    font-size: 14px !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+  }
+
   .answer-speaker-btn {
-    min-height: 58px;
+    min-height: 52px;
   }
 
-  .question-card > .question-header-banner {
-    min-height: 50px;
-    padding: var(--space-1) 12px;
+  /* 720p Buttons below image: easy and quick access */
+  .page-activity .activity-support-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 6px auto 0 !important;
   }
 
-  .question-mascot-zone .activity-mascot {
-
+  .page-activity .activity-support-actions > button,
+  .page-activity .activity-support-actions > .activity-options-actions > button {
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    border-radius: var(--radius-button) !important;
   }
 
-  .question-mascot-zone .activity-mascot .mascot {
+  .page-activity .activity-support-actions:has(#helpButton[hidden]) {
+    grid-template-columns: 1fr !important;
+  }
 
+  .page-activity .activity-support-actions > .activity-options-actions {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
   }
 
   #feedback.success .next-step-actions {
@@ -4447,7 +4517,7 @@
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .catalog-redesign .module-picker-head { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-2); }
   .catalog-redesign .catalog-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-2); }
   .catalog-redesign .hero-adv-info > span { display: none; }
@@ -4478,7 +4548,7 @@
   .catalog-redesign .module-pager { min-height: var(--control-min-size); }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .progress-redesign .progress-dashboard { grid-template-rows: auto 64px minmax(0, 1fr) 48px; gap: var(--space-2); }
   .progress-redesign .progress-desktop-body { grid-template-columns: minmax(0, .72fr) minmax(0, .28fr); }
   .progress-redesign .progress-category-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -4500,7 +4570,7 @@
 }
 
 /* Accessibility fallback: enlarged text and very short windows may reflow vertically. */
-@media (min-width: 992px) and (max-height: 599px) {
+@media (min-width: 1200px) and (max-height: 599px) {
   html,
   body {
     height: auto;
@@ -4514,4 +4584,126 @@
     height: auto;
     min-height: 100dvh;
   }
+}
+
+/* Match the square artwork across screens, including compact viewports. */
+#app .page-home { --byte-size-screen: 144px; }
+#app .page-welcome, #app .page-complete { --byte-size-screen: 144px; }
+#app .page-tutorial { --byte-size-screen: 104px; }
+#app .page-modules, #app .page-activity, #app .page-adult { --byte-size-screen: 80px; }
+#app .page-crossword, #app .page-settings { --byte-size-screen: 72px; }
+#app .mascot-button {
+  width: var(--byte-size-screen);
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+#app .mascot-button > .mascot,
+#app .mascot-button > img.mascot {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0;
+  display: block;
+}
+#app .welcome-mascot-avatar {
+  width: var(--byte-size-screen);
+  height: auto;
+}
+#app .welcome-mascot-avatar > .mascot,
+#app .welcome-mascot-avatar > img.mascot { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+/* These labels belong to the card's single button, with no nested outline. */
+#app .module-browser-card .trail-action-btn,
+#app .module-browser-card:hover .trail-action-btn {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+#app .mission-play-btn, #app .hero-play-btn { border: 0; box-shadow: none; }
+#app .progress-category-tab > img { display: block; width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+#app .lesson-photo-img, #app .activity-photo-img { object-fit: contain; }
+#app .settings-header-copy a { display: inline-block; white-space: nowrap; color: var(--primary); }
+@media (min-width: 1200px) {
+  #app .progress-redesign .module-browser-card { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  #app .progress-redesign .module-browser-card > .trail-icon { display: block; grid-column: 1; grid-row: 1 / span 3; width: 36px; height: 36px; object-fit: contain; align-self: center; }
+  #app .progress-redesign .module-card-copy b, #app .progress-redesign .module-stage-detail { grid-column: 2 / -1; }
+  #app .progress-redesign .module-card-status { grid-column: 2; }
+  #app .progress-redesign .module-browser-card .trail-action-btn { grid-column: 3; }
+}
+@media (min-width: 1440px) and (min-height: 800px) {
+  #app .page-home { --byte-size-screen: 176px; }
+  #app .page-welcome, #app .page-complete { --byte-size-screen: 160px; }
+}
+@media (max-width: 1199px), (max-height: 719px) {
+  #app .page-home, #app .page-welcome { --byte-size-screen: 128px; }
+  #app .page-tutorial { --byte-size-screen: 96px; }
+}
+
+/* Shared word-search states keep mouse, touch and keyboard feedback consistent. */
+.puzzle-row { display: contents; }
+.word-chip { min-height: 48px; }
+.word-chip > span { min-width: 0; text-align: left; line-height: 1.3; }
+.word-chip small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); line-height: 1.4; }
+.word-chip.found:disabled { opacity: 1; cursor: default; color: #204c3c; background: #d5eadc; }
+.word-chip.found:disabled small { color: #3a5d4c; }
+.word-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.puzzle-cell { border-radius: 6px; }
+.puzzle-cell:focus-visible { outline: 3px solid #173f38 !important; outline-offset: -3px !important; z-index: 5; }
+.puzzle-cell.selected-cell, .puzzle-cell.touch-start-cell {
+  background: var(--primary) !important;
+  color: white !important;
+  border-color: var(--primary) !important;
+  box-shadow: inset 0 0 0 1px white;
+}
+.crossword-selection-cancel { min-height: 48px; }
+.crossword-word-progress { display: block; width: 100%; height: 10px; overflow: hidden; border-radius: 6px; background: var(--primary-soft); }
+.crossword-word-progress > span, .crossword-word-progress > i { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.crossword-keyboard-help { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+
+@media (min-width: 1200px) {
+  .crossword-card > .question-header-banner { display: grid; grid-template-columns: 56px minmax(0, 1fr) 72px; min-height: 80px !important; height: 80px !important; padding: 8px 12px !important; gap: 12px; }
+  .crossword-card > .question-header-banner > .module-badge { grid-column: 1; grid-row: 1; width: 56px; height: 56px; object-fit: contain; }
+  .crossword-card > .question-header-banner > .question-header-text { grid-column: 2; grid-row: 1; align-self: center; padding: 0; margin: 0; }
+  .crossword-card > .question-header-banner > .crossword-mascot { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; }
+  .crossword-card > .question-header-banner h1 { margin: 0; font-size: 26px; }
+  .crossword-instructions-short { margin: 0; font-size: 16px; line-height: 1.4; }
+  .crossword-grid-col { grid-template-rows: minmax(0, 1fr) auto; }
+  .crossword-grid-col .word-grid { width: min(100cqw, calc(100cqh - 40px)) !important; height: min(100cqw, calc(100cqh - 40px)) !important; }
+  .crossword-panel-col { grid-template-rows: auto auto minmax(0, 1fr) auto auto !important; gap: 8px; }
+  .crossword-panel-col .word-bank-container { overflow-y: auto; }
+  .crossword-panel-col .word-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); width: 100%; gap: 6px; }
+  .crossword-panel-col .word-chip { justify-content: flex-start; width: 100%; min-height: 44px; padding: 6px 10px; gap: 8px; font-size: 15px; border-radius: 8px; }
+  .word-chip .word-chip-search { width: 20px; height: 20px; min-height: 0; flex-shrink: 0; }
+  .crossword-panel-col .crossword-actions { gap: 8px; }
+  .crossword-panel-col .crossword-actions > button { min-height: 48px; height: auto; padding: 8px 10px; font-size: 15px; }
+  .crossword-keyboard-help { margin: 0; text-align: left; font-size: 13px; line-height: 1.35; }
+}
+
+@media (min-width: 1200px) and (max-height: 800px) {
+  .crossword-card .puzzle-cell { font-size: 15px; border-radius: 4px; }
+  .crossword-card > .question-header-banner { min-height: 64px !important; height: 64px !important; padding: 4px 10px !important; }
+  .crossword-card > .question-header-banner > .module-badge { width: 48px; height: 48px; }
+  .crossword-card > .question-header-banner h1 { font-size: 24px; }
+  .crossword-card > .question-header-banner .eyebrow { font-size: 12px; }
+  #app .page-crossword { --byte-size-screen: 56px; }
+  .crossword-card .crossword-instructions-short { font-size: 14px; line-height: 1.3; padding: 5px 10px; }
+  .crossword-panel-col { grid-template-columns: minmax(0, 1fr); gap: 5px !important; }
+  .crossword-status-bar { min-height: 32px !important; padding: 4px 8px !important; }
+  .crossword-status-bar .words-counter-pill { font-size: 14px; padding: 2px 6px; }
+  .crossword-panel-col .word-bank-container { padding: 6px 8px; }
+  .crossword-panel-col .word-bank-header { font-size: 14px; line-height: 1.3; margin-bottom: 6px !important; }
+  .crossword-panel-col .word-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px !important; }
+  .crossword-panel-col .word-chip { height: auto; min-height: 44px; padding: 4px 6px !important; font-size: 13px; gap: 4px; }
+  .crossword-panel-col .word-chip:last-child:nth-child(odd) { grid-column: auto; }
+  .crossword-panel-col .word-chip .sym { width: 16px; height: 16px; flex-basis: 16px; }
+  .crossword-panel-col #crosswordFeedback { padding: 4px 8px; font-size: 14px; min-height: 24px; }
+  .crossword-panel-col .crossword-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .crossword-panel-col .crossword-actions > button { font-size: 13px; padding: 6px; min-height: 44px; gap: 4px; }
+  .crossword-panel-col .crossword-actions > .primary { grid-column: 1 / -1; }
 }

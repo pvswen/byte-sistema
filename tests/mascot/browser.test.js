@@ -36,7 +36,7 @@ async function main() {
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto(pathToFileURL(path.resolve(__dirname, "../../index.html")).href);
     const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "game", "crossword", "complete", "settings", "adult"];
+    const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "crossword", "complete", "settings", "adult"];
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: width === 1280 ? 720 : 844 });
       for (const route of routes) {
@@ -46,8 +46,9 @@ async function main() {
         assert.ok(await mascot.count(), "Byte presente: " + route);
         const bounds = await mascot.boundingBox();
         assert.ok(bounds.width >= 48 && bounds.height >= 48, "Byte legível: " + route);
+        assert.ok(Math.abs(bounds.width - bounds.height) <= 1, "Proporção quadrada do Byte: " + route);
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1, "Byte dentro da tela: " + route);
-        if (width >= 992) assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= 721, "Byte sem corte: " + route);
+        if (width >= 1200) assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= 721, "Byte sem corte: " + route);
       }
     }
     await page.setViewportSize({ width: 1280, height: 720 });
@@ -68,15 +69,14 @@ async function main() {
       await page.evaluate(({ index, kind }) => byteTestUtterances[index]["on" + kind]({ error: "synthesis-failed" }), { index, kind });
     }
     async function face() {
-      return page.locator(".mascot-button img.mascot").first().evaluate(img => {
-        const parent = img.closest("[data-byte-state]");
+      return page.locator(".mascot-button .mascot").first().evaluate(svg => {
+        const mouth = getComputedStyle(svg.querySelector(".byte-mouth-speaking"));
         return {
-          state: parent.dataset.byteState,
-          open: img.src.includes("-speaking."), closed: !img.src.includes("-speaking."),
-          animation: getComputedStyle(img).animationName,
-          idle: getComputedStyle(img).animationName,
-          eyes: getComputedStyle(img).animationName,
-          motion: parent.dataset.byteMotion
+          state: svg.closest("[data-byte-state]").dataset.byteState,
+          open: mouth.display !== "none", animation: mouth.animationName, duration: mouth.animationDuration,
+          eyes: getComputedStyle(svg.querySelector(".byte-eyes")).animationName,
+          idle: getComputedStyle(svg.querySelector(".byte-character")).animationName,
+          closed: getComputedStyle(svg.querySelector(".byte-mouth-closed")).display !== "none"
         };
       });
     }
@@ -87,19 +87,26 @@ async function main() {
       assert.strictEqual(value.closed, true, label + ": sorriso visível");
     }
 
-    assert.strictEqual((await face()).idle, "none", "mascote sem animação contínua");
+    assert.strictEqual((await face()).idle, "byte-idle", "movimento ocioso disponível");
     const idleBounds = await page.locator(".home-mascot").boundingBox();
+    await page.locator(".home-mascot .byte-character").evaluate(el => {
+      const animation = el.getAnimations().find(item => item.animationName === "byte-idle");
+      if (animation) animation.currentTime = 11000;
+    });
     await settle();
-    assert.deepStrictEqual(await page.locator(".home-mascot").boundingBox(), idleBounds, "mascote não desloca controles");
+    assert.notStrictEqual(await page.locator(".home-mascot .byte-character").evaluate(el => getComputedStyle(el).transform), "matrix(1, 0, 0, 1, 0, 0)", "corpo se movimenta");
+    assert.deepStrictEqual(await page.locator(".home-mascot").boundingBox(), idleBounds, "movimento não desloca controles");
     const first = await read(2);
     assert.strictEqual((await face()).state, "preparing");
     assert.strictEqual((await face()).idle, "none", "repouso interrompido ao preparar leitura");
     await resting("preparação sem áudio");
     await event(first, "start");
-    assert.strictEqual((await face()).animation, "none", "fala usa estado raster estático");
+    assert.strictEqual((await face()).animation, "byte-talk");
     assert.strictEqual((await face()).open, true);
     const bounds = await page.locator(".home-mascot").boundingBox();
-    await settle();
+    const transform = () => page.locator(".mascot-button .byte-mouth-speaking").first().evaluate(el => getComputedStyle(el).transform);
+    const frame = await transform();
+    await page.waitForFunction(previous => getComputedStyle(document.querySelector(".mascot-button .byte-mouth-speaking")).transform !== previous, frame);
     assert.deepStrictEqual(await page.locator(".home-mascot").boundingBox(), bounds, "fala não desloca o layout");
     await event(first, "end");
     await page.waitForFunction(index => byteTestUtterances.length > index + 1, first);
@@ -107,7 +114,7 @@ async function main() {
     await event(first + 1, "start");
     for (const rate of [.85, 1.08, 1.3]) {
       await page.evaluate(rate => voiceController.configure({ rate }), rate);
-      assert.strictEqual((await face()).state, "speaking", "velocidade preserva estado visual de fala");
+      assert.strictEqual((await face()).duration, Math.round(Math.max(480, Math.min(900, 720 * 1.08 / rate))) / 1000 + "s");
     }
     await event(first + 1, "end");
     await resting("fim da leitura");
@@ -139,12 +146,12 @@ async function main() {
     assert.strictEqual((await face()).open, true, "voz automática");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await settle();
-    assert.strictEqual((await face()).animation, "none", "movimento reduzido sem animação");
+    await resting("movimento reduzido durante a fala");
     assert.strictEqual((await face()).eyes, "none");
     assert.strictEqual((await face()).idle, "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.evaluate(() => { document.body.dataset.calm = "1"; syncMascotPresentation(); });
-    assert.strictEqual((await face()).motion, "off", "Super Tranquilo desativa movimento");
+    await resting("Super Tranquilo");
     assert.strictEqual((await face()).eyes, "none");
     await page.evaluate(() => { document.body.dataset.calm = "0"; voiceController.configure({ mode: "off" }); });
     await resting("voz desligada");
@@ -159,7 +166,7 @@ async function main() {
     assert.deepStrictEqual(repeated, { oneTimer: true, state: "interacting" }, "cliques não acumulam animações");
     await page.waitForFunction(() => !document.querySelector(".mascot-jumping"));
     await resting("fim do pulo");
-    assert.strictEqual((await face()).idle, "none", "retoma estado estático após interagir");
+    assert.strictEqual((await face()).idle, "byte-idle", "retoma repouso após interagir");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await settle();
     assert.strictEqual((await face()).idle, "none", "repouso desativado por preferência do sistema");
@@ -172,18 +179,18 @@ async function main() {
     await page.evaluate(() => voiceController.configure({ mode: "manual" }));
     current = await read();
     await event(current, "start");
-    const staticIcons = await page.locator(".byte-static").evaluateAll(icons => icons.length > 0 && icons.every(icon => getComputedStyle(icon).animationName === "none"));
+    const staticIcons = await page.locator(".byte-static").evaluateAll(icons => icons.every(icon => getComputedStyle(icon.querySelector(".byte-mouth-speaking")).display === "none" && getComputedStyle(icon.querySelector(".byte-eyes")).animationName === "none"));
     assert.strictEqual(staticIcons, true, "ícones de ajustes permanecem estáticos");
     await page.evaluate(() => voiceController.stop());
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => go("home", { skipNarration: true }));
     current = await read();
     await event(current, "start");
-    assert.strictEqual((await face()).open, true, "estado visual de fala também no mobile");
+    assert.strictEqual((await face()).animation, "byte-talk", "boca animada também no mobile");
     await event(current, "end");
     await resting("fim da leitura mobile");
     assert.deepStrictEqual(errors, [], "nenhum erro de console");
-    console.log("OK: 24 telas, fala, intervalos, velocidade, cancelamento, falhas, navegação, movimento reduzido e cliques repetidos");
+    console.log("OK: 22 telas, fala, intervalos, velocidade, cancelamento, falhas, navegação, movimento reduzido e cliques repetidos");
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error("FAIL: " + error.stack); process.exitCode = 1; });

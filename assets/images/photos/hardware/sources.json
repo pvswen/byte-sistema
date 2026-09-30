@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "policy": "Real raster photographs from Wikimedia Commons, with individual authors and free licenses.",
+  "assets": [
+    {
+      "name": "monitor",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Monitor de computador LCD com suporte.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Computer_monitor.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Computer_monitor.jpg/960px-Computer_monitor.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg",
+      "author": "Zzubnik",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg",
+      "sourceDescription": "A flat panel LCD computer monitor",
+      "originalDimensions": {
+        "width": 1108,
+        "height": 1220
+      },
+      "originalSha1": "e3df96beb70373d5ca4e3cd31161da706589fcde",
+      "downloadedSha256": "f7803458ea6edc92d6c03dc323c3513590cfd194a04dbd085d097196e0d698d7",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2008-06-13",
+        "cameraMetadata": []
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/monitor.webp",
+          "width": 654,
+          "height": 720,
+          "bytes": 8936
+        },
+        {
+          "file": "assets/images/photos/hardware/monitor.jpg",
+          "width": 654,
+          "height": 720,
+          "bytes": 17377
+        }
+      ]
+    },
+    {
+      "name": "mouse",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Mouse óptico com dois botões e roda de rolagem.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/ComputerMouseCloseup3.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/ComputerMouseCloseup3.jpg/960px-ComputerMouseCloseup3.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup3.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup3.jpg",
+      "sourceDescription": "A computer mouse.",
+      "originalDimensions": {
+        "width": 4928,
+        "height": 3264
+      },
+      "originalSha1": "909a23a3bcc6a580602de43fb193ada3eb25edbe",
+      "downloadedSha256": "25d68d6af467fc0e6482e0873fdf1df9ed02140bf23822db18c63fc553141fb0",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2015-05-03 14:02:02",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "NIKON CORPORATION"
+          },
+          {
+            "name": "Model",
+            "value": "NIKON D5100"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2015:05:03 14:02:02"
+          },
+          {
+            "name": "SceneType",
+            "value": 1
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/mouse.webp",
+          "width": 960,
+          "height": 636,
+          "bytes": 13470
+        },
+        {
+          "file": "assets/images/photos/hardware/mouse.jpg",
+          "width": 960,
+          "height": 636,
+          "bytes": 19111
+        }
+      ]
+    },
+    {
+      "name": "keyboard",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Teclado físico de computador com teclas e bloco numérico.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Black_Computer_keyboard.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Black_Computer_keyboard.jpg/960px-Black_Computer_keyboard.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_Computer_keyboard.jpg",
+      "author": "Samiknoov",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Black_Computer_keyboard.jpg",
+      "sourceDescription": "black computer Keyboard by GXT",
+      "originalDimensions": {
+        "width": 4000,
+        "height": 3000
+      },
+      "originalSha1": "8e84e7f3d7eaa7bb688c96806587627c49b352ec",
+      "downloadedSha256": "7b3dece23f24ba6be6b008af1402ffbe1ef9648beced5db5e223d633dbe176da",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2025-05-26 17:20:01",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "samsung"
+          },
+          {
+            "name": "Model",
+            "value": "SM-A127F"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2025:05:26 17:20:01"
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/keyboard.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 40654
+        },
+        {
+          "file": "assets/images/photos/hardware/keyboard.jpg",
+          "width": 960,
+          "height": 720,
+          "bytes": 57062
+        }
+      ]
+    },
+    {
+      "name": "headphones",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Fones de ouvido grandes com arco e duas conchas.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Audio-Technica_Headphones_%28Custom_Earpads%29.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Audio-Technica_Headphones_%28Custom_Earpads%29.jpg/960px-Audio-Technica_Headphones_%28Custom_Earpads%29.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Audio-Technica_Headphones_(Custom_Earpads).jpg",
+      "author": "P0lykey",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Audio-Technica_Headphones_(Custom_Earpads).jpg",
+      "sourceDescription": "ATH-M40x headphones with custom earpads.",
+      "originalDimensions": {
+        "width": 6016,
+        "height": 4000
+      },
+      "originalSha1": "40f75621fe7b5e112c95e4f39cc5d3181921a16a",
+      "downloadedSha256": "c73cce36c532297cd58b96e299652495bb29604eddfea5637981ea22b32ff4e4",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2025-09-07 06:06:15",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "NIKON CORPORATION"
+          },
+          {
+            "name": "Model",
+            "value": "NIKON D3200"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2025:09:07 06:06:15"
+          },
+          {
+            "name": "SceneType",
+            "value": 1
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/headphones.webp",
+          "width": 960,
+          "height": 638,
+          "bytes": 61866
+        },
+        {
+          "file": "assets/images/photos/hardware/headphones.jpg",
+          "width": 960,
+          "height": 638,
+          "bytes": 67901
+        }
+      ]
+    },
+    {
+      "name": "webcam",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Webcam Logitech C920 com lente e suporte.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Webcam_01.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Webcam_01.jpg/960px-Webcam_01.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg",
+      "author": "Pmwiki1",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg",
+      "sourceDescription": "This is my Logitech C920 Web camera.",
+      "originalDimensions": {
+        "width": 3721,
+        "height": 2481
+      },
+      "originalSha1": "7bf4fb4ccbe0e43acbf4986458a9118cf0a7f132",
+      "downloadedSha256": "aad04a5cf14745accad00649b7414c7fbfefd3602dafbf730b447e5931098883",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2021-04-10 14:31:12",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "samsung"
+          },
+          {
+            "name": "Model",
+            "value": "SM-G950F"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2021:04:10 14:31:12"
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/webcam.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 41204
+        },
+        {
+          "file": "assets/images/photos/hardware/webcam.jpg",
+          "width": 960,
+          "height": 640,
+          "bytes": 52555
+        }
+      ]
+    },
+    {
+      "name": "microphone",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Microfone em suporte com filtro de proteção.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Microphone_studio.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Microphone_studio.jpg/960px-Microphone_studio.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Microphone_studio.jpg",
+      "author": "Zzubnik",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Microphone_studio.jpg",
+      "sourceDescription": "An image of a Sony microphone with a pop shield on a white background.",
+      "originalDimensions": {
+        "width": 2814,
+        "height": 2310
+      },
+      "originalSha1": "52c4836eda81159b0113984b23c1519487b2828d",
+      "downloadedSha256": "3766da754713a9073aaabeff0778f8ca27d418512c094e812426c5a58451b29c",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2008-05-19",
+        "cameraMetadata": []
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/microphone.webp",
+          "width": 877,
+          "height": 720,
+          "bytes": 26716
+        },
+        {
+          "file": "assets/images/photos/hardware/microphone.jpg",
+          "width": 877,
+          "height": 720,
+          "bytes": 29446
+        }
+      ]
+    },
+    {
+      "name": "printer",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Impressora de computador HP Deskjet com bandeja de papel aberta.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/HP_Deskjet_D1560_FL_Open_2.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/HP_Deskjet_D1560_FL_Open_2.jpg/960px-HP_Deskjet_D1560_FL_Open_2.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:HP_Deskjet_D1560_FL_Open_2.jpg",
+      "author": "MarcoTangerino",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:HP_Deskjet_D1560_FL_Open_2.jpg",
+      "sourceDescription": "HP Deskjet D1560, an inkjet printer released in 2007, with the output tray fully folded out.",
+      "originalDimensions": {
+        "width": 5492,
+        "height": 4248
+      },
+      "originalSha1": "d2b0a7e9e9f1ab8ddddcbcd2d15a03dd7f130189",
+      "downloadedSha256": "913fd841fe3dc21502ce52805c3c9c4079a83d04ef08902360e500a6d7c55e92",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2020-02-08 20:40:25",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "NIKON CORPORATION"
+          },
+          {
+            "name": "Model",
+            "value": "NIKON D7100"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2020:02:08 20:40:25"
+          },
+          {
+            "name": "SceneType",
+            "value": 1
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/printer.webp",
+          "width": 930,
+          "height": 720,
+          "bytes": 25574
+        },
+        {
+          "file": "assets/images/photos/hardware/printer.jpg",
+          "width": 930,
+          "height": 720,
+          "bytes": 34873
+        }
+      ]
+    },
+    {
+      "name": "usb-drive",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Pen drive com conector USB exposto.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/USBFlashDrive.JPG",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/USBFlashDrive.JPG/960px-USBFlashDrive.JPG",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:USBFlashDrive.JPG",
+      "author": "KVDP",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:USBFlashDrive.JPG",
+      "sourceDescription": "A USB Flash drive with retractible connector",
+      "originalDimensions": {
+        "width": 2412,
+        "height": 1304
+      },
+      "originalSha1": "60f38396f70f1acb18f506d0349f1e4358fef39c",
+      "downloadedSha256": "b50db35571750d3cbac7a9776e0f45a55e0149ccc16eb2065bd4b5c4db65ffc0",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work ( Original text: self-made )",
+        "date": "Taken on 23 January 2008",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "KONICA MINOLTA "
+          },
+          {
+            "name": "Model",
+            "value": "DiMAGE Z6"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2008:01:23 10:31:42"
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/usb-drive.webp",
+          "width": 960,
+          "height": 519,
+          "bytes": 63718
+        },
+        {
+          "file": "assets/images/photos/hardware/usb-drive.jpg",
+          "width": 960,
+          "height": 519,
+          "bytes": 60149
+        }
+      ]
+    },
+    {
+      "name": "desktop-computer",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Computador de mesa com monitor, teclado, gabinete e mouse.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Dell_Desktop_Computer_in_school_classroom.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Dell_Desktop_Computer_in_school_classroom.jpg/960px-Dell_Desktop_Computer_in_school_classroom.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dell_Desktop_Computer_in_school_classroom.jpg",
+      "author": "Ente75",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Dell_Desktop_Computer_in_school_classroom.jpg",
+      "sourceDescription": "Dell desktop computer with a Intel Inside Pentium 4 Processor and Windows XP Professional as the operating system.",
+      "originalDimensions": {
+        "width": 2048,
+        "height": 1536
+      },
+      "originalSha1": "ba674c809ddda323e60cbc39d07e7b26c679bfb4",
+      "downloadedSha256": "c45f240b77e807c1fd5771d6bda487ad5c265661242bc2b5034f49330b4ca9e1",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "Own work",
+        "date": "2008-05-23",
+        "cameraMetadata": []
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/desktop-computer.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 79456
+        },
+        {
+          "file": "assets/images/photos/hardware/desktop-computer.jpg",
+          "width": 960,
+          "height": 720,
+          "bytes": 83754
+        }
+      ]
+    },
+    {
+      "name": "hand-mouse",
+      "kind": "photograph",
+      "bank": "Wikimedia Commons",
+      "alt": "Mão apoiada em um mouse para usar seus botões.",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Hand_on_the_computer_mouse_-_50202556601.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hand_on_the_computer_mouse_-_50202556601.jpg/960px-Hand_on_the_computer_mouse_-_50202556601.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hand_on_the_computer_mouse_-_50202556601.jpg",
+      "author": "Nenad Stojkovic",
+      "license": "CC-BY-2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Hand_on_the_computer_mouse_-_50202556601.jpg",
+      "sourceDescription": "Hand on the computer mouse",
+      "originalDimensions": {
+        "width": 5348,
+        "height": 3570
+      },
+      "originalSha1": "5c1c7624ba4a49986a562d05c3ffecd2dae848c1",
+      "downloadedSha256": "b4bd9f2bd60e92a71f301ae4b1b088fd064d43c3bf39539e2cd8ec784cd4362f",
+      "contentType": "image/jpeg",
+      "photoEvidence": {
+        "source": "https://www.flickr.com/photos/nenadstojkovic/50202556601/",
+        "date": "2020-08-06 15:33:44",
+        "cameraMetadata": [
+          {
+            "name": "Make",
+            "value": "NIKON CORPORATION"
+          },
+          {
+            "name": "Model",
+            "value": "NIKON D610"
+          },
+          {
+            "name": "DateTimeOriginal",
+            "value": "2020:08:06 15:33:44"
+          },
+          {
+            "name": "SceneType",
+            "value": 1
+          }
+        ]
+      },
+      "changes": "Resized to fit within 960×720 without cropping or enlargement; encoded as WebP and JPEG.",
+      "verifiedOn": "2026-09-30",
+      "outputs": [
+        {
+          "file": "assets/images/photos/hardware/hand-mouse.webp",
+          "width": 960,
+          "height": 641,
+          "bytes": 24490
+        },
+        {
+          "file": "assets/images/photos/hardware/hand-mouse.jpg",
+          "width": 960,
+          "height": 641,
+          "bytes": 36973
+        }
+      ]
+    }
+  ]
+}

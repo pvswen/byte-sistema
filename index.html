@@ -14,12 +14,82 @@
   <link rel="stylesheet" href="desktop.css">
 </head>
 <body>
+  <template id="byte-mascot-template"><svg class="mascot byte-mascot-minimal byte-mascot-cartoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false" width="512" height="512">
+    <defs>
+      <linearGradient id="byte-body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#34d399"/>
+        <stop offset="50%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#205b55"/>
+      </linearGradient>
+      <linearGradient id="byte-screen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1a443c"/>
+        <stop offset="100%" stop-color="#122b27"/>
+      </linearGradient>
+      <linearGradient id="byte-stand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#205b55"/>
+        <stop offset="100%" stop-color="#183d37"/>
+      </linearGradient>
+    </defs>
+    <ellipse class="byte-shadow" cx="256" cy="496" rx="110" ry="10" fill="var(--ink)" opacity="0.10"/>
+    <g class="byte-character">
+      <g class="byte-antenna-waves">
+        <path class="byte-wave byte-wave-outer" d="M 194 48 A 70 70 0 0 1 318 48" fill="none" stroke="#a7f3d0" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+        <path class="byte-wave byte-wave-inner" d="M 214 62 A 46 46 0 0 1 298 62" fill="none" stroke="#6ee7b7" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+      </g>
+      <g class="byte-stand">
+        <path d="M 210 440 L 198 482 H 314 L 302 440 Z" fill="url(#byte-stand-grad)"/>
+        <rect x="176" y="478" width="160" height="20" rx="10" fill="#183d37"/>
+      </g>
+      <g class="byte-antenna">
+        <line class="byte-antenna-stem" x1="256" y1="136" x2="256" y2="80" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+        <circle class="byte-antenna-orb" cx="256" cy="75" r="26" fill="#34d399"/>
+        <circle cx="247" cy="67" r="9" fill="#a7f3d0"/>
+      </g>
+      <g class="byte-body">
+        <rect class="byte-chassis" x="72" y="130" width="368" height="312" rx="78" fill="url(#byte-body-grad)"/>
+        <rect x="74" y="132" width="364" height="308" rx="76" fill="none" stroke="#6ee7b7" stroke-width="2.5" opacity="0.55"/>
+        <rect class="byte-face-bezel" x="101" y="159" width="310" height="254" rx="54" fill="#143d35"/>
+        <rect class="byte-face-screen" x="103" y="161" width="306" height="250" rx="52" fill="url(#byte-screen-grad)"/>
+        <path class="byte-screen-glare" d="M 125 175 Q 220 166 330 178 Q 200 214 125 220 Z" fill="#ffffff" opacity="0.06"/>
+      </g>
+      <g class="byte-eyes">
+        <g class="byte-eye byte-eye-left">
+          <ellipse cx="188" cy="256" rx="28" ry="32" fill="#ffffff"/>
+          <ellipse cx="188" cy="256" rx="23" ry="27" fill="var(--ink)"/>
+          <circle cx="180" cy="244" r="8.5" fill="#ffffff"/>
+          <circle cx="196" cy="268" r="4.5" fill="#a7f3d0"/>
+        </g>
+        <g class="byte-eye byte-eye-right">
+          <ellipse cx="324" cy="256" rx="28" ry="32" fill="#ffffff"/>
+          <ellipse cx="324" cy="256" rx="23" ry="27" fill="var(--ink)"/>
+          <circle cx="316" cy="244" r="8.5" fill="#ffffff"/>
+          <circle cx="332" cy="268" r="4.5" fill="#a7f3d0"/>
+        </g>
+      </g>
+      <g class="byte-eyelids" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity="0">
+        <path d="M 166 256 Q 188 274 210 256"/>
+        <path d="M 302 256 Q 324 274 346 256"/>
+      </g>
+      <g class="byte-blush">
+        <ellipse cx="152" cy="294" rx="18" ry="10" fill="#34d399" opacity="0.85"/>
+        <ellipse cx="360" cy="294" rx="18" ry="10" fill="#34d399" opacity="0.85"/>
+      </g>
+      <g class="byte-mouth-group">
+        <path class="byte-mouth byte-mouth-closed" d="M 222 300 Q 256 332 290 300" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+        <g class="byte-mouth-speaking">
+          <path class="byte-mouth-cavity" d="M 220 292 Q 256 302 292 292 Q 284 332 256 332 Q 228 332 220 292 Z" fill="var(--ink)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+          <path class="byte-tongue" d="M 238 320 Q 256 310 274 320 Q 256 333 238 320 Z" fill="#f47272"/>
+        </g>
+      </g>
+    </g>
+  </svg></template>
   <div id="app"></div>
   <script src="assets/js/voice/preferences.js"></script>
   <script src="assets/js/voice/browser-engine.js"></script>
   <script src="assets/js/voice/reading-content.js"></script>
   <script src="assets/js/voice/controller.js"></script>
   <script src="assets/js/voice/controls.js"></script>
+  <script src="assets/js/photo-library.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

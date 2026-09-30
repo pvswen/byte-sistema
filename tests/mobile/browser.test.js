@@ -18,7 +18,7 @@ for (const candidate of [
 
 const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
 const report = { status: "running", layouts: [], checks: [], pageErrors: [], consoleErrors: [], resourceFailures: [] };
-const routes = ["welcome", "home", "profile", "modules", "lesson", "activity", "game", "crossword", "complete", "settings", "adult", "tutorial"];
+const routes = ["welcome", "home", "profile", "modules", "lesson", "activity", "crossword", "complete", "settings", "adult", "tutorial"];
 
 async function settle(page) {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -41,8 +41,6 @@ async function resetSession(page) {
     state.foundWords = [];
     state.puzzle = null;
     state.selection = null;
-    state.gameStep = 0;
-    state.gameSolved = false;
     voiceController.configure({ mode: "off" });
     state.voiceMode = "off";
     state.narration = false;
@@ -60,6 +58,7 @@ async function assertLayout(page, width, name, scale) {
   await route(page, name);
   const brokenImages = await page.evaluate(async () => {
     const images = Array.from(document.images);
+    images.forEach((image) => { image.loading = "eager"; });
     await Promise.all(images.map((image) => image.decode().catch(() => {})));
     return images.filter((image) => image.getAttribute("src") && image.naturalWidth === 0).map((image) => image.src);
   });
@@ -85,7 +84,7 @@ async function assertLayout(page, width, name, scale) {
   assert.ok(metrics.overflow <= 2, name + " / " + width + "px / fonte " + scale + "%: overflow horizontal de " + metrics.overflow + "px; " + metrics.overflowingElements.join(", "));
   if (name !== "welcome") {
     assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos persistentes em " + name);
-    if (width >= 992) {
+    if (width >= 1200) {
       assert.ok(await page.locator(".desktop-voice-toggle").isVisible(), "O botão de voz deve permanecer visível em " + name);
     } else {
       assert.ok(await page.locator(".voice-panel").isVisible(), "O painel de voz deve permanecer visível em " + name);
@@ -333,8 +332,9 @@ async function main() {
     await settle(page);
     if (process.env.BYTE_SCREENSHOTS === "1") await page.screenshot({ path: path.join(validationDirectory, "mobile-lesson.png"), fullPage: true });
     await resetSession(page);
-    for (const width of [320, 390, 768, 1365]) {
-      await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
+    for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 768, height: 900 }, { width: 1024, height: 1366 }, { width: 1194, height: 834 }, { width: 1365, height: 900 }]) {
+      const { width } = viewport;
+      await page.setViewportSize(viewport);
       await resetSession(page);
       await checkNavigation(page, width);
       for (const name of routes) await assertLayout(page, width, name, 100);

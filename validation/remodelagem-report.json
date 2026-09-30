@@ -38,11 +38,6 @@
     },
     {
       "width": 1366,
-      "route": "game",
-      "primary": 0
-    },
-    {
-      "width": 1366,
       "route": "crossword",
       "primary": 0
     },
@@ -98,13 +93,8 @@
     },
     {
       "width": 390,
-      "route": "game",
-      "primary": 1
-    },
-    {
-      "width": 390,
       "route": "crossword",
-      "primary": 0
+      "primary": 1
     },
     {
       "width": 390,
@@ -195,5 +185,5 @@
     }
   ],
   "errors": [],
-  "gameStates": 262
+  "crosswordStates": 262
 }

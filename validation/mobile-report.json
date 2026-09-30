@@ -1,5 +1,5 @@
 {
-  "status": "failed",
+  "status": "passed",
   "layouts": [
     {
       "width": 320,
@@ -8,11 +8,11 @@
       "overflow": 0,
       "overflowingElements": [],
       "navigation": {
-        "height": 0,
-        "bottom": 80,
-        "position": "static"
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
       },
-      "reserve": 0,
+      "reserve": 94,
       "viewportHeight": 844
     },
     {
@@ -22,19 +22,1078 @@
       "overflow": 0,
       "overflowingElements": [],
       "navigation": {
-        "height": 76.1875,
-        "bottom": 240.5625,
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 320,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "welcome",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "home",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 768,
+      "route": "welcome",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 15,
+        "bottom": 49.5,
         "position": "static"
       },
-      "reserve": 0,
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "home",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 768,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 68,
+        "bottom": 84,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1024,
+      "route": "welcome",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 8,
+        "bottom": 47,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "home",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1024,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 1366
+    },
+    {
+      "width": 1194,
+      "route": "welcome",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 8,
+        "bottom": 47,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "home",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1194,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 56,
+        "bottom": 72,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 834
+    },
+    {
+      "width": 1365,
+      "route": "welcome",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 0,
+        "bottom": 8.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "home",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "profile",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "modules",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "lesson",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 258,
+        "bottom": 341.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "activity",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 258,
+        "bottom": 341.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "crossword",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 258,
+        "bottom": 341.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "complete",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "settings",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "adult",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 1365,
+      "route": "tutorial",
+      "fontScale": 100,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 240,
+        "bottom": 323.859375,
+        "position": "static"
+      },
+      "reserve": 92,
+      "viewportHeight": 900
+    },
+    {
+      "width": 390,
+      "route": "welcome",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "home",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "profile",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "modules",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "lesson",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "activity",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "crossword",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "complete",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "settings",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "adult",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
+      "viewportHeight": 844
+    },
+    {
+      "width": 390,
+      "route": "tutorial",
+      "fontScale": 200,
+      "overflow": 0,
+      "overflowingElements": [],
+      "navigation": {
+        "height": 94,
+        "bottom": 844,
+        "position": "fixed"
+      },
+      "reserve": 94,
       "viewportHeight": 844
     }
   ],
   "checks": [
-    "Navegação real e alvos de toque em 320px"
+    "Navegação real e alvos de toque em 320px",
+    "Navegação real e alvos de toque em 390px",
+    "Navegação real e alvos de toque em 768px",
+    "Navegação real e alvos de toque em 1024px",
+    "Navegação real e alvos de toque em 1194px",
+    "Navegação real e alvos de toque em 1365px",
+    "Voltar etapa, retomar após Início/Progresso/Ajustes/Atividades/outra categoria, não reiniciar mesma missão, iniciar novo módulo",
+    "Switches identificados, operáveis por teclado, foco/rolagem preservados e preferências persistentes",
+    "Menos estímulos reduz som/música/vibração/movimento/densidade, voz automática vira manual, voz desligada permanece desligada, persiste e restaura escolhas",
+    "Spy navigator.vibrate: desligado por padrão, ativação opcional, bloqueio por movimento reduzido do app e sistema",
+    "Gestos opcionais: touch/caneta avançam uma vez; mouse, vertical, multitouch e cancelamento ignorados"
   ],
   "pageErrors": [],
   "consoleErrors": [],
-  "resourceFailures": [],
-  "error": "AssertionError [ERR_ASSERTION]: O painel de voz deve permanecer visível em home\n    at assertLayout (C:\\Users\\Pedro\\Downloads\\byte\\tests\\mobile\\browser.test.js:91:14)\n    at async main (C:\\Users\\Pedro\\Downloads\\byte\\tests\\mobile\\browser.test.js:340:34)"
+  "resourceFailures": []
 }

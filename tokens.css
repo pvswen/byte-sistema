@@ -61,6 +61,8 @@
   --byte-size-hero: 210px;
   --byte-size-helper: 104px;
   --byte-size-compact: 72px;
+  /* Square raster mascot: one size for both axes, chosen by each screen. */
+  --byte-size-screen: 88px;
   --text-body: 18px;
   --font-body: 18px;
   --text-title: 26px;
@@ -75,6 +77,14 @@
   --dur-m: 180ms;
   --ease-out: ease-out;
   --ease-spring: ease-out;
+  --byte-idle-animation: byte-idle 16s ease-in-out infinite;
+  --byte-shadow-opacity: .10;
+  --byte-blink-animation: byte-blink 2.5s ease-in-out infinite;
+  --byte-eyelid-animation: byte-eyelid-blink 2.5s ease-in-out infinite;
+  --byte-mouth-idle-animation: byte-mouth-idle 5s ease-in-out infinite;
+  --byte-antenna-animation: byte-antenna-pulse 3s ease-in-out infinite;
+  --byte-jump-animation: byte-jump 200ms ease-in-out;
+  --byte-speaking-animation: byte-talk 720ms ease-in-out infinite;
   --page-enter-animation: none;
   --feedback-enter-animation: none;
   font-family: "Segoe UI", system-ui, sans-serif;
@@ -87,8 +97,36 @@ body[data-calm="1"] {
   --dur-xs: 0ms;
   --dur-s: 0ms;
   --dur-m: 0ms;
+  --byte-idle-animation: none;
+  --byte-blink-animation: none;
+  --byte-eyelid-animation: none;
+  --byte-mouth-idle-animation: none;
+  --byte-antenna-animation: none;
+  --byte-shadow-opacity: 0;
+  --byte-jump-animation: none;
+  --byte-speaking-animation: none;
 }
-body.reduce-motion { --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms; }
+body.reduce-motion {
+  --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms;
+  --byte-idle-animation: none;
+  --byte-blink-animation: none;
+  --byte-eyelid-animation: none;
+  --byte-mouth-idle-animation: none;
+  --byte-antenna-animation: none;
+  --byte-shadow-opacity: 0;
+  --byte-jump-animation: none;
+  --byte-speaking-animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms; }
+  :root {
+    --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms;
+    --byte-idle-animation: none;
+    --byte-blink-animation: none;
+    --byte-eyelid-animation: none;
+    --byte-mouth-idle-animation: none;
+    --byte-antenna-animation: none;
+    --byte-shadow-opacity: 0;
+    --byte-jump-animation: none;
+    --byte-speaking-animation: none;
+  }
 }

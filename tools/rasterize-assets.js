@@ -8,7 +8,7 @@ const { execFileSync } = require("child_process");
 const root = path.resolve(__dirname, "..");
 const runtime = process.env.BYTE_NODE_MODULES || "C:/Users/Pedro/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules";
 const sharp = require(require.resolve("sharp", { paths: [runtime, root] }));
-const { chromium } = require(require.resolve("playwright", { paths: [runtime, root] }));
+const { importIcons } = require("./import-free-icons");
 const checkpoint = "dba477aafa1ff54887c70218e0215e658acde657";
 const gitFile = name => execFileSync("git", ["show", checkpoint + ":" + name], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const sourceFiles = execFileSync("git", ["ls-tree", "-r", "--name-only", checkpoint, "assets/images"], { cwd: root, encoding: "utf8" }).trim().split(/\r?\n/);
@@ -21,7 +21,6 @@ const branding = {
   "powerpoint-365": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2025%E2%80%93present).svg"
 };
 const palette = { primary: "#28665F", "primary-soft": "#E4EEEA", ink: "#253B38", surface: "#FBFAF7" };
-const glyphAliases = { glasses: "visibility", nutrition: "restaurant", ink_eraser: "backspace" };
 
 async function savePair(buffer, destination, source, license, role, width) {
   const pipeline = sharp(buffer, { density: 216 }).resize({ width, withoutEnlargement: false });
@@ -62,58 +61,8 @@ async function vectors() {
   }
 }
 
-function symbolNames() {
-  const original = gitFile("app.js").toString("utf8");
-  const current = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  const names = new Set(["graphic_eq", "stop_circle", "lock", "check_circle", "play_circle", "radio_button_unchecked", "arrow_right", "close", "pause", "stop", "chevron_left", "done", "help"]);
-  for (const code of [original, current]) {
-    for (const match of code.matchAll(/sym\(([^)]*)\)/g)) {
-      for (const literal of match[1].split(",")[0].matchAll(/"([a-z_]+)"/g)) if (literal[1] !== "off") names.add(literal[1]);
-    }
-    const map = code.match(/const iconMap = \{([\s\S]*?)\n\}/);
-    if (map) for (const literal of map[1].matchAll(/:\s*"([a-z_]+)"/g)) names.add(literal[1]);
-    for (const literal of code.matchAll(/(?:icon|symIcon):\s*"([a-z_]+)"/g)) names.add(literal[1]);
-  }
-  return [...names].sort();
-}
-
 async function symbols() {
-  const executablePath = [process.env.BYTE_BROWSER, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].filter(Boolean).find(file => fs.existsSync(file));
-  const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
-  try {
-    const page = await browser.newPage();
-    const font = gitFile("assets/fonts/material-symbols-rounded.woff2").toString("base64");
-    await page.evaluate(async ({ font }) => {
-      const face = new FontFace("ByteRasterSymbols", 'url(data:font/woff2;base64,' + font + ')');
-      await face.load();
-      document.fonts.add(face);
-      await document.fonts.ready;
-    }, { font });
-    const missing = await page.evaluate(names => {
-      const context = document.createElement("canvas").getContext("2d");
-      context.font = '80px "ByteRasterSymbols"';
-      return names.filter(name => context.measureText(name).width > 90);
-    }, symbolNames().map(name => glyphAliases[name] || name));
-    if (missing.length) throw new Error("Missing font glyphs: " + missing.join(", "));
-    for (const name of symbolNames()) {
-      const rendered = await page.evaluate(({ name, color }) => {
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 96;
-        const context = canvas.getContext("2d");
-        context.fillStyle = color;
-        context.font = '80px "ByteRasterSymbols"';
-        context.textAlign = "center";
-        context.textBaseline = "middle";
-        const measured = context.measureText(name).width;
-        if (measured > 90) throw new Error("Missing Material symbol ligature: " + name + " (width " + measured + ")");
-        context.fillText(name, 48, 50);
-        return canvas.toDataURL("image/png").split(",")[1];
-      }, { name: glyphAliases[name] || name, color: palette.ink });
-      await savePair(Buffer.from(rendered, "base64"), "assets/images/icons/" + name,
-        { type: "font-rasterization", checkpoint, file: "assets/fonts/material-symbols-rounded.woff2", glyph: glyphAliases[name] || name, ...(glyphAliases[name] ? { aliasFor: name, note: "The original font does not contain this ligature; a related existing symbol is used." } : {}), upstream: "https://github.com/google/material-design-icons" },
-        { id: "Apache-2.0", author: "Google", evidence: "https://github.com/google/material-design-icons/blob/master/LICENSE", localLicense: "assets/images/icons/LICENSE.txt", changes: "Rasterized at 96 pixels with a single dark ink color." }, "interface-icon", 96);
-    }
-  } finally { await browser.close(); }
+  entries.push(...await importIcons({ updateManifest: false }));
 }
 
 async function existingRaster() {

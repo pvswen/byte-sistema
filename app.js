@@ -3,7 +3,7 @@
 /*
  * Byte
  * Aplicação estática, sem bibliotecas externas e sem chamadas de rede.
- * O conteúdo é organizado por categoria, tema, questões, etapas e jogos.
+ * O conteúdo é organizado por categoria, tema, lições, questões e caça-palavras.
  */
 
 const DIRECTIONS = [
@@ -13,11 +13,12 @@ const DIRECTIONS = [
 ];
 const GRID_SIZE = 10;
 const stageNames = ["Conhecer", "Praticar", "Revisar"];
+const photoLibrary = window.BytePhotos;
 
 const asset = {
   mascot: "assets/images/characters/byte-mascot.webp",
   logo: "assets/images/logos/byte.webp",
-  computer: "assets/images/computer/computer-parts.webp",
+  computer: photoLibrary.paths.computer,
   ui: {},
   logos: {
     windows: "assets/images/logos/windows-11.webp",
@@ -30,77 +31,66 @@ const asset = {
     word: "assets/images/logos/word-365.webp",
     excel: "assets/images/logos/excel-365.webp",
     powerpoint: "assets/images/logos/powerpoint-365.webp",
-    computerParts: "assets/images/computer/computer-parts.webp",
-    monitor: "assets/images/context/monitor-hd.webp",
-    cpu: "assets/images/context/cpu-tower.webp",
-    mouse: "assets/images/context/mouse-optical-illustration.webp",
-    mouseSvg: "assets/images/context/mouse-optical-illustration.webp",
-    keyboard: "assets/images/context/keyboard-mech.webp",
-    headphones: "assets/images/context/headphones-hd-illustration.webp",
-    headphonesSvg: "assets/images/context/headphones-hd-illustration.webp",
-    webcam: "assets/images/context/webcam-hd.webp",
-    microphone: "assets/images/context/mic-studio.webp",
-    printer: "assets/images/context/printer-color.webp",
-    usb: "assets/images/context/usb-drive.webp",
-    soundWave: "assets/images/context/sound-wave.webp",
-    musicNote: "assets/images/context/music-note.webp",
-    magicWand: "assets/images/context/magic-wand.webp",
-    starTrophy: "assets/images/context/star-trophy.webp",
-    comfortHeart: "assets/images/context/comfort-heart.webp",
-    turtle: "assets/images/context/turtle-slow.webp",
-    rabbit: "assets/images/context/rabbit-fast.webp",
+    computerParts: photoLibrary.paths.computer,
+    monitor: photoLibrary.paths.monitor,
+    cpu: photoLibrary.paths.computer,
+    mouse: photoLibrary.paths.mouse,
+    mouseSvg: photoLibrary.paths.mouse,
+    keyboard: photoLibrary.paths.keyboard,
+    headphones: photoLibrary.paths.headphones,
+    headphonesSvg: photoLibrary.paths.headphones,
+    webcam: photoLibrary.paths.webcam,
+    microphone: photoLibrary.paths.microphone,
+    printer: photoLibrary.paths.printer,
+    usb: photoLibrary.paths.usb,
+    soundWave: "assets/images/icons/graphic_eq.webp",
+    musicNote: "assets/images/icons/music_note.webp",
+    magicWand: "assets/images/icons/auto_awesome.webp",
+    starTrophy: "assets/images/icons/emoji_events.webp",
+    comfortHeart: "assets/images/icons/favorite.webp",
+    turtle: "assets/images/icons/spa.webp",
+    rabbit: "assets/images/icons/cruelty_free.webp",
     byteNormal: "assets/images/context/byte-normal.webp"
   },
   pecs: {
-    click: "assets/images/pecs/pecs-click.webp",
-    drag: "assets/images/pecs/pecs-drag.webp",
-    keyboard: "assets/images/pecs/pecs-keyboard.webp",
-    listen: "assets/images/pecs/pecs-listen.webp",
-    screen: "assets/images/pecs/pecs-screen.webp"
+    click: "assets/images/icons/touch_app.webp",
+    drag: "assets/images/icons/mouse.webp",
+    keyboard: "assets/images/icons/keyboard.webp",
+    listen: "assets/images/icons/volume_up.webp",
+    screen: "assets/images/icons/desktop_windows.webp"
   },
   topics: {
-    desktop: "assets/images/topics/desktop.webp",
-    mouse: "assets/images/context/mouse-optical-illustration.webp",
-    keyboard: "assets/images/context/keyboard-mech.webp",
-    folder: "assets/images/topics/folder.webp",
-    file: "assets/images/topics/file.webp",
-    taskbar: "assets/images/topics/taskbar.webp",
-    start: "assets/images/logos/windows-11.webp",
-    window: "assets/images/topics/window.webp",
-    power: "assets/images/topics/power.webp",
-    text: "assets/images/topics/text.webp",
-    bold: "assets/images/topics/bold.webp",
-    slide: "assets/images/topics/slide.webp",
-    image: "assets/images/topics/image.webp",
-    table: "assets/images/topics/table.webp",
-    headphones: "assets/images/context/headphones-hd-illustration.webp",
-    webcam: "assets/images/context/webcam-hd.webp",
-    microphone: "assets/images/context/mic-studio.webp",
-    printer: "assets/images/context/printer-color.webp",
-    usb: "assets/images/context/usb-drive.webp"
+    desktop: photoLibrary.paths.windows,
+    mouse: photoLibrary.paths.mouse,
+    keyboard: photoLibrary.paths.keyboard,
+    folder: topicPhoto("PASTA"),
+    file: topicPhoto("ARQUIVO"),
+    taskbar: topicPhoto("TAREFAS"),
+    start: topicPhoto("INICIAR"),
+    window: topicPhoto("JANELA"),
+    power: topicPhoto("DESLIGAR"),
+    text: photoLibrary.paths.word,
+    bold: topicPhoto("NEGRITO"),
+    slide: photoLibrary.paths.powerpoint,
+    image: photoLibrary.paths.powerpoint,
+    table: photoLibrary.paths.excel,
+    headphones: photoLibrary.paths.headphones,
+    webcam: photoLibrary.paths.webcam,
+    microphone: photoLibrary.paths.microphone,
+    printer: photoLibrary.paths.printer,
+    usb: photoLibrary.paths.usb
   }
 };
 
 function topicPhoto(term) {
-  const illustrations = {
-    desktop: "topics/desktop", icone: "topics/start", fundo: "topics/desktop",
-    tarefas: "topics/taskbar", iniciar: "topics/start", programa: "topics/window",
-    janela: "topics/window", pasta: "topics/folder", arquivo: "topics/file", desligar: "topics/power",
-    word: "topics/text", abrir: "topics/window", pagina: "topics/text", cursor: "topics/text",
-    digitar: "context/keyboard-mech", apagar: "context/keyboard-mech", negrito: "topics/bold",
-    cor: "topics/text", tamanho: "topics/text", salvar: "topics/file",
-    powerpoint: "topics/slide", slides: "topics/slide", slide: "topics/slide", texto: "topics/text",
-    imagem: "topics/image", novo: "topics/slide", tema: "topics/slide", layout: "topics/slide", passar: "topics/slide", tela: "topics/slide",
-    excel: "topics/table", planilha: "topics/table", celula: "topics/table", linhas: "topics/table",
-    colunas: "topics/table", dados: "topics/table", numero: "topics/table", tabela: "topics/table", selecionar: "topics/table", soma: "topics/table",
-    monitor: "context/monitor-hd", mouse: "context/mouse-optical-illustration", teclado: "context/keyboard-mech",
-    clicar: "pecs/pecs-click", arrastar: "pecs/pecs-drag", ligar: "topics/power", fones: "context/headphones-hd-illustration",
-    webcam: "context/webcam-hd", microfone: "context/mic-studio", impressora: "context/printer-color", usb: "context/usb-drive"
-  };
   const clean = String(term || "").toLowerCase().trim();
-  return "assets/images/" + (illustrations[clean] || "topics/desktop") + ".webp";
+  return photoLibrary.topics[clean] || photoLibrary.paths.computer;
 }
-
+function photoAlt(src) {
+  const logos = { windows: "Windows 11", word: "Word", powerpoint: "PowerPoint", excel: "Excel" };
+  const product = Object.keys(logos).find(function (key) { return asset.logos[key] === src; });
+  return product ? "Logomarca do " + logos[product] : (photoLibrary.descriptions[src] || "Imagem educativa");
+}
 function question(text, options, answer, image, hint, topicName) {
   return { text, options, answer, image, hint, topicName: topicName || "" };
 }
@@ -116,7 +106,7 @@ const plans = {
     label: "Windows 11",
     title: "Conhecendo o Windows 11",
     color: "var(--primary)",
-    logo: asset.topics.desktop,
+    logo: asset.logos.windows,
     intro: "Aprenda a reconhecer a tela, os botões e os lugares onde guardamos arquivos.",
     sequence: ["Encontrar o ícone", "Apontar o mouse", "Clicar duas vezes", "O programa abre"],
     topics: [
@@ -137,11 +127,11 @@ const plans = {
     label: "Word 365",
     title: "Criando no Word 365",
     color: "var(--primary)",
-    logo: asset.topics.text,
+    logo: asset.logos.word,
     intro: "Aprenda a escrever, mudar a aparência das palavras e guardar seus documentos.",
     sequence: ["Abrir o Word", "Clicar na página", "Digitar uma palavra", "Salvar o documento"],
     topics: [
-      topic("Word", "WORD", asset.topics.text, "É o aplicativo usado para escrever e organizar documentos.", "Abrir o Word pelo ícone ou pelo Iniciar.", "Uma página para escrever", "Usar o Word para textos e listas."),
+      topic("Word", "WORD", asset.logos.word, "É o aplicativo usado para escrever e organizar documentos.", "Abrir o Word pelo ícone ou pelo Iniciar.", "Uma página para escrever", "Usar o Word para textos e listas."),
       topic("Abrir o Word", "ABRIR", asset.topics.text, "É iniciar o aplicativo para começar uma atividade de texto.", "Encontrar o ícone do Word e abrir.", "O aplicativo aparece na tela", "Conferir o nome Word antes de abrir."),
       topic("Página", "PAGINA", asset.topics.text, "É a área branca onde o texto do documento aparece.", "Clicar na página antes de digitar.", "Uma folha branca", "Escrever dentro da página."),
       topic("Cursor", "CURSOR", asset.topics.text, "É a linha que pisca e mostra onde a próxima letra vai aparecer.", "Observar o cursor antes de escrever.", "Uma linha fina piscando", "Digitar somente quando o cursor estiver na página."),
@@ -158,11 +148,11 @@ const plans = {
     label: "PowerPoint 365",
     title: "Criando no PowerPoint 365",
     color: "var(--primary)",
-    logo: asset.topics.slide,
+    logo: asset.logos.powerpoint,
     intro: "Aprenda a montar uma apresentação com páginas, textos e imagens.",
     sequence: ["Criar a apresentação", "Adicionar um slide", "Colocar texto e imagem", "Apresentar os slides"],
     topics: [
-      topic("PowerPoint", "POWERPOINT", asset.topics.slide, "É o aplicativo usado para criar apresentações com vários slides.", "Abrir o PowerPoint para montar uma apresentação.", "Uma sequência de slides", "Usar o aplicativo para mostrar ideias em telas."),
+      topic("PowerPoint", "POWERPOINT", asset.logos.powerpoint, "É o aplicativo usado para criar apresentações com vários slides.", "Abrir o PowerPoint para montar uma apresentação.", "Uma sequência de slides", "Usar o aplicativo para mostrar ideias em telas."),
       topic("Apresentação", "SLIDES", asset.topics.slide, "É um conjunto organizado de slides que conta uma ideia ou história.", "Organizar os slides em uma ordem.", "Várias páginas juntas", "Conferir a ordem antes de apresentar."),
       topic("Slide", "SLIDE", asset.topics.slide, "É cada página ou tela de uma apresentação.", "Criar um slide para cada parte da história.", "Uma página da apresentação", "Colocar apenas uma ideia principal por slide."),
       topic("Texto", "TEXTO", asset.topics.text, "São as palavras que explicam uma ideia dentro do slide.", "Clicar na caixa de texto e escrever.", "Uma frase no slide", "Revisar as palavras antes de apresentar."),
@@ -179,11 +169,11 @@ const plans = {
     label: "Excel 365",
     title: "Descobrindo o Excel 365",
     color: "var(--primary)",
-    logo: asset.topics.table,
+    logo: asset.logos.excel,
     intro: "Aprenda a organizar informações em células, linhas, colunas e tabelas.",
     sequence: ["Abrir a planilha", "Clicar em uma célula", "Digitar um dado", "Somar os valores"],
     topics: [
-      topic("Excel", "EXCEL", asset.topics.table, "É o aplicativo usado para organizar dados em uma planilha.", "Abrir o Excel para trabalhar com quadradinhos.", "Uma grade de células", "Usar o Excel para listas e números."),
+      topic("Excel", "EXCEL", asset.logos.excel, "É o aplicativo usado para organizar dados em uma planilha.", "Abrir o Excel para trabalhar com quadradinhos.", "Uma grade de células", "Usar o Excel para listas e números."),
       topic("Planilha", "PLANILHA", asset.topics.table, "É a página formada por linhas, colunas e células.", "Observar a grade antes de preencher.", "Uma página quadriculada", "Organizar os dados em lugares claros."),
       topic("Célula", "CELULA", asset.topics.table, "É o quadradinho onde podemos escrever um dado.", "Clicar na célula antes de digitar.", "Um quadradinho selecionado", "Conferir a célula escolhida."),
       topic("Linhas", "LINHAS", asset.topics.table, "São fileiras que caminham na direção horizontal.", "Seguir uma fileira deitada.", "Uma fileira deitada", "Não confundir linha com coluna."),
@@ -338,547 +328,6 @@ function makeWords(plan, index) {
   return words;
 }
 
-const topicGameDefs = {
-  // Computer (11 topics)
-  MONITOR: {
-    type: "sim-action",
-    actionType: "monitor-power",
-    title: "Acender a Tela do Monitor",
-    instruction: "Toque no botão de energia para ligar a tela do monitor!",
-    audioText: "Vamos ligar o monitor! Toque no botão redondo de energia para ver a tela acender.",
-    hint: "Toque no botão azul de energia embaixo da tela do monitor."
-  },
-  MOUSE: {
-    type: "slot-puzzle",
-    title: "Mesa do Mouse",
-    instruction: "Leve o mouse até o tapetinho na mesa!",
-    audioText: "O mouse precisa de um tapetinho para deslizar bem. Toque no mouse ou arraste até o mousepad.",
-    hint: "Toque no mouse com o botão azul.",
-    targetLabel: "Tapetinho (Mousepad)",
-    targetIcon: "mouse",
-    choices: [
-      { name: "Mouse de Computador", icon: asset.topics.mouse, correct: true },
-      { name: "Copo de Suco", symIcon: "local_cafe", correct: false }
-    ]
-  },
-  TECLADO: {
-    type: "sim-action",
-    actionType: "press-key",
-    title: "Teclar a Palavra Mágica",
-    instruction: "Toque na tecla dourada da estrela para escrever no computador!",
-    audioText: "O teclado tem muitas teclas para a gente escrever. Toque na tecla amarela da estrela!",
-    hint: "Procure a tecla amarela com a estrela brilhante no teclado."
-  },
-  CLICAR: {
-    type: "sim-action",
-    actionType: "magic-click",
-    title: "O Clique Mágico do Byte",
-    instruction: "Dê um clique suave no botão brilhante do Byte!",
-    audioText: "Clicar é apertar e soltar uma vez. Dê um clique no botão colorido!",
-    hint: "Toque no botão central com o ícone de toque."
-  },
-  ARRASTAR: {
-    type: "slot-puzzle",
-    title: "Arrastar para a Caixa Mágica",
-    instruction: "Arraste a estrela ou toque nela para guardar na caixa!",
-    audioText: "Arrastar é segurar e levar até outro lugar. Arraste a estrela até a caixa, ou dê um toque nela!",
-    hint: "Toque na estrela dourada para colocá-la na caixa.",
-    targetLabel: "Caixa Mágica do Byte",
-    targetIcon: "inventory_2",
-    choices: [
-      { name: "Estrela Dourada", symIcon: "star", correct: true },
-      { name: "Nuvem", symIcon: "cloud", correct: false }
-    ]
-  },
-  LIGAR: {
-    type: "sim-action",
-    actionType: "power-cpu",
-    title: "Ligar o Computador",
-    instruction: "Aperte o botão redondo de ligar no gabinete!",
-    audioText: "Para usar o computador, começamos ligando o botão de energia. Toque no grande botão redondo!",
-    hint: "Toque no botão com a luz verde de energia."
-  },
-  FONES: {
-    type: "slot-puzzle",
-    title: "Conectar os Fones de Ouvido",
-    instruction: "Conecte os fones no computador para ouvir com conforto!",
-    audioText: "Os fones de ouvido nos ajudam a ouvir com calma. Toque nos fones para conectá-los ao computador.",
-    hint: "Toque nos fones de ouvido coloridos.",
-    targetLabel: "Entrada de Áudio",
-    targetIcon: "headphones",
-    choices: [
-      { name: "Fones de Ouvido", icon: asset.topics.headphones, correct: true },
-      { name: "Óculos de Sol", symIcon: "glasses", correct: false }
-    ]
-  },
-  WEBCAM: {
-    type: "sim-action",
-    actionType: "webcam-snap",
-    title: "Tirar Foto com a Webcam",
-    instruction: "Toque no botão da câmera para tirar uma foto do Byte!",
-    audioText: "A webcam é a câmera do computador. Toque no botão de tirar foto para ver o Byte sorrir!",
-    hint: "Toque no botão com a câmera fotográfica."
-  },
-  MICROFONE: {
-    type: "sim-action",
-    actionType: "mic-talk",
-    title: "Ativar o Microfone",
-    instruction: "Toque no microfone para ver as ondas de som dançarem!",
-    audioText: "O microfone ouve nossa voz. Dê um toque no microfone para testar!",
-    hint: "Toque no microfone colorido."
-  },
-  IMPRESSORA: {
-    type: "sim-action",
-    actionType: "print-page",
-    title: "Imprimir a Folha no Papel",
-    instruction: "Toque no botão Imprimir para a folha sair da impressora!",
-    audioText: "A impressora passa o desenho da tela para a folha de papel. Toque em Imprimir!",
-    hint: "Toque no botão verde de Imprimir."
-  },
-  USB: {
-    type: "slot-puzzle",
-    title: "Conectar o Dispositivo USB",
-    instruction: "Encaixe o pendrive USB na entrada do computador!",
-    audioText: "O pendrive guarda nossos arquivos para levar onde quisermos. Toque no pendrive para conectá-lo.",
-    hint: "Toque no pendrive USB azul.",
-    targetLabel: "Entrada USB do Computador",
-    targetIcon: "usb",
-    choices: [
-      { name: "Dispositivo USB", icon: asset.topics.usb, correct: true },
-      { name: "Chave de Metal", symIcon: "key", correct: false }
-    ]
-  },
-
-  // Windows 11 (10 topics)
-  DESKTOP: {
-    type: "spot-finder",
-    title: "Onde fica a Área de Trabalho?",
-    instruction: "Toque no grande espaço central com papel de parede!",
-    audioText: "A Área de trabalho é a tela principal com a imagem de fundo. Toque no espaço do meio da tela!",
-    hint: "Toque na grande área central da tela do Windows.",
-    zones: [
-      { id: "desktop-area", label: "Área de Trabalho", correct: true },
-      { id: "taskbar-area", label: "Faixa de Baixo", correct: false }
-    ]
-  },
-  ICONE: {
-    type: "slot-puzzle",
-    title: "Organizar o Ícone na Tela",
-    instruction: "Leve o ícone do programa para a Área de trabalho!",
-    audioText: "Ícones são pequenos desenhos que abrem nossos programas. Toque no ícone para colocá-lo na tela.",
-    hint: "Toque no ícone com o desenho do programa.",
-    targetLabel: "Lugar do Ícone",
-    targetIcon: "widgets",
-    choices: [
-      { name: "Ícone com Desenho", icon: asset.topics.start, correct: true },
-      { name: "Borracha", symIcon: "ink_eraser", correct: false }
-    ]
-  },
-  FUNDO: {
-    type: "sim-action",
-    actionType: "pick-wallpaper",
-    title: "Escolher o Papel de Parede",
-    instruction: "Toque em uma das cores para enfeitar a tela de fundo!",
-    audioText: "Podemos deixar a Área de trabalho bonita com nossa cor favorita. Toque em uma cor!",
-    hint: "Toque em qualquer um dos círculos de cores."
-  },
-  TAREFAS: {
-    type: "spot-finder",
-    title: "Onde fica a Barra de Tarefas?",
-    instruction: "Toque na faixa que fica bem na parte de baixo da tela!",
-    audioText: "A Barra de tarefas fica embaixo e guarda o Iniciar e os programas. Toque na faixa de baixo.",
-    hint: "Olhe para a parte inferior e toque na barra comprida.",
-    zones: [
-      { id: "window-area", label: "Janela do Programa", correct: false },
-      { id: "taskbar-area", label: "Barra de Tarefas", correct: true }
-    ]
-  },
-  INICIAR: {
-    type: "sim-action",
-    actionType: "open-start",
-    title: "Abrir o Menu Iniciar",
-    instruction: "Toque no botão com o símbolo do Windows para abrir o menu!",
-    audioText: "O botão Iniciar tem quatro quadradinhos azuis. Toque nele para abrir a lista de programas!",
-    hint: "Toque no botão azul com o símbolo do Windows."
-  },
-  PROGRAMA: {
-    type: "slot-puzzle",
-    title: "Abrir o Programa do Byte",
-    instruction: "Toque no cartão do programa para abrir a janela!",
-    audioText: "Os programas servem para escrever, desenhar e jogar. Toque no cartão do programa.",
-    hint: "Toque no cartão com o programa do Byte.",
-    targetLabel: "Mesa de Programas",
-    targetIcon: "apps",
-    choices: [
-      { name: "Programa do Byte", icon: asset.topics.desktop, correct: true },
-      { name: "Caderno de Papel", symIcon: "menu_book", correct: false }
-    ]
-  },
-  JANELA: {
-    type: "sim-action",
-    actionType: "close-window",
-    title: "Fechar a Janela no Botão X",
-    instruction: "Toque no botão vermelho com o X para fechar a janela!",
-    audioText: "Quando terminamos de usar um programa, fechamos a janela no botão do X. Toque no botão com o X!",
-    hint: "Toque no botão vermelho com a letrinha X no cantinho da janela."
-  },
-  PASTA: {
-    type: "slot-puzzle",
-    title: "Guardar Arquivo na Pasta",
-    instruction: "Guarde o documento dentro da pastinha amarela!",
-    audioText: "Pastas amarelas organizam nossos desenhos e textos. Toque no documento para guardá-lo na pasta.",
-    hint: "Toque no documento para colocá-lo na pasta amarela.",
-    targetLabel: "Pasta Amarela",
-    targetIcon: "folder",
-    choices: [
-      { name: "Documento", icon: asset.topics.file, correct: true },
-      { name: "Pedrinha", symIcon: "circle", correct: false }
-    ]
-  },
-  ARQUIVO: {
-    type: "slot-puzzle",
-    title: "Reconhecer o Arquivo de Texto",
-    instruction: "Encontre o cartão da folha de arquivo com o nome!",
-    audioText: "Um arquivo é o que a gente salva com um nome bonito. Toque no cartão do arquivo.",
-    hint: "Toque na folha de arquivo.",
-    targetLabel: "Gaveta de Arquivos",
-    targetIcon: "description",
-    choices: [
-      { name: "Arquivo Salvo", icon: asset.topics.file, correct: true },
-      { name: "Tesoura", symIcon: "content_cut", correct: false }
-    ]
-  },
-  DESLIGAR: {
-    type: "step-sequence",
-    title: "Desligar com Segurança",
-    instruction: "Toque nos passos em ordem para desligar com cuidado:",
-    audioText: "Para desligar o computador sem perder nada: primeiro abrimos o Iniciar, depois tocamos em Desligar.",
-    hint: "Toque no passo 1 (Abrir Iniciar).",
-    steps: ["1. Abrir Menu Iniciar", "2. Tocar no Botão Desligar"]
-  },
-
-  // Word 365 (10 topics)
-  WORD: {
-    type: "slot-puzzle",
-    title: "O Aplicativo Word",
-    instruction: "Encaixe o ícone do W azul para abrir o Word!",
-    audioText: "O Word é o aplicativo onde escrevemos histórias e listas. Toque no ícone com o W azul.",
-    hint: "Toque no ícone azul com a letra W.",
-    targetLabel: "Mesa de Escrita",
-    targetIcon: "edit_document",
-    choices: [
-      { name: "Word (W azul)", icon: asset.logos.word, correct: true },
-      { name: "Calculadora", symIcon: "calculate", correct: false }
-    ]
-  },
-  ABRIR: {
-    type: "sim-action",
-    actionType: "word-open-blank",
-    title: "Abrir Novo Documento",
-    instruction: "Toque no botão com a folha em branco para começar!",
-    audioText: "Para começar um texto novo, criamos uma folha limpa. Toque no botão de folha em branco.",
-    hint: "Toque na folha branca de documento novo."
-  },
-  PAGINA: {
-    type: "spot-finder",
-    title: "A Folha de Papel do Word",
-    instruction: "Toque na folha de papel branca no meio da tela!",
-    audioText: "A folha é a página do Word onde as palavras vão aparecer. Toque na folha branca no meio.",
-    hint: "Toque no retângulo branco central da folha.",
-    zones: [
-      { id: "page-center", label: "Folha em Branco", correct: true },
-      { id: "menu-top", label: "Menu Superior", correct: false }
-    ]
-  },
-  CURSOR: {
-    type: "sim-action",
-    actionType: "place-cursor",
-    title: "Posicionar o Cursor que Pisca",
-    instruction: "Toque na folha para ver a barrinha do cursor piscar!",
-    audioText: "O cursor é a linhazinha fina que pisca e mostra onde a gente vai escrever. Toque na linha!",
-    hint: "Toque na linha pontilhada onde o cursor vai piscar."
-  },
-  DIGITAR: {
-    type: "sim-action",
-    actionType: "type-letter",
-    title: "Digitar no Teclado Virtual",
-    instruction: "Toque na letra colorida destacada para escrever BYTE!",
-    audioText: "Vamos escrever! Toque na letra que está brilhando para ver ela aparecer na folha.",
-    hint: "Toque na letra brilhante."
-  },
-  APAGAR: {
-    type: "sim-action",
-    actionType: "key-backspace",
-    title: "Apagar com a Tecla Backspace",
-    instruction: "Tinha uma letra a mais! Toque na tecla com a setinha para apagar.",
-    audioText: "A tecla de apagar ajuda a gente a corrigir o texto com calma. Toque na tecla com a setinha!",
-    hint: "Toque na tecla de apagar (Backspace)."
-  },
-  NEGRITO: {
-    type: "sim-action",
-    actionType: "toggle-bold",
-    title: "Deixar a Letra em Negrito",
-    instruction: "Toque no botão [ B ] para deixar a palavra BYTE forte e escura!",
-    audioText: "O botão de Negrito deixa as letras bem gordinhas e destacadas. Toque no botão com a letra B!",
-    hint: "Toque no botão com a letra B grande."
-  },
-  COR: {
-    type: "sim-action",
-    actionType: "color-word",
-    title: "Mudar a Cor da Palavra",
-    instruction: "Escolha uma cor para pintar o texto do Byte!",
-    audioText: "No Word podemos pintar as palavras com cores alegres. Toque na cor que você mais gosta!",
-    hint: "Toque em qualquer botão de cor."
-  },
-  TAMANHO: {
-    type: "sim-action",
-    actionType: "grow-font",
-    title: "Aumentar o Tamanho da Letra",
-    instruction: "Toque no botão [ A+ ] para fazer as letras crescerem!",
-    audioText: "Para fazer um título bem grande, aumentamos o tamanho da letra. Toque no botão A grande!",
-    hint: "Toque no botão A com a setinha para cima."
-  },
-  SALVAR: {
-    type: "sim-action",
-    actionType: "save-doc",
-    title: "Salvar no Disquete Azul",
-    instruction: "Toque no disquete azul de Salvar para guardar seu texto!",
-    audioText: "Salvar é guardar o texto no computador com segurança. Toque no botão do disquete azul!",
-    hint: "Toque no botão com o desenho do disquete azul."
-  },
-
-  // PowerPoint 365 (10 topics)
-  POWERPOINT: {
-    type: "slot-puzzle",
-    title: "O Aplicativo PowerPoint",
-    instruction: "Encaixe o ícone laranja do PowerPoint na mesa!",
-    audioText: "O PowerPoint é o aplicativo para criar apresentações com slides. Toque no ícone com a letra P laranja.",
-    hint: "Toque no ícone laranja com a letra P.",
-    targetLabel: "Mesa de Apresentação",
-    targetIcon: "co_present",
-    choices: [
-      { name: "PowerPoint (P laranja)", icon: asset.logos.powerpoint, correct: true },
-      { name: "Globo", symIcon: "public", correct: false }
-    ]
-  },
-  SLIDES: {
-    type: "step-sequence",
-    title: "Organizar a Fila de Slides",
-    instruction: "Toque nos slides na ordem certa da apresentação:",
-    audioText: "Uma apresentação tem começo, meio e fim. Toque no Slide 1, depois no Slide 2 e no Slide 3.",
-    hint: "Toque no próximo slide da fila.",
-    steps: ["1. Slide 1 (Capa)", "2. Slide 2 (História)", "3. Slide 3 (Fim)"]
-  },
-  SLIDE: {
-    type: "spot-finder",
-    title: "O Slide no Centro da Tela",
-    instruction: "Toque no retângulo grande central do slide!",
-    audioText: "Cada página da apresentação é um slide. Toque na folha do slide no meio da tela.",
-    hint: "Toque no retângulo do slide grande.",
-    zones: [
-      { id: "slide-main", label: "Slide Principal", correct: true },
-      { id: "side-strip", label: "Faixa Lateral", correct: false }
-    ]
-  },
-  TEXTO: {
-    type: "sim-action",
-    actionType: "add-slide-title",
-    title: "Escrever o Título do Slide",
-    instruction: "Toque na caixa de título para colocar o nome da apresentação!",
-    audioText: "Todo slide tem um título para explicar o assunto. Toque na caixa de título do slide!",
-    hint: "Toque na caixa com borda tracejada onde diz Título."
-  },
-  IMAGEM: {
-    type: "slot-puzzle",
-    title: "Colocar a Foto no Slide",
-    instruction: "Leve a foto do Byte até o meio do slide!",
-    audioText: "Imagens deixam os slides mais alegres e divertidos. Coloque a foto do Byte no slide!",
-    hint: "Toque na foto do Byte para encaixá-la no slide.",
-    targetLabel: "Centro do Slide",
-    targetIcon: "image",
-    choices: [
-      { name: "Foto do Byte", icon: asset.topics.image, correct: true },
-      { name: "Giz", symIcon: "edit", correct: false }
-    ]
-  },
-  NOVO: {
-    type: "sim-action",
-    actionType: "new-slide-btn",
-    title: "Adicionar Novo Slide",
-    instruction: "Toque no botão [+] Novo Slide para criar mais uma página!",
-    audioText: "Para continuar a apresentação, criamos mais uma página. Toque no botão de novo slide!",
-    hint: "Toque no botão com o sinal de mais (+) para criar o slide 2."
-  },
-  TEMA: {
-    type: "sim-action",
-    actionType: "pick-slide-theme",
-    title: "Escolher o Tema de Cores",
-    instruction: "Toque em um tema para mudar o fundo da apresentação!",
-    audioText: "O tema decora todos os slides com cores bonitas. Toque em um dos temas para testar!",
-    hint: "Toque em qualquer cartão de tema."
-  },
-  LAYOUT: {
-    type: "slot-puzzle",
-    title: "Escolher o Layout Organizado",
-    instruction: "Escolha o modelo que tem título em cima e foto embaixo!",
-    audioText: "O layout organiza as caixas no slide. Toque no cartão com título em cima e foto no meio.",
-    hint: "Toque no modelo com título e espaço de imagem.",
-    targetLabel: "Quadro de Layout",
-    targetIcon: "dashboard",
-    choices: [
-      { name: "Título e Imagem", icon: asset.topics.slide, correct: true },
-      { name: "Página Vazia", symIcon: "crop_square", correct: false }
-    ]
-  },
-  PASSAR: {
-    type: "sim-action",
-    actionType: "pass-slide-forward",
-    title: "Passar para o Próximo Slide",
-    instruction: "Toque na seta para frente para avançar a apresentação!",
-    audioText: "Quando terminamos de falar de um slide, passamos para o próximo. Toque na seta para frente!",
-    hint: "Toque no botão com a seta apontando para a direita."
-  },
-  TELA: {
-    type: "sim-action",
-    actionType: "start-presentation",
-    title: "Apresentar em Tela Cheia",
-    instruction: "Toque no botão Apresentar para ver o slide grandão!",
-    audioText: "O modo apresentação deixa a tela cheia como se fosse um cinema. Toque no botão Apresentar!",
-    hint: "Toque no botão de apresentação em tela cheia."
-  },
-
-  // Excel 365 (10 topics)
-  EXCEL: {
-    type: "slot-puzzle",
-    title: "O Aplicativo Excel",
-    instruction: "Encaixe o ícone verde do Excel na mesa!",
-    audioText: "O Excel organiza tabelas, listas e números em quadradinhos. Toque no ícone com o X verde.",
-    hint: "Toque no ícone verde com a letra X.",
-    targetLabel: "Mesa de Planilhas",
-    targetIcon: "table_view",
-    choices: [
-      { name: "Excel (X verde)", icon: asset.logos.excel, correct: true },
-      { name: "Rádio", symIcon: "radio", correct: false }
-    ]
-  },
-  PLANILHA: {
-    type: "spot-finder",
-    title: "A Grade da Planilha",
-    instruction: "Toque na grade cheia de quadradinhos da planilha!",
-    audioText: "A planilha é uma folha quadriculada muito organizada. Toque na grade de quadradinhos!",
-    hint: "Toque no centro da grade quadriculada.",
-    zones: [
-      { id: "excel-grid", label: "Grade de Quadradinhos", correct: true },
-      { id: "top-formula", label: "Barra Superior", correct: false }
-    ]
-  },
-  CELULA: {
-    type: "sim-action",
-    actionType: "select-star-cell",
-    title: "Tocar na Célula com a Estrela",
-    instruction: "Toque no quadradinho que tem uma estrelinha amarela!",
-    audioText: "Cada quadradinho da planilha é uma célula. Toque na célula com a estrelinha!",
-    hint: "Procure o quadradinho com a estrela amarela dentro e toque nele."
-  },
-  LINHAS: {
-    type: "spot-finder",
-    title: "A Linha Deitada (Horizontal)",
-    instruction: "Toque na linha 1 que caminha deitada de um lado para o outro!",
-    audioText: "As linhas no Excel ficam deitadas e têm números. Toque na fileira deitada da Linha 1!",
-    hint: "Toque na primeira fileira deitada (Linha 1).",
-    zones: [
-      { id: "row-1", label: "Linha 1 (Deitada)", correct: true },
-      { id: "col-c", label: "Coluna C", correct: false }
-    ]
-  },
-  COLUNAS: {
-    type: "spot-finder",
-    title: "A Coluna em Pé (Vertical)",
-    instruction: "Toque na coluna A que fica em pé, de cima para baixo!",
-    audioText: "As colunas ficam em pé como postes e usam letras. Toque na Coluna A!",
-    hint: "Toque na primeira fileira em pé (Coluna A).",
-    zones: [
-      { id: "col-a", label: "Coluna A (Em pé)", correct: true },
-      { id: "row-3", label: "Linha 3", correct: false }
-    ]
-  },
-  DADOS: {
-    type: "slot-puzzle",
-    title: "Colocar a Maçã na Célula",
-    instruction: "Guarde a maçã dentro do quadradinho da planilha!",
-    audioText: "Dados são as informações que colocamos nas células. Encaixe a fruta no quadradinho.",
-    hint: "Toque na maçã para guardá-la na célula.",
-    targetLabel: "Quadradinho da Célula",
-    targetIcon: "grid_view",
-    choices: [
-      { name: "Maçã Vermelha", symIcon: "nutrition", correct: true },
-      { name: "Nuvem", symIcon: "cloud", correct: false }
-    ]
-  },
-  NUMERO: {
-    type: "sim-action",
-    actionType: "pick-count-3",
-    title: "Contar 3 Estrelas",
-    instruction: "Quantas estrelas você vê? (1, 2, 3) Toque no botão [ 3 ]!",
-    audioText: "O Excel nos ajuda a contar números. Conte as estrelas e toque no botão do número 3!",
-    hint: "Toque no botão com o número 3."
-  },
-  TABELA: {
-    type: "slot-puzzle",
-    title: "Colocar o Título na Tabela",
-    instruction: "Encaixe a etiqueta FRUTAS no cabeçalho da tabela!",
-    audioText: "Tabelas têm títulos para a gente saber o que está escrito. Encaixe o título Frutas no topo da tabela.",
-    hint: "Toque na etiqueta Frutas.",
-    targetLabel: "Cabeçalho da Tabela",
-    targetIcon: "table_chart",
-    choices: [
-      { name: "Etiqueta FRUTAS", symIcon: "label", correct: true },
-      { name: "Giz", symIcon: "edit", correct: false }
-    ]
-  },
-  SELECIONAR: {
-    type: "sim-action",
-    actionType: "click-green-cell",
-    title: "Selecionar a Célula no Excel",
-    instruction: "Dê um clique na célula para ver o contorno verde acender!",
-    audioText: "Quando selecionamos uma célula, ela ganha uma borda verde bonita. Toque no quadradinho!",
-    hint: "Toque no quadradinho do meio para selecionar."
-  },
-  SOMA: {
-    type: "sim-action",
-    actionType: "sum-result-4",
-    title: "A Soma Divertida: 2 + 2 = 4",
-    instruction: "2 maçãs mais 2 maçãs são 4 maçãs! Toque no botão [ 4 ]!",
-    audioText: "O Excel calcula somas na hora. Dois mais dois é igual a quatro. Toque no número 4!",
-    hint: "Toque no botão com o número 4."
-  }
-};
-
-function makeGame(plan, index) {
-  const card = plan.topics[index % plan.topics.length];
-  const def = topicGameDefs[card.term];
-  if (def) {
-    return {
-      type: def.type,
-      title: def.title,
-      text: def.instruction,
-      audioText: def.audioText,
-      hint: def.hint,
-      topic: card,
-      data: def
-    };
-  }
-  return {
-    type: "sim-action",
-    title: "Explorar " + card.name,
-    text: "Toque no botão colorido para completar a missão!",
-    audioText: "Toque no botão colorido para praticar com o Byte!",
-    hint: "Toque no botão central.",
-    topic: card,
-    data: { actionType: "generic-touch", name: card.name }
-  };
-}
-
 function makeModules(plan, count) {
   const total = count || 30;
   return Array.from({ length: total }, function (_, index) {
@@ -897,15 +346,14 @@ function makeModules(plan, count) {
       topic: card,
       resource: lessonResources[plan.key] || lessonResources.computer,
       lessons: [
-        { title: "Veja a Imagem", text: lessonCopy(card, 0), image: cardPhoto, stepType: "observe", tag: "Foto real: " + card.name + " · Reconhecimento do objeto" },
+        { title: "Veja a Imagem", text: lessonCopy(card, 0), image: cardPhoto, stepType: "observe", tag: "Imagem real: " + card.name + " · Reconhecimento do objeto" },
         { title: "Entenda a Ideia", text: lessonCopy(card, 1), image: cardPhoto, stepType: "concept", tag: "Conceito essencial: " + card.name + " · Para que serve" },
         { title: "Como Usar", text: lessonCopy(card, 2), image: cardPhoto, stepType: "practice", tag: "Prática guiada: " + card.name + " · Ação prática e segura" }
       ],
       questions: Array.from({ length: 16 }, function (_, questionIndex) {
         return plan.questions[(index * 5 + questionIndex) % plan.questions.length];
       }),
-      words: makeWords(plan, index),
-      game: makeGame(plan, index)
+      words: makeWords(plan, index)
     };
   });
 }
@@ -960,10 +408,6 @@ const mascotScreenMessages = {
   "activity": [
     "Compare as quatro opções com a imagem.",
     "Pode tentar de novo. Aprender leva prática."
-  ],
-  "game": [
-    "Leia a instrução e experimente com calma.",
-    "Você pode clicar ou arrastar os cartões."
   ],
   "crossword": [
     "Ligue as letras para encontrar uma palavra.",
@@ -1078,7 +522,13 @@ function action(name, args) {
 const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
 const moduleProgress = readStoredObject("byte-module-progress", {});
-const moduleStages = ["lesson", "activity", "game", "crossword"];
+const moduleStages = ["lesson", "activity", "crossword"];
+Object.values(moduleProgress).forEach(function (saved) {
+  if (!saved || typeof saved !== "object") return;
+  if (saved.page === "game") saved.page = "crossword";
+  delete saved.gameStep;
+  delete saved.gameSolved;
+});
 const savedBrowse = readStoredObject("byte-browse", {});
 let progressModuleKey = null;
 const state = {
@@ -1089,8 +539,6 @@ const state = {
   lessonIndex: 0,
   lessonsCompleted: [],
   questionsCompleted: [],
-  gameStep: 0,
-  gameSolved: false,
   level: Number(localStorage.getItem("byte-level") || 0) || null,
   introDone: localStorage.getItem("byte-intro-done") === "1",
   tutorialDone: localStorage.getItem("byte-tutorial-done") === "1",
@@ -1123,9 +571,10 @@ const state = {
   tutorialDragOver: false,
   tutorialDragStart: { x: 0, y: 0 },
   tutorialPointerId: null,
-  gameDragging: null,
-  gameDropOver: false,
   foundWords: [],
+  foundPaths: {},
+  puzzleFocus: { row: 0, col: 0 },
+  keyboardSelecting: false,
   puzzle: null,
   crosswordHintWord: "",
   selectionPointerId: null,
@@ -1135,7 +584,6 @@ const state = {
   timerHandle: null,
   selection: null,
   touchCrosswordStart: null,
-  touchSelectedCard: null,
   lastMessage: "",
   lastMessageClass: "",
   finalTime: ""
@@ -1155,6 +603,7 @@ const voiceController = window.ByteVoice.controller.createController({
 let voiceControlsBinding = null;
 window.voiceController = voiceController;
 let mascotJumpTimer = null;
+
 let currentVoiceVisit = "";
 const initialVoicePreferences = voicePreferences.get();
 state.voiceMode = initialVoicePreferences.mode;
@@ -1182,13 +631,13 @@ function moduleAccess() {
   const done = Boolean(state.completed[moduleProgressKey()]);
   const lessons = done || module.lessons.every(function (_, index) { return state.lessonsCompleted.includes(index); });
   const questions = lessons && (done || module.questions.every(function (_, index) { return state.questionsCompleted.includes(index); }));
-  return { lesson: true, activity: lessons, game: questions, crossword: questions && (done || state.gameSolved), complete: done };
+  return { lesson: true, activity: lessons, crossword: questions, complete: done };
 }
 
 function accessibleModulePage(page) {
   const access = moduleAccess();
   if (access[page]) return page;
-  return !access.activity ? "lesson" : !access.game ? "activity" : !access.crossword ? "game" : "crossword";
+  return !access.activity ? "lesson" : !access.crossword ? "activity" : "crossword";
 }
 
 function saveModuleProgress() {
@@ -1197,8 +646,7 @@ function saveModuleProgress() {
   moduleProgress[key] = {
     lessons: state.lessonsCompleted.slice(), questions: state.questionsCompleted.slice(),
     lessonIndex: state.lessonIndex, questionIndex: state.questionIndex,
-    gameStep: state.gameStep, gameSolved: state.gameSolved,
-    foundWords: state.foundWords.slice(), round: state.round,
+    foundWords: state.foundWords.slice(), foundPaths: state.foundPaths, round: state.round,
     crosswordStartedAt: state.crosswordStartedAt,
     page: state.activeModulePage || "lesson"
   };
@@ -1221,10 +669,16 @@ function restoreModuleProgress() {
   state.questionsCompleted = moduleAccess().activity ? indices(saved.questions, module.questions.length) : [];
   state.lessonIndex = index(saved.lessonIndex, module.lessons.length);
   state.questionIndex = moduleAccess().activity ? index(saved.questionIndex, module.questions.length) : 0;
-  state.gameSolved = moduleAccess().game && saved.gameSolved === true;
-  const steps = (module.game.data || {}).steps || [];
-  state.gameStep = moduleAccess().game ? index(saved.gameStep, steps.length + 1) : 0;
   state.foundWords = moduleAccess().crossword && Array.isArray(saved.foundWords) ? Array.from(new Set(saved.foundWords.filter(function (word) { return module.words.includes(word); }))) : [];
+  state.foundPaths = {};
+  if (saved.foundPaths && typeof saved.foundPaths === "object") {
+    state.foundWords.forEach(function (word) {
+      const cells = saved.foundPaths[word];
+      if (Array.isArray(cells) && cells.length === word.length && cells.every(validPuzzleCell)) {
+        state.foundPaths[word] = cells.map(function (cell) { return { row: cell.row, col: cell.col }; });
+      }
+    });
+  }
   state.round = Number.isSafeInteger(saved.round) && saved.round >= 0 ? saved.round : 0;
   state.crosswordStartedAt = Number.isFinite(saved.crosswordStartedAt) && saved.crosswordStartedAt > 0 ? saved.crosswordStartedAt : 0;
   progressModuleKey = moduleProgressKey();
@@ -1246,15 +700,13 @@ function moduleJourney(phase) {
   const module = currentModule();
   const access = moduleAccess();
   const lessonDone = access.activity;
-  const questionsDone = access.game;
-  const gameDone = access.crossword;
-  const crosswordDone = state.foundWords.length === module.words.length;
+  const questionsDone = access.crossword;
+  const crosswordDone = Boolean(state.completed[moduleProgressKey()]) || state.foundWords.length === module.words.length;
 
   const lessonProgress = lessonDone ? 1 : module.lessons.length ? (state.lessonsCompleted.length / module.lessons.length) : 0;
   const questionProgress = questionsDone ? 1 : module.questions.length ? (state.questionsCompleted.length / module.questions.length) : 0;
-  const gameProgress = gameDone ? 1 : 0;
-  const wordsProgress = module.words.length ? (state.foundWords.length / module.words.length) : 0;
-  const percentage = Math.round((lessonProgress + questionProgress + gameProgress + wordsProgress) / 4 * 100);
+  const wordsProgress = crosswordDone ? 1 : module.words.length ? (state.foundWords.length / module.words.length) : 0;
+  const percentage = Math.round((lessonProgress + questionProgress + wordsProgress) / 3 * 100);
 
   const steps = [
     {
@@ -1274,15 +726,6 @@ function moduleJourney(phase) {
       current: phase === "activity",
       done: questionsDone,
       target: "activity"
-    },
-    {
-      id: "game",
-      icon: "extension",
-      label: "Jogo",
-      badge: gameDone ? "OK" : "Mesa",
-      current: phase === "game",
-      done: gameDone,
-      target: "game"
     },
     {
       id: "crossword",
@@ -1828,18 +1271,13 @@ function syncMascotPresentation(snapshot) {
     mascotJumpTimer = null;
   }
   document.body.classList.toggle("byte-is-speaking", status === "speaking");
+  const duration = Math.round(Math.max(480, Math.min(900, 720 * 1.08 / (Number(prefs.rate) || 1.08))));
   document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
     if (status !== "idle" || quiet) el.classList.remove("mascot-jumping");
     el.dataset.byteState = status === "idle" && el.classList.contains("mascot-jumping") ? "interacting" : status;
     el.dataset.byteMotion = quiet ? "off" : "on";
     el.classList.toggle("mascot-speaking", status === "speaking");
-    const portrait = el.querySelector("img.mascot");
-    if (portrait) {
-      const imageName = status === "speaking" ? "byte-mascot-speaking" : "byte-mascot";
-      const newPath = "assets/images/characters/" + imageName + ".webp";
-      if (portrait.getAttribute("src") !== newPath) portrait.src = newPath;
-      portrait.alt = status === "speaking" ? "Byte está lendo a orientação" : "Byte, seu companheiro de aprendizagem";
-    }
+    el.style.setProperty("--byte-talk-duration", duration + "ms");
   });
 }
 
@@ -1951,7 +1389,7 @@ function startTimer() {
 }
 
 function layout(content) {
-  const inModule = ["lesson", "activity", "game", "crossword", "complete"].includes(state.page);
+  const inModule = ["lesson", "activity", "crossword", "complete"].includes(state.page);
   const voiceMode = voicePreferences ? voicePreferences.get().mode : (state.narration ? "automatic" : "off");
   const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up", "nav-icon");
   const voiceLabel = voiceMode === "off" ? "Voz desligada" : voiceMode === "manual" ? "Voz manual" : "Voz automática";
@@ -1983,7 +1421,7 @@ function layout(content) {
   const sessionReturnHtml = (state.activeModulePage && !inModule && (state.page === "settings" || state.page === "adult" || state.page === "home" || state.page === "modules")) ?
     ("<button class=\"session-return\" " + action("resumeSession", []) + " aria-label=\"Retomar missão atual\">" +
       sym("play_arrow", "session-icon") +
-      "<span>Retomar missão: <b>" + esc(sessionModuleTitle) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : state.activeModulePage === "game" ? "Jogo" : "Caça-palavras") + ")</small></span>" +
+      "<span>Retomar missão: <b>" + esc(sessionModuleTitle) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : "Caça-palavras") + ")</small></span>" +
     "</button>") : "";
   const comfortShortcut = state.page === "welcome" ? "" :
     ("<button class=\"comfort-shortcut\" role=\"button\" aria-pressed=\"" + Boolean(state.comfortBefore) + "\" " + action("toggleComfort", []) + " aria-label=\"Menos estímulos\">" +
@@ -1993,7 +1431,7 @@ function layout(content) {
   const voiceToggle = state.page === "welcome" ? "" :
     ("<button class=\"desktop-voice-toggle voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
       voiceIcon + "<span class=\"voice-label\">" + voiceLabel + "</span></button>");
-  const pageLabels = { home: "Início", modules: "Áreas de aprendizagem", lesson: "Veja", activity: "Pratique", game: "Jogo", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
+  const pageLabels = { home: "Início", modules: "Áreas de aprendizagem", lesson: "Veja", activity: "Pratique", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
   const desktopToolbar = state.page === "welcome" ? "" :
     ("<div class=\"desktop-toolbar\"><div class=\"desktop-context\"><span>Você está em</span><strong>" + esc(pageLabels[state.page] || "Byte") + "</strong></div><div class=\"desktop-toolbar-actions\">" + sessionReturnHtml + voiceToggle + voicePanel + "</div></div>");
   return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell page-shell-" + state.page + (state.page !== "welcome" ? " has-app-navigation" : "") + "\" data-page=\"" + state.page + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"><span class=\"brand-wordmark\">byte<span>.</span></span></button><nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav>" + comfortShortcut + "</header>" + desktopToolbar + "<main id=\"main-content\" class=\"page page-" + state.page + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
@@ -2049,7 +1487,11 @@ function toggleComfort() {
 }
 
 function mascotGraphic(className) {
-  return '<img class="mascot ' + (className ? 'byte-static ' + className : '') + '" src="' + asset.mascot + '" alt="Byte, seu companheiro de aprendizagem" width="220" height="250" decoding="async">';
+  const tpl = typeof document !== "undefined" ? document.getElementById("byte-mascot-template") : null;
+  if (!tpl) return "";
+  const graphic = tpl.content.firstElementChild.cloneNode(true);
+  if (className) graphic.setAttribute("class", "byte-static " + className);
+  return graphic.outerHTML;
 }
 
 function mascotButton(className) {
@@ -2107,7 +1549,7 @@ function home() {
     const locked = !unlocked && index > 0;
     const destination = unlocked ? action("openLearningArea", [category.key]) : action("startLearning", []);
     return '<button class="home-path-card' + (locked ? ' is-locked' : '') + '" ' + (locked ? 'disabled title="Conclua o primeiro módulo para liberar esta área"' : destination) + '>' +
-      '<img src="' + category.logo + '" alt="Ilustração de ' + esc(category.label) + '" width="64" height="64">' +
+      '<img src="' + category.logo + '" alt="' + esc(photoAlt(category.logo)) + '" width="64" height="64">' +
       '<b>' + esc(category.label) + '</b><span>' + categoryDescriptions[category.key] + '</span>' +
       '<small>' + sym(locked ? "lock" : count ? "check_circle" : "arrow_forward") + (locked ? 'Após o primeiro módulo' : count + ' de ' + category.modules.length + ' concluídos') + '</small></button>';
   }).join('');
@@ -2270,32 +1712,7 @@ function repeatMascotSpeech() {
   speakMascot(message);
 }
 
-let mascotIdleTimeout = null;
-
-function resetMascotIdleTimer() {
-  if (mascotIdleTimeout) {
-    clearTimeout(mascotIdleTimeout);
-    mascotIdleTimeout = null;
-  }
-  document.querySelectorAll(".mascot-button.mascot-idle-breathe").forEach(function(el) {
-    el.classList.remove("mascot-idle-breathe");
-  });
-  if (motionIsReduced() || document.body.dataset.calm === "1" || document.hidden || state.speaking) {
-    return;
-  }
-  mascotIdleTimeout = setTimeout(function() {
-    if (!state.speaking && !document.hidden && !motionIsReduced() && document.body.dataset.calm !== "1") {
-      document.querySelectorAll(".mascot-button:not(.mascot-speaking):not(.mascot-jumping)").forEach(function(el) {
-        el.classList.add("mascot-idle-breathe");
-      });
-    }
-  }, 2800);
-}
-
 if (typeof window !== "undefined") {
-  ["pointerdown", "keydown", "touchstart"].forEach(function(evt) {
-    window.addEventListener(evt, resetMascotIdleTimer, { passive: true });
-  });
   document.addEventListener("keydown", function(e) {
     if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.id === "mascotBubble") {
       e.preventDefault();
@@ -2305,7 +1722,6 @@ if (typeof window !== "undefined") {
 }
 
 function mascotInteract() {
-  resetMascotIdleTimer();
   let bubble = document.getElementById("mascotBubble") || document.querySelector(".welcome-dialog-text");
   const button = document.querySelector(".mascot-button");
   if (!button) return;
@@ -2714,16 +2130,15 @@ function moduleOverview(category, index) {
   };
   const lessons = count(progress.lessons, module.lessons.length);
   const questions = lessons === module.lessons.length ? count(progress.questions, module.questions.length) : 0;
-  const solved = questions === module.questions.length && progress.gameSolved === true;
-  const words = solved && Array.isArray(progress.foundWords) ? new Set(progress.foundWords.filter(function (word) { return module.words.includes(word); })).size : 0;
-  const unlocked = { lesson: true, activity: lessons === module.lessons.length, game: questions === module.questions.length, crossword: solved };
-  const next = !unlocked.activity ? "lesson" : !unlocked.game ? "activity" : !solved ? "game" : "crossword";
+  const questionsDone = questions === module.questions.length;
+  const words = questionsDone && Array.isArray(progress.foundWords) ? new Set(progress.foundWords.filter(function (word) { return module.words.includes(word); })).size : 0;
+  const unlocked = { lesson: true, activity: lessons === module.lessons.length, crossword: questionsDone };
+  const next = !unlocked.activity ? "lesson" : !unlocked.crossword ? "activity" : "crossword";
   const page = moduleStages.includes(progress.page) && unlocked[progress.page] ? progress.page : next;
   const started = Boolean(saved) && !done && !locked;
   const details = {
     lesson: "Veja · " + lessons + "/" + module.lessons.length + " etapas",
     activity: "Pratique · " + questions + "/" + module.questions.length + " respostas",
-    game: "Jogo · " + (solved ? "concluído" : "em andamento"),
     crossword: "Palavras · " + words + "/" + module.words.length + " encontradas"
   };
   return {
@@ -2778,7 +2193,7 @@ function recommendedModule(categoryKey) {
 function moduleCard(entry, compact) {
   const statusClass = entry.done ? "is-done" : entry.started ? "is-current" : "is-available";
   const number = String(entry.index + 1).padStart(2, "0");
-  const content = "<img class=\"trail-icon\" src=\"" + entry.module.photo + "\" alt=\"Tema: " + esc(entry.module.topic.name) + "\" loading=\"lazy\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
+  const content = "<img class=\"trail-icon\" src=\"" + entry.module.photo + "\" alt=\"" + esc(photoAlt(entry.module.photo)) + "\" loading=\"lazy\" onerror=\"this.onerror=null;this.src='assets/images/photos/hardware/desktop-computer.jpg'\">" +
     "<span class=\"module-card-copy\"><b>" + number + ". " + esc(entry.module.title) + "</b>" +
     "<small class=\"module-stage-detail\">" + esc(entry.detail) + "</small>" +
     "<span class=\"module-card-status\">" + sym(entry.icon) + esc(entry.status) + "</span></span>" +
@@ -2873,12 +2288,10 @@ function openModule(categoryKey, index, resume) {
   state.questionIndex = 0;
   state.lessonsCompleted = [];
   state.questionsCompleted = [];
-  state.gameStep = 0;
-  state.gameSolved = false;
-  state.gameHintActive = false;
-  state.gameDragging = null;
-  state.gameDropOver = false;
   state.foundWords = [];
+  state.foundPaths = {};
+  state.puzzleFocus = { row: 0, col: 0 };
+  state.keyboardSelecting = false;
   state.puzzle = null;
   state.crosswordHintWord = "";
   state.selection = null;
@@ -3000,7 +2413,7 @@ function lessonPage() {
           "<div class=\"lesson-visual-col\">" +
             stepperHtml +
             "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
-              "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Imagem de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
+              "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"" + esc(photoAlt(photoUrl)) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/hardware/desktop-computer.jpg'\">" +
 
               "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
             "</div>" +
@@ -3112,12 +2525,12 @@ function activity() {
             "</div>" +
             "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
             "<div class=\"question-visual-frame activity-photo-frame\">" +
-              "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Imagem de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
+              "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"" + esc(photoAlt(photoUrl)) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/hardware/desktop-computer.jpg'\">" +
 
             "</div>" +
             "<div class=\"activity-support-actions\">" +
               "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
-                "<img src=\"assets/images/context/magic-wand.webp\" alt=\"Dica do Byte\" class=\"btn-wand-icon\"> " + helpText +
+                "<img src=\"assets/images/icons/auto_awesome.webp\" alt=\"Dica do Byte\" class=\"btn-wand-icon\"> " + helpText +
               "</button>" +
               (state.voiceMode !== "off" ? "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
                 sym("hearing", "control-icon") + "Ouvir pergunta" +
@@ -3189,7 +2602,7 @@ function showHint(encoded) {
   const hintText = decodeURIComponent(encoded);
   feedback.innerHTML = "<div class=\"hint-spotlight-card\">" +
     "<div class=\"hint-spotlight-header\">" +
-      "<img src=\"assets/images/context/magic-wand.webp\" alt=\"Dica do Byte\" class=\"hint-wand-img\">" +
+      "<img src=\"assets/images/icons/auto_awesome.webp\" alt=\"Dica do Byte\" class=\"hint-wand-img\">" +
       "<strong>Dica Mágica do Byte</strong>" +
     "</div>" +
     "<p class=\"hint-spotlight-text\">" + esc(hintText) + "</p>" +
@@ -3247,7 +2660,7 @@ function answer(encoded, element) {
 
 function nextQuestionButton() {
   const last = state.questionIndex === currentModule().questions.length - 1;
-  return "<div class=\"next-step-actions\"><span class=\"next-step-label\">" + sym("check_circle", "feedback-icon") + " Muito bem!</span><button class=\"primary next-button\" " + (last ? action("go", ["game"]) : action("nextQuestion", [])) + ">" + (last ? sym("extension", "action-icon") + " <span>Avançar para o Jogo</span>" : sym("arrow_forward", "action-icon") + " <span>Próxima pergunta</span>") + "</button></div>";
+  return "<div class=\"next-step-actions\"><span class=\"next-step-label\">" + sym("check_circle", "feedback-icon") + " Muito bem!</span><button class=\"primary next-button\" " + (last ? action("go", ["crossword"]) : action("nextQuestion", [])) + ">" + (last ? sym("manage_search", "action-icon") + " <span>Ir para o caça-palavras</span>" : sym("arrow_forward", "action-icon") + " <span>Próxima pergunta</span>") + "</button></div>";
 }
 
 function nextQuestion() {
@@ -3255,825 +2668,6 @@ function nextQuestion() {
   if (state.speaking || !state.questionsCompleted.includes(state.questionIndex) || state.questionIndex >= currentModule().questions.length - 1) return;
   state.questionIndex += 1;
   go("activity");
-}
-
-function gamePointerOverDrop(event) {
-  const target = document.querySelector(".game-drop-zone");
-  if (!target) return false;
-  const rect = target.getBoundingClientRect();
-  const pad = 24;
-  return event.clientX >= (rect.left - pad) && event.clientX <= (rect.right + pad) &&
-    event.clientY >= (rect.top - pad) && event.clientY <= (rect.bottom + pad);
-}
-
-function updateGameInteraction(message, className) {
-  const feedback = document.getElementById("gameInteractionFeedback");
-  if (feedback) {
-    feedback.textContent = message;
-    feedback.className = "game-interaction-feedback" + (className ? " " + className : "");
-  }
-  const target = document.querySelector(".game-drop-zone");
-  if (target) target.classList.toggle("drop-hover", Boolean(state.gameDropOver));
-}
-
-function renderGameCardSelection() {
-  document.querySelectorAll(".game-choice").forEach(function (btn) {
-    const idx = Number(btn.dataset.gameIndex);
-    const isSelected = state.touchSelectedCard === idx;
-    btn.classList.toggle("touch-selected-card", isSelected);
-    let badge = btn.querySelector(".card-selected-badge");
-    if (isSelected && !badge) {
-      const span = document.createElement("span");
-      span.className = "card-selected-badge";
-      span.innerHTML = sym("check", "card-badge-icon");
-      btn.appendChild(span);
-    } else if (!isSelected && badge) {
-      badge.remove();
-    }
-  });
-
-  const dropZone = document.querySelector(".game-drop-zone");
-  if (dropZone) {
-    const hasSelection = state.touchSelectedCard !== null;
-    dropZone.classList.toggle("waiting-touch-drop", hasSelection);
-    const gameData = currentModule().game;
-    const def = (gameData && gameData.data) || {};
-    const choices = def.choices || [];
-    const selectedCard = hasSelection ? choices[state.touchSelectedCard] : null;
-
-    if (hasSelection) {
-      dropZone.innerHTML = "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>";
-    } else {
-      dropZone.innerHTML = "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.webp\" alt=\"Arrastar até o quadro\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.webp'\"> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small>Solte aqui ou toque no cartão certo</small></div>";
-    }
-  }
-}
-
-let lastGameCardTapTime = 0;
-
-function handleGameCardTap(index) {
-  const now = Date.now();
-  if (now - lastGameCardTapTime < 80) return;
-  lastGameCardTapTime = now;
-
-  const gameData = currentModule().game;
-  const def = (gameData && gameData.data) || {};
-
-  if (def.type === "slot-puzzle") {
-    if (state.touchSelectedCard === index) {
-      state.touchSelectedCard = null;
-      triggerHaptic("tap");
-      gameChoose(index);
-      return;
-    }
-    state.touchSelectedCard = index;
-    triggerHaptic("tap");
-    const choices = def.choices || [];
-    const choiceName = (choices[index] && choices[index].name) || "cartão";
-    updateGameInteraction("Cartão " + choiceName + " selecionado! Toque no quadro acima para encaixar.", "ready");
-    renderGameCardSelection();
-    return;
-  }
-
-  triggerHaptic("tap");
-  gameChoose(index);
-}
-
-function confirmTouchDrop() {
-  if (state.touchSelectedCard === null || state.speaking) return;
-  const cardIndex = state.touchSelectedCard;
-  state.touchSelectedCard = null;
-  triggerHaptic("success");
-  gameChoose(cardIndex);
-}
-
-function startGameDrag(event, index) {
-  if (state.speaking) return;
-  event.preventDefault();
-  const button = event.currentTarget;
-  state.gameDragging = {
-    index: index,
-    startX: event.clientX || 0,
-    startY: event.clientY || 0,
-    moved: false,
-    pointerId: event.pointerId == null ? null : event.pointerId,
-    button: button
-  };
-  state.gameDropOver = false;
-  if (button) {
-    button.classList.add("game-dragging");
-    button.style.setProperty("--game-drag-x", "0px");
-    button.style.setProperty("--game-drag-y", "0px");
-    if (state.gameDragging.pointerId !== null && button.setPointerCapture) {
-      button.setPointerCapture(state.gameDragging.pointerId);
-    }
-  }
-  document.body.classList.add("is-dragging");
-  updateGameInteraction("Agora leve o cartão até o quadro.", "active");
-  playSound("select");
-}
-
-function moveGameDrag(event) {
-  if (!state.gameDragging || state.speaking) return;
-  const drag = state.gameDragging;
-  const distance = Math.hypot((event.clientX || 0) - drag.startX, (event.clientY || 0) - drag.startY);
-  if (distance > 8) drag.moved = true;
-  if (drag.button) {
-    drag.button.style.setProperty("--game-drag-x", ((event.clientX || 0) - drag.startX) + "px");
-    drag.button.style.setProperty("--game-drag-y", ((event.clientY || 0) - drag.startY) + "px");
-  }
-  const overDrop = gamePointerOverDrop(event);
-  if (overDrop !== state.gameDropOver) {
-    state.gameDropOver = overDrop;
-    updateGameInteraction(overDrop ? "Muito bem. Solte o cartão aqui." : "Leve o cartão até o quadro.", overDrop ? "ready" : "active");
-  }
-}
-
-function releaseGamePointer() {
-  const drag = state.gameDragging;
-  if (drag && drag.button && drag.pointerId !== null && drag.button.hasPointerCapture && drag.button.hasPointerCapture(drag.pointerId)) {
-    drag.button.releasePointerCapture(drag.pointerId);
-  }
-}
-
-function clearGameDrag() {
-  const drag = state.gameDragging;
-  releaseGamePointer();
-  if (drag && drag.button) {
-    drag.button.classList.remove("game-dragging");
-    drag.button.style.removeProperty("--game-drag-x");
-    drag.button.style.removeProperty("--game-drag-y");
-  }
-  document.body.classList.remove("is-dragging");
-  state.gameDragging = null;
-  state.gameDropOver = false;
-  const target = document.querySelector(".game-drop-zone");
-  if (target) target.classList.remove("drop-hover");
-}
-
-function cancelGameDrag() {
-  if (!state.gameDragging) return;
-  clearGameDrag();
-  const cancelText = "Arraste cancelado. Você pode tentar novamente ou apenas tocar no cartão.";
-  updateGameInteraction(cancelText, "incomplete");
-}
-
-function finishGameDrag(event) {
-  if (!state.gameDragging || state.speaking) return;
-  event.preventDefault();
-  const drag = state.gameDragging;
-  const overDrop = gamePointerOverDrop(event) || state.gameDropOver;
-  const wasTap = !drag.moved;
-  clearGameDrag();
-  if (overDrop) {
-    state.touchSelectedCard = null;
-    triggerHaptic("success");
-    gameChoose(drag.index);
-  } else if (wasTap) {
-    handleGameCardTap(drag.index);
-  } else {
-    cancelGameDrag();
-  }
-}
-
-function renderSimActionStage(def, isDone) {
-  const actionType = def.actionType;
-  const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
-
-  if (actionType === "monitor-power") {
-    return "<div class=\"sim-stage monitor-sim-stage\">" +
-      "<div class=\"monitor-sim-frame" + (isDone ? " screen-on" : " screen-off") + "\">" +
-        (isDone ?
-          "<div class=\"screen-celebration\"><img class=\"screen-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte sorrindo\"><img class=\"screen-trophy-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"><b>Olá, Explorador! Tela Ligada!</b></div>" :
-          "<div class=\"screen-standby\"><img class=\"screen-device-icon\" src=\"assets/images/context/monitor-hd.webp\" alt=\"Monitor de computador\"><span>Tela desligada</span><small>Toque no botão de energia abaixo</small></div>") +
-        "<div class=\"monitor-bezel\"><button class=\"sim-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["monitor-power"]) + " aria-label=\"Ligar monitor\">" +
-          sym("power_settings_new") + " <span>" + (isDone ? "Monitor Ligado!" : "Ligar Monitor") + "</span>" +
-        "</button></div>" +
-      "</div>" +
-      "<div class=\"monitor-stand\"></div>" +
-    "</div>";
-  }
-
-  if (actionType === "power-cpu") {
-    return "<div class=\"sim-stage cpu-sim-stage\">" +
-      "<div class=\"cpu-sim-frame" + (isDone ? " cpu-on" : "") + "\">" +
-        "<div class=\"cpu-visual-header\"><img class=\"cpu-device-icon\" src=\"assets/images/context/cpu-tower.webp\" alt=\"Gabinete do computador\"></div>" +
-        "<div class=\"cpu-vent\"><span class=\"cpu-led" + (isDone ? " led-green" : " led-off") + "\"></span></div>" +
-        "<button class=\"sim-cpu-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["power-cpu"]) + " aria-label=\"Ligar computador\">" +
-          sym("power_settings_new", "power-glyph") +
-          "<b>" + (isDone ? "Computador Ligado!" : "Ligar Computador") + "</b>" +
-        "</button>" +
-        (isDone ? "<div class=\"cpu-status-text\">" + sym("check_circle") + " Sistema pronto para usar!</div>" : "") +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "press-key") {
-    return "<div class=\"sim-stage keyboard-sim-stage\">" +
-      "<div class=\"keyboard-device-header\"><img class=\"keyboard-device-img\" src=\"assets/images/context/keyboard-mech.webp\" alt=\"Teclado de computador\"></div>" +
-      "<div class=\"sim-screen-preview\">" +
-        "<span>Texto na tela: </span>" +
-        "<strong class=\"typed-result\">" + (isDone ? "★ ESTRELA MÁGICA ★" : "...") + "</strong>" +
-      "</div>" +
-      "<div class=\"keyboard-sim-frame\">" +
-        "<div class=\"key-row\">" +
-          "<span class=\"key-cap dummy\">Q</span><span class=\"key-cap dummy\">W</span><span class=\"key-cap dummy\">E</span><span class=\"key-cap dummy\">R</span>" +
-        "</div>" +
-        "<div class=\"key-row special-row\">" +
-          "<button class=\"key-cap key-star" + (isDone ? " key-pressed" : "") + pulseClass + "\" " + action("gameAction", ["press-key"]) + " aria-label=\"Tecla da Estrela\">" +
-            sym("star", "key-star-icon") + " <b>ESTRELA</b>" +
-          "</button>" +
-        "</div>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "magic-click") {
-    return "<div class=\"sim-stage click-sim-stage\">" +
-      "<button class=\"magic-bubble-btn" + (isDone ? " bubble-popped" : "") + pulseClass + "\" " + action("gameAction", ["magic-click"]) + " aria-label=\"Clique no botão do Byte\">" +
-        (isDone ?
-          "<img class=\"bubble-pecs-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"><b>Clique Perfeito! Parabéns!</b>" :
-          "<img class=\"bubble-pecs-img\" src=\"assets/images/pecs/pecs-click.webp\" alt=\"Clique com o mouse\"><b>Toque aqui no Byte!</b><small>Dê 1 clique suave</small>") +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "webcam-snap") {
-    return "<div class=\"sim-stage camera-sim-stage\">" +
-      "<div class=\"webcam-device-top\"><img class=\"webcam-top-img\" src=\"assets/images/context/webcam-hd.webp\" alt=\"Câmera do computador\"></div>" +
-      "<div class=\"webcam-viewfinder" + (isDone ? " photo-taken" : "") + "\">" +
-        "<img class=\"webcam-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte acenando\">" +
-        (isDone ? "<div class=\"photo-flash\"><img class=\"flash-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <span>Foto Revelada! Ficou linda!</span></div>" : "") +
-      "</div>" +
-      "<button class=\"camera-shutter-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["webcam-snap"]) + ">" +
-        sym("photo_camera") + " <span>" + (isDone ? "Foto Salva!" : "Tirar Foto do Byte") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "mic-talk") {
-    return "<div class=\"sim-stage mic-sim-stage\">" +
-      "<div class=\"mic-device-top\"><img class=\"mic-top-img\" src=\"assets/images/context/mic-studio.webp\" alt=\"Microfone\"></div>" +
-      "<div class=\"mic-sound-zone" + (isDone ? " sound-active" : "") + "\">" +
-        "<div class=\"sound-wave wave-1\"></div><div class=\"sound-wave wave-2\"></div><div class=\"sound-wave wave-3\"></div><div class=\"sound-wave wave-4\"></div><div class=\"sound-wave wave-5\"></div>" +
-      "</div>" +
-      "<button class=\"mic-toggle-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["mic-talk"]) + ">" +
-        sym("mic") + " <span>" + (isDone ? "Microfone Ativado!" : "Ativar Microfone") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "print-page") {
-    return "<div class=\"sim-stage printer-sim-stage\">" +
-      "<div class=\"printer-device\">" +
-        "<div class=\"printer-device-header\"><img class=\"printer-top-img\" src=\"assets/images/context/printer-color.webp\" alt=\"Impressora\"></div>" +
-        "<div class=\"printer-slot\">" +
-          "<div class=\"printer-sheet" + (isDone ? " sheet-out" : "") + "\">" +
-            "<img class=\"sheet-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Desenho do Byte Impresso!</b>" +
-          "</div>" +
-        "</div>" +
-      "</div>" +
-      "<button class=\"print-action-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["print-page"]) + ">" +
-        sym("print") + " <span>" + (isDone ? "Folha Impressa!" : "Imprimir Folha") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "pick-wallpaper") {
-    return "<div class=\"sim-stage wallpaper-sim-stage\">" +
-      "<div class=\"desktop-preview-box" + (isDone ? " wallpaper-changed" : "") + "\" id=\"desktopPreview\">" +
-        "<div class=\"preview-taskbar\"><img class=\"win-taskbar-logo\" src=\"assets/images/logos/windows-11.webp\" alt=\"Windows\"></div>" +
-        "<b>" + (isDone ? "Papel de Parede Novo!" : "Escolha a cor do fundo:") + "</b>" +
-      "</div>" +
-      "<div class=\"color-options-row\">" +
-        "<button class=\"color-choice-btn color-sky" + pulseClass + "\" " + action("gameAction", ["pick-wallpaper", "sky"]) + ">" + sym("palette") + " Azul Céu</button>" +
-        "<button class=\"color-choice-btn color-mint" + pulseClass + "\" " + action("gameAction", ["pick-wallpaper", "mint"]) + ">" + sym("palette") + " Verde Menta</button>" +
-        "<button class=\"color-choice-btn color-lavender" + pulseClass + "\" " + action("gameAction", ["pick-wallpaper", "lavender"]) + ">" + sym("palette") + " Lavanda</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "close-window") {
-    return "<div class=\"sim-stage window-sim-stage\">" +
-      (isDone ?
-        "<div class=\"window-closed-box\">" + sym("check_circle", "closed-icon") + " <b>Janela fechada com sucesso!</b><small>Você usou o botão correto.</small></div>" :
-        "<div class=\"sim-window-box\">" +
-          "<div class=\"sim-window-titlebar\">" +
-            "<span>" + sym("desktop_windows") + " Meu Programa</span>" +
-            "<div class=\"win-buttons\">" +
-              "<span class=\"win-btn min\">-</span><span class=\"win-btn max\">□</span>" +
-              "<button class=\"win-btn close" + pulseClass + "\" " + action("gameAction", ["close-window"]) + " aria-label=\"Fechar janela no X\">X</button>" +
-            "</div>" +
-          "</div>" +
-          "<div class=\"sim-window-body\"><p>Conteúdo da janela aberta.</p><small>Toque no X para fechar.</small></div>" +
-        "</div>") +
-    "</div>";
-  }
-
-  if (actionType === "open-start") {
-    return "<div class=\"sim-stage start-sim-stage\">" +
-      (isDone ?
-        "<div class=\"start-menu-open-box\">" +
-          "<div class=\"start-menu-header\"><img class=\"win-menu-logo\" src=\"assets/images/logos/windows-11.webp\" alt=\"Windows\"> <b>Menu Iniciar Aberto!</b></div>" +
-          "<div class=\"start-menu-apps\"><span>" + sym("apps") + " Word</span><span>" + sym("apps") + " Desenho</span><span>" + sym("apps") + " Jogos</span></div>" +
-        "</div>" :
-        "<div class=\"start-prompt-box\">" +
-          "<p>Toque no botão com o símbolo do Windows para abrir o Iniciar:</p>" +
-          "<button class=\"start-action-btn" + pulseClass + "\" " + action("gameAction", ["open-start"]) + ">" +
-            "<img class=\"win-logo-btn\" src=\"assets/images/logos/windows-11.webp\" alt=\"Menu Iniciar do Windows\"> <b>Iniciar</b>" +
-          "</button>" +
-        "</div>") +
-    "</div>";
-  }
-
-  if (actionType === "word-open-blank") {
-    return "<div class=\"sim-stage blank-doc-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      (isDone ?
-        "<div class=\"doc-opened-box\">" + sym("description", "doc-opened-icon") + " <b>Folha em Branco Aberta!</b><small>Pronta para você escrever histórias.</small></div>" :
-        "<button class=\"blank-doc-btn" + pulseClass + "\" " + action("gameAction", ["word-open-blank"]) + ">" +
-          sym("note_add", "blank-icon") + " <b>Novo Documento em Branco</b><small>Toque para abrir a folha limpa</small>" +
-        "</button>") +
-    "</div>";
-  }
-
-  if (actionType === "place-cursor") {
-    return "<div class=\"sim-stage cursor-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"doc-sheet-sim\">" +
-        "<p>Aqui vai o texto da sua história:</p>" +
-        "<div class=\"cursor-line-target" + (isDone ? " cursor-placed" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["place-cursor"])) + ">" +
-          (isDone ? "<span class=\"blinking-cursor-bar\">|</span> <i>O cursor está piscando aqui!</i>" : "<span>Toque nesta linha para posicionar o cursor</span> " + sym("touch_app")) +
-        "</div>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "type-letter") {
-    return "<div class=\"sim-stage type-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"doc-typed-box\">" +
-        "<span>Palavra na folha: </span>" +
-        "<strong class=\"typed-word\">" + (isDone ? "B Y T E" : "B Y T _") + "</strong>" +
-      "</div>" +
-      "<div class=\"letter-keyboard-row\">" +
-        "<button class=\"key-letter dummy-letter\">A</button>" +
-        "<button class=\"key-letter target-letter" + (isDone ? " pressed" : "") + pulseClass + "\" " + action("gameAction", ["type-letter"]) + ">" +
-          (isDone ? sym("check") : "E") +
-        "</button>" +
-        "<button class=\"key-letter dummy-letter\">O</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "key-backspace") {
-    return "<div class=\"sim-stage backspace-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"doc-typed-box\">" +
-        "<span>Texto na tela: </span>" +
-        "<strong class=\"typed-word\">" + (isDone ? "BYTE" : "BYTE<span class=\"err-letter\">X</span>") + "</strong>" +
-      "</div>" +
-      "<button class=\"backspace-key-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["key-backspace"]) + ">" +
-        sym("backspace") + " <span>" + (isDone ? "Letra Apagada!" : "Apagar letra a mais (Backspace)") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "toggle-bold") {
-    return "<div class=\"sim-stage bold-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"bold-preview-text" + (isDone ? " text-is-bold" : "") + "\">" +
-        "<b>B Y T E</b>" +
-      "</div>" +
-      "<button class=\"bold-toggle-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["toggle-bold"]) + ">" +
-        "<b>B</b> <span>" + (isDone ? "Negrito Ativado!" : "Ativar Negrito") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "color-word") {
-    return "<div class=\"sim-stage color-word-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"color-preview-text" + (isDone ? " word-colored" : "") + "\">" +
-        "<b>B Y T E</b>" +
-      "</div>" +
-      "<div class=\"color-chips-row\">" +
-        "<button class=\"color-chip-btn chip-red" + pulseClass + "\" " + action("gameAction", ["color-word", "red"]) + ">" + sym("palette") + " Vermelho</button>" +
-        "<button class=\"color-chip-btn chip-blue" + pulseClass + "\" " + action("gameAction", ["color-word", "blue"]) + ">" + sym("palette") + " Azul</button>" +
-        "<button class=\"color-chip-btn chip-green" + pulseClass + "\" " + action("gameAction", ["color-word", "green"]) + ">" + sym("palette") + " Verde</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "grow-font") {
-    return "<div class=\"sim-stage font-size-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      "<div class=\"font-preview-text" + (isDone ? " text-huge" : " text-small") + "\">" +
-        "<b>BYTE</b>" +
-      "</div>" +
-      "<button class=\"grow-font-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["grow-font"]) + ">" +
-        sym("format_size") + " <span>" + (isDone ? "Tamanho Aumentado!" : "Aumentar Tamanho (A+)") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "save-doc" || actionType === "save-file") {
-    return "<div class=\"sim-stage save-doc-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
-      (isDone ?
-        "<div class=\"save-success-box\"><img class=\"save-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Documento Salvo com Sucesso!</b><small>Guardado em segurança no computador.</small></div>" :
-        "<button class=\"save-floppy-btn" + pulseClass + "\" " + action("gameAction", ["save-doc"]) + ">" +
-          sym("save", "floppy-icon") + " <b>Salvar Documento</b><small>Toque no disquete azul para guardar</small>" +
-        "</button>") +
-    "</div>";
-  }
-
-  if (actionType === "add-slide-title") {
-    return "<div class=\"sim-stage slide-title-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
-      "<div class=\"slide-canvas-sim\">" +
-        "<div class=\"slide-title-slot" + (isDone ? " title-filled" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["add-slide-title"])) + ">" +
-          (isDone ? "<h1>MINHA AVENTURA COM O BYTE</h1>" : "<span>" + sym("edit") + " Toque aqui para adicionar o Título</span>") +
-        "</div>" +
-        "<div class=\"slide-body-mock\"><p>Texto e fotos do slide abaixo.</p></div>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "new-slide-btn") {
-    return "<div class=\"sim-stage new-slide-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
-      "<div class=\"slides-deck-sim\">" +
-        "<div class=\"slide-mini\"><b>Slide 1</b></div>" +
-        (isDone ? "<div class=\"slide-mini slide-added\"><b>Slide 2 ★</b></div>" : "") +
-      "</div>" +
-      "<button class=\"new-slide-add-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["new-slide-btn"]) + ">" +
-        sym("add_box") + " <span>" + (isDone ? "Novo Slide Criado!" : "Criar Novo Slide (+)") + "</span>" +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "pick-slide-theme") {
-    return "<div class=\"sim-stage theme-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
-      "<div class=\"slide-theme-preview" + (isDone ? " theme-applied" : "") + "\">" +
-        "<b>" + (isDone ? "Tema Aplicado!" : "Escolha o tema da apresentação:") + "</b>" +
-      "</div>" +
-      "<div class=\"theme-chips-row\">" +
-        "<button class=\"theme-chip-btn theme-sunrise" + pulseClass + "\" " + action("gameAction", ["pick-slide-theme", "sunrise"]) + ">" + sym("palette") + " Amanhecer</button>" +
-        "<button class=\"theme-chip-btn theme-ocean" + pulseClass + "\" " + action("gameAction", ["pick-slide-theme", "ocean"]) + ">" + sym("palette") + " Oceano</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "pass-slide-forward") {
-    return "<div class=\"sim-stage pass-slide-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
-      "<div class=\"slide-display-box\">" +
-        "<b>" + (isDone ? "Slide 2: A Grande Descoberta! ⭐" : "Slide 1: Início") + "</b>" +
-      "</div>" +
-      "<button class=\"pass-forward-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["pass-slide-forward"]) + ">" +
-        "<span>" + (isDone ? "Slide Avançado!" : "Próximo Slide") + "</span> " + sym("arrow_forward") +
-      "</button>" +
-    "</div>";
-  }
-
-  if (actionType === "start-presentation") {
-    return "<div class=\"sim-stage fullscreen-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
-      (isDone ?
-        "<div class=\"fullscreen-mode-box\"><img class=\"cinema-trophy-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Apresentação em Tela Cheia Ativada!</b><small>Como no cinema!</small></div>" :
-        "<button class=\"start-present-btn" + pulseClass + "\" " + action("gameAction", ["start-presentation"]) + ">" +
-          sym("play_circle", "play-present-icon") + " <b>Apresentar em Tela Cheia</b><small>Toque para iniciar o show de slides</small>" +
-        "</button>") +
-    "</div>";
-  }
-
-  if (actionType === "select-star-cell" || actionType === "click-green-cell") {
-    return "<div class=\"sim-stage sheet-cell-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
-      "<div class=\"mini-sheet-grid\">" +
-        "<div class=\"sheet-header-cell\">A</div><div class=\"sheet-header-cell\">B</div>" +
-        "<div class=\"sheet-grid-cell normal\">10</div>" +
-        "<button class=\"sheet-grid-cell star-target-cell" + (isDone ? " cell-selected" : "") + pulseClass + "\" " + action("gameAction", [actionType]) + " aria-label=\"Célula com estrela\">" +
-          (isDone ? sym("check_circle", "cell-done-icon") : sym("star", "cell-star-icon")) +
-        "</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "pick-count-3") {
-    return "<div class=\"sim-stage count-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
-      "<div class=\"count-stars-box\">" +
-        sym("star", "star-gold") + sym("star", "star-gold") + sym("star", "star-gold") +
-      "</div>" +
-      "<div class=\"number-buttons-row\">" +
-        "<button class=\"num-btn dummy-num\" " + action("gameChoose", [0]) + ">1</button>" +
-        "<button class=\"num-btn dummy-num\" " + action("gameChoose", [1]) + ">2</button>" +
-        "<button class=\"num-btn target-num" + (isDone ? " num-correct" : "") + pulseClass + "\" " + action("gameAction", ["pick-count-3"]) + ">3</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  if (actionType === "sum-result-4") {
-    return "<div class=\"sim-stage sum-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
-      "<div class=\"sum-formula-box\">" +
-        "<span>🍎🍎 (2) + 🍎🍎 (2) = </span>" +
-        "<strong class=\"sum-result-box\">" + (isDone ? "4" : "?") + "</strong>" +
-      "</div>" +
-      "<div class=\"number-buttons-row\">" +
-        "<button class=\"num-btn dummy-num\" " + action("gameChoose", [0]) + ">3</button>" +
-        "<button class=\"num-btn target-num" + (isDone ? " num-correct" : "") + pulseClass + "\" " + action("gameAction", ["sum-result-4"]) + ">= 4</button>" +
-        "<button class=\"num-btn dummy-num\" " + action("gameChoose", [2]) + ">5</button>" +
-      "</div>" +
-    "</div>";
-  }
-
-  return "<div class=\"sim-stage generic-sim-stage\"><button class=\"" + (isDone ? "secondary-button" : "primary") + " full" + pulseClass + "\" " + (isDone ? "disabled" : action("gameAction", ["generic"])) + ">" + sym(isDone ? "check_circle" : "touch_app") + " <span>" + (isDone ? "Desafio concluído" : "Toque para concluir o desafio") + "</span></button></div>";
-}
-
-function renderSlotPuzzleStage(def, isDone) {
-  const choices = def.choices || [];
-  const hasTouchSelected = state.touchSelectedCard !== null && Boolean(choices[state.touchSelectedCard]);
-  const targetHoverClass = state.gameDropOver ? "target-hover" : (hasTouchSelected ? "waiting-touch-drop" : "");
-  const targetClass = isDone ? "target-done" : targetHoverClass;
-  const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
-  const selectedCard = hasTouchSelected ? choices[state.touchSelectedCard] : null;
-
-  return "<div class=\"slot-puzzle-stage\" onpointermove=\"moveGameDrag(event)\" onpointerup=\"finishGameDrag(event)\" onpointercancel=\"cancelGameDrag()\">" +
-    "<div class=\"game-drop-zone " + targetClass + "\" onclick=\"confirmTouchDrop()\" aria-label=\"" + esc(def.targetLabel) + "\">" +
-      (isDone ?
-        "<div class=\"drop-done-banner\"><img class=\"drop-celebration-star\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso! Muito bem!</small></div>" :
-        (hasTouchSelected ?
-          "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel) + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>" :
-          "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.webp\" alt=\"Arrastar até o quadro\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.webp'\"> <b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small></div>")) +
-    "</div>" +
-    "<div class=\"game-cards drag-cards\" role=\"group\" aria-label=\"Opções para encaixar\">" +
-      choices.map(function (choice, index) {
-        const letter = String.fromCharCode(65 + index);
-        const iconHtml = choice.icon ? "<img class=\"choice-icon\" src=\"" + choice.icon + "\" alt=\"" + esc(choice.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" : (choice.symIcon ? sym(choice.symIcon, "choice-sym-icon") : "");
-        const isTarget = Boolean(choice.correct);
-        const cardPulse = (isTarget && state.gameHintActive) ? pulseClass : "";
-        const draggingClass = (state.gameDragging && state.gameDragging.index === index) ? " game-dragging" : "";
-        const isSelected = state.touchSelectedCard === index;
-        const touchSelectedClass = isSelected ? " touch-selected-card" : "";
-        const doneClass = (isDone && isTarget) ? " choice-done" : "";
-
-        return "<button class=\"game-choice" + cardPulse + draggingClass + touchSelectedClass + doneClass + "\" data-game-index=\"" + index + "\" " +
-          action("handleGameCardTap", [index]) +
-          " onpointerdown=\"startGameDrag(event," + index + ")\" onpointerup=\"finishGameDrag(event)\" aria-label=\"Cartão " + letter + ": " + esc(choice.name) + "\">" +
-          "<span class=\"answer-letter\">" + letter + "</span>" +
-          iconHtml +
-          "<b>" + esc(choice.name) + "</b>" +
-          (isSelected ? "<span class=\"card-selected-badge\">" + sym("check", "card-badge-icon") + "</span>" : "") +
-        "</button>";
-      }).join("") +
-    "</div>" +
-  "</div>";
-}
-
-function renderSpotFinderStage(def, isDone) {
-  const zones = def.zones || [];
-  const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
-
-  return "<div class=\"spot-stage\">" +
-    "<div class=\"spot-canvas-frame\">" +
-      "<div class=\"spot-zones-container\">" +
-        zones.map(function (zone, index) {
-          const letter = String.fromCharCode(65 + index);
-          const isTarget = Boolean(zone.correct);
-          const zonePulse = (isTarget && state.gameHintActive) ? pulseClass : "";
-          const doneClass = (isDone && isTarget) ? " spot-done" : "";
-
-          return "<button class=\"spot-zone-btn zone-" + zone.id + zonePulse + doneClass + "\" " + action("gameChoose", [index]) + " aria-label=\"Área " + letter + ": " + esc(zone.label) + "\">" +
-            "<span class=\"answer-letter\">" + letter + "</span>" +
-            (isDone && isTarget ? sym("check_circle", "spot-check") : sym("crop_free", "spot-target-icon")) +
-            "<b>" + esc(zone.label) + "</b>" +
-          "</button>";
-        }).join("") +
-      "</div>" +
-    "</div>" +
-  "</div>";
-}
-
-function renderStepSequenceStage(def, isDone) {
-  const steps = def.steps || [];
-  const pulseClass = state.gameHintActive ? " hint-target-pulse" : "";
-
-  return "<div class=\"sequence-board\">" +
-    "<div class=\"sequence-instruction-bar\">" +
-      sym("touch_app", "sequence-bar-icon") +
-      "<span>Toque no próximo passo da sequência na ordem certa:</span>" +
-    "</div>" +
-    "<div class=\"sequence-list\" role=\"group\" aria-label=\"Passos da sequência\">" +
-      steps.map(function (step, index) {
-        const isStepDone = index < state.gameStep || isDone;
-        const isCurrent = index === state.gameStep && !isDone;
-        const statusClass = (isStepDone ? "sequence-done " : "") + (isCurrent ? "sequence-current " : "");
-        const stepPulse = (isCurrent && state.gameHintActive) ? pulseClass : "";
-        const markerIcon = isStepDone ? sym("check_circle", "sequence-step-icon done") : "<span>" + (index + 1) + "</span>";
-
-        return "<button class=\"sequence-choice " + statusClass + stepPulse + "\" " + action("gameChoose", [index]) + " aria-label=\"Passo " + (index + 1) + ": " + esc(step) + (isStepDone ? ", concluído" : isCurrent ? ", próximo passo" : "") + "\">" +
-          markerIcon +
-          "<b>" + esc(step) + "</b>" +
-        "</button>";
-      }).join("") +
-    "</div>" +
-  "</div>";
-}
-
-function game() {
-  const module = currentModule();
-  const category = currentCategory();
-  const gameData = module.game;
-  const def = gameData.data || {};
-  const backTarget = "activity";
-  const isDone = Boolean(state.gameSolved);
-
-  let stageHtml = "";
-  if (def.type === "sim-action") {
-    stageHtml = renderSimActionStage(def, isDone);
-  } else if (def.type === "slot-puzzle") {
-    stageHtml = renderSlotPuzzleStage(def, isDone);
-  } else if (def.type === "spot-finder") {
-    stageHtml = renderSpotFinderStage(def, isDone);
-  } else if (def.type === "step-sequence") {
-    stageHtml = renderStepSequenceStage(def, isDone);
-  } else {
-    stageHtml = renderSimActionStage(def, isDone);
-  }
-
-  let gameIcon = "";
-  if (state.lastMessageClass === "success") gameIcon = sym("thumb_up", "feedback-icon");
-  else if (state.lastMessageClass === "hint") gameIcon = sym("lightbulb", "feedback-icon");
-  else if (state.lastMessageClass === "gentle-error") gameIcon = sym("replay", "feedback-icon");
-
-  const defaultMsg = "Faça sua escolha com calma. Você pode tentar quantas vezes quiser.";
-  const displayMsg = isDone ? "Muito bem! Você completou o desafio do jogo!" : (state.lastMessage || defaultMsg);
-
-  return layout(
-    "<section class=\"section activity game-section\">" +
-      "<div class=\"card activity-card game-card\">" +
-        "<div class=\"question-nav-bar\">" +
-          backButton("Perguntas", backTarget) +
-          "<div class=\"question-badge-pill game-badge-pill\">" +
-            sym("extension", "badge-pill-icon") +
-            "<span>Desafio do Jogo</span>" +
-          "</div>" +
-        "</div>" +
-
-        "<div class=\"question-header-banner game-header-banner\">" +
-          "<img class=\"module-badge image-badge\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
-          "<div class=\"question-header-text\">" +
-            "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · DESAFIO LÚDICO</span>" +
-            "<h1>" + esc(gameData.title) + "</h1>" +
-          "</div>" +
-        "</div>" +
-
-        "<div class=\"game-desktop-workspace\">" +
-          "<aside class=\"game-guide-panel\" aria-label=\"Orientações do desafio\">" +
-            "<div class=\"game-prompt-container\">" +
-              mascotButton("game-mascot") +
-              "<span class=\"game-guide-eyebrow\">" + sym("flag", "game-guide-icon") + " SUA MISSÃO</span>" +
-              "<p class=\"instruction game-prompt-text\">" + esc(gameData.text) + "</p>" +
-              ((!isDone && (state.voiceMode !== "off" || !state.gameHintActive)) ?
-                "<div class=\"game-controls-bar\">" +
-                  (state.voiceMode !== "off" ?
-                    "<button class=\"help listen-button game-listen-btn\" " + action("speak", [gameData.audioText || gameData.text]) + " aria-label=\"Ouvir instrução do jogo\">" +
-                      sym("hearing", "control-icon") + " <span>Ouvir instrução</span>" +
-                    "</button>" : "") +
-                  (!state.gameHintActive ?
-                    "<button class=\"help hint-button game-hint-btn\" " + action("gameProvideHint", []) + " aria-label=\"Ver dica do Byte\">" +
-                      sym("lightbulb", "control-icon") + " <span>Dica mágica</span>" +
-                    "</button>" : "") +
-                "</div>" : "") +
-            "</div>" +
-            "<div class=\"game-guide-steps\" aria-label=\"Como jogar\">" +
-              "<div><span>1</span><b>Observe</b><small>Entenda o objetivo.</small></div>" +
-              "<div><span>2</span><b>Interaja</b><small>Toque, clique ou arraste.</small></div>" +
-              "<div><span>3</span><b>Continue</b><small>Tente de novo sem pressa.</small></div>" +
-            "</div>" +
-          "</aside>" +
-          "<div class=\"game-stage-wrapper\">" +
-            "<div class=\"game-arena-stage game-type-" + esc(def.type || "sim-action") + "\">" +
-              stageHtml +
-            "</div>" +
-            "<div id=\"gameFeedback\" class=\"feedback " + (isDone ? "success" : state.lastMessageClass) + "\" aria-live=\"polite\">" +
-              (isDone ? sym("thumb_up", "feedback-icon") : gameIcon) +
-              "<span>" + esc(displayMsg) + "</span>" +
-            "</div>" +
-            (isDone ?
-              "<div class=\"game-solved-actions\"><button class=\"primary next-button celebratory-button game-advance-button\" " + action("go", ["crossword"]) + ">" +
-                sym("manage_search", "action-icon") + " <span>Ir para o Caça-Palavras</span> " + sym("arrow_forward", "action-icon") +
-              "</button></div>" : "") +
-          "</div>" +
-        "</div>" +
-
-      "</div>" +
-    "</section>"
-  );
-}
-
-function gameAction(actionType, value) {
-  if (state.page !== "game" || !moduleAccess().game) return;
-  if (state.speaking || state.gameSolved) return;
-  state.gameSolved = true;
-  state.gameHintActive = false;
-  state.lastMessage = "Incrível! Você concluiu o desafio com sucesso.";
-  state.lastMessageClass = "success";
-  playSound("reward");
-  go("game", { skipNarration: true });
-  speakOnce("Muito bem! Você completou o desafio do jogo. Agora pode ir para o caça-palavras.", "game-solved-" + state.activeCategory + "-" + state.moduleIndex);
-}
-
-function gameProvideHint() {
-  if (state.speaking) return;
-  const gameData = currentModule().game;
-  state.gameHintActive = true;
-  state.lastMessage = gameData.hint || "Dica do Byte: observe a opção destacada com brilho.";
-  state.lastMessageClass = "hint";
-  playSound("select");
-  go("game", { skipNarration: true });
-  speakOnce(state.lastMessage, "game-hint-" + state.activeCategory + "-" + state.moduleIndex);
-}
-
-function gameChoose(index) {
-  if (state.page !== "game" || !moduleAccess().game) return;
-  const gameData = currentModule().game;
-  const def = gameData.data || {};
-  if (state.speaking || state.gameSolved || !Number.isInteger(index)) return;
-
-  if (def.type === "step-sequence") {
-    const steps = def.steps || [];
-    if (index === state.gameStep) {
-      state.gameStep += 1;
-      if (state.gameStep >= steps.length) {
-        state.gameSolved = true;
-        state.gameHintActive = false;
-        state.lastMessage = "Muito bem! Todos os passos foram concluídos.";
-        state.lastMessageClass = "success";
-        playSound("reward");
-        go("game", { skipNarration: true });
-        speakOnce("Muito bem! Todos os passos foram concluídos. Agora pode avançar para o caça-palavras.", "game-seq-done-" + state.activeCategory + "-" + state.moduleIndex);
-      } else {
-        state.lastMessage = "Certo! Agora toque no próximo passo.";
-        state.lastMessageClass = "success";
-        playSound("select");
-        go("game", { skipNarration: true });
-      }
-    } else {
-      state.lastMessage = "Tudo bem tentar de novo! Observe o próximo passo em destaque.";
-      state.lastMessageClass = "gentle-error";
-      playSound("select");
-      go("game", { skipNarration: true });
-    }
-    return;
-  }
-
-  if (def.type === "slot-puzzle") {
-    const choices = def.choices || [];
-    if (!choices[index]) return;
-    if (choices[index].correct) {
-      state.gameSolved = true;
-      state.gameHintActive = false;
-      state.lastMessage = "Muito bem! Você encaixou o elemento certo.";
-      state.lastMessageClass = "success";
-      playSound("reward");
-      go("game", { skipNarration: true });
-      speakOnce("Perfeito! Você encaixou a peça certa. Agora pode ir para o caça-palavras.", "game-slot-done-" + state.activeCategory + "-" + state.moduleIndex);
-    } else {
-      state.lastMessage = "Boa tentativa! Veja a dica do Byte e tente outro cartão.";
-      state.lastMessageClass = "gentle-error";
-      playSound("select");
-      go("game", { skipNarration: true });
-    }
-    return;
-  }
-
-  if (def.type === "spot-finder") {
-    const zones = def.zones || [];
-    if (!zones[index]) return;
-    if (zones[index].correct) {
-      state.gameSolved = true;
-      state.gameHintActive = false;
-      state.lastMessage = "Exatamente! Você encontrou o lugar certo na tela.";
-      state.lastMessageClass = "success";
-      playSound("reward");
-      go("game", { skipNarration: true });
-      speakOnce("Muito bem! Você encontrou o lugar certo. Agora pode ir para o caça-palavras.", "game-spot-done-" + state.activeCategory + "-" + state.moduleIndex);
-    } else {
-      state.lastMessage = "Boa tentativa! Olhe a dica do Byte e tente tocar na outra área.";
-      state.lastMessageClass = "gentle-error";
-      playSound("select");
-      go("game", { skipNarration: true });
-    }
-    return;
-  }
-
-  // Fallback
-  gameAction("choice-" + index);
 }
 
 function seeded(seed) {
@@ -4086,6 +2680,16 @@ function seeded(seed) {
 
 function cellKey(cell) {
   return cell.row + "-" + cell.col;
+}
+function validPuzzleCell(cell) {
+  return Boolean(cell && Number.isInteger(cell.row) && Number.isInteger(cell.col) && cell.row >= 0 && cell.row < GRID_SIZE && cell.col >= 0 && cell.col < GRID_SIZE);
+}
+function puzzlePathMatches(cells, word) {
+  if (!Array.isArray(cells) || cells.length !== word.length || !cells.every(validPuzzleCell) || !state.puzzle) return false;
+  const line = lineCells(cells[0], cells[cells.length - 1]);
+  if (line.length !== cells.length || line.some(function (cell, index) { return cellKey(cell) !== cellKey(cells[index]); })) return false;
+  const letters = cells.map(function (cell) { return state.puzzle.grid[cell.row][cell.col]; }).join("");
+  return letters === word || letters.split("").reverse().join("") === word;
 }
 
 function lineCells(start, end) {
@@ -4127,6 +2731,7 @@ function buildPuzzle(words, round) {
   const grid = Array.from({ length: GRID_SIZE }, function () { return Array(GRID_SIZE).fill(""); });
   const placements = {};
   const occupied = [];
+  let needsSafeLayout = false;
   words.forEach(function (word, wordIndex) {
     let placed = null;
     const preferred = DIRECTIONS[(round + wordIndex + state.moduleIndex) % DIRECTIONS.length];
@@ -4148,8 +2753,8 @@ function buildPuzzle(words, round) {
       }
     }
     if (!placed) {
-      const fallbackRow = Math.min(wordIndex * 2, GRID_SIZE - 1);
-      placed = canPlace(grid, word, fallbackRow, 0, 0, 1, occupied, false) || [{ row: fallbackRow, col: 0 }];
+      needsSafeLayout = true;
+      return;
     }
     placements[word] = placed;
     placed.forEach(function (cell, index) {
@@ -4157,6 +2762,16 @@ function buildPuzzle(words, round) {
       occupied.push(cell);
     });
   });
+  if (needsSafeLayout) {
+    grid.forEach(function (row) { row.fill(""); });
+    words.forEach(function (word, index) {
+      placements[word] = Array.from(word, function (letter, col) {
+        const row = index * 2;
+        grid[row][col] = letter;
+        return { row: row, col: col };
+      });
+    });
+  }
   for (let row = 0; row < GRID_SIZE; row += 1) {
     for (let col = 0; col < GRID_SIZE; col += 1) {
       if (!grid[row][col]) grid[row][col] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(random() * 26)];
@@ -4168,7 +2783,15 @@ function buildPuzzle(words, round) {
 function ensurePuzzle() {
   const module = currentModule();
   const id = state.activeCategory + "-" + state.moduleIndex + "-" + state.round;
-  if (!state.puzzle || state.puzzle.id !== id) state.puzzle = Object.assign({ id: id }, buildPuzzle(module.words, state.round));
+  if (!state.puzzle || state.puzzle.id !== id) {
+    state.puzzle = Object.assign({ id: id }, buildPuzzle(module.words, state.round));
+    state.foundWords.forEach(function (word) {
+      const cells = state.foundPaths[word];
+      if (!puzzlePathMatches(cells, word)) {
+        state.foundPaths[word] = state.puzzle.placements[word];
+      }
+    });
+  }
 }
 
 function crossword() {
@@ -4177,7 +2800,7 @@ function crossword() {
   ensurePuzzle();
   const found = state.foundWords || [];
   const highlighted = new Set(found.flatMap(function (word) {
-    return (state.puzzle.placements[word] || []).map(cellKey);
+    return (state.foundPaths[word] || state.puzzle.placements[word] || []).map(cellKey);
   }));
   const hintedWord = state.crosswordHintWord && !found.includes(state.crosswordHintWord) ? state.crosswordHintWord : "";
   const hintedCells = new Set(((state.puzzle.placements[hintedWord] || []).slice(0, 1)).map(cellKey));
@@ -4194,36 +2817,38 @@ function crossword() {
     "<section class=\"section activity\">" +
       "<div class=\"card activity-card crossword-card\">" +
         "<div class=\"question-nav-bar\">" +
-          backButton("Jogo", "game") +
+          backButton("Pratique", "activity") +
           "<div class=\"timer-box calm-timer\" aria-label=\"Tempo tranquilo decorrido\">" +
             sym("schedule", "timer-icon") +
             "<span>Tempo: <strong id=\"timer\">" + formatTime(elapsedTime()) + "</strong></span>" +
           "</div>" +
         "</div>" +
         "<div class=\"question-header-banner crossword-header-banner\">" +
-          "<img class=\"module-badge image-badge\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+          "<img class=\"module-badge image-badge\" src=\"" + module.photo + "\" alt=\"" + esc(photoAlt(module.photo)) + "\">" +
           "<div class=\"question-header-text\">" +
             "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · MÓDULO " + String(state.moduleIndex + 1).padStart(2, "0") + "</span>" +
-            "<h1>Caça-palavras Divertido</h1>" +
+            "<h1>Encontre as palavras</h1>" +
           "</div>" +
           mascotButton("crossword-mascot") +
         "</div>" +
-        "<p class=\"instruction crossword-instruction\">Encontre as palavras na grade. Deslize ou toque nas letras em linha reta. Se precisar, use a dica mágica!</p>" +
+        "<p id=\"crosswordInstructions\" class=\"instruction crossword-instruction crossword-instructions-short\">Toque na primeira e na última letra, ou deslize em linha reta. Procure nas linhas, colunas e diagonais, nos dois sentidos.</p>" +
         "<div class=\"crossword-desktop-layout\">" +
           "<div class=\"crossword-grid-col\">" +
             "<div id=\"crosswordTouchPreview\" class=\"crossword-touch-preview\" aria-live=\"polite\">" +
               "<span class=\"preview-hint-icon\">" + sym("touch_app", "preview-icon") + "</span>" +
               "<span class=\"preview-text\">Toque na 1ª letra e depois na última (ou deslize)</span>" +
             "</div>" +
-            "<div class=\"word-grid\" aria-label=\"Grade do caça-palavras\">" +
+            "<div class=\"word-grid\" role=\"grid\" aria-rowcount=\"10\" aria-colcount=\"10\" aria-describedby=\"crosswordInstructions crosswordKeyboardHelp\" aria-label=\"Grade do caça-palavras\">" +
               state.puzzle.grid.map(function (row, rowIndex) {
-                return row.map(function (letter, colIndex) {
+                return "<div class=\"puzzle-row\" role=\"row\">" + row.map(function (letter, colIndex) {
                   const key = rowIndex + "-" + colIndex;
                   const cellClass = (highlighted.has(key) ? "found-cell " : "") + (hintedCells.has(key) ? "hint-cell" : "");
-                  return "<button class=\"puzzle-cell " + cellClass + "\" data-row=\"" + rowIndex + "\" data-col=\"" + colIndex + "\" onpointerdown=\"startSelection(event," + rowIndex + "," + colIndex + ")\" onpointerenter=\"moveSelection(" + rowIndex + "," + colIndex + ")\" onpointerup=\"finishSelection(event)\" aria-label=\"Letra " + letter + " linha " + (rowIndex + 1) + " coluna " + (colIndex + 1) + "\">" + letter + "</button>";
-                }).join("");
+                  const focused = state.puzzleFocus.row === rowIndex && state.puzzleFocus.col === colIndex;
+                  return "<button type=\"button\" role=\"gridcell\" aria-selected=\"false\" tabindex=\"" + (focused ? "0" : "-1") + "\" class=\"puzzle-cell " + cellClass + "\" data-row=\"" + rowIndex + "\" data-col=\"" + colIndex + "\" onkeydown=\"handlePuzzleKey(event," + rowIndex + "," + colIndex + ")\" onclick=\"crosswordCellClick(event," + rowIndex + "," + colIndex + ")\" onpointerdown=\"startSelection(event," + rowIndex + "," + colIndex + ")\" onpointerup=\"finishSelection(event)\" aria-label=\"Letra " + letter + ", linha " + (rowIndex + 1) + ", coluna " + (colIndex + 1) + (highlighted.has(key) ? ", palavra encontrada" : "") + "\">" + letter + "</button>";
+                }).join("") + "</div>";
               }).join("") +
             "</div>" +
+            "<small id=\"crosswordKeyboardHelp\" class=\"crossword-keyboard-help\">Teclado: use as setas para mover. Enter ou Espaço marca o início e o fim. Esc cancela.</small>" +
           "</div>" +
           "<div class=\"crossword-panel-col\">" +
             "<div class=\"crossword-status-bar\">" +
@@ -4233,15 +2858,16 @@ function crossword() {
               "</div>" +
               (isFinished ? "<span class=\"crossword-all-found-badge\">" + sym("celebration") + " Todas encontradas!</span>" : "<span class=\"words-remaining-tag\">Faltam " + (totalWords - foundCount) + "</span>") +
             "</div>" +
+            "<div class=\"crossword-word-progress\" role=\"progressbar\" aria-label=\"Palavras encontradas\" aria-valuemin=\"0\" aria-valuemax=\"" + totalWords + "\" aria-valuenow=\"" + foundCount + "\"><span style=\"width:" + Math.round(foundCount / totalWords * 100) + "%\"></span></div>" +
             "<div class=\"word-bank-container\" role=\"group\" aria-label=\"Banco de palavras a encontrar\">" +
               "<div class=\"word-bank-header\">" + sym("search", "bank-icon") + " <span>Palavras para encontrar:</span></div>" +
               "<div class=\"word-list\">" +
                 module.words.map(function (word) {
                   const isWordFound = found.includes(word);
-                  return "<span class=\"word-chip " + (isWordFound ? "found" : "") + (word === hintedWord ? " hinted" : "") + "\">" +
+                  return "<button type=\"button\" data-word=\"" + word + "\" class=\"word-chip " + (isWordFound ? "found" : "") + (word === hintedWord ? " hinted" : "") + "\" " + (isWordFound ? "disabled aria-label=\"" + word + ", encontrada\"" : action("crosswordHint", [word]) + " aria-label=\"Dica para " + word + "\"") + ">" +
                     (isWordFound ? sym("check_circle", "word-chip-check") : sym("search", "word-chip-search")) +
-                    "<span>" + esc(crosswordLabels[word] || word.toLowerCase()) + "</span>" +
-                  "</span>";
+                    "<span>" + word + "</span>" +
+                  "</button>";
                 }).join("") +
               "</div>" +
             "</div>" +
@@ -4250,6 +2876,7 @@ function crossword() {
               "<span>" + esc(state.lastMessage || (isFinished ? "Incrível! Você encontrou todas as palavras!" : "Encontre as palavras na grade com calma.")) + "</span>" +
             "</div>" +
             "<div class=\"crossword-actions\">" +
+              "<button type=\"button\" class=\"secondary-button crossword-selection-cancel\" disabled " + action("cancelCrosswordSelection", []) + ">" + sym("close", "button-icon") + "<span>Cancelar seleção</span></button>" +
               "<button class=\"help hint-btn\" " + action("crosswordHint", []) + ">" +
                 sym("lightbulb", "control-icon") + "Dica mágica" +
               "</button>" +
@@ -4258,7 +2885,7 @@ function crossword() {
               "</button>" +
               (isFinished ?
                 "<button class=\"primary celebratory-button next-button\" " + action("finishModule", []) + ">" +
-                  sym("emoji_events", "action-icon") + " <span>Concluir Missão e Comemorar!</span> " + sym("arrow_forward", "action-icon") +
+                  sym("emoji_events", "action-icon") + " <span>Concluir módulo</span> " + sym("arrow_forward", "action-icon") +
                 "</button>" : "") +
             "</div>" +
           "</div>" +
@@ -4303,19 +2930,83 @@ function renderSelection() {
 
     cell.classList.toggle("selected-cell", isSelected);
     cell.classList.toggle("touch-start-cell", isStart);
-    if (isStart) {
-      cell.setAttribute("aria-pressed", "true");
-    } else {
-      cell.removeAttribute("aria-pressed");
-    }
+    cell.setAttribute("aria-selected", String(isSelected || isStart));
   });
-
+  const cancel = document.querySelector(".crossword-selection-cancel");
+  if (cancel) cancel.disabled = !dragging && !startCell;
   updateTouchPreview();
 }
 
-function startSelection(event, row, col) {
-  if (state.speaking) return;
+function focusPuzzleCell(row, col) {
+  if (!validPuzzleCell({ row: row, col: col })) return;
+  state.puzzleFocus = { row: row, col: col };
+  document.querySelectorAll(".puzzle-cell").forEach(function (cell) {
+    cell.tabIndex = Number(cell.dataset.row) === row && Number(cell.dataset.col) === col ? 0 : -1;
+  });
+  const cell = document.querySelector('.puzzle-cell[data-row="' + row + '"][data-col="' + col + '"]');
+  if (cell) cell.focus({ preventScroll: true });
+}
+
+function cancelCrosswordSelection(silent) {
+  releaseSelectionPointer();
+  state.selection = null;
+  state.touchCrosswordStart = null;
+  state.keyboardSelecting = false;
+  state.selectionMoved = false;
+  if (!silent) {
+    state.lastMessage = "Seleção cancelada. Escolha a primeira letra de uma palavra.";
+    state.lastMessageClass = "hint";
+    updateCrosswordFeedback();
+  }
+  renderSelection();
+}
+
+function handlePuzzleKey(event, row, col) {
+  if (state.page !== "crossword") return;
+  const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter", " ", "Escape"];
+  if (!keys.includes(event.key)) return;
   event.preventDefault();
+  event.stopPropagation();
+  if (state.speaking) return;
+  if (event.repeat && (event.key === "Enter" || event.key === " ")) return;
+  if (event.key === "Escape") return cancelCrosswordSelection();
+  if (event.key === "Enter" || event.key === " ") {
+    state.selection = null;
+    state.keyboardSelecting = false;
+    handleCrosswordCellTap(row, col);
+    return;
+  }
+  let nextRow = row;
+  let nextCol = col;
+  if (event.key === "ArrowUp") nextRow = Math.max(0, row - 1);
+  if (event.key === "ArrowDown") nextRow = Math.min(GRID_SIZE - 1, row + 1);
+  if (event.key === "ArrowLeft") nextCol = Math.max(0, col - 1);
+  if (event.key === "ArrowRight") nextCol = Math.min(GRID_SIZE - 1, col + 1);
+  if (event.key === "Home") { nextCol = 0; if (event.ctrlKey) nextRow = 0; }
+  if (event.key === "End") { nextCol = GRID_SIZE - 1; if (event.ctrlKey) nextRow = GRID_SIZE - 1; }
+  focusPuzzleCell(nextRow, nextCol);
+  if (state.touchCrosswordStart) {
+    state.keyboardSelecting = true;
+    state.selection = { start: state.touchCrosswordStart, current: { row: nextRow, col: nextCol }, cells: [] };
+    moveSelection(nextRow, nextCol);
+  }
+}
+
+function crosswordCellClick(event, row, col) {
+  // Native keyboard and assistive-technology activation have no pointer detail.
+  if (event.detail !== 0 || state.speaking || state.page !== "crossword") return;
+  state.selection = null;
+  state.keyboardSelecting = false;
+  focusPuzzleCell(row, col);
+  handleCrosswordCellTap(row, col);
+}
+
+function startSelection(event, row, col) {
+  if (state.page !== "crossword" || state.speaking || event.isPrimary === false || (event.button != null && event.button !== 0) || !validPuzzleCell({ row: row, col: col })) return;
+  if (state.selectionPointerId !== null) return;
+  event.preventDefault();
+  state.keyboardSelecting = false;
+  focusPuzzleCell(row, col);
   state.selectionPointerId = event.pointerId == null ? null : event.pointerId;
   state.selectionPointerTarget = event.currentTarget || null;
   state.selectionMoved = false;
@@ -4329,7 +3020,7 @@ function startSelection(event, row, col) {
 }
 
 function moveSelection(row, col) {
-  if (!state.selection) return;
+  if (!state.selection || !validPuzzleCell({ row: row, col: col })) return;
   state.selection.current = { row: row, col: col };
   state.selection.cells = lineCells(state.selection.start, state.selection.current);
   if (!state.selection.cells.length) state.selection.cells = [state.selection.start];
@@ -4349,6 +3040,7 @@ function releaseSelectionPointer() {
 }
 
 function handleCrosswordCellTap(row, col) {
+  if (state.page !== "crossword" || !moduleAccess().crossword || !validPuzzleCell({ row: row, col: col })) return;
   const letter = (state.puzzle && state.puzzle.grid[row] && state.puzzle.grid[row][col]) || "";
   if (!state.touchCrosswordStart) {
     state.touchCrosswordStart = { row: row, col: col };
@@ -4400,14 +3092,10 @@ function evaluateCrosswordSelection(cells) {
     return;
   }
   const module = currentModule();
-  const match = module.words.find(function (word) {
-    const placement = state.puzzle.placements[word] || [];
-    const forward = placement.length === cells.length && placement.every(function (cell, index) { return cellKey(cell) === cellKey(cells[index]); });
-    const backward = placement.length === cells.length && placement.every(function (cell, index) { return cellKey(cell) === cellKey(cells[cells.length - index - 1]); });
-    return forward || backward;
-  });
+  const match = module.words.find(function (word) { return puzzlePathMatches(cells, word); });
   if (match && !state.foundWords.includes(match)) {
     state.foundWords.push(match);
+    state.foundPaths[match] = cells.map(function (cell) { return { row: cell.row, col: cell.col }; });
     saveModuleProgress();
     state.crosswordHintWord = "";
     const wordLabel = crosswordLabels[match] || match.toLowerCase();
@@ -4423,6 +3111,10 @@ function evaluateCrosswordSelection(cells) {
       go("crossword", { skipNarration: true });
       speakOnce(foundText, "crossword-found-" + state.activeCategory + "-" + state.moduleIndex + "-" + state.round + "-" + match);
     }, state.reduceMotion ? 0 : 240);
+  } else if (match) {
+    state.lastMessage = "Você já encontrou " + match + ". Procure outra palavra da lista.";
+    state.lastMessageClass = "hint";
+    updateCrosswordFeedback();
   } else {
     state.lastMessage = "Ainda não. Tente outra linha, coluna ou diagonal.";
     state.lastMessageClass = "incorrect";
@@ -4434,7 +3126,8 @@ function evaluateCrosswordSelection(cells) {
 }
 
 function finishSelection(event) {
-  if (!state.selection || state.speaking) return;
+  if (!state.selection || state.keyboardSelecting) return;
+  if (event && state.selectionPointerId !== null && event.pointerId !== state.selectionPointerId) return;
   if (event) event.preventDefault();
   const cells = state.selection.cells || [];
   const start = state.selection.start;
@@ -4447,7 +3140,8 @@ function finishSelection(event) {
     handleCrosswordCellTap(start.row, start.col);
     return;
   }
-
+  state.touchCrosswordStart = null;
+  renderSelection();
   evaluateCrosswordSelection(cells);
 }
 
@@ -4463,10 +3157,11 @@ function updateCrosswordFeedback() {
   }
 }
 
-function crosswordHint() {
-  if (state.speaking) return;
+function crosswordHint(word) {
+  if (state.page !== "crossword" || !moduleAccess().crossword || state.speaking) return;
+  cancelCrosswordSelection(true);
   const module = currentModule();
-  const nextWord = module.words.find(function (word) { return !state.foundWords.includes(word); });
+  const nextWord = module.words.includes(word) && !state.foundWords.includes(word) ? word : module.words.find(function (word) { return !state.foundWords.includes(word); });
   if (!nextWord) {
     state.lastMessage = "Todas as palavras já foram encontradas.";
     state.lastMessageClass = "success";
@@ -4498,14 +3193,19 @@ function renderCrosswordHint() {
     cell.classList.toggle("hint-cell", hintedCells.has(cell.dataset.row + "-" + cell.dataset.col));
   });
   document.querySelectorAll(".word-chip").forEach(function (chip) {
-    chip.classList.toggle("hinted", chip.textContent.toLowerCase().includes((crosswordLabels[word] || word).toLowerCase()));
+    chip.classList.toggle("hinted", Boolean(word && chip.dataset.word === word));
   });
   updateCrosswordFeedback();
 }
 
 function newRound() {
+  if (state.page !== "crossword" || !moduleAccess().crossword || state.speaking) return;
+  releaseSelectionPointer();
   state.round += 1;
   state.foundWords = [];
+  state.foundPaths = {};
+  state.puzzleFocus = { row: 0, col: 0 };
+  state.keyboardSelecting = false;
   state.puzzle = null;
   state.crosswordHintWord = "";
   state.selection = null;
@@ -4566,7 +3266,7 @@ function complete() {
             mascotCelebration +
             "<div class=\"completion-badges-row\">" +
               sym("emoji_events", "completion-trophy") +
-              "<img class=\"completion-icon\" src=\"" + module.photo + "\" alt=\"Ícone de " + esc(module.topic.name) + "\">" +
+              "<img class=\"completion-icon\" src=\"" + module.photo + "\" alt=\"" + esc(photoAlt(module.photo)) + "\">" +
             "</div>" +
           "</div>" +
           "<div class=\"complete-right-col\">" +
@@ -4590,7 +3290,7 @@ function settings() {
   const comfortHero =
     "<div class=\"settings-comfort-hero" + (isSuperCalm ? " calm-active" : "") + "\">" +
       "<div class=\"comfort-hero-content\">" +
-        "<img src=\"assets/images/context/comfort-heart.webp\" alt=\"Coração: conforto\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
+        "<img src=\"assets/images/icons/favorite.webp\" alt=\"Coração: conforto\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
         "<div class=\"comfort-hero-text\">" +
           "<h3>Modo Super Tranquilo</h3>" +
           "<p>Configura o Byte com sons mínimos, voz pausada, movimento suave e mais espaço visual em um único clique.</p>" +
@@ -4604,7 +3304,7 @@ function settings() {
   const soundCard =
     "<div class=\"settings-section-card settings-card-sound\">" +
       "<div class=\"settings-section-header\">" +
-        "<img src=\"assets/images/context/sound-wave.webp\" alt=\"Ondas de som\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/volume-on.webp'\">" +
+        "<img src=\"assets/images/icons/graphic_eq.webp\" alt=\"Ondas de som\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/volume-on.webp'\">" +
         "<div><h2>Som e Áudio Amigável</h2><p>Sons de interação, melodia calma e resposta tátil.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
@@ -4646,7 +3346,7 @@ function settings() {
         "<span class=\"setting-sublabel\"><b>Ritmo da Fala do Mascote</b>:</span>" +
         "<div class=\"voice-speed-grid\" role=\"group\" aria-label=\"Velocidade da fala\">" +
           "<button type=\"button\" class=\"voice-speed-card" + (currentRate <= 0.9 ? " active" : "") + "\" " + action("setVoiceRateDirect", [0.85]) + " aria-label=\"Ritmo Tartaruga: Calmo e Pausado\">" +
-            "<img src=\"assets/images/context/turtle-slow.webp\" alt=\"Tartaruga: ritmo mais lento\" class=\"speed-card-img\">" +
+            "<img src=\"assets/images/icons/spa.webp\" alt=\"Tartaruga: ritmo mais lento\" class=\"speed-card-img\">" +
             "<strong>Tartaruga</strong>" +
             "<small>Calmo · 0.85×</small>" +
           "</button>" +
@@ -4656,7 +3356,7 @@ function settings() {
             "<small>Padrão · 1.08×</small>" +
           "</button>" +
           "<button type=\"button\" class=\"voice-speed-card" + (currentRate > 1.15 ? " active" : "") + "\" " + action("setVoiceRateDirect", [1.3]) + " aria-label=\"Ritmo Coelho: Ágil e Animado\">" +
-            "<img src=\"assets/images/context/rabbit-fast.webp\" alt=\"Coelho: ritmo mais rápido\" class=\"speed-card-img\">" +
+            "<img src=\"assets/images/icons/cruelty_free.webp\" alt=\"Coelho: ritmo mais rápido\" class=\"speed-card-img\">" +
             "<strong>Coelho</strong>" +
             "<small>Ágil · 1.30×</small>" +
           "</button>" +
@@ -4673,7 +3373,7 @@ function settings() {
   const visualCard =
     "<div class=\"settings-section-card settings-card-visual\">" +
       "<div class=\"settings-section-header\">" +
-        "<img src=\"assets/images/context/comfort-heart.webp\" alt=\"Coração: conforto\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
+        "<img src=\"assets/images/icons/favorite.webp\" alt=\"Coração: conforto\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
         "<div><h2>Visual e Conforto Sensorial</h2><p>Ajuste movimento, espaço e tempo para evitar sobrecarga.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
@@ -4726,7 +3426,7 @@ function settings() {
       "<div class=\"settings-page-header\">" +
         "<div class=\"settings-header-copy\">" +
           "<h1>Configurações</h1>" +
-          "<p>Escolha o que deixa a experiência mais confortável e acolhedora para você.</p>" +
+          "<p>Ajuste a experiência para você. <a href=\"assets/images/photos/credits.html\" target=\"_blank\" rel=\"noopener\">Créditos das imagens</a></p>" +
         "</div>" +
         mascotHeader +
       "</div>" +
@@ -5020,9 +3720,8 @@ function voicePageContent(page) {
       { id: "question-topic", text: "Observe a imagem relacionada a " + (item.topicName || module.topic.name) + " antes de escolher uma alternativa. Você também pode pedir para ouvir as alternativas ou pedir uma dica mágica." }
     ] };
   }
-  if (page === "game") return { id: "game-" + scope, text: "Jogo de encaixe: " + module.game.title + ". " + (module.game.audioText || module.game.text) + " Encaixe os cartões certos no quadro arrastando ou tocando." };
   if (page === "crossword") {
-    return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras escondidas. Clique e arraste em linha reta na horizontal ou vertical. As palavras aparecem na lista lateral para você acompanhar." };
+    return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Toque na primeira e na última letra, ou deslize em linha reta. Procure nas linhas, colunas e diagonais, nos dois sentidos. No teclado, mova com as setas, marque o início e o fim com Enter ou Espaço e cancele com Esc. Toque em uma palavra da lista para ver sua dica." };
   }
   if (page === "complete") {
     const isFirstModuleUnlock = state.activeCategory === "computer" && state.moduleIndex === 0;
@@ -5095,6 +3794,9 @@ let lastInteractedElement = null;
 let lastInteractedTime = 0;
 
 function captureElementSignature(el) {
+  if (el && el.classList && el.classList.contains("puzzle-cell")) {
+    return { type: "puzzle-cell", selector: '.puzzle-cell[data-row="' + el.dataset.row + '"][data-col="' + el.dataset.col + '"]' };
+  }
   if (!el || !el.getAttribute) return null;
   if (el.id) {
     return { type: "id", value: el.id, selector: "#" + el.id };
@@ -5110,9 +3812,6 @@ function captureElementSignature(el) {
   }
   if (el.hasAttribute("data-destination")) {
     return { type: "destination", selector: '[data-destination="' + el.getAttribute("data-destination") + '"]' };
-  }
-  if (el.hasAttribute("data-game-index")) {
-    return { type: "game-index", selector: '[data-game-index="' + el.getAttribute("data-game-index") + '"]' };
   }
   const role = el.getAttribute("role");
   const ariaLabel = el.getAttribute("aria-label");
@@ -5167,6 +3866,11 @@ function restoreElementFocus(sig) {
 }
 
 function go(page, options) {
+  if (page === "game") page = "crossword"; // Resume the removed legacy stage.
+  releaseSelectionPointer();
+  state.selection = null;
+  state.touchCrosswordStart = null;
+  state.keyboardSelecting = false;
   saveModuleProgress();
   if (moduleStages.includes(page) || page === "complete") {
     if (!state.tutorialDone) return go("tutorial", options);
@@ -5191,7 +3895,6 @@ function go(page, options) {
     return openModule("computer", 0);
   }
   if (page !== "crossword") state.touchCrosswordStart = null;
-  if (page !== "game") state.touchSelectedCard = null;
 
   const prevPage = state.page;
   const isSamePage = (page === prevPage);
@@ -5209,7 +3912,7 @@ function go(page, options) {
   const focusSignature = captureElementSignature(elementToFocus);
 
   state.page = page;
-  if (["lesson", "activity", "game", "crossword"].includes(page)) {
+  if (["lesson", "activity", "crossword"].includes(page)) {
     state.activeModulePage = page;
   } else if (page === "complete") {
     state.activeModulePage = null;
@@ -5220,7 +3923,7 @@ function go(page, options) {
 
   currentVoiceVisit = state.page + "-" + navigationVersion;
   voiceController.setContext(state.page, currentVoiceVisit);
-  const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
+  const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
   document.getElementById("app").innerHTML = pages[page]();
   document.querySelectorAll('[role="tab"]').forEach(function (tab) {
     tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
@@ -5271,24 +3974,23 @@ document.addEventListener("keydown", function (event) {
   tabs[next].click();
 });
 
-// WebP is served first; PNG fallback also works when the app is opened offline.
+// Photographs use JPEG fallbacks; artwork uses PNG. Both remain available offline.
 document.addEventListener("error", function (event) {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
   const src = img.getAttribute("src") || "";
   if (src.endsWith(".webp")) {
     img.onerror = null;
-    img.src = src.replace(/\.webp$/, ".png");
+    img.src = src.replace(/\.webp$/, src.includes("assets/images/photos/") ? ".jpg" : ".png");
   }
 }, true);
 
 document.addEventListener("pointermove", function (event) {
-  if (state.selection) {
+  if (state.selection && !state.keyboardSelecting && state.selectionPointerId === event.pointerId) {
     const cell = document.elementFromPoint(event.clientX, event.clientY);
     const puzzleCell = cell && cell.closest(".puzzle-cell");
     if (puzzleCell) moveSelection(Number(puzzleCell.dataset.row), Number(puzzleCell.dataset.col));
   }
-  if (state.gameDragging) moveGameDrag(event);
   if (state.tutorialDragging) tutorialMoveDrag(event);
 });
 document.addEventListener("pointerup", function (event) {
@@ -5311,18 +4013,14 @@ document.addEventListener("pointerup", function (event) {
     }
   }
   if (state.selection) finishSelection(event);
-  if (state.gameDragging) finishGameDrag(event);
   if (state.tutorialDragging) {
     tutorialDrop(event);
   }
 });
 document.addEventListener("pointercancel", function () {
   touchSwipeStart = null;
-  if (state.selection) releaseSelectionPointer();
-  state.selection = null;
-  if (state.gameDragging) cancelGameDrag();
+  cancelCrosswordSelection(true);
   tutorialCancelDrag();
-  renderSelection();
 });
 function showSpeechWaitFeedback() {
   const panel = document.querySelector("[data-voice-panel]");
