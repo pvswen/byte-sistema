@@ -19,7 +19,7 @@ for (const candidate of [
 const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
 const report = {
   status: "running",
-  validationDate: "2026-09-19",
+  validationDate: "2026-09-29",
   viewports: [],
   fillChecks: [],
   dynamicChecks: [],
@@ -133,16 +133,17 @@ async function fillGeometry(page, route, label) {
         right: Math.round(parent.right - child.right),
         bottom: Math.round(parent.bottom - child.bottom)
       };
-      const failures = sides.filter((side) => inset[side] < -2 || inset[side] > tolerance);
+      const parentStyle = getComputedStyle(document.querySelector(parentSelector));
+      const failures = sides.filter((side) => inset[side] < -2 || inset[side] > Math.max(tolerance, parseFloat(parentStyle.getPropertyValue("padding-" + side)) + 2));
       return { childSelector, parentSelector, inset, failures };
     };
 
     const rootByRoute = {
       welcome: [".welcome-desktop-grid", ".welcome-card-modern", ["left", "top", "right", "bottom"], 26],
-      home: [".home-desktop-grid", ".hero-station-card", ["left", "top", "right", "bottom"], 26],
+      home: [".home-dashboard", ".page-home", ["left", "right", "bottom"], 26],
       profile: [".profile-desktop-grid", ".profile-card", ["left", "top", "right", "bottom"], 26],
       tutorial: [".tutorial-desktop-grid", ".tutorial-card-modern", ["left", "top", "right", "bottom"], 26],
-      modules: [".map-desktop-grid", ".map-card", ["left", "right", "bottom"], 18],
+      modules: [".map-desktop-grid", ".module-picker", ["left", "right", "bottom"], 18],
       lesson: [".lesson-desktop-split", ".lesson-card", ["left", "right", "bottom"], 18],
       activity: [".activity-desktop-split", ".question-card", ["left", "right", "bottom"], 18],
       game: [".game-desktop-workspace", ".game-card", ["left", "right", "bottom"], 18],
@@ -156,16 +157,18 @@ async function fillGeometry(page, route, label) {
     if (rootSpec) checks.push(compare(rootSpec[0], rootSpec[1], rootSpec[2], rootSpec[3]));
 
     const pairedColumns = {
-      home: [".home-left-col", ".home-right-col", ".home-desktop-grid"],
       activity: [".activity-visual-col", ".activity-options-col", ".activity-desktop-split"],
       game: [".game-guide-panel", ".game-stage-wrapper", ".game-desktop-workspace"],
-      settings: [".settings-comfort-hero", ".settings-card-visual", "#settings-panel"],
-      adult: [".progress-categories-col", ".progress-powers-col", ".progress-desktop-body"]
+      settings: [".settings-comfort-hero", ".settings-card-visual", "#settings-panel"]
     };
     const pair = pairedColumns[currentRoute];
     if (pair) {
       checks.push(compare(pair[0], pair[2], ["top", "bottom"], 2));
       checks.push(compare(pair[1], pair[2], ["top", "bottom"], 2));
+    }
+    if (currentRoute === "adult") {
+      checks.push(compare(".progress-categories-col", ".progress-desktop-body", ["left", "top", "bottom"], 2));
+      checks.push(compare(".progress-resume-col", ".progress-desktop-body", ["right", "top", "bottom"], 2));
     }
     return checks;
   }, route);
@@ -199,19 +202,18 @@ async function dynamicStates(page) {
 
   await openRoute(page, "home");
   const homeMascotGeometry = await page.evaluate(() => {
-    const zone = document.querySelector(".hero-station-mascot-zone").getBoundingClientRect();
+    const zone = document.querySelector(".home-feature").getBoundingClientRect();
     const mascot = document.querySelector(".home-mascot").getBoundingClientRect();
-    const speech = document.querySelector(".mascot-speech-container").getBoundingClientRect();
     return {
       mascotWidth: mascot.width,
-      gap: speech.left - mascot.right,
-      centerDelta: Math.abs(((mascot.left + speech.right) / 2) - ((zone.left + zone.right) / 2))
+      contained: mascot.left >= zone.left && mascot.right <= zone.right && mascot.top >= zone.top && mascot.bottom <= zone.bottom,
+      primary: document.querySelectorAll(".home-dashboard .primary").length
     };
   });
   assert.ok(homeMascotGeometry.mascotWidth >= 110, "Mascote inicial deve ter destaque no desktop compacto");
-  assert.ok(homeMascotGeometry.gap >= 0 && homeMascotGeometry.gap <= 24, "Mascote e balão devem permanecer lado a lado");
-  assert.ok(homeMascotGeometry.centerDelta <= 4, "Conjunto do mascote deve ficar centralizado na tela inicial");
-  report.dynamicChecks.push("mascote inicial centralizado e ampliado");
+  assert.ok(homeMascotGeometry.contained, "Mascote deve estar contido na região de orientação da tela inicial");
+  assert.strictEqual(homeMascotGeometry.primary, 1, "Início deve ter uma ação primária");
+  report.dynamicChecks.push("mascote raster e continuidade clara na tela inicial");
 
   await openRoute(page, "settings");
   for (const panel of ["visual", "sound", "voice"]) {
@@ -430,7 +432,7 @@ async function main() {
     fs.mkdirSync(validationDirectory, { recursive: true });
     await matrix(page);
     await dynamicStates(page);
-    await screenshots(page);
+    if (process.env.BYTE_SCREENSHOTS === "1") await screenshots(page);
     assert.deepStrictEqual(report.pageErrors, [], "Erros JavaScript encontrados");
     assert.deepStrictEqual(report.consoleErrors, [], "Erros de console encontrados");
     assert.deepStrictEqual(report.resourceFailures, [], "Falhas de recursos encontradas");

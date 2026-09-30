@@ -2161,3 +2161,15 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 25/09/2026 — Padronização de cores/organização concluída; telas revisadas: 12; pendências: nenhuma
 23/09/2026 — Bloco D concluído; próximo: Fechamento; pendências: consolidação final. Botões, balões e sliders validados em desktop/mobile e estados dinâmicos.
 23/09/2026 — Bloco Fechamento concluído; próximo: nenhum; pendências: nenhuma de implementação. Desktop72, mobile60+9, voz, auditorias e diff OK; pausa de voz validada por estado simulado.
+
+## 2026-09-29 — Remodelagem completa de UI/UX (Blocos 3 a 4F e Fase 5)
+29/09/2026: Fundação visual implementada em tokens.css e assets rasterizados (WebP com fallback PNG); manifest.json gerado; 100% dos SVGs removidos.
+29/09/2026: Bloco 3 concluído: remoção integral de Superpoderes Digitais de app.js, adult() e desktop.css, substituído pelo painel de continuidade da jornada.
+29/09/2026: Bloco 4A concluído: nova tela inicial (home-dashboard) em 2 colunas com mascote raster estático/falando e ação primária de alto relevo.
+29/09/2026: Bloco 4B concluído: tutorial estruturado em 3 passos com bancada interativa e stepper horizontal acolhedor.
+29/09/2026: Bloco 4C concluído: tela de módulos com card herói, 5 áreas de aprendizagem com logos raster e paginação 3×2 sem rolagem.
+29/09/2026: Bloco 4D concluído: lição e atividade em 2 colunas estruturadas, alternativas A-D em círculos táteis e contraste >= 4.5:1.
+29/09/2026: Bloco 4E concluído: jogo e caça-palavras com os 4 arquétipos e grade 10×10 preservados, cronômetro tranquilo e feedback sem pressão.
+29/09/2026: Bloco 4F concluído: celebração de conclusão com troféu raster e mensagem positiva.
+29/09/2026: Fase 5 concluída: correção de alinhamento em cartões de progresso desktop, limpeza de whitespace e conformidade estrita com contratos de zero-scroll.
+29/09/2026 — Todas as etapas concluídas; próximo: nenhum; pendências: nenhuma. Suítes aprovadas: node --check, desktop (72 layouts), redesign (131 módulos), voice unit, voice browser, mascot (24 telas), journey e git diff --check.

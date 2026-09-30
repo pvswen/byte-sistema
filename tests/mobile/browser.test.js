@@ -328,10 +328,10 @@ async function main() {
     assert.deepStrictEqual(await page.evaluate(() => ({ haptics: state.haptics, lessonSwipe: state.lessonSwipe })), { haptics: false, lessonSwipe: false }, "Estímulos e gestos opcionais devem vir desligados");
     fs.mkdirSync(validationDirectory, { recursive: true });
     await route(page, "home");
-    await page.screenshot({ path: path.join(validationDirectory, "mobile-home.png"), fullPage: true });
+    if (process.env.BYTE_SCREENSHOTS === "1") await page.screenshot({ path: path.join(validationDirectory, "mobile-home.png"), fullPage: true });
     await page.evaluate(() => openModule("computer", 0));
     await settle(page);
-    await page.screenshot({ path: path.join(validationDirectory, "mobile-lesson.png"), fullPage: true });
+    if (process.env.BYTE_SCREENSHOTS === "1") await page.screenshot({ path: path.join(validationDirectory, "mobile-lesson.png"), fullPage: true });
     await resetSession(page);
     for (const width of [320, 390, 768, 1365]) {
       await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });

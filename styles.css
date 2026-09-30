@@ -1853,6 +1853,10 @@ body.is-dragging {
   font-weight: 600;
   font-style: normal;
   font-size: 24px;
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
@@ -1863,8 +1867,10 @@ body.is-dragging {
   word-wrap: normal;
   direction: ltr;
   vertical-align: middle;
+  flex: 0 0 24px;
   flex-shrink: 0;
   user-select: none;
+  object-fit: contain;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
   font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
@@ -2551,3 +2557,197 @@ body.is-dragging {
   vertical-align: middle;
 }
 
+/* ==========================================================================
+   Home Dashboard (Bloco 4A)
+   ========================================================================== */
+.home-section {
+  width: 100%;
+}
+
+.home-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.home-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.home-greeting h1 {
+  font-size: var(--text-title);
+  color: var(--ink);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.home-greeting p {
+  color: var(--ink-2);
+  font-size: var(--text-body);
+  margin: 0;
+}
+
+.home-welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.home-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--primary-soft);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  align-items: center;
+}
+
+.home-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.home-feature-copy .eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+.home-feature-copy h2 {
+  font-size: var(--text-title);
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.home-feature-copy p {
+  color: var(--ink-2);
+  font-size: var(--text-body);
+  margin: 0;
+}
+
+.home-feature-copy .primary {
+  align-self: flex-start;
+  min-height: var(--control-min-size);
+  padding: var(--control-padding-block) var(--control-padding-inline);
+  margin-top: var(--space-1);
+}
+
+.home-feature-companion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.home-feature-companion .home-mascot {
+  width: 120px;
+  height: 135px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.home-feature-companion .home-mascot .mascot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-feature-companion .mascot-speech-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 260px;
+}
+
+.home-feature-companion .mascot-bubble {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.home-feature-companion .mascot-speech-text {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.home-feature-companion .mascot-listen-pill {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.home-path-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  text-align: left;
+  min-height: 72px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-path-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.home-path-card b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.home-path-card small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: 14px;
+}

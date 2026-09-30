@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "validationDate": "2026-09-19",
+  "validationDate": "2026-09-29",
   "viewports": [
     {
       "width": 1024,
@@ -12,7 +12,7 @@
       "width": 1024,
       "height": 768,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1024,
@@ -66,7 +66,7 @@
       "width": 1024,
       "height": 768,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1024,
@@ -84,7 +84,7 @@
       "width": 1280,
       "height": 720,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1280,
@@ -138,7 +138,7 @@
       "width": 1280,
       "height": 720,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1280,
@@ -156,7 +156,7 @@
       "width": 1366,
       "height": 768,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1366,
@@ -210,7 +210,7 @@
       "width": 1366,
       "height": 768,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1366,
@@ -228,7 +228,7 @@
       "width": 1440,
       "height": 900,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1440,
@@ -282,7 +282,7 @@
       "width": 1440,
       "height": 900,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1440,
@@ -300,7 +300,7 @@
       "width": 1920,
       "height": 960,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1920,
@@ -354,7 +354,7 @@
       "width": 1920,
       "height": 960,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1920,
@@ -372,7 +372,7 @@
       "width": 1920,
       "height": 1080,
       "route": "home",
-      "controls": 13
+      "controls": 17
     },
     {
       "width": 1920,
@@ -426,7 +426,7 @@
       "width": 1920,
       "height": 1080,
       "route": "adult",
-      "controls": 26
+      "controls": 25
     },
     {
       "width": 1920,
@@ -446,7 +446,7 @@
       "width": 1024,
       "height": 768,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1024,
@@ -518,7 +518,7 @@
       "width": 1280,
       "height": 720,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1280,
@@ -590,7 +590,7 @@
       "width": 1366,
       "height": 768,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1366,
@@ -662,7 +662,7 @@
       "width": 1440,
       "height": 900,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1440,
@@ -734,7 +734,7 @@
       "width": 1920,
       "height": 960,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1920,
@@ -806,7 +806,7 @@
       "width": 1920,
       "height": 1080,
       "route": "home",
-      "checks": 3
+      "checks": 1
     },
     {
       "width": 1920,
@@ -870,7 +870,7 @@
     }
   ],
   "dynamicChecks": [
-    "mascote inicial centralizado e ampliado",
+    "mascote raster e continuidade clara na tela inicial",
     "3 painéis de ajustes",
     "22 páginas de mapas em 5 áreas",
     "22 páginas de progresso em 5 áreas",
