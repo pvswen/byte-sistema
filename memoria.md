@@ -2188,3 +2188,13 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 30/09/2026: Salto alegre (byte-cheerful-jump) configurado no clique do mascote com microinteração de balanço e feedback sonoro.
 30/09/2026: Balão de fala remodelado com interatividade total: role="button", tabindex="0", foco acessível e clique para reouvir a síntese de voz (repeatMascotSpeech) com chip visual de alto-falante (volume_up).
 30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.test.js (131 módulos) e git diff --check.
+
+## 2026-09-30 — Identidade Verde do Byte, Imagens Explicativas em Veja e Refino dos Botões de Ajustes
+30/09/2026: Ícone e Favicon remodelados na cor verde oficial do Byte (--primary: #28665f, #10b981, #34d399, #1d514c) com robô-monitorzinho amigável e canal alfa transparente rigoroso (byte-icon.png/webp, favicon.png/webp, byte.png/webp, byte-cia.png/webp e favicon.ico, 4 canais, hasAlpha: true).
+30/09/2026: Eliminação completa dos favicons/logos de software na tela de lição (Veja), na Home e no seletor de módulos: substituídos pelas ilustrações e fotos explicativas pedagógicas da área (desktop.webp, text.webp, slide.webp, table.webp, start.webp), garantindo concretude e apoio visual para crianças autistas.
+30/09/2026: Correção de inconsistências visuais nos botões de ajustes:
+  - Botão "Modo Super Tranquilo" (.comfort-preset-btn): corrigido contraste e fundo falso escuro, com borda esmeralda 2px e fundo claro quando inativo e fundo verde primário quando ativo.
+  - Botões de alternância (.toggle): padronizados com border-radius de 24px, indicador luminoso de status (dot on/off), alinhamento centralizado, transições suaves e cores harmonizadas com a paleta oficial.
+  - Botões de áudio e prévia (.preview-btn e .test-mascot-voice-btn): unificados com altura mínima de 48px, texto e ícone em --primary, fundo acolhedor e estados táteis de hover e active.
+  - Cartões de velocidade da voz (.voice-speed-card): estado ativo refinado com fundo menta (--primary-soft) e borda esmeralda 2px, eliminando o fundo cinza apagado anterior.
+30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes 100% aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.browser.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.browser.test.js (131 módulos) e git diff --check.
