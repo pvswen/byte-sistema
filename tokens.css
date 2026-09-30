@@ -1,158 +1,94 @@
 :root {
-  /* ==========================================================================
-     PSICOLOGIA DAS CORES E CONFORTO VISUAL (CRIANÇAS & NEURODIVERSIDADE / TEA)
-     - Fundo acolhedor (--bg): off-white suave, reduz ofuscamento e fadiga visual.
-     - Superfícies (--surface): cartões neutros com contraste suave e foco previsível.
-     - Texto ardósia (--ink, --ink-2): contraste >= 4.5:1 sem a dureza do preto puro.
-     - Ação primária (--primary): azul focado e consistente, exclusivo para avançar/agir.
-     - Sucesso / acerto (--ok): verde floresta suave, relaxante e não fluorescente.
-     - Dica cognitiva (--hint): amarelo acolhedor para pistas, sem gerar ansiedade.
-     - Nova tentativa (--retry-ink): terracota amigável, sem vermelho punitivo em erros.
-     - Alerta crítico (--color-error): reservado estritamente para falhas reais do sistema.
-     ========================================================================== */
-  --bg: #FAF8F5;
-  --surface: #FFFFFF;
+  /* Warm neutral canvas and ivory reading surfaces. */
+  --bg: #f5f4ef;
+  --surface: #fdfcf8;
+  --surface-muted: #eeeee6;
+  --ink: #253b38;
+  --ink-2: #5b6d67;
+  --line: #d6dfd7;
+  /* Teal identifies the next action; never an error. */
+  --primary: #28665f;
+  --primary-hover: #1d514c;
+  --primary-soft: #e2eeE7;
+  --on-primary: #fdfcf8;
+  /* Sage confirms progress. Amber offers help. Terracotta invites a retry. */
+  --ok: #356a4d;
+  --ok-soft: #e7efe4;
+  --hint: #846329;
+  --hint-soft: #f3edda;
+  --retry-ink: #86503b;
+  --retry-soft: #f5e8df;
+  --color-error: #993f3a;
+  --color-error-soft: #f6e6e2;
+  --accent-blue: #dfe9ec;
+  --accent-sage: #e4eadf;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --ink: #1E2A3A;
-  --ink-2: #55637A;
-  --line: #E3E7EE;
   --color-text: var(--ink);
   --color-text-muted: var(--ink-2);
   --color-border: var(--line);
-  --primary: #2B64C8;
-  --primary-soft: #E8F0FD;
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);
-  --ok: #23795A;
-  --ok-soft: #E6F5EC;
   --color-success: var(--ok);
   --color-success-soft: var(--ok-soft);
-  --hint: #F5C14F;
-  --hint-soft: #FFF6DF;
   --color-hint: var(--hint);
   --color-hint-soft: var(--hint-soft);
-  --retry-soft: #FDEFE6;
-  --retry-ink: #7A3E1F;
   --color-retry: var(--retry-ink);
   --color-retry-soft: var(--retry-soft);
-  --color-error: #B3261E;
-  --color-error-soft: #FDF2F2;
   --transparent: transparent;
   --color-clear: transparent;
-  --on-primary: var(--surface);
-  --scrim: rgb(30 42 58 / 28%);
-  --shadow-soft: 0 4px 16px rgb(30 42 58 / 7%);
-  --radius-card: 16px;
-  --radius-button: 999px;
+  --scrim: rgb(37 59 56 / 22%);
+  --shadow-soft: 0 3px 14px rgb(37 59 56 / 3%);
+  /* Predictable geometry, 48px controls and readable 18px body text. */
+  --radius-card: 24px;
+  --radius-button: 14px;
   --radius-circle: 50%;
   --radius-round: 50%;
-  --radius-cell: 4px;
+  --radius-cell: 7px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
   --control-min-size: 48px;
-  --control-padding-block: var(--space-2);
-  --control-padding-inline: var(--space-4);
-  --control-padding-compact: var(--space-3);
-  --control-icon-gap: var(--space-2);
-  --control-group-gap: var(--space-3);
-  --control-toolbar-gap: var(--space-2);
-  --control-section-gap: var(--space-4);
-  --byte-size-hero: 144px;
+  --control-padding-block: 10px;
+  --control-padding-inline: 20px;
+  --control-padding-compact: 14px;
+  --control-icon-gap: 8px;
+  --control-group-gap: 16px;
+  --control-toolbar-gap: 8px;
+  --control-section-gap: 24px;
+  --byte-size-hero: 210px;
   --byte-size-helper: 104px;
-  --byte-size-compact: 80px;
+  --byte-size-compact: 72px;
   --text-body: 18px;
   --font-body: 18px;
-  --text-title: 24px;
-  --text-display: 32px;
-  --title-md: 24px;
-  --title-lg: 32px;
+  --text-title: 26px;
+  --text-display: 38px;
+  --title-md: 26px;
+  --title-lg: 38px;
   --focus-ring: 3px solid var(--primary);
-  --motion-fast: 160ms;
-  --dur-xs: 120ms;
-  --dur-s: 160ms;
-  --dur-m: 200ms;
+  /* Only short state transitions. No continuous decorative animation. */
+  --motion-fast: 150ms;
+  --dur-xs: 100ms;
+  --dur-s: 150ms;
+  --dur-m: 180ms;
   --ease-out: ease-out;
   --ease-spring: ease-out;
-  --byte-idle-animation: byte-idle 16s ease-in-out infinite;
-  --byte-shadow-opacity: .10;
-  --byte-blink-animation: byte-blink 8s ease-in-out infinite;
-  --byte-eyelid-animation: byte-eyelid-blink 8s ease-in-out infinite;
-  --byte-jump-animation: byte-jump 200ms ease-in-out;
-  --byte-speaking-animation: byte-talk 720ms ease-in-out infinite;
-  --page-enter-animation: desktop-fade-in 180ms ease-out;
-  --feedback-enter-animation: desktop-fade-in 150ms ease-out;
-  --calm-primary: oklch(from #2B64C8 l calc(c * .7) h);
-  --calm-primary-soft: oklch(from #E8F0FD l calc(c * .7) h);
-  --calm-ok: oklch(from #23795A l calc(c * .7) h);
-  --calm-ok-soft: oklch(from #E6F5EC l calc(c * .7) h);
-  --calm-hint: oklch(from #F5C14F l calc(c * .7) h);
-  --calm-hint-soft: oklch(from #FFF6DF l calc(c * .7) h);
-  --calm-retry-ink: oklch(from #7A3E1F l calc(c * .7) h);
-  --calm-retry-soft: oklch(from #FDEFE6 l calc(c * .7) h);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --page-enter-animation: none;
+  --feedback-enter-animation: none;
+  font-family: "Segoe UI", system-ui, sans-serif;
 }
-
 body[data-calm="1"] {
-  --primary: var(--calm-primary);
-  --primary-soft: var(--calm-primary-soft);
-  --color-primary: var(--calm-primary);
-  --color-primary-soft: var(--calm-primary-soft);
-  --ok: var(--calm-ok);
-  --ok-soft: var(--calm-ok-soft);
-  --color-success: var(--calm-ok);
-  --color-success-soft: var(--calm-ok-soft);
-  --hint: var(--calm-hint);
-  --hint-soft: var(--calm-hint-soft);
-  --color-hint: var(--calm-hint);
-  --color-hint-soft: var(--calm-hint-soft);
-  --retry-ink: var(--calm-retry-ink);
-  --retry-soft: var(--calm-retry-soft);
-  --color-retry: var(--calm-retry-ink);
-  --color-retry-soft: var(--calm-retry-soft);
+  --primary: #365e58;
+  --primary-soft: #e7ece4;
   --shadow-soft: none;
-  --focus-ring: 3px solid var(--primary);
   --motion-fast: 0ms;
   --dur-xs: 0ms;
   --dur-s: 0ms;
   --dur-m: 0ms;
-  --byte-idle-animation: none;
-  --byte-blink-animation: none;
-  --byte-eyelid-animation: none;
-  --byte-shadow-opacity: 0;
-  --byte-jump-animation: none;
-  --byte-speaking-animation: none;
-  --page-enter-animation: none;
-  --feedback-enter-animation: none;
 }
-
-body.reduce-motion {
-  --byte-idle-animation: none;
-  --byte-blink-animation: none;
-  --byte-eyelid-animation: none;
-  --byte-shadow-opacity: 0;
-  --byte-jump-animation: none;
-  --byte-speaking-animation: none;
-  --page-enter-animation: none;
-  --feedback-enter-animation: none;
-}
-
+body.reduce-motion { --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms; }
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --byte-idle-animation: none;
-    --byte-blink-animation: none;
-  --byte-eyelid-animation: none;
-  --byte-shadow-opacity: 0;
-    --byte-jump-animation: none;
-    --byte-speaking-animation: none;
-    --page-enter-animation: none;
-    --feedback-enter-animation: none;
-    --motion-fast: 0ms;
-    --dur-xs: 0ms;
-    --dur-s: 0ms;
-    --dur-m: 0ms;
-  }
+  :root { --motion-fast: 0ms; --dur-xs: 0ms; --dur-s: 0ms; --dur-m: 0ms; }
 }

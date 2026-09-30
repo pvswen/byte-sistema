@@ -1,0 +1,4972 @@
+{
+  "version": 1,
+  "generatedOn": "2026-09-29",
+  "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+  "policy": "Local raster assets only. Source artwork remains recoverable in Git. No new vector file is written.",
+  "assets": [
+    {
+      "name": "characters/byte-mascot",
+      "role": "mascot",
+      "source": {
+        "type": "repository-inline-template",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "index.html",
+        "template": "byte-mascot-template",
+        "changes": "Static raster rendering with the remodeled palette."
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/characters/byte-mascot.webp",
+          "width": 660,
+          "height": 750,
+          "bytes": 10058
+        },
+        {
+          "file": "assets/images/characters/byte-mascot.png",
+          "width": 660,
+          "height": 750,
+          "bytes": 9928
+        }
+      ]
+    },
+    {
+      "name": "characters/byte-mascot-speaking",
+      "role": "mascot",
+      "source": {
+        "type": "repository-inline-template",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "index.html",
+        "template": "byte-mascot-template",
+        "changes": "Static raster rendering with the remodeled palette.",
+        "state": "speaking"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/characters/byte-mascot-speaking.webp",
+          "width": 660,
+          "height": 750,
+          "bytes": 10338
+        },
+        {
+          "file": "assets/images/characters/byte-mascot-speaking.png",
+          "width": 660,
+          "height": 750,
+          "bytes": 10176
+        }
+      ]
+    },
+    {
+      "name": "computer/computer-parts",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/computer/computer-parts.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/computer/computer-parts.webp",
+          "width": 480,
+          "height": 297,
+          "bytes": 4246
+        },
+        {
+          "file": "assets/images/computer/computer-parts.png",
+          "width": 480,
+          "height": 297,
+          "bytes": 4328
+        }
+      ]
+    },
+    {
+      "name": "context/byte-normal",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/byte-normal.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/byte-normal.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5936
+        },
+        {
+          "file": "assets/images/context/byte-normal.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5694
+        }
+      ]
+    },
+    {
+      "name": "context/comfort-heart",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/comfort-heart.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/comfort-heart.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 7300
+        },
+        {
+          "file": "assets/images/context/comfort-heart.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 7702
+        }
+      ]
+    },
+    {
+      "name": "context/cpu-tower",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/cpu-tower.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/cpu-tower.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2072
+        },
+        {
+          "file": "assets/images/context/cpu-tower.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2317
+        }
+      ]
+    },
+    {
+      "name": "context/headphones-hd-illustration",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/headphones-hd.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/headphones-hd-illustration.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 3974
+        },
+        {
+          "file": "assets/images/context/headphones-hd-illustration.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 4014
+        }
+      ]
+    },
+    {
+      "name": "context/keyboard-mech",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/keyboard-mech.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/keyboard-mech.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 1630
+        },
+        {
+          "file": "assets/images/context/keyboard-mech.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2556
+        }
+      ]
+    },
+    {
+      "name": "context/magic-wand",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/magic-wand.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/magic-wand.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 6504
+        },
+        {
+          "file": "assets/images/context/magic-wand.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 7084
+        }
+      ]
+    },
+    {
+      "name": "context/mic-studio",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/mic-studio.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/mic-studio.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 3282
+        },
+        {
+          "file": "assets/images/context/mic-studio.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3520
+        }
+      ]
+    },
+    {
+      "name": "context/monitor-hd",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/monitor-hd.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/monitor-hd.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 1998
+        },
+        {
+          "file": "assets/images/context/monitor-hd.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2465
+        }
+      ]
+    },
+    {
+      "name": "context/mouse-optical-illustration",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/mouse-optical.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/mouse-optical-illustration.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2390
+        },
+        {
+          "file": "assets/images/context/mouse-optical-illustration.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2742
+        }
+      ]
+    },
+    {
+      "name": "context/music-note",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/music-note.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/music-note.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5574
+        },
+        {
+          "file": "assets/images/context/music-note.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5631
+        }
+      ]
+    },
+    {
+      "name": "context/printer-color",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/printer-color.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/printer-color.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2134
+        },
+        {
+          "file": "assets/images/context/printer-color.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2433
+        }
+      ]
+    },
+    {
+      "name": "context/rabbit-fast",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/rabbit-fast.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/rabbit-fast.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 7410
+        },
+        {
+          "file": "assets/images/context/rabbit-fast.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 7023
+        }
+      ]
+    },
+    {
+      "name": "context/sound-wave",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/sound-wave.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/sound-wave.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5590
+        },
+        {
+          "file": "assets/images/context/sound-wave.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5908
+        }
+      ]
+    },
+    {
+      "name": "context/star-trophy",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/star-trophy.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/star-trophy.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 8214
+        },
+        {
+          "file": "assets/images/context/star-trophy.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 8178
+        }
+      ]
+    },
+    {
+      "name": "context/turtle-slow",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/turtle-slow.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/turtle-slow.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 6854
+        },
+        {
+          "file": "assets/images/context/turtle-slow.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 6164
+        }
+      ]
+    },
+    {
+      "name": "context/usb-drive",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/usb-drive.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/usb-drive.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 1072
+        },
+        {
+          "file": "assets/images/context/usb-drive.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2052
+        }
+      ]
+    },
+    {
+      "name": "context/webcam-hd",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/webcam-hd.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/webcam-hd.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5596
+        },
+        {
+          "file": "assets/images/context/webcam-hd.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5287
+        }
+      ]
+    },
+    {
+      "name": "logos/byte-cia",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/byte-cia.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/byte-cia.webp",
+          "width": 640,
+          "height": 263,
+          "bytes": 11210
+        },
+        {
+          "file": "assets/images/logos/byte-cia.png",
+          "width": 640,
+          "height": 263,
+          "bytes": 7705
+        }
+      ]
+    },
+    {
+      "name": "logos/byte",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/byte.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/byte.webp",
+          "width": 640,
+          "height": 239,
+          "bytes": 26072
+        },
+        {
+          "file": "assets/images/logos/byte.png",
+          "width": 640,
+          "height": 239,
+          "bytes": 16715
+        }
+      ]
+    },
+    {
+      "name": "logos/excel-365",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/excel-365.svg"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Excel_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft; only educational product identification is intended."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/excel-365.webp",
+          "width": 360,
+          "height": 370,
+          "bytes": 32342
+        },
+        {
+          "file": "assets/images/logos/excel-365.png",
+          "width": 360,
+          "height": 370,
+          "bytes": 17519
+        }
+      ]
+    },
+    {
+      "name": "logos/favicon",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/favicon.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/favicon.webp",
+          "width": 128,
+          "height": 128,
+          "bytes": 4364
+        },
+        {
+          "file": "assets/images/logos/favicon.png",
+          "width": 128,
+          "height": 128,
+          "bytes": 3397
+        }
+      ]
+    },
+    {
+      "name": "logos/powerpoint-365",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/powerpoint-365.svg"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft; only educational product identification is intended."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/powerpoint-365.webp",
+          "width": 360,
+          "height": 348,
+          "bytes": 49498
+        },
+        {
+          "file": "assets/images/logos/powerpoint-365.png",
+          "width": 360,
+          "height": 348,
+          "bytes": 24171
+        }
+      ]
+    },
+    {
+      "name": "logos/windows-11",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/windows-11.svg"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Windows_11_logo.svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft; only educational product identification is intended."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/windows-11.webp",
+          "width": 360,
+          "height": 66,
+          "bytes": 2548
+        },
+        {
+          "file": "assets/images/logos/windows-11.png",
+          "width": 360,
+          "height": 66,
+          "bytes": 3757
+        }
+      ]
+    },
+    {
+      "name": "logos/word-365",
+      "role": "brand",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/logos/word-365.svg"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Word_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft; only educational product identification is intended."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/logos/word-365.webp",
+          "width": 360,
+          "height": 370,
+          "bytes": 32690
+        },
+        {
+          "file": "assets/images/logos/word-365.png",
+          "width": 360,
+          "height": 370,
+          "bytes": 14167
+        }
+      ]
+    },
+    {
+      "name": "pecs/pecs-click",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/pecs/pecs-click.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/pecs/pecs-click.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5868
+        },
+        {
+          "file": "assets/images/pecs/pecs-click.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 6195
+        }
+      ]
+    },
+    {
+      "name": "pecs/pecs-drag",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/pecs/pecs-drag.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/pecs/pecs-drag.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5328
+        },
+        {
+          "file": "assets/images/pecs/pecs-drag.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5590
+        }
+      ]
+    },
+    {
+      "name": "pecs/pecs-keyboard",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/pecs/pecs-keyboard.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/pecs/pecs-keyboard.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5062
+        },
+        {
+          "file": "assets/images/pecs/pecs-keyboard.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5320
+        }
+      ]
+    },
+    {
+      "name": "pecs/pecs-listen",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/pecs/pecs-listen.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/pecs/pecs-listen.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 6234
+        },
+        {
+          "file": "assets/images/pecs/pecs-listen.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "name": "pecs/pecs-screen",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/pecs/pecs-screen.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/pecs/pecs-screen.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 4868
+        },
+        {
+          "file": "assets/images/pecs/pecs-screen.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5134
+        }
+      ]
+    },
+    {
+      "name": "topics/bold",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/bold.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/bold.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 9026
+        },
+        {
+          "file": "assets/images/topics/bold.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 8487
+        }
+      ]
+    },
+    {
+      "name": "topics/desktop",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/desktop.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/desktop.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2876
+        },
+        {
+          "file": "assets/images/topics/desktop.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3248
+        }
+      ]
+    },
+    {
+      "name": "topics/file",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/file.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/file.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 980
+        },
+        {
+          "file": "assets/images/topics/file.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 1794
+        }
+      ]
+    },
+    {
+      "name": "topics/folder",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/folder.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/folder.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 1992
+        },
+        {
+          "file": "assets/images/topics/folder.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3267
+        }
+      ]
+    },
+    {
+      "name": "topics/headphones",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/headphones.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/headphones.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5574
+        },
+        {
+          "file": "assets/images/topics/headphones.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5662
+        }
+      ]
+    },
+    {
+      "name": "topics/image",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/image.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/image.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 4632
+        },
+        {
+          "file": "assets/images/topics/image.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 4806
+        }
+      ]
+    },
+    {
+      "name": "topics/keyboard",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/keyboard.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/keyboard.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2022
+        },
+        {
+          "file": "assets/images/topics/keyboard.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3275
+        }
+      ]
+    },
+    {
+      "name": "topics/microphone",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/microphone.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/microphone.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5558
+        },
+        {
+          "file": "assets/images/topics/microphone.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5999
+        }
+      ]
+    },
+    {
+      "name": "topics/mouse",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/mouse.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/mouse.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 4824
+        },
+        {
+          "file": "assets/images/topics/mouse.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5003
+        }
+      ]
+    },
+    {
+      "name": "topics/power",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/power.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/power.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 8468
+        },
+        {
+          "file": "assets/images/topics/power.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 8399
+        }
+      ]
+    },
+    {
+      "name": "topics/printer",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/printer.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/printer.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2332
+        },
+        {
+          "file": "assets/images/topics/printer.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2665
+        }
+      ]
+    },
+    {
+      "name": "topics/slide",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/slide.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/slide.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 3976
+        },
+        {
+          "file": "assets/images/topics/slide.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 4087
+        }
+      ]
+    },
+    {
+      "name": "topics/start",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/start.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/start.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 4052
+        },
+        {
+          "file": "assets/images/topics/start.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 4267
+        }
+      ]
+    },
+    {
+      "name": "topics/table",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/table.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/table.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 1382
+        },
+        {
+          "file": "assets/images/topics/table.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2620
+        }
+      ]
+    },
+    {
+      "name": "topics/taskbar",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/taskbar.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/taskbar.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2490
+        },
+        {
+          "file": "assets/images/topics/taskbar.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2774
+        }
+      ]
+    },
+    {
+      "name": "topics/text",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/text.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/text.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2016
+        },
+        {
+          "file": "assets/images/topics/text.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3471
+        }
+      ]
+    },
+    {
+      "name": "topics/usb",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/usb.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/usb.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 2508
+        },
+        {
+          "file": "assets/images/topics/usb.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 2710
+        }
+      ]
+    },
+    {
+      "name": "topics/webcam",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/webcam.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/webcam.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 5920
+        },
+        {
+          "file": "assets/images/topics/webcam.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 5835
+        }
+      ]
+    },
+    {
+      "name": "topics/window",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/topics/window.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/topics/window.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 3352
+        },
+        {
+          "file": "assets/images/topics/window.png",
+          "width": 480,
+          "height": 480,
+          "bytes": 3436
+        }
+      ]
+    },
+    {
+      "name": "ui/arrow-left",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/arrow-left.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/arrow-left.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 292
+        },
+        {
+          "file": "assets/images/ui/arrow-left.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 413
+        }
+      ]
+    },
+    {
+      "name": "ui/arrow-right-dark",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/arrow-right-dark.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/arrow-right-dark.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 296
+        },
+        {
+          "file": "assets/images/ui/arrow-right-dark.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 406
+        }
+      ]
+    },
+    {
+      "name": "ui/arrow-right",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/arrow-right.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/arrow-right.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 238
+        },
+        {
+          "file": "assets/images/ui/arrow-right.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 406
+        }
+      ]
+    },
+    {
+      "name": "ui/check",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/check.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/check.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 652
+        },
+        {
+          "file": "assets/images/ui/check.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1090
+        }
+      ]
+    },
+    {
+      "name": "ui/refresh",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/refresh.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/refresh.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1270
+        },
+        {
+          "file": "assets/images/ui/refresh.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1878
+        }
+      ]
+    },
+    {
+      "name": "ui/settings",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/settings.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/settings.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1530
+        },
+        {
+          "file": "assets/images/ui/settings.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 2212
+        }
+      ]
+    },
+    {
+      "name": "ui/star",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/star.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/star.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1444
+        },
+        {
+          "file": "assets/images/ui/star.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 2126
+        }
+      ]
+    },
+    {
+      "name": "ui/timer",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/timer.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/timer.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1306
+        },
+        {
+          "file": "assets/images/ui/timer.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1837
+        }
+      ]
+    },
+    {
+      "name": "ui/volume-off",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/volume-off.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/volume-off.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 740
+        },
+        {
+          "file": "assets/images/ui/volume-off.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1037
+        }
+      ]
+    },
+    {
+      "name": "ui/volume-on",
+      "role": "interface-icon",
+      "source": {
+        "type": "repository",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/ui/volume-on.svg"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Original artwork distributed in the Byte repository under its MIT license."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/ui/volume-on.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 954
+        },
+        {
+          "file": "assets/images/ui/volume-on.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1413
+        }
+      ]
+    },
+    {
+      "name": "icons/add_box",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "add_box",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/add_box.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 342
+        },
+        {
+          "file": "assets/images/icons/add_box.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 481
+        }
+      ]
+    },
+    {
+      "name": "icons/apps",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "apps",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/apps.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 972
+        },
+        {
+          "file": "assets/images/icons/apps.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1323
+        }
+      ]
+    },
+    {
+      "name": "icons/arrow_back",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "arrow_back",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/arrow_back.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 312
+        },
+        {
+          "file": "assets/images/icons/arrow_back.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 476
+        }
+      ]
+    },
+    {
+      "name": "icons/arrow_forward",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "arrow_forward",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/arrow_forward.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 314
+        },
+        {
+          "file": "assets/images/icons/arrow_forward.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 480
+        }
+      ]
+    },
+    {
+      "name": "icons/arrow_right",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "arrow_right",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/arrow_right.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 220
+        },
+        {
+          "file": "assets/images/icons/arrow_right.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 350
+        }
+      ]
+    },
+    {
+      "name": "icons/auto_awesome",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "auto_awesome",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/auto_awesome.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 836
+        },
+        {
+          "file": "assets/images/icons/auto_awesome.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1176
+        }
+      ]
+    },
+    {
+      "name": "icons/backspace",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "backspace",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/backspace.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 642
+        },
+        {
+          "file": "assets/images/icons/backspace.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 930
+        }
+      ]
+    },
+    {
+      "name": "icons/calculate",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "calculate",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/calculate.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 656
+        },
+        {
+          "file": "assets/images/icons/calculate.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 952
+        }
+      ]
+    },
+    {
+      "name": "icons/category",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "category",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/category.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 770
+        },
+        {
+          "file": "assets/images/icons/category.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1146
+        }
+      ]
+    },
+    {
+      "name": "icons/celebration",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "celebration",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/celebration.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1018
+        },
+        {
+          "file": "assets/images/icons/celebration.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1481
+        }
+      ]
+    },
+    {
+      "name": "icons/check",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "check",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/check.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 356
+        },
+        {
+          "file": "assets/images/icons/check.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 547
+        }
+      ]
+    },
+    {
+      "name": "icons/check_circle",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "check_circle",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/check_circle.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 786
+        },
+        {
+          "file": "assets/images/icons/check_circle.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1102
+        }
+      ]
+    },
+    {
+      "name": "icons/checklist",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "checklist",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/checklist.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 620
+        },
+        {
+          "file": "assets/images/icons/checklist.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 924
+        }
+      ]
+    },
+    {
+      "name": "icons/chevron_left",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "chevron_left",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/chevron_left.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 230
+        },
+        {
+          "file": "assets/images/icons/chevron_left.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 354
+        }
+      ]
+    },
+    {
+      "name": "icons/chevron_right",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "chevron_right",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/chevron_right.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 226
+        },
+        {
+          "file": "assets/images/icons/chevron_right.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 350
+        }
+      ]
+    },
+    {
+      "name": "icons/circle",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "circle",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/circle.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 580
+        },
+        {
+          "file": "assets/images/icons/circle.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 818
+        }
+      ]
+    },
+    {
+      "name": "icons/close",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "close",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/close.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 322
+        },
+        {
+          "file": "assets/images/icons/close.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 442
+        }
+      ]
+    },
+    {
+      "name": "icons/cloud",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "cloud",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/cloud.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 680
+        },
+        {
+          "file": "assets/images/icons/cloud.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1026
+        }
+      ]
+    },
+    {
+      "name": "icons/co_present",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "co_present",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/co_present.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 860
+        },
+        {
+          "file": "assets/images/icons/co_present.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1312
+        }
+      ]
+    },
+    {
+      "name": "icons/content_cut",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "content_cut",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/content_cut.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 738
+        },
+        {
+          "file": "assets/images/icons/content_cut.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1048
+        }
+      ]
+    },
+    {
+      "name": "icons/crop_free",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "crop_free",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/crop_free.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 470
+        },
+        {
+          "file": "assets/images/icons/crop_free.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 661
+        }
+      ]
+    },
+    {
+      "name": "icons/crop_square",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "crop_square",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/crop_square.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 220
+        },
+        {
+          "file": "assets/images/icons/crop_square.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 332
+        }
+      ]
+    },
+    {
+      "name": "icons/cruelty_free",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "cruelty_free",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/cruelty_free.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1370
+        },
+        {
+          "file": "assets/images/icons/cruelty_free.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1819
+        }
+      ]
+    },
+    {
+      "name": "icons/description",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "description",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/description.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 554
+        },
+        {
+          "file": "assets/images/icons/description.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 808
+        }
+      ]
+    },
+    {
+      "name": "icons/desktop_windows",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "desktop_windows",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/desktop_windows.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 392
+        },
+        {
+          "file": "assets/images/icons/desktop_windows.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 614
+        }
+      ]
+    },
+    {
+      "name": "icons/done",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "done",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/done.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 356
+        },
+        {
+          "file": "assets/images/icons/done.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 547
+        }
+      ]
+    },
+    {
+      "name": "icons/edit",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "edit",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/edit.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 414
+        },
+        {
+          "file": "assets/images/icons/edit.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 649
+        }
+      ]
+    },
+    {
+      "name": "icons/edit_note",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "edit_note",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/edit_note.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 646
+        },
+        {
+          "file": "assets/images/icons/edit_note.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 970
+        }
+      ]
+    },
+    {
+      "name": "icons/emoji_events",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "emoji_events",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/emoji_events.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 706
+        },
+        {
+          "file": "assets/images/icons/emoji_events.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1058
+        }
+      ]
+    },
+    {
+      "name": "icons/explore",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "explore",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/explore.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 800
+        },
+        {
+          "file": "assets/images/icons/explore.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "icons/extension",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "extension",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/extension.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 636
+        },
+        {
+          "file": "assets/images/icons/extension.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 992
+        }
+      ]
+    },
+    {
+      "name": "icons/favorite",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "favorite",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/favorite.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 764
+        },
+        {
+          "file": "assets/images/icons/favorite.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1140
+        }
+      ]
+    },
+    {
+      "name": "icons/flag",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "flag",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/flag.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 354
+        },
+        {
+          "file": "assets/images/icons/flag.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 584
+        }
+      ]
+    },
+    {
+      "name": "icons/format_list_numbered",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "format_list_numbered",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/format_list_numbered.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 614
+        },
+        {
+          "file": "assets/images/icons/format_list_numbered.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 891
+        }
+      ]
+    },
+    {
+      "name": "icons/format_size",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "format_size",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/format_size.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 506
+        },
+        {
+          "file": "assets/images/icons/format_size.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 771
+        }
+      ]
+    },
+    {
+      "name": "icons/glasses",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "visibility",
+        "aliasFor": "glasses",
+        "note": "The original font does not contain this ligature; a related existing symbol is used.",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/glasses.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 990
+        },
+        {
+          "file": "assets/images/icons/glasses.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1362
+        }
+      ]
+    },
+    {
+      "name": "icons/graphic_eq",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "graphic_eq",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/graphic_eq.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 412
+        },
+        {
+          "file": "assets/images/icons/graphic_eq.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 595
+        }
+      ]
+    },
+    {
+      "name": "icons/hearing",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "hearing",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/hearing.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1350
+        },
+        {
+          "file": "assets/images/icons/hearing.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1826
+        }
+      ]
+    },
+    {
+      "name": "icons/help",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "help",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/help.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 970
+        },
+        {
+          "file": "assets/images/icons/help.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1371
+        }
+      ]
+    },
+    {
+      "name": "icons/home",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "home",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/home.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 514
+        },
+        {
+          "file": "assets/images/icons/home.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 749
+        }
+      ]
+    },
+    {
+      "name": "icons/hourglass_bottom",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "hourglass_bottom",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/hourglass_bottom.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 528
+        },
+        {
+          "file": "assets/images/icons/hourglass_bottom.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 808
+        }
+      ]
+    },
+    {
+      "name": "icons/info",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "info",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/info.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 736
+        },
+        {
+          "file": "assets/images/icons/info.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1033
+        }
+      ]
+    },
+    {
+      "name": "icons/ink_eraser",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "backspace",
+        "aliasFor": "ink_eraser",
+        "note": "The original font does not contain this ligature; a related existing symbol is used.",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/ink_eraser.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 642
+        },
+        {
+          "file": "assets/images/icons/ink_eraser.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 930
+        }
+      ]
+    },
+    {
+      "name": "icons/insights",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "insights",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/insights.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1010
+        },
+        {
+          "file": "assets/images/icons/insights.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1456
+        }
+      ]
+    },
+    {
+      "name": "icons/key",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "key",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/key.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 684
+        },
+        {
+          "file": "assets/images/icons/key.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1030
+        }
+      ]
+    },
+    {
+      "name": "icons/keyboard",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "keyboard",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/keyboard.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 328
+        },
+        {
+          "file": "assets/images/icons/keyboard.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 478
+        }
+      ]
+    },
+    {
+      "name": "icons/label",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "label",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/label.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 406
+        },
+        {
+          "file": "assets/images/icons/label.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 606
+        }
+      ]
+    },
+    {
+      "name": "icons/lightbulb",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "lightbulb",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/lightbulb.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 662
+        },
+        {
+          "file": "assets/images/icons/lightbulb.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 993
+        }
+      ]
+    },
+    {
+      "name": "icons/local_cafe",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "local_cafe",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/local_cafe.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 556
+        },
+        {
+          "file": "assets/images/icons/local_cafe.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 886
+        }
+      ]
+    },
+    {
+      "name": "icons/lock",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "lock",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/lock.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 642
+        },
+        {
+          "file": "assets/images/icons/lock.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 968
+        }
+      ]
+    },
+    {
+      "name": "icons/logout",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "logout",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/logout.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 478
+        },
+        {
+          "file": "assets/images/icons/logout.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 678
+        }
+      ]
+    },
+    {
+      "name": "icons/manage_search",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "manage_search",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/manage_search.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 884
+        },
+        {
+          "file": "assets/images/icons/manage_search.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1319
+        }
+      ]
+    },
+    {
+      "name": "icons/menu_book",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "menu_book",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/menu_book.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 876
+        },
+        {
+          "file": "assets/images/icons/menu_book.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1293
+        }
+      ]
+    },
+    {
+      "name": "icons/mic",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "mic",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/mic.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 796
+        },
+        {
+          "file": "assets/images/icons/mic.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1181
+        }
+      ]
+    },
+    {
+      "name": "icons/mouse",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "mouse",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/mouse.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 570
+        },
+        {
+          "file": "assets/images/icons/mouse.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 837
+        }
+      ]
+    },
+    {
+      "name": "icons/music_note",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "music_note",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/music_note.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 464
+        },
+        {
+          "file": "assets/images/icons/music_note.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 767
+        }
+      ]
+    },
+    {
+      "name": "icons/note_add",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "note_add",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/note_add.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 516
+        },
+        {
+          "file": "assets/images/icons/note_add.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 760
+        }
+      ]
+    },
+    {
+      "name": "icons/nutrition",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "restaurant",
+        "aliasFor": "nutrition",
+        "note": "The original font does not contain this ligature; a related existing symbol is used.",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/nutrition.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 636
+        },
+        {
+          "file": "assets/images/icons/nutrition.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 988
+        }
+      ]
+    },
+    {
+      "name": "icons/palette",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "palette",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/palette.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1090
+        },
+        {
+          "file": "assets/images/icons/palette.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1542
+        }
+      ]
+    },
+    {
+      "name": "icons/pause",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "pause",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/pause.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 296
+        },
+        {
+          "file": "assets/images/icons/pause.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 440
+        }
+      ]
+    },
+    {
+      "name": "icons/photo_camera",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "photo_camera",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/photo_camera.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 734
+        },
+        {
+          "file": "assets/images/icons/photo_camera.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1101
+        }
+      ]
+    },
+    {
+      "name": "icons/play_arrow",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "play_arrow",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/play_arrow.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 354
+        },
+        {
+          "file": "assets/images/icons/play_arrow.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 529
+        }
+      ]
+    },
+    {
+      "name": "icons/play_circle",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "play_circle",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/play_circle.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 694
+        },
+        {
+          "file": "assets/images/icons/play_circle.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 989
+        }
+      ]
+    },
+    {
+      "name": "icons/power_settings_new",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "power_settings_new",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/power_settings_new.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 984
+        },
+        {
+          "file": "assets/images/icons/power_settings_new.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1373
+        }
+      ]
+    },
+    {
+      "name": "icons/print",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "print",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/print.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 588
+        },
+        {
+          "file": "assets/images/icons/print.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 910
+        }
+      ]
+    },
+    {
+      "name": "icons/public",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "public",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/public.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1088
+        },
+        {
+          "file": "assets/images/icons/public.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1541
+        }
+      ]
+    },
+    {
+      "name": "icons/radio",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "radio",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/radio.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 720
+        },
+        {
+          "file": "assets/images/icons/radio.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1003
+        }
+      ]
+    },
+    {
+      "name": "icons/radio_button_unchecked",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "radio_button_unchecked",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/radio_button_unchecked.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 834
+        },
+        {
+          "file": "assets/images/icons/radio_button_unchecked.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1139
+        }
+      ]
+    },
+    {
+      "name": "icons/record_voice_over",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "record_voice_over",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/record_voice_over.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1088
+        },
+        {
+          "file": "assets/images/icons/record_voice_over.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1539
+        }
+      ]
+    },
+    {
+      "name": "icons/refresh",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "refresh",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/refresh.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 858
+        },
+        {
+          "file": "assets/images/icons/refresh.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1243
+        }
+      ]
+    },
+    {
+      "name": "icons/replay",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "replay",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/replay.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 994
+        },
+        {
+          "file": "assets/images/icons/replay.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1422
+        }
+      ]
+    },
+    {
+      "name": "icons/rocket_launch",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "rocket_launch",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/rocket_launch.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1202
+        },
+        {
+          "file": "assets/images/icons/rocket_launch.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1666
+        }
+      ]
+    },
+    {
+      "name": "icons/save",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "save",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/save.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 588
+        },
+        {
+          "file": "assets/images/icons/save.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 870
+        }
+      ]
+    },
+    {
+      "name": "icons/schedule",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "schedule",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/schedule.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 744
+        },
+        {
+          "file": "assets/images/icons/schedule.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1037
+        }
+      ]
+    },
+    {
+      "name": "icons/school",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "school",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/school.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 740
+        },
+        {
+          "file": "assets/images/icons/school.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 999
+        }
+      ]
+    },
+    {
+      "name": "icons/search",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "search",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/search.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 868
+        },
+        {
+          "file": "assets/images/icons/search.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1323
+        }
+      ]
+    },
+    {
+      "name": "icons/settings",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "settings",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/settings.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 866
+        },
+        {
+          "file": "assets/images/icons/settings.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1231
+        }
+      ]
+    },
+    {
+      "name": "icons/spa",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "spa",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/spa.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1066
+        },
+        {
+          "file": "assets/images/icons/spa.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1519
+        }
+      ]
+    },
+    {
+      "name": "icons/star",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "star",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/star.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 716
+        },
+        {
+          "file": "assets/images/icons/star.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1070
+        }
+      ]
+    },
+    {
+      "name": "icons/star_border",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "star_border",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/star_border.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 716
+        },
+        {
+          "file": "assets/images/icons/star_border.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1070
+        }
+      ]
+    },
+    {
+      "name": "icons/stars",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "stars",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/stars.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 920
+        },
+        {
+          "file": "assets/images/icons/stars.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1253
+        }
+      ]
+    },
+    {
+      "name": "icons/stop",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "stop",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/stop.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 216
+        },
+        {
+          "file": "assets/images/icons/stop.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 329
+        }
+      ]
+    },
+    {
+      "name": "icons/stop_circle",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "stop_circle",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/stop_circle.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 630
+        },
+        {
+          "file": "assets/images/icons/stop_circle.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 883
+        }
+      ]
+    },
+    {
+      "name": "icons/table_chart",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "table_chart",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/table_chart.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 300
+        },
+        {
+          "file": "assets/images/icons/table_chart.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 442
+        }
+      ]
+    },
+    {
+      "name": "icons/thumb_up",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "thumb_up",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/thumb_up.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 664
+        },
+        {
+          "file": "assets/images/icons/thumb_up.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 987
+        }
+      ]
+    },
+    {
+      "name": "icons/touch_app",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "touch_app",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/touch_app.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 922
+        },
+        {
+          "file": "assets/images/icons/touch_app.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1341
+        }
+      ]
+    },
+    {
+      "name": "icons/verified",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "verified",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/verified.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 752
+        },
+        {
+          "file": "assets/images/icons/verified.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1038
+        }
+      ]
+    },
+    {
+      "name": "icons/visibility",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "visibility",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/visibility.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 990
+        },
+        {
+          "file": "assets/images/icons/visibility.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1362
+        }
+      ]
+    },
+    {
+      "name": "icons/volume_off",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "volume_off",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/volume_off.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 1022
+        },
+        {
+          "file": "assets/images/icons/volume_off.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1445
+        }
+      ]
+    },
+    {
+      "name": "icons/volume_up",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "volume_up",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/volume_up.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 820
+        },
+        {
+          "file": "assets/images/icons/volume_up.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1174
+        }
+      ]
+    },
+    {
+      "name": "icons/volunteer_activism",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "volunteer_activism",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/volunteer_activism.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 942
+        },
+        {
+          "file": "assets/images/icons/volunteer_activism.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 1369
+        }
+      ]
+    },
+    {
+      "name": "icons/window",
+      "role": "interface-icon",
+      "source": {
+        "type": "font-rasterization",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/fonts/material-symbols-rounded.woff2",
+        "glyph": "window",
+        "upstream": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "author": "Google",
+        "evidence": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+        "localLicense": "assets/images/icons/LICENSE.txt",
+        "changes": "Rasterized at 96 pixels with a single dark ink color."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/icons/window.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 260
+        },
+        {
+          "file": "assets/images/icons/window.png",
+          "width": 96,
+          "height": 96,
+          "bytes": 382
+        }
+      ]
+    },
+    {
+      "name": "context/computer-parts",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/computer-parts.png"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Existing local illustration; repository-wide license, no separate third-party notice."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/computer-parts.webp",
+          "width": 240,
+          "height": 200,
+          "bytes": 732
+        },
+        {
+          "file": "assets/images/context/computer-parts.png",
+          "width": 240,
+          "height": 200,
+          "bytes": 1005
+        }
+      ]
+    },
+    {
+      "name": "context/excel-logo",
+      "role": "brand",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/excel-logo.png"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Excel_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/excel-logo.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 1406
+        },
+        {
+          "file": "assets/images/context/excel-logo.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 1837
+        }
+      ]
+    },
+    {
+      "name": "context/headphones-hd",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/headphones-hd.png"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Existing local illustration; repository-wide license, no separate third-party notice."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/headphones-hd.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 736
+        },
+        {
+          "file": "assets/images/context/headphones-hd.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 926
+        }
+      ]
+    },
+    {
+      "name": "context/mouse-optical",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/mouse-optical.png"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Existing local illustration; repository-wide license, no separate third-party notice."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/mouse-optical.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 726
+        },
+        {
+          "file": "assets/images/context/mouse-optical.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 999
+        }
+      ]
+    },
+    {
+      "name": "context/powerpoint-logo",
+      "role": "brand",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/powerpoint-logo.png"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/powerpoint-logo.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 952
+        },
+        {
+          "file": "assets/images/context/powerpoint-logo.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 1339
+        }
+      ]
+    },
+    {
+      "name": "context/test-chip",
+      "role": "educational-illustration",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/test-chip.png"
+      },
+      "license": {
+        "id": "MIT",
+        "author": "Pedro Vinicius",
+        "evidence": "LICENSE",
+        "note": "Existing local illustration; repository-wide license, no separate third-party notice."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/test-chip.webp",
+          "width": 64,
+          "height": 64,
+          "bytes": 44
+        },
+        {
+          "file": "assets/images/context/test-chip.png",
+          "width": 64,
+          "height": 64,
+          "bytes": 120
+        }
+      ]
+    },
+    {
+      "name": "context/windows-11-logo",
+      "role": "brand",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/windows-11-logo.png"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Windows_11_logo.svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/windows-11-logo.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 136
+        },
+        {
+          "file": "assets/images/context/windows-11-logo.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 354
+        }
+      ]
+    },
+    {
+      "name": "context/word-logo",
+      "role": "brand",
+      "source": {
+        "type": "repository-raster",
+        "checkpoint": "dba477aafa1ff54887c70218e0215e658acde657",
+        "file": "assets/images/context/word-logo.png"
+      },
+      "license": {
+        "id": "LicenseRef-PD-textlogo",
+        "author": "Microsoft",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Microsoft_Office_Word_(2025%E2%80%93present).svg",
+        "verifiedOn": "2026-09-29",
+        "trademark": "Microsoft trademarks remain the property of Microsoft."
+      },
+      "outputs": [
+        {
+          "file": "assets/images/context/word-logo.webp",
+          "width": 200,
+          "height": 200,
+          "bytes": 1632
+        },
+        {
+          "file": "assets/images/context/word-logo.png",
+          "width": 200,
+          "height": 200,
+          "bytes": 2122
+        }
+      ]
+    }
+  ]
+}

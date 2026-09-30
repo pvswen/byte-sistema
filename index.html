@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="Byte: aprenda informática no seu ritmo, com atividades visuais e apoio em cada passo.">
   <title>Byte</title>
-  <link rel="icon" href="assets/images/logos/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/logos/favicon.png" type="image/png">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="interactions.css">
@@ -14,52 +14,6 @@
   <link rel="stylesheet" href="desktop.css">
 </head>
 <body>
-  <template id="byte-mascot-template"><svg class="mascot byte-mascot-minimal byte-mascot-cartoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250" aria-hidden="true" focusable="false">
-    <ellipse class="byte-shadow" cx="110" cy="234" rx="48" ry="5" fill="var(--ink)" opacity="0.10"/>
-    <g class="byte-character">
-      <g class="byte-antenna">
-        <path class="byte-antenna-stem" d="M110 58 V36" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
-        <circle class="byte-antenna-orb" cx="110" cy="29" r="9" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/>
-      </g>
-      <g class="byte-legs">
-        <rect x="100" y="180" width="20" height="32" rx="8" fill="var(--primary)"/>
-        <rect class="byte-feet" x="70" y="208" width="80" height="16" rx="8" fill="var(--primary)"/>
-      </g>
-      <g class="byte-body">
-        <rect class="byte-chassis" x="24" y="50" width="172" height="140" rx="40" fill="var(--primary)"/>
-        <rect class="byte-face-screen" x="36" y="62" width="148" height="112" rx="29" fill="var(--primary-soft)"/>
-        <circle cx="110" cy="182" r="3" fill="var(--primary-soft)"/>
-      </g>
-      <g class="byte-eyes">
-        <g class="byte-eye-left">
-          <ellipse cx="81" cy="109" rx="12" ry="16" fill="var(--ink)"/>
-          <circle cx="77" cy="103" r="4.5" fill="var(--surface)"/>
-          <circle cx="85" cy="116" r="2" fill="var(--surface)"/>
-        </g>
-        <g class="byte-eye-right">
-          <ellipse cx="139" cy="109" rx="12" ry="16" fill="var(--ink)"/>
-          <circle cx="135" cy="103" r="4.5" fill="var(--surface)"/>
-          <circle cx="143" cy="116" r="2" fill="var(--surface)"/>
-        </g>
-      </g>
-      <g class="byte-eyelids" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity="0">
-        <path d="M70 111 Q81 118 92 111"/>
-        <path d="M128 111 Q139 118 150 111"/>
-      </g>
-      <g class="byte-blush" fill="var(--primary)" opacity="0.18">
-        <ellipse cx="60" cy="132" rx="9" ry="5"/>
-        <ellipse cx="160" cy="132" rx="9" ry="5"/>
-      </g>
-      <g class="byte-mouth-group">
-        <path class="byte-mouth byte-mouth-closed" d="M96 137 Q110 155 124 137" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-        <g class="byte-mouth-speaking">
-          <path class="byte-mouth-cavity" d="M95 136 Q110 145 125 136 Q123 155 110 155 Q97 155 95 136 Z" fill="var(--ink)"/>
-          <path class="byte-tongue" d="M103 149 Q110 143 117 149 Q110 154 103 149" fill="var(--primary-soft)"/>
-          <path class="byte-mouth-lip" d="M95 136 Q110 145 125 136 Q123 155 110 155 Q97 155 95 136 Z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </g>
-  </svg></template>
   <div id="app"></div>
   <script src="assets/js/voice/preferences.js"></script>
   <script src="assets/js/voice/browser-engine.js"></script>

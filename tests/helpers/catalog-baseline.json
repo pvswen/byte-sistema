@@ -1,0 +1,816 @@
+{
+  "categories": [
+    {
+      "key": "computer",
+      "modules": [
+        {
+          "id": "computer-0",
+          "title": "Conhecer: Monitor",
+          "topic": "Monitor",
+          "hash": "b7d174616ac358c361cc6f89f4be6980de8e0c3b7a95e2872c6fbf90e1799735"
+        },
+        {
+          "id": "computer-1",
+          "title": "Conhecer: Mouse",
+          "topic": "Mouse",
+          "hash": "47a4857e326ca0b2d8b8f161ab4acfad2155b3a7e8e6e78aba3e8eba66667519"
+        },
+        {
+          "id": "computer-2",
+          "title": "Conhecer: Teclado",
+          "topic": "Teclado",
+          "hash": "46d70bc59f631c603b6a84bdc6e1632a3e4e049537951c5b6a6bb1f4da9f9adc"
+        },
+        {
+          "id": "computer-3",
+          "title": "Conhecer: Clicar",
+          "topic": "Clicar",
+          "hash": "fafbfd5cc77fd757756f3528acd2ff86aa20fa945677b21eade634004c2a831c"
+        },
+        {
+          "id": "computer-4",
+          "title": "Conhecer: Arrastar",
+          "topic": "Arrastar",
+          "hash": "1db7a80a341c7d805d9c63db6f0d964a06a95a4c7376c5d4123195c5b78cf29b"
+        },
+        {
+          "id": "computer-5",
+          "title": "Conhecer: Ligar",
+          "topic": "Ligar",
+          "hash": "d98c50c37f6bccd94b87c10e5634a12aef363e576c2521a689fb8bc12ca71cd9"
+        },
+        {
+          "id": "computer-6",
+          "title": "Conhecer: Fones de ouvido",
+          "topic": "Fones de ouvido",
+          "hash": "dcebb95cc3da336abbe92cd709a1c4331bad7e023d37a18fb8e4db30b8628021"
+        },
+        {
+          "id": "computer-7",
+          "title": "Conhecer: Webcam",
+          "topic": "Webcam",
+          "hash": "99afd6976f94fed979c7de5b7350f7d773065c25bc237e96488a1abacbf2de96"
+        },
+        {
+          "id": "computer-8",
+          "title": "Conhecer: Microfone",
+          "topic": "Microfone",
+          "hash": "b274b3dbdbf90ee8995e9686cfcfce6060b0e8e081a7eec7e83124c19a485c06"
+        },
+        {
+          "id": "computer-9",
+          "title": "Conhecer: Impressora",
+          "topic": "Impressora",
+          "hash": "b3811134a16fdcbfdac67a92f5e1fbc9fafa3ac297117118ae89dd0fc95e499b"
+        },
+        {
+          "id": "computer-10",
+          "title": "Conhecer: Dispositivo USB",
+          "topic": "Dispositivo USB",
+          "hash": "cafb5f14e9e8f038008ba01048a72f1f1ab4c9845a3221e2723733f4472644f7"
+        }
+      ]
+    },
+    {
+      "key": "windows",
+      "modules": [
+        {
+          "id": "windows-0",
+          "title": "Conhecer: Área de trabalho",
+          "topic": "Área de trabalho",
+          "hash": "e76ed6ae8a3c6dbe286b7bec16c71fbccb0048a40f3761fc6996d8d19effa622"
+        },
+        {
+          "id": "windows-1",
+          "title": "Conhecer: Ícones",
+          "topic": "Ícones",
+          "hash": "779a17a92bfff478c917728a21ad540d0279c767ba810efedb63cbc3eeae56fd"
+        },
+        {
+          "id": "windows-2",
+          "title": "Conhecer: Papel de parede",
+          "topic": "Papel de parede",
+          "hash": "953bab45375b50eb6e3997d643cc7e1251ff96e442f4068e28a4a8052853759c"
+        },
+        {
+          "id": "windows-3",
+          "title": "Conhecer: Barra de tarefas",
+          "topic": "Barra de tarefas",
+          "hash": "b753ea1bf2a933281b15cacc3ab472a04f29e3b47b1b2f334eb7cd5fec8420ac"
+        },
+        {
+          "id": "windows-4",
+          "title": "Conhecer: Menu Iniciar",
+          "topic": "Menu Iniciar",
+          "hash": "518063a635e64e1d4504f3353b08c68ba0cd1955186ea10d36903d1a221e8c5b"
+        },
+        {
+          "id": "windows-5",
+          "title": "Conhecer: Programas",
+          "topic": "Programas",
+          "hash": "946cc68e3efe8a06cea94cf5e8f639031327b2bf1c8d07d9727bab07ca72e6f5"
+        },
+        {
+          "id": "windows-6",
+          "title": "Conhecer: Janelas",
+          "topic": "Janelas",
+          "hash": "3676b46fea094d3dc7a1ab9219705fa258459fc601f6e221a93473285f3c5f82"
+        },
+        {
+          "id": "windows-7",
+          "title": "Conhecer: Pastas",
+          "topic": "Pastas",
+          "hash": "9e9f7cd6037f38257f12d7af81000d8b27e0fa3fef8ce223328f9b44ac2f7574"
+        },
+        {
+          "id": "windows-8",
+          "title": "Conhecer: Arquivos",
+          "topic": "Arquivos",
+          "hash": "45fd1f5671d81dcdcf7d743fd5c4f3fddba452f203b594710c38c435aaa70147"
+        },
+        {
+          "id": "windows-9",
+          "title": "Conhecer: Desligar",
+          "topic": "Desligar",
+          "hash": "507c91f457fcc9783690022a8348fc3bab6f90eef17cf3f26ee68209a3c21b0d"
+        },
+        {
+          "id": "windows-10",
+          "title": "Praticar: Área de trabalho",
+          "topic": "Área de trabalho",
+          "hash": "0d34b007d5e97337030c566f0d1e4a1a7a46592c0b9f8528650b4fd53bbd0f43"
+        },
+        {
+          "id": "windows-11",
+          "title": "Praticar: Ícones",
+          "topic": "Ícones",
+          "hash": "b94fd62453f01b5891603fcbefcf66627c9c464f8db8a85a5c565f59e55d0859"
+        },
+        {
+          "id": "windows-12",
+          "title": "Praticar: Papel de parede",
+          "topic": "Papel de parede",
+          "hash": "a5c3a38508ce95e7608665eaf4fe14fc051f1d535ce7f95f254dc9ce35761cce"
+        },
+        {
+          "id": "windows-13",
+          "title": "Praticar: Barra de tarefas",
+          "topic": "Barra de tarefas",
+          "hash": "9449090c6112796853dafb6177be01041a24ac77019f5f76fd3a8ce35f201b81"
+        },
+        {
+          "id": "windows-14",
+          "title": "Praticar: Menu Iniciar",
+          "topic": "Menu Iniciar",
+          "hash": "c23f220bc400090eacbe53d44f94aac020dbeea9e26e76f7751ff343bebbbece"
+        },
+        {
+          "id": "windows-15",
+          "title": "Praticar: Programas",
+          "topic": "Programas",
+          "hash": "30e130e63a4c1bc20532391f63008b624790b02b26411d8fef6696f53827699f"
+        },
+        {
+          "id": "windows-16",
+          "title": "Praticar: Janelas",
+          "topic": "Janelas",
+          "hash": "0f1f88c84c0ca0e990751e4588aa861a9b749b25e1b6ec30a7adf43ae8981313"
+        },
+        {
+          "id": "windows-17",
+          "title": "Praticar: Pastas",
+          "topic": "Pastas",
+          "hash": "af11ae972157f8e6eacab1e2e09e5d75724b27f9acf399256d50cbb3657d6011"
+        },
+        {
+          "id": "windows-18",
+          "title": "Praticar: Arquivos",
+          "topic": "Arquivos",
+          "hash": "9877d988db0f75aa0031e7b11a1c146c2df668fda1dc864529fc76e7046d4fe4"
+        },
+        {
+          "id": "windows-19",
+          "title": "Praticar: Desligar",
+          "topic": "Desligar",
+          "hash": "ee353974d663e669d5b1a97118858c850e01540b6249304fb145a47d5371afd6"
+        },
+        {
+          "id": "windows-20",
+          "title": "Revisar: Área de trabalho",
+          "topic": "Área de trabalho",
+          "hash": "38092435dabd2f3b34c0348bf47fe1ad2c24f562a72770e0eb4ce9db137892d3"
+        },
+        {
+          "id": "windows-21",
+          "title": "Revisar: Ícones",
+          "topic": "Ícones",
+          "hash": "f7f326045f92958c0c909dcdde3d501564953e9f395fb12078d4c3a61eb0d411"
+        },
+        {
+          "id": "windows-22",
+          "title": "Revisar: Papel de parede",
+          "topic": "Papel de parede",
+          "hash": "f657f0539dd848a867a21a9a0bb0650764d7c8f34e448e3b701f980a5ef9dee1"
+        },
+        {
+          "id": "windows-23",
+          "title": "Revisar: Barra de tarefas",
+          "topic": "Barra de tarefas",
+          "hash": "30af6d0d81910c342e4a961a29a8ddab11d95b243fa8046a5d83a83f938cf8f2"
+        },
+        {
+          "id": "windows-24",
+          "title": "Revisar: Menu Iniciar",
+          "topic": "Menu Iniciar",
+          "hash": "de5f670b44dec079d1116c60dc7b3875f04f4daffde32de1ff4161dff7d87f85"
+        },
+        {
+          "id": "windows-25",
+          "title": "Revisar: Programas",
+          "topic": "Programas",
+          "hash": "86714f103f623b051834d962f2b0976c20de4e9ac49bff1316a41042603fdf6d"
+        },
+        {
+          "id": "windows-26",
+          "title": "Revisar: Janelas",
+          "topic": "Janelas",
+          "hash": "f8303eacc17e43f25658e6bb5feac06c83a76908bc4d1324cdc4cee0b0830e6a"
+        },
+        {
+          "id": "windows-27",
+          "title": "Revisar: Pastas",
+          "topic": "Pastas",
+          "hash": "cc005b7af3ccadc3e959994c7a80c71e361e515a8f6ab6664c45a93058134b20"
+        },
+        {
+          "id": "windows-28",
+          "title": "Revisar: Arquivos",
+          "topic": "Arquivos",
+          "hash": "c6a8a7853900571d7ba12d4f5b3be846ce983c5b7dff644876b015ed61e03c33"
+        },
+        {
+          "id": "windows-29",
+          "title": "Revisar: Desligar",
+          "topic": "Desligar",
+          "hash": "a515575762dae199096bb8a72721754d3a15c5a4b908baf25a4254b109dd09ed"
+        }
+      ]
+    },
+    {
+      "key": "word",
+      "modules": [
+        {
+          "id": "word-0",
+          "title": "Conhecer: Word",
+          "topic": "Word",
+          "hash": "4d9667b8b3b96852718c9405605e36430569f6b9ea5e08a0a3778b51c127c05d"
+        },
+        {
+          "id": "word-1",
+          "title": "Conhecer: Abrir o Word",
+          "topic": "Abrir o Word",
+          "hash": "52300d012f5bc1634eba65b4e5749d920a8bbe5a9b286f682e3e27165f325d61"
+        },
+        {
+          "id": "word-2",
+          "title": "Conhecer: Página",
+          "topic": "Página",
+          "hash": "aa45b003eceb67066a8a5ea6a662463d81dbbcc7b4bd372c940c76d63d1f5c19"
+        },
+        {
+          "id": "word-3",
+          "title": "Conhecer: Cursor",
+          "topic": "Cursor",
+          "hash": "2d95cb02f3bf11126adaef1ebb518857019d7ef797d789b2ca50fb67b85e92d5"
+        },
+        {
+          "id": "word-4",
+          "title": "Conhecer: Digitar",
+          "topic": "Digitar",
+          "hash": "a448237bc6a1d7abda207682b4291d5cf11a660d4a8b160b4fef2b890d7d987d"
+        },
+        {
+          "id": "word-5",
+          "title": "Conhecer: Apagar",
+          "topic": "Apagar",
+          "hash": "f86eb37e5e55b68767d45ed271b5c1a3c6c99f430f15e3572f4e70adfbe2a075"
+        },
+        {
+          "id": "word-6",
+          "title": "Conhecer: Negrito",
+          "topic": "Negrito",
+          "hash": "956ec3b9c6dd8323d7fa14a75283b6282f4e635aa3561eed9b6e4586ba6e894d"
+        },
+        {
+          "id": "word-7",
+          "title": "Conhecer: Cor",
+          "topic": "Cor",
+          "hash": "1ad0286f0a9429345da685843bd0e02afbb0b77fb144942b6db71607f6bfe925"
+        },
+        {
+          "id": "word-8",
+          "title": "Conhecer: Tamanho",
+          "topic": "Tamanho",
+          "hash": "6abff22b3a0bece5b5376b934e3c306f0ca4d3061260aa9d826c01336a2130f3"
+        },
+        {
+          "id": "word-9",
+          "title": "Conhecer: Salvar",
+          "topic": "Salvar",
+          "hash": "f51f2bd1eaf9cc998827bbcd159626c2f62c41581e578e5c4aedae3ddff50945"
+        },
+        {
+          "id": "word-10",
+          "title": "Praticar: Word",
+          "topic": "Word",
+          "hash": "1b1a03cd6a9d52544e292d6a7d514379bd8052b37f77e5ca8c7518edc92621b7"
+        },
+        {
+          "id": "word-11",
+          "title": "Praticar: Abrir o Word",
+          "topic": "Abrir o Word",
+          "hash": "9f2ffca4e0e770a38d985fac81881ec663caf24293071a0c4e19f8e0ab3d0e94"
+        },
+        {
+          "id": "word-12",
+          "title": "Praticar: Página",
+          "topic": "Página",
+          "hash": "f1ff92332b6db7b972703987696ec82bf93205ad2e8755fb5d88e11fabb07bd0"
+        },
+        {
+          "id": "word-13",
+          "title": "Praticar: Cursor",
+          "topic": "Cursor",
+          "hash": "b64cd7b69c3ba988ee6220c4661d56b71085d0a4c9eed668b7f6b719184668b2"
+        },
+        {
+          "id": "word-14",
+          "title": "Praticar: Digitar",
+          "topic": "Digitar",
+          "hash": "b165b97af765a770fc4e40dd731079b1458cd744c5b9ba0339e6a6fb68812321"
+        },
+        {
+          "id": "word-15",
+          "title": "Praticar: Apagar",
+          "topic": "Apagar",
+          "hash": "9b0045ccaeced234aba1d33fdc795399eb9b2a07b08b26db1c22c33d24bf6b6e"
+        },
+        {
+          "id": "word-16",
+          "title": "Praticar: Negrito",
+          "topic": "Negrito",
+          "hash": "80b4c663f29102c139ac47aab4db5fd27cdc3d82b748237c64b159775fb55268"
+        },
+        {
+          "id": "word-17",
+          "title": "Praticar: Cor",
+          "topic": "Cor",
+          "hash": "9b2e11b10969498c3ed1c2c549465d54e963bedc9de6f603002673dd2c7cdbad"
+        },
+        {
+          "id": "word-18",
+          "title": "Praticar: Tamanho",
+          "topic": "Tamanho",
+          "hash": "69cf9cb09d043c76b08b78fb79a8917e846d84e0c322959628dd4a8c9201774c"
+        },
+        {
+          "id": "word-19",
+          "title": "Praticar: Salvar",
+          "topic": "Salvar",
+          "hash": "55cfdd52df79da02f5e6f28b2318f1f60770c9c753f751e5fa1e7a539876185d"
+        },
+        {
+          "id": "word-20",
+          "title": "Revisar: Word",
+          "topic": "Word",
+          "hash": "0c477b4edb9ecbf1cbf97b65c54e719b87ac94c2c6c80b89b53cd914543f1c74"
+        },
+        {
+          "id": "word-21",
+          "title": "Revisar: Abrir o Word",
+          "topic": "Abrir o Word",
+          "hash": "f61bbfef40bc3add5eb4fb1fcb74dc1f1cdbfe814a5965aaff0d777eafc499bf"
+        },
+        {
+          "id": "word-22",
+          "title": "Revisar: Página",
+          "topic": "Página",
+          "hash": "d8fca29a749a13259c659360ccfb41cf0285d0f9d1834fac4347e9cf24d3d1a5"
+        },
+        {
+          "id": "word-23",
+          "title": "Revisar: Cursor",
+          "topic": "Cursor",
+          "hash": "7c4fa3420a3827998d0037e151cd889661316f0ddb05cb33f4d53a48a3bc808e"
+        },
+        {
+          "id": "word-24",
+          "title": "Revisar: Digitar",
+          "topic": "Digitar",
+          "hash": "2e881865eadd30c0d0b41adff209eef320523a74d4c8af49f5d34755d7767c9a"
+        },
+        {
+          "id": "word-25",
+          "title": "Revisar: Apagar",
+          "topic": "Apagar",
+          "hash": "cc87ecc363186ae5491ddff97166d2be6048a79299f990933f97547efa20f3bc"
+        },
+        {
+          "id": "word-26",
+          "title": "Revisar: Negrito",
+          "topic": "Negrito",
+          "hash": "79934be4732af8c65616db717db11705182654ef510f9540f8aec40fc490156e"
+        },
+        {
+          "id": "word-27",
+          "title": "Revisar: Cor",
+          "topic": "Cor",
+          "hash": "51cd8af337276f53f028358f631e3b6bc2008cd9a5d15ec39a404a350714f1f5"
+        },
+        {
+          "id": "word-28",
+          "title": "Revisar: Tamanho",
+          "topic": "Tamanho",
+          "hash": "d70e5ca905c2108d5a0c948870367147026c39afff33d9a669ef2006a045d8be"
+        },
+        {
+          "id": "word-29",
+          "title": "Revisar: Salvar",
+          "topic": "Salvar",
+          "hash": "46b3b671ab42f5e4b3b27f8ea47cdf1c3e6440470735d262cc5b8079c66c2e83"
+        }
+      ]
+    },
+    {
+      "key": "powerpoint",
+      "modules": [
+        {
+          "id": "powerpoint-0",
+          "title": "Conhecer: PowerPoint",
+          "topic": "PowerPoint",
+          "hash": "c9603fcae94886afa794388cabc26d28765da577db12921069a45b3168e4a1fa"
+        },
+        {
+          "id": "powerpoint-1",
+          "title": "Conhecer: Apresentação",
+          "topic": "Apresentação",
+          "hash": "091dcc6907ecffb37c993d6f03479fd9248866b4aa025ca655e628ddd0856dc2"
+        },
+        {
+          "id": "powerpoint-2",
+          "title": "Conhecer: Slide",
+          "topic": "Slide",
+          "hash": "246792d99c9a5b04ef8f0d3e4ed3ca39bb276be4e1976387a846811965ab5dfd"
+        },
+        {
+          "id": "powerpoint-3",
+          "title": "Conhecer: Texto",
+          "topic": "Texto",
+          "hash": "3c69e30eb2ec83e327df2be3ddf28f8eebf1f5092362ff81713d8fcbe4dd4489"
+        },
+        {
+          "id": "powerpoint-4",
+          "title": "Conhecer: Imagem",
+          "topic": "Imagem",
+          "hash": "7ec3787aeef5a3c2f79860c4e2484de7e4b519f6b426c7bfdbcd1003be8d6b60"
+        },
+        {
+          "id": "powerpoint-5",
+          "title": "Conhecer: Novo slide",
+          "topic": "Novo slide",
+          "hash": "2ec4b9c11ee1be1ef6c8647e69822d8d8c9fca0dd78c2e72ba54b669827b19ae"
+        },
+        {
+          "id": "powerpoint-6",
+          "title": "Conhecer: Tema",
+          "topic": "Tema",
+          "hash": "99d3cc5e6f370d999e67ae05012d3a154ced49cbebeebee70d801992dc6ef182"
+        },
+        {
+          "id": "powerpoint-7",
+          "title": "Conhecer: Layout",
+          "topic": "Layout",
+          "hash": "ac3e38173f5b22a3ff7b694ee3bf72c8dd375c114659f2017fd077f9c25179b9"
+        },
+        {
+          "id": "powerpoint-8",
+          "title": "Conhecer: Passar slides",
+          "topic": "Passar slides",
+          "hash": "6eb451d94976b4bd657991bac44d4475d162b06e2c58f203b5cd6a66b8263da1"
+        },
+        {
+          "id": "powerpoint-9",
+          "title": "Conhecer: Modo apresentação",
+          "topic": "Modo apresentação",
+          "hash": "1fd54a582b948dc9ad1282d780ee1bb497612719124fb3ebaa07b8d7fe0fde94"
+        },
+        {
+          "id": "powerpoint-10",
+          "title": "Praticar: PowerPoint",
+          "topic": "PowerPoint",
+          "hash": "471c5fcec74febc819d781818d0fddb6c863b6180cfc1314af3b7022b34005c8"
+        },
+        {
+          "id": "powerpoint-11",
+          "title": "Praticar: Apresentação",
+          "topic": "Apresentação",
+          "hash": "9f38e3cdcd2defa9936eb861c730af5cfd480d6467df672a7a69233eb5616f0d"
+        },
+        {
+          "id": "powerpoint-12",
+          "title": "Praticar: Slide",
+          "topic": "Slide",
+          "hash": "6f0ff25ccaef1d091937e943d18e0ff0a3ae24e542cb1b9f92688d60de7a088d"
+        },
+        {
+          "id": "powerpoint-13",
+          "title": "Praticar: Texto",
+          "topic": "Texto",
+          "hash": "272d4f06632933ef7bec5bd64e95ffc1c76295c1b96c9670a3b37b9b81797c59"
+        },
+        {
+          "id": "powerpoint-14",
+          "title": "Praticar: Imagem",
+          "topic": "Imagem",
+          "hash": "3b8acf23f0497ee2e125d8b78e782335948dee463aeee12757ce74232a75397c"
+        },
+        {
+          "id": "powerpoint-15",
+          "title": "Praticar: Novo slide",
+          "topic": "Novo slide",
+          "hash": "8f9fecfc7a5d30a084152aef8544006b10c1b79a22eb09d991fbf62e2f8dc236"
+        },
+        {
+          "id": "powerpoint-16",
+          "title": "Praticar: Tema",
+          "topic": "Tema",
+          "hash": "36e3f9cb99affb68011a5140cec8115b67622b06c0dfae4e1eaf9be7db214fac"
+        },
+        {
+          "id": "powerpoint-17",
+          "title": "Praticar: Layout",
+          "topic": "Layout",
+          "hash": "38401185e4a98ea61ae50c5efec2d026c76e0c9ae50861dc7f36804c6ea83b0f"
+        },
+        {
+          "id": "powerpoint-18",
+          "title": "Praticar: Passar slides",
+          "topic": "Passar slides",
+          "hash": "5c9b80fd7a3271b9e85a99b3aebeb623ee25c845440390a88966d00cfdaafb28"
+        },
+        {
+          "id": "powerpoint-19",
+          "title": "Praticar: Modo apresentação",
+          "topic": "Modo apresentação",
+          "hash": "a37ea473b90ffea81d931c31cc2dbd8f3f7857da856e0117071b1a9fe99b6f3b"
+        },
+        {
+          "id": "powerpoint-20",
+          "title": "Revisar: PowerPoint",
+          "topic": "PowerPoint",
+          "hash": "4380e5357743c2aced0db8dc4873d8c47ffa56cea8bd429c6a5a9a7d632448c8"
+        },
+        {
+          "id": "powerpoint-21",
+          "title": "Revisar: Apresentação",
+          "topic": "Apresentação",
+          "hash": "0efe4031ff4ae849083280102ee5f5b5866bc97722b3d8a4b7589c127edf884f"
+        },
+        {
+          "id": "powerpoint-22",
+          "title": "Revisar: Slide",
+          "topic": "Slide",
+          "hash": "d834c9235d0b0123ea9aca128d93ceb776687efd5be7ba1421a9c9e98f9eefd2"
+        },
+        {
+          "id": "powerpoint-23",
+          "title": "Revisar: Texto",
+          "topic": "Texto",
+          "hash": "a7f2155a50799ccdbb84d840ac672321828b1b3d46a743a8ae477bd2d6da7b73"
+        },
+        {
+          "id": "powerpoint-24",
+          "title": "Revisar: Imagem",
+          "topic": "Imagem",
+          "hash": "a4ea1f0643dc3ba2cdb981634fcb1bd1b9c9eb1a7d65bfe1941e46317e6174a4"
+        },
+        {
+          "id": "powerpoint-25",
+          "title": "Revisar: Novo slide",
+          "topic": "Novo slide",
+          "hash": "1cf45c189edf0fdf661fbbe98994c581093d13463d60408b7f4e9923ec42776c"
+        },
+        {
+          "id": "powerpoint-26",
+          "title": "Revisar: Tema",
+          "topic": "Tema",
+          "hash": "a4c587f1786692d750483997d7f00fdcb446258058232c77e5cf36d2bfe20b40"
+        },
+        {
+          "id": "powerpoint-27",
+          "title": "Revisar: Layout",
+          "topic": "Layout",
+          "hash": "cf0225551c31d17d035330d173968adb22967f2e1cdbd431e1e8be1209ca5748"
+        },
+        {
+          "id": "powerpoint-28",
+          "title": "Revisar: Passar slides",
+          "topic": "Passar slides",
+          "hash": "4319136d33b9f8b71f4bca824c902120c9321f1c5891443957112ba41a3a9eb6"
+        },
+        {
+          "id": "powerpoint-29",
+          "title": "Revisar: Modo apresentação",
+          "topic": "Modo apresentação",
+          "hash": "f424c17033db2b1315c82692392ac5550aa6ddd68326935b02cbe0492668c627"
+        }
+      ]
+    },
+    {
+      "key": "excel",
+      "modules": [
+        {
+          "id": "excel-0",
+          "title": "Conhecer: Excel",
+          "topic": "Excel",
+          "hash": "94af8ed3b5a4c0158f6423f7b63b8f7c7591f772789b9f4ead1ff4beedaab0c9"
+        },
+        {
+          "id": "excel-1",
+          "title": "Conhecer: Planilha",
+          "topic": "Planilha",
+          "hash": "b309af4b08b226bb8d37f93156e20720e15af90099ff10998a57f8fb104f7ff3"
+        },
+        {
+          "id": "excel-2",
+          "title": "Conhecer: Célula",
+          "topic": "Célula",
+          "hash": "be58a9951cd67034480079988211fcb8c6ed1dea86b147a40312b7de38df1ce5"
+        },
+        {
+          "id": "excel-3",
+          "title": "Conhecer: Linhas",
+          "topic": "Linhas",
+          "hash": "30887b6ff2fee5c490b7b851619afb3e390a8fc1fb9dd88ba564e9a270bf36e3"
+        },
+        {
+          "id": "excel-4",
+          "title": "Conhecer: Colunas",
+          "topic": "Colunas",
+          "hash": "fde7b11caf6b87dfaaf8bd5f4b55cdab17bff61a29393b3e3530cb4813c274a8"
+        },
+        {
+          "id": "excel-5",
+          "title": "Conhecer: Dados",
+          "topic": "Dados",
+          "hash": "73b4856064e3f1d320f47c4b83538202406205f21034ad9e043dd38e4dbca0a0"
+        },
+        {
+          "id": "excel-6",
+          "title": "Conhecer: Números",
+          "topic": "Números",
+          "hash": "5190f66515fe634a27e2863c07a953e6dd87c3ab078d32e13b6f8e653064059b"
+        },
+        {
+          "id": "excel-7",
+          "title": "Conhecer: Tabela",
+          "topic": "Tabela",
+          "hash": "27a5bd09626b0c76a6f8634588227a92d6ca0b60b68b8d34ed539982e6eeb491"
+        },
+        {
+          "id": "excel-8",
+          "title": "Conhecer: Selecionar célula",
+          "topic": "Selecionar célula",
+          "hash": "e1ced05061c1abf214aea2f84456d47a7903858982898ad1a43a9491ab267c7c"
+        },
+        {
+          "id": "excel-9",
+          "title": "Conhecer: Soma",
+          "topic": "Soma",
+          "hash": "f64e1f3dc8d47c3636de7a8756f6b0a00d1f4c6027e3c5e67d64eb4ada7e13d5"
+        },
+        {
+          "id": "excel-10",
+          "title": "Praticar: Excel",
+          "topic": "Excel",
+          "hash": "3cc064517b46c30064d32e4924b48a353ce8966d810ed5a3be71ee928af12569"
+        },
+        {
+          "id": "excel-11",
+          "title": "Praticar: Planilha",
+          "topic": "Planilha",
+          "hash": "fd2455b3abaa6c56d9670332df315162e01ec5890c762503d44da2407c872dea"
+        },
+        {
+          "id": "excel-12",
+          "title": "Praticar: Célula",
+          "topic": "Célula",
+          "hash": "52d78350f018687f736af41f4d79a49fd5da13e3ac7e3e71a36cab313c6cbdca"
+        },
+        {
+          "id": "excel-13",
+          "title": "Praticar: Linhas",
+          "topic": "Linhas",
+          "hash": "33809f38e6149c311bca2060eca575daf8eb9201ac69897d1e1e73285c17af36"
+        },
+        {
+          "id": "excel-14",
+          "title": "Praticar: Colunas",
+          "topic": "Colunas",
+          "hash": "8cef4a7fe656d2a7cd5d2137f6778a1b69c84b43f7a274d9d518440bf21bbd0c"
+        },
+        {
+          "id": "excel-15",
+          "title": "Praticar: Dados",
+          "topic": "Dados",
+          "hash": "e2d930ac5f6d37c0be548759d63d706189ed9a7281e41d043c1d0e016698d4e5"
+        },
+        {
+          "id": "excel-16",
+          "title": "Praticar: Números",
+          "topic": "Números",
+          "hash": "bec7a4f8d576d45db824d0152c944f3ec7b52bc18b9fc3a9f29276a8038e9184"
+        },
+        {
+          "id": "excel-17",
+          "title": "Praticar: Tabela",
+          "topic": "Tabela",
+          "hash": "da9cb7657c4e0b8334f44d12773e26b84172da9230a5df2904a21b0b7351925c"
+        },
+        {
+          "id": "excel-18",
+          "title": "Praticar: Selecionar célula",
+          "topic": "Selecionar célula",
+          "hash": "b98873e3d3c87515971b78ac06b554d8932cfdf453daac5b21f8c87a2f5cc900"
+        },
+        {
+          "id": "excel-19",
+          "title": "Praticar: Soma",
+          "topic": "Soma",
+          "hash": "97172716eec9c07c5e3c5dc09fe79af8b7d3602e04095e1898af307a250493b0"
+        },
+        {
+          "id": "excel-20",
+          "title": "Revisar: Excel",
+          "topic": "Excel",
+          "hash": "955f6a3417c12e4c59588d6f22e4d92faffcca9ec616fa170f6f44280080adbe"
+        },
+        {
+          "id": "excel-21",
+          "title": "Revisar: Planilha",
+          "topic": "Planilha",
+          "hash": "17223fe9c694a4b70fe49e67ac5e8c493d40d6b8d9f8bed36bd2bb2339b0f2a6"
+        },
+        {
+          "id": "excel-22",
+          "title": "Revisar: Célula",
+          "topic": "Célula",
+          "hash": "8c164f1ec047ce7f40345dd7479bba3598a7080e0e5db35745b501e53c636058"
+        },
+        {
+          "id": "excel-23",
+          "title": "Revisar: Linhas",
+          "topic": "Linhas",
+          "hash": "bed259482db1c00594b072e97ddb288aa441e213d79f29f6a8851b653d181870"
+        },
+        {
+          "id": "excel-24",
+          "title": "Revisar: Colunas",
+          "topic": "Colunas",
+          "hash": "27aa767a2897de3804e55b3d932d074c262dc143d63a813d8f8e20cd998e641d"
+        },
+        {
+          "id": "excel-25",
+          "title": "Revisar: Dados",
+          "topic": "Dados",
+          "hash": "79f5a1735e35978634ee8e13a7819a9372b8bb402d1f6e5e580519a2a5e1df3b"
+        },
+        {
+          "id": "excel-26",
+          "title": "Revisar: Números",
+          "topic": "Números",
+          "hash": "cc90d72ec8dfdb4e48cb51444c25d923363661c705deecd8ebb91faa66db5e4d"
+        },
+        {
+          "id": "excel-27",
+          "title": "Revisar: Tabela",
+          "topic": "Tabela",
+          "hash": "2fc42f1fd1472cf41fa40408f898aba693a74bd8221038c993bbfef9936477cb"
+        },
+        {
+          "id": "excel-28",
+          "title": "Revisar: Selecionar célula",
+          "topic": "Selecionar célula",
+          "hash": "24dcf84ff7c528a5f20958eb3675150efb11fcd5877e066197f73247dbc12f35"
+        },
+        {
+          "id": "excel-29",
+          "title": "Revisar: Soma",
+          "topic": "Soma",
+          "hash": "574bad4daa065f212a504f356161ba43b41b842a682200f42e91576b2930493f"
+        }
+      ]
+    }
+  ],
+  "hash": "8d53e1ca2b1b6c35d17a7b6c2b5da2febda79f2f1630d475956a1869e24fb41a"
+}
