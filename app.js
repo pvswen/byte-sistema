@@ -16,7 +16,7 @@ const stageNames = ["Conhecer", "Praticar", "Revisar"];
 
 const asset = {
   mascot: "assets/images/characters/byte-mascot.webp",
-  logo: "assets/images/characters/byte-mascot.webp",
+  logo: "assets/images/logos/byte.webp",
   computer: "assets/images/computer/computer-parts.webp",
   ui: {},
   logos: {
