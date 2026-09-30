@@ -12,7 +12,7 @@
       "width": 1024,
       "height": 768,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1024,
@@ -84,7 +84,7 @@
       "width": 1280,
       "height": 720,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1280,
@@ -156,7 +156,7 @@
       "width": 1366,
       "height": 768,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1366,
@@ -228,7 +228,7 @@
       "width": 1440,
       "height": 900,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1440,
@@ -300,7 +300,7 @@
       "width": 1920,
       "height": 960,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1920,
@@ -372,7 +372,7 @@
       "width": 1920,
       "height": 1080,
       "route": "home",
-      "controls": 17
+      "controls": 18
     },
     {
       "width": 1920,

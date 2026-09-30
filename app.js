@@ -2115,7 +2115,7 @@ function home() {
     '<header class="home-greeting"><div><span class="eyebrow">SEU CANTINHO DE APRENDER</span><h1>Que bom ter você aqui.</h1><p>Uma nova descoberta começa com um pequeno passo.</p></div><span class="home-welcome-tag">' + sym('spa') + 'No seu ritmo</span></header>' +
     '<div class="home-feature"><div class="home-feature-copy"><span class="eyebrow">' + eyebrow + '</span><h2>' + esc(heading) + '</h2><p>' + esc(description) + '</p>' +
     '<button class="primary mission-play-btn" ' + (hasSession ? action('resumeSession', []) : action('startLearning', [])) + '>' + sym('play_arrow') + '<span>' + label + '</span>' + sym('arrow_forward') + '</button><div class="home-feature-note">' + sym('check_circle') + '<span>Sem pressa. Você pode tentar quantas vezes quiser.</span></div></div>' +
-    '<div class="home-feature-companion">' + mascotButton('home-mascot') + '<div id="mascotBubble" class="mascot-bubble" aria-live="polite">' + message + '</div></div></div>' +
+    '<div class="home-feature-companion">' + mascotButton('home-mascot') + '<div id="mascotBubble" class="mascot-bubble" role="button" tabindex="0" ' + action('repeatMascotSpeech', []) + ' aria-label="Ouvir novamente o que o Byte disse" title="Toque para ouvir o Byte"><span class="bubble-text">' + esc(message) + '</span><span class="bubble-audio-indicator" aria-hidden="true">' + sym('volume_up') + '</span></div></div></div>' +
     '<section class="home-paths"><div class="home-section-heading"><h2>O que vamos descobrir?</h2><span>5 áreas para explorar</span></div><div class="home-path-grid">' + paths + '</div></section>' +
     '<div class="home-summary"><div>' + sym('check_circle') + '<span><b>' + done + (done === 1 ? ' módulo concluído' : ' módulos concluídos') + '</b><small>Cada descoberta conta.</small></span><button class="text-button" ' + action('go', ['adult']) + '>Ver meu progresso ' + sym('arrow_forward') + '</button></div>' +
     '<button class="home-help-link" ' + action('go', ['tutorial']) + '>' + sym('touch_app') + '<span><b>Vamos praticar os movimentos?</b><small>Reveja como clicar e arrastar.</small></span>' + sym('arrow_forward') + '</button></div>' +
@@ -2257,7 +2257,55 @@ function finishWelcome(enabled) {
   go("home");
 }
 
+function repeatMascotSpeech() {
+  const bubble = document.getElementById("mascotBubble") || document.querySelector(".welcome-dialog-text");
+  if (!bubble) return;
+  const textEl = bubble.querySelector(".bubble-text") || bubble.querySelector("b") || bubble;
+  const message = textEl.textContent.trim();
+  if (!message) return;
+  bubble.classList.remove("mascot-bubble-pulse");
+  void bubble.offsetWidth;
+  bubble.classList.add("mascot-bubble-pulse");
+  playSound("reward");
+  speakMascot(message);
+}
+
+let mascotIdleTimeout = null;
+
+function resetMascotIdleTimer() {
+  if (mascotIdleTimeout) {
+    clearTimeout(mascotIdleTimeout);
+    mascotIdleTimeout = null;
+  }
+  document.querySelectorAll(".mascot-button.mascot-idle-breathe").forEach(function(el) {
+    el.classList.remove("mascot-idle-breathe");
+  });
+  if (motionIsReduced() || document.body.dataset.calm === "1" || document.hidden || state.speaking) {
+    return;
+  }
+  mascotIdleTimeout = setTimeout(function() {
+    if (!state.speaking && !document.hidden && !motionIsReduced() && document.body.dataset.calm !== "1") {
+      document.querySelectorAll(".mascot-button:not(.mascot-speaking):not(.mascot-jumping)").forEach(function(el) {
+        el.classList.add("mascot-idle-breathe");
+      });
+    }
+  }, 2800);
+}
+
+if (typeof window !== "undefined") {
+  ["pointerdown", "keydown", "touchstart"].forEach(function(evt) {
+    window.addEventListener(evt, resetMascotIdleTimer, { passive: true });
+  });
+  document.addEventListener("keydown", function(e) {
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.id === "mascotBubble") {
+      e.preventDefault();
+      repeatMascotSpeech();
+    }
+  });
+}
+
 function mascotInteract() {
+  resetMascotIdleTimer();
   let bubble = document.getElementById("mascotBubble") || document.querySelector(".welcome-dialog-text");
   const button = document.querySelector(".mascot-button");
   if (!button) return;
@@ -2271,7 +2319,12 @@ function mascotInteract() {
     bubble.id = "mascotBubble";
     bubble.className = "mascot-bubble mascot-bubble-change mascot-floating-bubble";
     bubble.setAttribute("aria-live", "polite");
-    bubble.innerHTML = esc(message);
+    bubble.setAttribute("role", "button");
+    bubble.setAttribute("tabindex", "0");
+    bubble.setAttribute("aria-label", "Ouvir novamente o que o Byte disse");
+    bubble.setAttribute("title", "Toque para ouvir o Byte");
+    bubble.onclick = repeatMascotSpeech;
+    bubble.innerHTML = '<span class="bubble-text">' + esc(message) + '</span><span class="bubble-audio-indicator" aria-hidden="true">' + sym("volume_up") + '</span>';
     if (mascotContainer) {
       mascotContainer.classList.add("has-floating-bubble");
       mascotContainer.appendChild(bubble);
@@ -2283,9 +2336,14 @@ function mascotInteract() {
       mascotContainer.classList.add("has-floating-bubble");
       mascotContainer.appendChild(bubble);
     }
-    const bold = bubble.querySelector("b");
-    if (bold) bold.textContent = message;
+    const textEl = bubble.querySelector(".bubble-text") || bubble.querySelector("b");
+    if (textEl) textEl.textContent = message;
     else bubble.textContent = message;
+    bubble.setAttribute("role", "button");
+    bubble.setAttribute("tabindex", "0");
+    bubble.setAttribute("aria-label", "Ouvir novamente o que o Byte disse");
+    bubble.setAttribute("title", "Toque para ouvir o Byte");
+    bubble.onclick = repeatMascotSpeech;
     bubble.classList.remove("mascot-bubble-change");
     void bubble.offsetWidth;
     bubble.classList.add("mascot-bubble-change");
