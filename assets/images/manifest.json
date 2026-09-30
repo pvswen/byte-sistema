@@ -25,13 +25,13 @@
           "file": "assets/images/characters/byte-mascot.webp",
           "width": 660,
           "height": 750,
-          "bytes": 10058
+          "bytes": 40338
         },
         {
           "file": "assets/images/characters/byte-mascot.png",
           "width": 660,
           "height": 750,
-          "bytes": 9928
+          "bytes": 59210
         }
       ]
     },
@@ -57,13 +57,13 @@
           "file": "assets/images/characters/byte-mascot-speaking.webp",
           "width": 660,
           "height": 750,
-          "bytes": 10338
+          "bytes": 40878
         },
         {
           "file": "assets/images/characters/byte-mascot-speaking.png",
           "width": 660,
           "height": 750,
-          "bytes": 10176
+          "bytes": 60223
         }
       ]
     },
