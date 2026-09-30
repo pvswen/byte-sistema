@@ -15,75 +15,90 @@ const GRID_SIZE = 10;
 const stageNames = ["Conhecer", "Praticar", "Revisar"];
 
 const asset = {
-  mascot: "assets/images/characters/byte-mascot.svg",
-  logo: "assets/images/logos/byte.svg",
-  computer: "assets/images/computer/computer-parts.svg",
+  mascot: "assets/images/characters/byte-mascot.webp",
+  logo: "assets/images/characters/byte-mascot.webp",
+  computer: "assets/images/computer/computer-parts.webp",
   ui: {},
   logos: {
-    windows: "assets/images/logos/windows-11.svg",
-    word: "assets/images/logos/word-365.svg",
-    powerpoint: "assets/images/logos/powerpoint-365.svg",
-    excel: "assets/images/logos/excel-365.svg"
+    windows: "assets/images/logos/windows-11.webp",
+    word: "assets/images/logos/word-365.webp",
+    powerpoint: "assets/images/logos/powerpoint-365.webp",
+    excel: "assets/images/logos/excel-365.webp"
   },
   context: {
-    windows: "assets/images/context/windows-11-logo.png",
-    word: "assets/images/context/word-logo.png",
-    excel: "assets/images/context/excel-logo.png",
-    powerpoint: "assets/images/context/powerpoint-logo.png",
-    computerParts: "assets/images/context/computer-parts.png",
-    monitor: "assets/images/context/monitor-hd.svg",
-    cpu: "assets/images/context/cpu-tower.svg",
-    mouse: "assets/images/context/mouse-optical.png",
-    mouseSvg: "assets/images/context/mouse-optical.svg",
-    keyboard: "assets/images/context/keyboard-mech.svg",
-    headphones: "assets/images/context/headphones-hd.png",
-    headphonesSvg: "assets/images/context/headphones-hd.svg",
-    webcam: "assets/images/context/webcam-hd.svg",
-    microphone: "assets/images/context/mic-studio.svg",
-    printer: "assets/images/context/printer-color.svg",
-    usb: "assets/images/context/usb-drive.svg",
-    soundWave: "assets/images/context/sound-wave.svg",
-    musicNote: "assets/images/context/music-note.svg",
-    magicWand: "assets/images/context/magic-wand.svg",
-    starTrophy: "assets/images/context/star-trophy.svg",
-    comfortHeart: "assets/images/context/comfort-heart.svg",
-    turtle: "assets/images/context/turtle-slow.svg",
-    rabbit: "assets/images/context/rabbit-fast.svg",
-    byteNormal: "assets/images/context/byte-normal.svg"
+    windows: "assets/images/logos/windows-11.webp",
+    word: "assets/images/logos/word-365.webp",
+    excel: "assets/images/logos/excel-365.webp",
+    powerpoint: "assets/images/logos/powerpoint-365.webp",
+    computerParts: "assets/images/computer/computer-parts.webp",
+    monitor: "assets/images/context/monitor-hd.webp",
+    cpu: "assets/images/context/cpu-tower.webp",
+    mouse: "assets/images/context/mouse-optical-illustration.webp",
+    mouseSvg: "assets/images/context/mouse-optical-illustration.webp",
+    keyboard: "assets/images/context/keyboard-mech.webp",
+    headphones: "assets/images/context/headphones-hd-illustration.webp",
+    headphonesSvg: "assets/images/context/headphones-hd-illustration.webp",
+    webcam: "assets/images/context/webcam-hd.webp",
+    microphone: "assets/images/context/mic-studio.webp",
+    printer: "assets/images/context/printer-color.webp",
+    usb: "assets/images/context/usb-drive.webp",
+    soundWave: "assets/images/context/sound-wave.webp",
+    musicNote: "assets/images/context/music-note.webp",
+    magicWand: "assets/images/context/magic-wand.webp",
+    starTrophy: "assets/images/context/star-trophy.webp",
+    comfortHeart: "assets/images/context/comfort-heart.webp",
+    turtle: "assets/images/context/turtle-slow.webp",
+    rabbit: "assets/images/context/rabbit-fast.webp",
+    byteNormal: "assets/images/context/byte-normal.webp"
   },
   pecs: {
-    click: "assets/images/pecs/pecs-click.svg",
-    drag: "assets/images/pecs/pecs-drag.svg",
-    keyboard: "assets/images/pecs/pecs-keyboard.svg",
-    listen: "assets/images/pecs/pecs-listen.svg",
-    screen: "assets/images/pecs/pecs-screen.svg"
+    click: "assets/images/pecs/pecs-click.webp",
+    drag: "assets/images/pecs/pecs-drag.webp",
+    keyboard: "assets/images/pecs/pecs-keyboard.webp",
+    listen: "assets/images/pecs/pecs-listen.webp",
+    screen: "assets/images/pecs/pecs-screen.webp"
   },
   topics: {
-    desktop: "assets/images/topics/desktop.svg",
-    mouse: "assets/images/context/mouse-optical.png",
-    keyboard: "assets/images/context/keyboard-mech.svg",
-    folder: "assets/images/topics/folder.svg",
-    file: "assets/images/topics/file.svg",
-    taskbar: "assets/images/topics/taskbar.svg",
-    start: "assets/images/context/windows-11-logo.png",
-    window: "assets/images/topics/window.svg",
-    power: "assets/images/topics/power.svg",
-    text: "assets/images/topics/text.svg",
-    bold: "assets/images/topics/bold.svg",
-    slide: "assets/images/topics/slide.svg",
-    image: "assets/images/topics/image.svg",
-    table: "assets/images/topics/table.svg",
-    headphones: "assets/images/context/headphones-hd.png",
-    webcam: "assets/images/context/webcam-hd.svg",
-    microphone: "assets/images/context/mic-studio.svg",
-    printer: "assets/images/context/printer-color.svg",
-    usb: "assets/images/context/usb-drive.svg"
+    desktop: "assets/images/topics/desktop.webp",
+    mouse: "assets/images/context/mouse-optical-illustration.webp",
+    keyboard: "assets/images/context/keyboard-mech.webp",
+    folder: "assets/images/topics/folder.webp",
+    file: "assets/images/topics/file.webp",
+    taskbar: "assets/images/topics/taskbar.webp",
+    start: "assets/images/logos/windows-11.webp",
+    window: "assets/images/topics/window.webp",
+    power: "assets/images/topics/power.webp",
+    text: "assets/images/topics/text.webp",
+    bold: "assets/images/topics/bold.webp",
+    slide: "assets/images/topics/slide.webp",
+    image: "assets/images/topics/image.webp",
+    table: "assets/images/topics/table.webp",
+    headphones: "assets/images/context/headphones-hd-illustration.webp",
+    webcam: "assets/images/context/webcam-hd.webp",
+    microphone: "assets/images/context/mic-studio.webp",
+    printer: "assets/images/context/printer-color.webp",
+    usb: "assets/images/context/usb-drive.webp"
   }
 };
 
 function topicPhoto(term) {
+  const illustrations = {
+    desktop: "topics/desktop", icone: "logos/windows-11", fundo: "topics/desktop",
+    tarefas: "topics/taskbar", iniciar: "logos/windows-11", programa: "topics/window",
+    janela: "topics/window", pasta: "topics/folder", arquivo: "topics/file", desligar: "topics/power",
+    word: "logos/word-365", abrir: "topics/window", pagina: "topics/text", cursor: "topics/text",
+    digitar: "context/keyboard-mech", apagar: "context/keyboard-mech", negrito: "topics/bold",
+    cor: "topics/text", tamanho: "topics/text", salvar: "topics/file",
+    powerpoint: "logos/powerpoint-365", slides: "topics/slide", slide: "topics/slide", texto: "topics/text",
+    imagem: "topics/image", novo: "topics/slide", tema: "topics/slide", layout: "topics/slide", passar: "topics/slide", tela: "topics/slide",
+    excel: "logos/excel-365", planilha: "topics/table", celula: "topics/table", linhas: "topics/table",
+    colunas: "topics/table", dados: "topics/table", numero: "topics/table", tabela: "topics/table", selecionar: "topics/table", soma: "topics/table",
+    monitor: "context/monitor-hd", mouse: "context/mouse-optical-illustration", teclado: "context/keyboard-mech",
+    clicar: "pecs/pecs-click", arrastar: "pecs/pecs-drag", ligar: "topics/power", fones: "context/headphones-hd-illustration",
+    webcam: "context/webcam-hd", microfone: "context/mic-studio", impressora: "context/printer-color", usb: "context/usb-drive"
+  };
   const clean = String(term || "").toLowerCase().trim();
-  return "assets/images/photos/" + clean + ".jpg";
+  return "assets/images/" + (illustrations[clean] || "topics/desktop") + ".webp";
 }
 
 function question(text, options, answer, image, hint, topicName) {
@@ -918,65 +933,53 @@ const mascotMessages = [
 let mascotMessageIndex = 0;
 
 const mascotScreenMessages = {
-  welcome: [
-    "Olá! Eu sou o Byte! Seja muito bem-vindo ao nosso cantinho de aprender informática brincando!",
-    "Aqui não há pressa e nem relógio correndo. Toque no botão verde lá embaixo quando quiser começar!",
-    "Você pode tocar em mim sempre que quiser uma palavra amiga ou uma dica carinhosa!"
+  "welcome": [
+    "Oi! Eu sou o Byte. Vamos aprender juntos?",
+    "Aqui você pode aprender no seu ritmo."
   ],
-  home: [
-    "Olá de novo! Que alegria ver você aqui. Qual missão vamos explorar juntos hoje?",
-    "Olhe o card da missão em destaque ou escolha sua aventura favorita para aprender!",
-    "Lembre-se: no Byte, cada pequena tentativa é uma grande vitória!"
+  "home": [
+    "Uma descoberta de cada vez. Estou aqui com você.",
+    "Vamos continuar de onde você parou?"
   ],
-  profile: [
-    "Aqui você escolhe como prefere aprender: com mais calma ou no ritmo padrão.",
-    "Isso não é uma prova nem avaliação! Você pode trocar o ritmo nas configurações sempre que quiser.",
-    "No ritmo calmo, nós temos mais pausas e sons suaves para o seu conforto."
+  "profile": [
+    "Escolha o apoio que deixa você confortável.",
+    "Você pode mudar seu ritmo quando quiser."
   ],
-  tutorial: [
-    "Vamos praticar os movimentos juntos! Toque no botão colorido para sentir como é fácil.",
-    "Arraste a estrelinha com carinho até o quadro. Solte com calma quando ela estiver no lugar!",
-    "Quando terminar cada passo, é só tocar no botão verde de avançar para continuarmos a jornada!"
+  "tutorial": [
+    "Observe, tente e avance quando estiver pronto.",
+    "Você também pode usar o teclado."
   ],
-  modules: [
-    "Bem-vindo ao Mapa de Aventuras! Aqui você encontra todas as etapas do computador.",
-    "Você pode escolher qualquer categoria e rever as missões que já completou quando quiser!",
-    "As missões com estrelinhas douradas mostram tudo o que você já conquistou com o Byte!"
+  "modules": [
+    "Escolha um tema para descobrir.",
+    "Seu progresso fica guardado neste navegador."
   ],
-  lesson: [
-    "Veja com calma a imagem e leia o texto. Cada parte do computador tem uma função muito especial!",
-    "Se cansar de ler, toque no botão Ouvir que eu leio todo o texto para você com carinho.",
-    "Depois de observar bem esta etapa, toque em Próxima lição para continuarmos!"
+  "lesson": [
+    "Observe a imagem e leia uma parte de cada vez.",
+    "Use a dica para lembrar da ideia principal."
   ],
-  activity: [
-    "Leia a perguntinha com calma. Olhe para a foto antes de escolher a resposta!",
-    "Se tiver dúvida, toque no botão de Ver Dica Mágica que eu te ajudo na hora!",
-    "Tudo bem tentar de novo se errar! Aqui não existe pressão e você pode tentar até acertar."
+  "activity": [
+    "Compare as quatro opções com a imagem.",
+    "Pode tentar de novo. Aprender leva prática."
   ],
-  game: [
-    "Hora da diversão! Encaixe os cartões certos no quadro de resposta para vencer o desafio.",
-    "Olhe a foto e o texto com carinho. Você pode arrastar com o dedo ou tocar para selecionar!",
-    "Muito bem! Encaixar as peças exercita sua memória e coordenação!"
+  "game": [
+    "Leia a instrução e experimente com calma.",
+    "Você pode clicar ou arrastar os cartões."
   ],
-  crossword: [
-    "Encontre as palavras escondidas na grade! Elas podem estar deitadas ou em pé.",
-    "Você pode arrastar o dedo pelas letras ou tocar na primeira e na última letrinha da palavra.",
-    "Dê uma olhadinha na lista ao lado para ver quais palavras ainda faltam encontrar!"
+  "crossword": [
+    "Ligue as letras para encontrar uma palavra.",
+    "A dica mostra onde uma palavra começa."
   ],
-  complete: [
-    "Viva! Que orgulho de você! Você completou esta missão com muita dedicação e carinho!",
-    "Olhe só o seu troféu brilhando! Você provou que com calma a gente aprende tudo!",
-    "Toque para ir ao Mapa de Aventuras ou voltar para a página inicial!"
+  "complete": [
+    "Você terminou! Cada descoberta conta.",
+    "Vamos conhecer o próximo tema?"
   ],
-  settings: [
-    "Nesta tela você personaliza o Byte do seu jeitinho: sons, música de fundo, voz e movimento.",
-    "Se preferir um ambiente ainda mais calmo, experimente ativar a opção Menos Estímulos.",
-    "Você também pode ajustar o volume e a velocidade da minha voz aqui!"
+  "settings": [
+    "Deixe o Byte confortável para você.",
+    "Som, voz e movimento ficam sob seu controle."
   ],
-  adult: [
-    "Este é o seu painel de conquistas! Aqui você vê todas as aventuras completadas e medalhas ganhas.",
-    "Cada estrelinha representa seu esforço e perseverança no aprendizado de informática.",
-    "Acompanhe o seu progresso com alegria! O mais importante é o prazer de aprender no seu tempo."
+  "adult": [
+    "Cada etapa conta. Continue no seu ritmo.",
+    "Veja o que já aprendeu e escolha o próximo passo."
   ]
 };
 
@@ -1047,7 +1050,9 @@ const iconMap = {
 };
 
 function sym(name, className) {
-  return "<span class=\"sym " + (className || "") + "\" aria-hidden=\"true\">" + name + "</span>";
+  const names = { home: "Início", menu_book: "Livro aberto", insights: "Progresso", settings: "Ajustes", spa: "Conforto", volume_off: "Som desligado", volume_up: "Som ligado", arrow_forward: "Avançar", arrow_back: "Voltar", check_circle: "Concluído", lock: "Bloqueado", play_arrow: "Começar", favorite: "Coração", touch_app: "Clique", star: "Estrela", hearing: "Ouvir", search: "Buscar", lightbulb: "Dica", info: "Informação", stop: "Parar", replay: "Repetir" };
+  const safeName = String(name).replace(/[^a-z0-9_]/g, "");
+  return '<img class="sym ' + (className || '') + '" src="assets/images/icons/' + safeName + '.webp" alt="' + esc(names[name] || name.replace(/_/g, ' ')) + '" aria-hidden="true" width="24" height="24" decoding="async">';
 }
 
 function uiIcon(name, className) {
@@ -1111,8 +1116,6 @@ const state = {
   catalogCategory: categories.some(function (item) { return item.key === savedBrowse.category; }) ? savedBrowse.category : "computer",
   moduleQuery: typeof savedBrowse.query === "string" ? savedBrowse.query.slice(0, 80) : "",
   moduleFilter: ["all", "available", "started", "done"].includes(savedBrowse.filter) ? savedBrowse.filter : "all",
-  progressView: "summary",
-  achievementPage: 0,
   settingsPanel: "visual",
   progressCategory: categories.some(function (item) { return item.key === savedBrowse.progressCategory; }) ? savedBrowse.progressCategory : "computer",
   progressPage: Number.isInteger(savedBrowse.progressPage) ? savedBrowse.progressPage : 0,
@@ -1825,13 +1828,18 @@ function syncMascotPresentation(snapshot) {
     mascotJumpTimer = null;
   }
   document.body.classList.toggle("byte-is-speaking", status === "speaking");
-  const duration = Math.round(Math.max(480, Math.min(900, 720 * 1.08 / (Number(prefs.rate) || 1.08))));
   document.querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod").forEach(function (el) {
     if (status !== "idle" || quiet) el.classList.remove("mascot-jumping");
     el.dataset.byteState = status === "idle" && el.classList.contains("mascot-jumping") ? "interacting" : status;
     el.dataset.byteMotion = quiet ? "off" : "on";
     el.classList.toggle("mascot-speaking", status === "speaking");
-    el.style.setProperty("--byte-talk-duration", duration + "ms");
+    const portrait = el.querySelector("img.mascot");
+    if (portrait) {
+      const imageName = status === "speaking" ? "byte-mascot-speaking" : "byte-mascot";
+      const newPath = "assets/images/characters/" + imageName + ".webp";
+      if (portrait.getAttribute("src") !== newPath) portrait.src = newPath;
+      portrait.alt = status === "speaking" ? "Byte está lendo a orientação" : "Byte, seu companheiro de aprendizagem";
+    }
   });
 }
 
@@ -1985,10 +1993,10 @@ function layout(content) {
   const voiceToggle = state.page === "welcome" ? "" :
     ("<button class=\"desktop-voice-toggle voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
       voiceIcon + "<span class=\"voice-label\">" + voiceLabel + "</span></button>");
-  const pageLabels = { home: "Início", modules: "Mapa de aventuras", lesson: "Veja", activity: "Pratique", game: "Jogo", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
+  const pageLabels = { home: "Início", modules: "Áreas de aprendizagem", lesson: "Veja", activity: "Pratique", game: "Jogo", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
   const desktopToolbar = state.page === "welcome" ? "" :
     ("<div class=\"desktop-toolbar\"><div class=\"desktop-context\"><span>Você está em</span><strong>" + esc(pageLabels[state.page] || "Byte") + "</strong></div><div class=\"desktop-toolbar-actions\">" + sessionReturnHtml + voiceToggle + voicePanel + "</div></div>");
-  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell page-shell-" + state.page + (state.page !== "welcome" ? " has-app-navigation" : "") + "\" data-page=\"" + state.page + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"></button><nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav>" + comfortShortcut + "</header>" + desktopToolbar + "<main id=\"main-content\" class=\"page page-" + state.page + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
+  return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell page-shell-" + state.page + (state.page !== "welcome" ? " has-app-navigation" : "") + "\" data-page=\"" + state.page + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"><span class=\"brand-wordmark\">byte<span>.</span></span></button><nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav>" + comfortShortcut + "</header>" + desktopToolbar + "<main id=\"main-content\" class=\"page page-" + state.page + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
 }
 
 function resumeSession() {
@@ -2041,13 +2049,11 @@ function toggleComfort() {
 }
 
 function mascotGraphic(className) {
-  const graphic = document.getElementById("byte-mascot-template").content.firstElementChild.cloneNode(true);
-  if (className) graphic.setAttribute("class", "byte-static " + className);
-  return graphic.outerHTML;
+  return '<img class="mascot ' + (className ? 'byte-static ' + className : '') + '" src="' + asset.mascot + '" alt="Byte, seu companheiro de aprendizagem" width="220" height="250" decoding="async">';
 }
 
 function mascotButton(className) {
-  return "<button class=\"mascot-button " + (className || "") + "\" data-no-sound=\"true\" " + action("mascotInteract", []) + " aria-label=\"Fazer o Byte pular e receber uma dica\">" + mascotGraphic() + "</button>";
+  return "<button class=\"mascot-button " + (className || "") + "\" data-no-sound=\"true\" " + action("mascotInteract", []) + " aria-label=\"Receber uma dica do Byte\">" + mascotGraphic() + "</button>";
 }
 
 function startLearning() {
@@ -2056,22 +2062,11 @@ function startLearning() {
   } else if (!state.level) {
     go("profile");
   } else if (!state.completed["computer-0"]) {
-    openModule("computer", 0);
+    openModule("computer", 0, true);
   } else {
-    let nextMod = null;
-    const cats = categories || [];
-    for (let i = 0; i < cats.length; i++) {
-      const c = cats[i];
-      for (let m = 0; m < c.modules.length; m++) {
-        if (!state.completed[c.key + "-" + m]) {
-          nextMod = { catKey: c.key, index: m };
-          break;
-        }
-      }
-      if (nextMod) break;
-    }
-    if (nextMod) {
-      openModule(nextMod.catKey, nextMod.index);
+    const next = recommendedModule();
+    if (next && !next.done) {
+      openModule(next.category.key, next.index, true);
     } else {
       go("modules");
     }
@@ -2079,165 +2074,61 @@ function startLearning() {
 }
 
 function home() {
-  const category = currentCategory();
-  const completedKeys = Object.keys(state.completed).filter(function (k) { return state.completed[k]; });
-  const completedCount = completedKeys.length;
-
-  let buttonLabel = "Começar a aprender";
-  let missionTitle = "Conhecendo o Monitor";
-  let missionSub = "Sua primeira aventura com o Byte";
-  let missionIcon = topicPhoto("MONITOR");
-  let missionCategory = "Computador e Windows";
-  let isFirstModule = !state.completed["computer-0"];
-
+  const entries = categories.flatMap(function (category) {
+    return category.modules.map(function (_, index) { return moduleOverview(category, index); });
+  });
+  const done = entries.filter(function (entry) { return entry.done; }).length;
+  const next = recommendedModule();
+  const unlocked = Boolean(state.completed["computer-0"]);
+  const hasSession = Boolean(state.activeModulePage && state.activeModule && state.tutorialDone && state.level);
+  let heading = next.module.title;
+  let description = "Vamos conhecer, praticar e brincar. Uma etapa de cada vez.";
+  let label = next.started ? "Continuar meu aprendizado" : "Começar a aprender";
+  let eyebrow = next.started ? "CONTINUE DE ONDE PAROU" : "SEU PRÓXIMO PASSO";
   if (!state.tutorialDone) {
-    buttonLabel = "Começar Treino de Gestos";
-    missionTitle = "Treino de Gestos do Byte";
-    missionSub = "Aprenda a tocar e arrastar sem pressa";
-    missionIcon = topicPhoto("ARRASTAR");
+    heading = "Pequenos passos. Novas descobertas.";
+    description = "Conheça o Byte e pratique o clique e o arraste. Eu vou com você.";
+    label = "Conhecer o Byte";
+    eyebrow = "VAMOS COMEÇAR JUNTOS";
   } else if (!state.level) {
-    buttonLabel = "Escolher Meu Perfil";
-    missionTitle = "Seu Ritmo de Apoio";
-    missionSub = "Defina quanto apoio você deseja nas lições";
-    missionIcon = topicPhoto("MONITOR");
-  } else if (isFirstModule) {
-    buttonLabel = "Começar 1ª Missão: O Monitor";
-    missionTitle = "Módulo 1: O Monitor";
-    missionSub = "Aprenda o que é a tela do computador com imagens e jogos";
-    missionIcon = topicPhoto("MONITOR");
-  } else {
-    buttonLabel = "Continuar Aventuras";
-    let nextMod = null;
-    const cats = categories || [];
-    for (let i = 0; i < cats.length; i++) {
-      const c = cats[i];
-      for (let m = 0; m < c.modules.length; m++) {
-        if (!state.completed[c.key + "-" + m]) {
-          nextMod = { cat: c, mod: c.modules[m], index: m };
-          break;
-        }
-      }
-      if (nextMod) break;
-    }
-    if (nextMod) {
-      missionTitle = nextMod.mod.title;
-      missionSub = "Próxima missão recomendada em " + nextMod.cat.label;
-      missionIcon = nextMod.mod.photo || nextMod.mod.icon;
-      missionCategory = nextMod.cat.label;
-    } else {
-      missionTitle = "Todas as Missões Concluídas!";
-      missionSub = "Parabéns, você completou todas as lições do Byte!";
-    }
+    heading = "Um jeito de aprender que é seu.";
+    description = "Escolha o apoio que deixa você confortável. Pode mudar depois.";
+    label = "Escolher meu ritmo";
+  } else if (hasSession) {
+    const current = entries.find(function (entry) { return entry.category.key === state.activeModule.categoryKey && entry.index === state.activeModule.index; });
+    if (current) heading = current.module.title;
+    label = "Continuar de onde parei";
+    eyebrow = "SUA ATIVIDADE ESTÁ AQUI";
   }
+  const message = "Oi! Eu sou o Byte. Vamos descobrir juntos, no seu ritmo?";
+  const categoryDescriptions = { computer: "Os primeiros cliques", windows: "Explore o computador", word: "Dê vida às palavras", powerpoint: "Compartilhe suas ideias", excel: "Descubra os números" };
+  const paths = categories.map(function (category, index) {
+    const count = category.modules.filter(function (_, i) { return state.completed[category.key + "-" + i]; }).length;
+    const locked = !unlocked && index > 0;
+    const destination = unlocked ? action("openLearningArea", [category.key]) : action("startLearning", []);
+    return '<button class="home-path-card' + (locked ? ' is-locked' : '') + '" ' + (locked ? 'disabled title="Conclua o primeiro módulo para liberar esta área"' : destination) + '>' +
+      '<img src="' + category.logo + '" alt="Ilustração de ' + esc(category.label) + '" width="64" height="64">' +
+      '<b>' + esc(category.label) + '</b><span>' + categoryDescriptions[category.key] + '</span>' +
+      '<small>' + sym(locked ? "lock" : count ? "check_circle" : "arrow_forward") + (locked ? 'Após o primeiro módulo' : count + ' de ' + category.modules.length + ' concluídos') + '</small></button>';
+  }).join('');
+  return layout('<section class="home-dashboard">' +
+    '<header class="home-greeting"><div><span class="eyebrow">SEU CANTINHO DE APRENDER</span><h1>Que bom ter você aqui.</h1><p>Uma nova descoberta começa com um pequeno passo.</p></div><span class="home-welcome-tag">' + sym('spa') + 'No seu ritmo</span></header>' +
+    '<div class="home-feature"><div class="home-feature-copy"><span class="eyebrow">' + eyebrow + '</span><h2>' + esc(heading) + '</h2><p>' + esc(description) + '</p>' +
+    '<button class="primary mission-play-btn" ' + (hasSession ? action('resumeSession', []) : action('startLearning', [])) + '>' + sym('play_arrow') + '<span>' + label + '</span>' + sym('arrow_forward') + '</button><div class="home-feature-note">' + sym('check_circle') + '<span>Sem pressa. Você pode tentar quantas vezes quiser.</span></div></div>' +
+    '<div class="home-feature-companion">' + mascotButton('home-mascot') + '<div id="mascotBubble" class="mascot-bubble" aria-live="polite">' + message + '</div></div></div>' +
+    '<section class="home-paths"><div class="home-section-heading"><h2>O que vamos descobrir?</h2><span>5 áreas para explorar</span></div><div class="home-path-grid">' + paths + '</div></section>' +
+    '<div class="home-summary"><div>' + sym('check_circle') + '<span><b>' + done + (done === 1 ? ' módulo concluído' : ' módulos concluídos') + '</b><small>Cada descoberta conta.</small></span><button class="text-button" ' + action('go', ['adult']) + '>Ver meu progresso ' + sym('arrow_forward') + '</button></div>' +
+    '<button class="home-help-link" ' + action('go', ['tutorial']) + '>' + sym('touch_app') + '<span><b>Vamos praticar os movimentos?</b><small>Reveja como clicar e arrastar.</small></span>' + sym('arrow_forward') + '</button></div>' +
+    '<footer class="home-footer">' + sym('favorite') + '<span>Um espaço para aprender do seu jeito.</span><button class="text-button" ' + action('go', ['profile']) + '>Meu ritmo de apoio</button></footer></section>');
+}
 
-  const bubbleMessage = getMascotMessageForScreen("home", false);
-
-  const trophyBar = completedCount > 0 ?
-    ("<div class=\"trophy-summary-bar\">" +
-      "<div class=\"trophy-summary-left\">" +
-        sym("emoji_events", "trophy-summary-icon") +
-        "<div><b>" + completedCount + " missões concluídas!</b><small>Você está indo muito bem.</small></div>" +
-      "</div>" +
-      "<button class=\"secondary-button icon-button trophy-map-btn\" " + action("go", ["modules"]) + ">" +
-        sym("explore", "button-icon") + " <span>Ver Mapa de Aventuras</span>" +
-      "</button>" +
-    "</div>") : "";
-
-  const missionCard = "<div class=\"mission-focus-card\">" +
-    "<div class=\"mission-focus-badge\">" +
-      sym(isFirstModule ? "flag" : "play_circle", "focus-badge-icon") +
-      "<span>" + (isFirstModule ? "SUA PRIMEIRA MISSÃO" : "SUA MISSÃO AGORA") + "</span>" +
-    "</div>" +
-    "<div class=\"mission-focus-body\">" +
-      "<div class=\"mission-focus-visual\">" +
-        "<img src=\"" + missionIcon + "\" alt=\"" + esc(missionTitle) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
-      "</div>" +
-      "<div class=\"mission-focus-info\">" +
-        "<span class=\"mission-category-tag\">" + esc(missionCategory) + "</span>" +
-        "<h2>" + esc(missionTitle) + "</h2>" +
-        "<p>" + esc(missionSub) + "</p>" +
-        "<div class=\"mission-meta-chips\">" +
-          "<span>" + sym("visibility") + " Veja</span>" +
-          "<span>" + sym("touch_app") + " Pratique</span>" +
-          "<span>" + sym("extension") + " Jogo</span>" +
-          "<span>" + sym("manage_search") + " Palavras</span>" +
-        "</div>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"mission-focus-actions\">" +
-      "<button class=\"primary mission-play-btn\" " + action("startLearning", []) + ">" +
-        sym("play_arrow", "play-icon") + " <span>" + esc(buttonLabel) + "</span> " + sym("arrow_forward", "arrow-icon") +
-      "</button>" +
-    "</div>" +
-  "</div>";
-
-  const supportGrid = "<div class=\"home-support-grid\">" +
-    "<button class=\"home-support-card\" " + action("go", ["tutorial"]) + ">" +
-      "<div class=\"support-card-icon tutorial-icon-bg\">" + sym("school") + "</div>" +
-      "<div class=\"support-card-text\">" +
-        "<b>Como Usar o Byte</b>" +
-        "<small>Treine o clique e o arraste de forma simples</small>" +
-      "</div>" +
-      sym("chevron_right", "support-chevron") +
-    "</button>" +
-    "<button class=\"home-support-card\" " + action("go", ["profile"]) + ">" +
-      "<div class=\"support-card-icon profile-icon-bg\">" + sym("volunteer_activism") + "</div>" +
-      "<div class=\"support-card-text\">" +
-        "<b>Perfil de Conforto</b>" +
-        "<small>Ajuste o nível de apoio e ritmo</small>" +
-      "</div>" +
-      sym("chevron_right", "support-chevron") +
-    "</button>" +
-  "</div>";
-
-  const principlesBar = "<div class=\"principles-bar\" aria-label=\"Princípios do Byte\">" +
-    "<div class=\"principle-item\">" +
-      sym("schedule", "principle-icon") +
-      "<span><b>Sem pressa</b><small>Você tem todo o tempo do mundo</small></span>" +
-    "</div>" +
-    "<div class=\"principle-item\">" +
-      sym("favorite", "principle-icon") +
-      "<span><b>Sem erros chatos</b><small>Tente quantas vezes quiser</small></span>" +
-    "</div>" +
-    "<div class=\"principle-item\">" +
-      sym("star", "principle-icon") +
-      "<span><b>Aprenda no seu ritmo</b><small>Passo a passo com o Byte</small></span>" +
-    "</div>" +
-  "</div>";
-
-  const heroStationTop = "<div class=\"hero-station-top\">" +
-    "<div class=\"hero-station-greeting\">" +
-      "<h1>Olá, Explorador!</h1>" +
-      "<p>Descubra a informática com imagens e jogos, no seu ritmo.</p>" +
-    "</div>" +
-    "<div class=\"hero-station-mascot-zone\">" +
-      mascotButton("home-mascot") +
-      "<div class=\"mascot-speech-container\">" +
-        "<div id=\"mascotBubble\" class=\"mascot-bubble\" aria-live=\"polite\">" + esc(bubbleMessage) + "</div>" +
-        "<button class=\"mascot-listen-pill\" " + action("speak", [bubbleMessage]) + " aria-label=\"Ouvir dica do Byte\">" +
-          sym("hearing", "listen-icon") + " <span>Ouvir o Byte</span>" +
-        "</button>" +
-      "</div>" +
-    "</div>" +
-  "</div>";
-
-  return layout(
-    "<section class=\"hero-station-section\">" +
-      "<div class=\"card hero-station-card\">" +
-        "<div class=\"home-desktop-grid\">" +
-          "<div class=\"home-left-col\">" +
-            heroStationTop +
-            principlesBar +
-          "</div>" +
-          "<div class=\"home-right-col\">" +
-            trophyBar +
-            missionCard +
-            supportGrid +
-          "</div>" +
-        "</div>" +
-      "</div>" +
-    "</section>"
-  );
+function openLearningArea(key) {
+  state.catalogCategory = categories.some(function (category) { return category.key === key; }) ? key : "computer";
+  state.modulePage = 0;
+  state.moduleQuery = "";
+  state.moduleFilter = "all";
+  saveBrowse();
+  go("modules");
 }
 
 function welcome() {
@@ -2428,7 +2319,7 @@ function tutorial() {
   let stepAudioText = "";
 
   if (step === 0) {
-    stepTitle = "Praticar o Toque";
+    stepTitle = "Vamos praticar o clique";
     stepDesc = "Toque ou clique no botão colorido para praticar.";
     stepAudioText = "Vamos praticar o toque! Toque uma vez no botão colorido para testar.";
     body = "<div class=\"tutorial-demo-box\">" +
@@ -2441,7 +2332,7 @@ function tutorial() {
       (isDone ? sym("check_circle", "feedback-icon") + "<span>Muito bem! Você aprendeu a tocar no botão.</span>" : "<span>Clique ou toque uma vez no botão acima para testar.</span>") +
     "</p>";
   } else if (step === 1) {
-    stepTitle = "Mesa de Encaixe";
+    stepTitle = "Vamos praticar o arraste";
     stepDesc = "Arraste a estrela até o quadro ou toque nela.";
     stepAudioText = "Agora vamos praticar o encaixe! Você pode arrastar a estrela até o quadro ou simplesmente tocar nela.";
     const targetClass = isDone ? "target-done" : (state.tutorialDragOver ? "target-hover" : "");
@@ -2461,7 +2352,7 @@ function tutorial() {
       "<span>" + dragText + "</span>" +
     "</p>";
   } else {
-    stepTitle = "O Botão de Avançar";
+    stepTitle = "Vamos seguir em frente";
     stepDesc = "Ao terminar, use este botão para continuar.";
     stepAudioText = "Este é o botão de avançar! Toque nele para praticar como passar para a próxima tela.";
     body = "<div class=\"tutorial-demo-box\">" +
@@ -2475,7 +2366,7 @@ function tutorial() {
     "</p>";
   }
 
-  const doneLabel = step === 2 && isDone ? "Concluir Treino e Começar!" : "Próximo passo";
+  const doneLabel = step === 2 && isDone ? "Concluir tutorial" : "Próximo passo";
 
   return layout(
     "<section class=\"section narrow tutorial-section\">" +
@@ -2829,7 +2720,7 @@ function recommendedModule(categoryKey) {
 function moduleCard(entry, compact) {
   const statusClass = entry.done ? "is-done" : entry.started ? "is-current" : "is-available";
   const number = String(entry.index + 1).padStart(2, "0");
-  const content = "<img class=\"trail-icon\" src=\"" + entry.module.photo + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+  const content = "<img class=\"trail-icon\" src=\"" + entry.module.photo + "\" alt=\"Tema: " + esc(entry.module.topic.name) + "\" loading=\"lazy\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
     "<span class=\"module-card-copy\"><b>" + number + ". " + esc(entry.module.title) + "</b>" +
     "<small class=\"module-stage-detail\">" + esc(entry.detail) + "</small>" +
     "<span class=\"module-card-status\">" + sym(entry.icon) + esc(entry.status) + "</span></span>" +
@@ -2872,7 +2763,7 @@ function modulesPage() {
       const selected = category.key === item.key;
       const count = item.modules.filter(function (_, index) { return state.completed[item.key + "-" + index]; }).length;
       return "<button class=\"category-card " + (selected ? "selected" : "") + "\" role=\"tab\" aria-selected=\"" + selected + "\" " + action("setCategory", [item.key]) + ">" +
-        "<span class=\"cat-card-icon-wrap\"><img class=\"cat-card-logo\" src=\"" + item.logo + "\" alt=\"\"></span><span class=\"cat-card-details\"><b>" + esc(item.label) + "</b><small>" + count + " de " + item.modules.length + " concluídos</small></span></button>";
+        "<span class=\"cat-card-icon-wrap\"><img class=\"cat-card-logo\" src=\"" + item.logo + "\" alt=\"" + esc(item.label) + "\"></span><span class=\"cat-card-details\"><b>" + esc(item.label) + "</b><small>" + count + " de " + item.modules.length + " concluídos</small></span></button>";
     }).join("") + "</div></div>";
   const filters = "<form class=\"catalog-tools\" role=\"search\" aria-label=\"Buscar módulos\" onsubmit=\"event.preventDefault();setModuleSearch(this.elements.query.value,this.elements.status.value)\">" +
     "<input id=\"module-search\" name=\"query\" type=\"search\" maxlength=\"80\" value=\"" + esc(state.moduleQuery) + "\" placeholder=\"Buscar tema nesta área\" aria-label=\"Buscar tema nesta área\">" +
@@ -3051,7 +2942,7 @@ function lessonPage() {
           "<div class=\"lesson-visual-col\">" +
             stepperHtml +
             "<div class=\"lesson-photo-frame lesson-step-" + state.lessonIndex + "\">" +
-              "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Foto real de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+              "<img class=\"lesson-photo-img\" src=\"" + photoUrl + "\" alt=\"Imagem de " + esc(module.topic.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
 
               "<div class=\"touch-swipe-cue\" aria-hidden=\"true\">" + sym("touch_app", "swipe-cue-icon") + " <span>Deslize para trocar de etapa</span></div>" +
             "</div>" +
@@ -3140,7 +3031,7 @@ function activity() {
         "</div>" +
         "<div class=\"question-header-banner\">" +
           "<div class=\"question-header-info\">" +
-            "<div class=\"module-badge question-topic-badge\"><img src=\"" + module.photo + "\" alt=\"\" class=\"badge-icon-img\"></div>" +
+            "<div class=\"module-badge question-topic-badge\"><img src=\"" + module.photo + "\" alt=\"" + esc(module.topic.name) + "\" class=\"badge-icon-img\"></div>" +
             "<div class=\"question-header-text\">" +
               "<span class=\"eyebrow\">" + esc(category.label.toUpperCase()) + " · " + esc(module.title.toUpperCase()) + "</span>" +
               "<h1>Pergunta " + currentNum + " de " + totalNum + "</h1>" +
@@ -3163,12 +3054,12 @@ function activity() {
             "</div>" +
             "<p class=\"instruction question-prompt-text\">" + esc(item.text) + "</p>" +
             "<div class=\"question-visual-frame activity-photo-frame\">" +
-              "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Cena real de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" +
+              "<img class=\"activity-photo-img\" src=\"" + photoUrl + "\" alt=\"Imagem de " + esc(questionTopicName) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" +
 
             "</div>" +
             "<div class=\"activity-support-actions\">" +
               "<button id=\"helpButton\" " + (answered ? "hidden " : "") + "class=\"help hint-btn\" " + action("showHint", [encodeURIComponent(item.hint || "Observe a foto e compare com o que aprendemos.")]) + ">" +
-                "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"btn-wand-icon\"> " + helpText +
+                "<img src=\"assets/images/context/magic-wand.webp\" alt=\"Dica do Byte\" class=\"btn-wand-icon\"> " + helpText +
               "</button>" +
               (state.voiceMode !== "off" ? "<button class=\"help listen-button\" " + action("speak", [item.text]) + ">" +
                 sym("hearing", "control-icon") + "Ouvir pergunta" +
@@ -3240,7 +3131,7 @@ function showHint(encoded) {
   const hintText = decodeURIComponent(encoded);
   feedback.innerHTML = "<div class=\"hint-spotlight-card\">" +
     "<div class=\"hint-spotlight-header\">" +
-      "<img src=\"assets/images/context/magic-wand.svg\" alt=\"\" class=\"hint-wand-img\">" +
+      "<img src=\"assets/images/context/magic-wand.webp\" alt=\"Dica do Byte\" class=\"hint-wand-img\">" +
       "<strong>Dica Mágica do Byte</strong>" +
     "</div>" +
     "<p class=\"hint-spotlight-text\">" + esc(hintText) + "</p>" +
@@ -3355,7 +3246,7 @@ function renderGameCardSelection() {
     if (hasSelection) {
       dropZone.innerHTML = "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>";
     } else {
-      dropZone.innerHTML = "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.svg\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.svg'\"> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small>Solte aqui ou toque no cartão certo</small></div>";
+      dropZone.innerHTML = "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.webp\" alt=\"Arrastar até o quadro\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.webp'\"> <b>" + esc(def.targetLabel || "Zona de Encaixe") + "</b><small>Solte aqui ou toque no cartão certo</small></div>";
     }
   }
 }
@@ -3495,8 +3386,8 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage monitor-sim-stage\">" +
       "<div class=\"monitor-sim-frame" + (isDone ? " screen-on" : " screen-off") + "\">" +
         (isDone ?
-          "<div class=\"screen-celebration\"><img class=\"screen-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte sorrindo\"><img class=\"screen-trophy-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"><b>Olá, Explorador! Tela Ligada!</b></div>" :
-          "<div class=\"screen-standby\"><img class=\"screen-device-icon\" src=\"assets/images/context/monitor-hd.svg\" alt=\"\"><span>Tela desligada</span><small>Toque no botão de energia abaixo</small></div>") +
+          "<div class=\"screen-celebration\"><img class=\"screen-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte sorrindo\"><img class=\"screen-trophy-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"><b>Olá, Explorador! Tela Ligada!</b></div>" :
+          "<div class=\"screen-standby\"><img class=\"screen-device-icon\" src=\"assets/images/context/monitor-hd.webp\" alt=\"Monitor de computador\"><span>Tela desligada</span><small>Toque no botão de energia abaixo</small></div>") +
         "<div class=\"monitor-bezel\"><button class=\"sim-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["monitor-power"]) + " aria-label=\"Ligar monitor\">" +
           sym("power_settings_new") + " <span>" + (isDone ? "Monitor Ligado!" : "Ligar Monitor") + "</span>" +
         "</button></div>" +
@@ -3508,7 +3399,7 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "power-cpu") {
     return "<div class=\"sim-stage cpu-sim-stage\">" +
       "<div class=\"cpu-sim-frame" + (isDone ? " cpu-on" : "") + "\">" +
-        "<div class=\"cpu-visual-header\"><img class=\"cpu-device-icon\" src=\"assets/images/context/cpu-tower.svg\" alt=\"\"></div>" +
+        "<div class=\"cpu-visual-header\"><img class=\"cpu-device-icon\" src=\"assets/images/context/cpu-tower.webp\" alt=\"Gabinete do computador\"></div>" +
         "<div class=\"cpu-vent\"><span class=\"cpu-led" + (isDone ? " led-green" : " led-off") + "\"></span></div>" +
         "<button class=\"sim-cpu-power-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["power-cpu"]) + " aria-label=\"Ligar computador\">" +
           sym("power_settings_new", "power-glyph") +
@@ -3521,7 +3412,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "press-key") {
     return "<div class=\"sim-stage keyboard-sim-stage\">" +
-      "<div class=\"keyboard-device-header\"><img class=\"keyboard-device-img\" src=\"assets/images/context/keyboard-mech.svg\" alt=\"\"></div>" +
+      "<div class=\"keyboard-device-header\"><img class=\"keyboard-device-img\" src=\"assets/images/context/keyboard-mech.webp\" alt=\"Teclado de computador\"></div>" +
       "<div class=\"sim-screen-preview\">" +
         "<span>Texto na tela: </span>" +
         "<strong class=\"typed-result\">" + (isDone ? "★ ESTRELA MÁGICA ★" : "...") + "</strong>" +
@@ -3543,18 +3434,18 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage click-sim-stage\">" +
       "<button class=\"magic-bubble-btn" + (isDone ? " bubble-popped" : "") + pulseClass + "\" " + action("gameAction", ["magic-click"]) + " aria-label=\"Clique no botão do Byte\">" +
         (isDone ?
-          "<img class=\"bubble-pecs-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"><b>Clique Perfeito! Parabéns!</b>" :
-          "<img class=\"bubble-pecs-img\" src=\"assets/images/pecs/pecs-click.svg\" alt=\"\"><b>Toque aqui no Byte!</b><small>Dê 1 clique suave</small>") +
+          "<img class=\"bubble-pecs-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"><b>Clique Perfeito! Parabéns!</b>" :
+          "<img class=\"bubble-pecs-img\" src=\"assets/images/pecs/pecs-click.webp\" alt=\"Clique com o mouse\"><b>Toque aqui no Byte!</b><small>Dê 1 clique suave</small>") +
       "</button>" +
     "</div>";
   }
 
   if (actionType === "webcam-snap") {
     return "<div class=\"sim-stage camera-sim-stage\">" +
-      "<div class=\"webcam-device-top\"><img class=\"webcam-top-img\" src=\"assets/images/context/webcam-hd.svg\" alt=\"\"></div>" +
+      "<div class=\"webcam-device-top\"><img class=\"webcam-top-img\" src=\"assets/images/context/webcam-hd.webp\" alt=\"Câmera do computador\"></div>" +
       "<div class=\"webcam-viewfinder" + (isDone ? " photo-taken" : "") + "\">" +
         "<img class=\"webcam-mascot\" src=\"" + asset.mascot + "\" alt=\"Byte acenando\">" +
-        (isDone ? "<div class=\"photo-flash\"><img class=\"flash-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <span>Foto Revelada! Ficou linda!</span></div>" : "") +
+        (isDone ? "<div class=\"photo-flash\"><img class=\"flash-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <span>Foto Revelada! Ficou linda!</span></div>" : "") +
       "</div>" +
       "<button class=\"camera-shutter-btn" + (isDone ? " active" : "") + pulseClass + "\" " + action("gameAction", ["webcam-snap"]) + ">" +
         sym("photo_camera") + " <span>" + (isDone ? "Foto Salva!" : "Tirar Foto do Byte") + "</span>" +
@@ -3564,7 +3455,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "mic-talk") {
     return "<div class=\"sim-stage mic-sim-stage\">" +
-      "<div class=\"mic-device-top\"><img class=\"mic-top-img\" src=\"assets/images/context/mic-studio.svg\" alt=\"\"></div>" +
+      "<div class=\"mic-device-top\"><img class=\"mic-top-img\" src=\"assets/images/context/mic-studio.webp\" alt=\"Microfone\"></div>" +
       "<div class=\"mic-sound-zone" + (isDone ? " sound-active" : "") + "\">" +
         "<div class=\"sound-wave wave-1\"></div><div class=\"sound-wave wave-2\"></div><div class=\"sound-wave wave-3\"></div><div class=\"sound-wave wave-4\"></div><div class=\"sound-wave wave-5\"></div>" +
       "</div>" +
@@ -3577,10 +3468,10 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "print-page") {
     return "<div class=\"sim-stage printer-sim-stage\">" +
       "<div class=\"printer-device\">" +
-        "<div class=\"printer-device-header\"><img class=\"printer-top-img\" src=\"assets/images/context/printer-color.svg\" alt=\"\"></div>" +
+        "<div class=\"printer-device-header\"><img class=\"printer-top-img\" src=\"assets/images/context/printer-color.webp\" alt=\"Impressora\"></div>" +
         "<div class=\"printer-slot\">" +
           "<div class=\"printer-sheet" + (isDone ? " sheet-out" : "") + "\">" +
-            "<img class=\"sheet-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Desenho do Byte Impresso!</b>" +
+            "<img class=\"sheet-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Desenho do Byte Impresso!</b>" +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -3593,7 +3484,7 @@ function renderSimActionStage(def, isDone) {
   if (actionType === "pick-wallpaper") {
     return "<div class=\"sim-stage wallpaper-sim-stage\">" +
       "<div class=\"desktop-preview-box" + (isDone ? " wallpaper-changed" : "") + "\" id=\"desktopPreview\">" +
-        "<div class=\"preview-taskbar\"><img class=\"win-taskbar-logo\" src=\"assets/images/context/windows-11-logo.png\" alt=\"Windows\"></div>" +
+        "<div class=\"preview-taskbar\"><img class=\"win-taskbar-logo\" src=\"assets/images/logos/windows-11.webp\" alt=\"Windows\"></div>" +
         "<b>" + (isDone ? "Papel de Parede Novo!" : "Escolha a cor do fundo:") + "</b>" +
       "</div>" +
       "<div class=\"color-options-row\">" +
@@ -3625,13 +3516,13 @@ function renderSimActionStage(def, isDone) {
     return "<div class=\"sim-stage start-sim-stage\">" +
       (isDone ?
         "<div class=\"start-menu-open-box\">" +
-          "<div class=\"start-menu-header\"><img class=\"win-menu-logo\" src=\"assets/images/context/windows-11-logo.png\" alt=\"Windows\"> <b>Menu Iniciar Aberto!</b></div>" +
+          "<div class=\"start-menu-header\"><img class=\"win-menu-logo\" src=\"assets/images/logos/windows-11.webp\" alt=\"Windows\"> <b>Menu Iniciar Aberto!</b></div>" +
           "<div class=\"start-menu-apps\"><span>" + sym("apps") + " Word</span><span>" + sym("apps") + " Desenho</span><span>" + sym("apps") + " Jogos</span></div>" +
         "</div>" :
         "<div class=\"start-prompt-box\">" +
           "<p>Toque no botão com o símbolo do Windows para abrir o Iniciar:</p>" +
           "<button class=\"start-action-btn" + pulseClass + "\" " + action("gameAction", ["open-start"]) + ">" +
-            "<img class=\"win-logo-btn\" src=\"assets/images/context/windows-11-logo.png\" alt=\"\"> <b>Iniciar</b>" +
+            "<img class=\"win-logo-btn\" src=\"assets/images/logos/windows-11.webp\" alt=\"Menu Iniciar do Windows\"> <b>Iniciar</b>" +
           "</button>" +
         "</div>") +
     "</div>";
@@ -3639,7 +3530,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "word-open-blank") {
     return "<div class=\"sim-stage blank-doc-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       (isDone ?
         "<div class=\"doc-opened-box\">" + sym("description", "doc-opened-icon") + " <b>Folha em Branco Aberta!</b><small>Pronta para você escrever histórias.</small></div>" :
         "<button class=\"blank-doc-btn" + pulseClass + "\" " + action("gameAction", ["word-open-blank"]) + ">" +
@@ -3650,7 +3541,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "place-cursor") {
     return "<div class=\"sim-stage cursor-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-sheet-sim\">" +
         "<p>Aqui vai o texto da sua história:</p>" +
         "<div class=\"cursor-line-target" + (isDone ? " cursor-placed" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["place-cursor"])) + ">" +
@@ -3662,7 +3553,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "type-letter") {
     return "<div class=\"sim-stage type-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-typed-box\">" +
         "<span>Palavra na folha: </span>" +
         "<strong class=\"typed-word\">" + (isDone ? "B Y T E" : "B Y T _") + "</strong>" +
@@ -3679,7 +3570,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "key-backspace") {
     return "<div class=\"sim-stage backspace-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"doc-typed-box\">" +
         "<span>Texto na tela: </span>" +
         "<strong class=\"typed-word\">" + (isDone ? "BYTE" : "BYTE<span class=\"err-letter\">X</span>") + "</strong>" +
@@ -3692,7 +3583,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "toggle-bold") {
     return "<div class=\"sim-stage bold-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"bold-preview-text" + (isDone ? " text-is-bold" : "") + "\">" +
         "<b>B Y T E</b>" +
       "</div>" +
@@ -3704,7 +3595,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "color-word") {
     return "<div class=\"sim-stage color-word-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"color-preview-text" + (isDone ? " word-colored" : "") + "\">" +
         "<b>B Y T E</b>" +
       "</div>" +
@@ -3718,7 +3609,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "grow-font") {
     return "<div class=\"sim-stage font-size-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       "<div class=\"font-preview-text" + (isDone ? " text-huge" : " text-small") + "\">" +
         "<b>BYTE</b>" +
       "</div>" +
@@ -3730,9 +3621,9 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "save-doc" || actionType === "save-file") {
     return "<div class=\"sim-stage save-doc-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/word-logo.png\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/word-365.webp\" alt=\"Word\"> <span>Microsoft Word</span></div>" +
       (isDone ?
-        "<div class=\"save-success-box\"><img class=\"save-star-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Documento Salvo com Sucesso!</b><small>Guardado em segurança no computador.</small></div>" :
+        "<div class=\"save-success-box\"><img class=\"save-star-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Documento Salvo com Sucesso!</b><small>Guardado em segurança no computador.</small></div>" :
         "<button class=\"save-floppy-btn" + pulseClass + "\" " + action("gameAction", ["save-doc"]) + ">" +
           sym("save", "floppy-icon") + " <b>Salvar Documento</b><small>Toque no disquete azul para guardar</small>" +
         "</button>") +
@@ -3741,7 +3632,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "add-slide-title") {
     return "<div class=\"sim-stage slide-title-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-canvas-sim\">" +
         "<div class=\"slide-title-slot" + (isDone ? " title-filled" : "") + pulseClass + "\" " + (isDone ? "" : action("gameAction", ["add-slide-title"])) + ">" +
           (isDone ? "<h1>MINHA AVENTURA COM O BYTE</h1>" : "<span>" + sym("edit") + " Toque aqui para adicionar o Título</span>") +
@@ -3753,7 +3644,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "new-slide-btn") {
     return "<div class=\"sim-stage new-slide-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slides-deck-sim\">" +
         "<div class=\"slide-mini\"><b>Slide 1</b></div>" +
         (isDone ? "<div class=\"slide-mini slide-added\"><b>Slide 2 ★</b></div>" : "") +
@@ -3766,7 +3657,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pick-slide-theme") {
     return "<div class=\"sim-stage theme-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-theme-preview" + (isDone ? " theme-applied" : "") + "\">" +
         "<b>" + (isDone ? "Tema Aplicado!" : "Escolha o tema da apresentação:") + "</b>" +
       "</div>" +
@@ -3779,7 +3670,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pass-slide-forward") {
     return "<div class=\"sim-stage pass-slide-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       "<div class=\"slide-display-box\">" +
         "<b>" + (isDone ? "Slide 2: A Grande Descoberta! ⭐" : "Slide 1: Início") + "</b>" +
       "</div>" +
@@ -3791,9 +3682,9 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "start-presentation") {
     return "<div class=\"sim-stage fullscreen-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/powerpoint-logo.png\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/powerpoint-365.webp\" alt=\"PowerPoint\"> <span>PowerPoint</span></div>" +
       (isDone ?
-        "<div class=\"fullscreen-mode-box\"><img class=\"cinema-trophy-img\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>Apresentação em Tela Cheia Ativada!</b><small>Como no cinema!</small></div>" :
+        "<div class=\"fullscreen-mode-box\"><img class=\"cinema-trophy-img\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>Apresentação em Tela Cheia Ativada!</b><small>Como no cinema!</small></div>" :
         "<button class=\"start-present-btn" + pulseClass + "\" " + action("gameAction", ["start-presentation"]) + ">" +
           sym("play_circle", "play-present-icon") + " <b>Apresentar em Tela Cheia</b><small>Toque para iniciar o show de slides</small>" +
         "</button>") +
@@ -3802,7 +3693,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "select-star-cell" || actionType === "click-green-cell") {
     return "<div class=\"sim-stage sheet-cell-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"mini-sheet-grid\">" +
         "<div class=\"sheet-header-cell\">A</div><div class=\"sheet-header-cell\">B</div>" +
         "<div class=\"sheet-grid-cell normal\">10</div>" +
@@ -3815,7 +3706,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "pick-count-3") {
     return "<div class=\"sim-stage count-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"count-stars-box\">" +
         sym("star", "star-gold") + sym("star", "star-gold") + sym("star", "star-gold") +
       "</div>" +
@@ -3829,7 +3720,7 @@ function renderSimActionStage(def, isDone) {
 
   if (actionType === "sum-result-4") {
     return "<div class=\"sim-stage sum-sim-stage\">" +
-      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/context/excel-logo.png\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
+      "<div class=\"sim-app-badge\"><img class=\"sim-app-logo\" src=\"assets/images/logos/excel-365.webp\" alt=\"Excel\"> <span>Microsoft Excel</span></div>" +
       "<div class=\"sum-formula-box\">" +
         "<span>🍎🍎 (2) + 🍎🍎 (2) = </span>" +
         "<strong class=\"sum-result-box\">" + (isDone ? "4" : "?") + "</strong>" +
@@ -3842,7 +3733,7 @@ function renderSimActionStage(def, isDone) {
     "</div>";
   }
 
-  return "<div class=\"sim-stage generic-sim-stage\"><button class=\"primary full" + pulseClass + "\" " + action("gameAction", ["generic"]) + ">" + sym("touch_app") + " <span>Toque para concluir o desafio</span></button></div>";
+  return "<div class=\"sim-stage generic-sim-stage\"><button class=\"" + (isDone ? "secondary-button" : "primary") + " full" + pulseClass + "\" " + (isDone ? "disabled" : action("gameAction", ["generic"])) + ">" + sym(isDone ? "check_circle" : "touch_app") + " <span>" + (isDone ? "Desafio concluído" : "Toque para concluir o desafio") + "</span></button></div>";
 }
 
 function renderSlotPuzzleStage(def, isDone) {
@@ -3856,15 +3747,15 @@ function renderSlotPuzzleStage(def, isDone) {
   return "<div class=\"slot-puzzle-stage\" onpointermove=\"moveGameDrag(event)\" onpointerup=\"finishGameDrag(event)\" onpointercancel=\"cancelGameDrag()\">" +
     "<div class=\"game-drop-zone " + targetClass + "\" onclick=\"confirmTouchDrop()\" aria-label=\"" + esc(def.targetLabel) + "\">" +
       (isDone ?
-        "<div class=\"drop-done-banner\"><img class=\"drop-celebration-star\" src=\"assets/images/context/star-trophy.svg\" alt=\"\"> <b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso! Muito bem!</small></div>" :
+        "<div class=\"drop-done-banner\"><img class=\"drop-celebration-star\" src=\"assets/images/context/star-trophy.webp\" alt=\"Estrela de atividade concluída\"> <b>" + esc(def.targetLabel) + "</b><small>Encaixado com sucesso! Muito bem!</small></div>" :
         (hasTouchSelected ?
           "<div class=\"drop-waiting-banner\"><span class=\"drop-touch-pointer\">👆</span> <b>" + esc(def.targetLabel) + "</b><small class=\"drop-touch-callout\">Toque aqui para encaixar \"" + esc(selectedCard ? selectedCard.name : "o cartão") + "\"!</small></div>" :
-          "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.svg\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.svg'\"> <b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small></div>")) +
+          "<div class=\"drop-prompt-banner\"><img class=\"drop-pecs-icon\" src=\"assets/images/pecs/pecs-drag.webp\" alt=\"Arrastar até o quadro\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.webp'\"> <b>" + esc(def.targetLabel) + "</b><small>Solte aqui ou toque no cartão certo</small></div>")) +
     "</div>" +
     "<div class=\"game-cards drag-cards\" role=\"group\" aria-label=\"Opções para encaixar\">" +
       choices.map(function (choice, index) {
         const letter = String.fromCharCode(65 + index);
-        const iconHtml = choice.icon ? "<img class=\"choice-icon\" src=\"" + choice.icon + "\" alt=\"\" onerror=\"this.onerror=null;this.src='assets/images/photos/default-topic.jpg'\">" : (choice.symIcon ? sym(choice.symIcon, "choice-sym-icon") : "");
+        const iconHtml = choice.icon ? "<img class=\"choice-icon\" src=\"" + choice.icon + "\" alt=\"" + esc(choice.name) + "\" onerror=\"this.onerror=null;this.src='assets/images/topics/desktop.png'\">" : (choice.symIcon ? sym(choice.symIcon, "choice-sym-icon") : "");
         const isTarget = Boolean(choice.correct);
         const cardPulse = (isTarget && state.gameHintActive) ? pulseClass : "";
         const draggingClass = (state.gameDragging && state.gameDragging.index === index) ? " game-dragging" : "";
@@ -4593,6 +4484,11 @@ function complete() {
     actionBtn = "<button class=\"primary full\" " + action("go", ["modules"]) + ">" + sym("arrow_back", "action-icon") + " <span>Voltar ao Mapa de Aventuras</span></button>";
   }
 
+  const next = recommendedModule();
+  if (!isFirstModuleUnlock && next && !next.done) {
+    actionBtn = '<button class="primary full" ' + action("openModule", [next.category.key, next.index, true]) + '>' + forwardLabel("Próximo módulo: " + next.module.topic.name) + '</button><button class="secondary-button full" ' + action("go", ["modules"]) + '>Escolher outro módulo</button>';
+  }
+
   const congratsSpeech = getMascotMessageForScreen("complete", false);
   const mascotCelebration = "<div class=\"completion-mascot-zone\">" +
     mascotButton("completion-mascot") +
@@ -4636,13 +4532,13 @@ function settings() {
   const comfortHero =
     "<div class=\"settings-comfort-hero" + (isSuperCalm ? " calm-active" : "") + "\">" +
       "<div class=\"comfort-hero-content\">" +
-        "<img src=\"assets/images/context/comfort-heart.svg\" alt=\"\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.svg'\">" +
+        "<img src=\"assets/images/context/comfort-heart.webp\" alt=\"Coração: conforto\" class=\"comfort-hero-icon\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
         "<div class=\"comfort-hero-text\">" +
           "<h3>Modo Super Tranquilo</h3>" +
           "<p>Configura o Byte com sons mínimos, voz pausada, movimento suave e mais espaço visual em um único clique.</p>" +
         "</div>" +
       "</div>" +
-      "<button id=\"super-calm-btn\" class=\"primary comfort-preset-btn" + (isSuperCalm ? " is-active" : "") + "\" " + action("applySuperCalmMode", []) + " aria-label=\"" + (isSuperCalm ? "Desativar Modo Super Tranquilo" : "Ativar Modo Super Tranquilo") + "\">" +
+      "<button id=\"super-calm-btn\" class=\"secondary-button comfort-preset-btn" + (isSuperCalm ? " is-active" : "") + "\" " + action("applySuperCalmMode", []) + " aria-label=\"" + (isSuperCalm ? "Desativar Modo Super Tranquilo" : "Ativar Modo Super Tranquilo") + "\">" +
         sym(isSuperCalm ? "check_circle" : "volunteer_activism", "action-icon") + " <span>" + (isSuperCalm ? "Modo Tranquilo: Ativo" : "Ativar Modo Tranquilo") + "</span>" +
       "</button>" +
     "</div>";
@@ -4650,7 +4546,7 @@ function settings() {
   const soundCard =
     "<div class=\"settings-section-card settings-card-sound\">" +
       "<div class=\"settings-section-header\">" +
-        "<img src=\"assets/images/context/sound-wave.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/volume-on.svg'\">" +
+        "<img src=\"assets/images/context/sound-wave.webp\" alt=\"Ondas de som\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/volume-on.webp'\">" +
         "<div><h2>Som e Áudio Amigável</h2><p>Sons de interação, melodia calma e resposta tátil.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
@@ -4692,7 +4588,7 @@ function settings() {
         "<span class=\"setting-sublabel\"><b>Ritmo da Fala do Mascote</b>:</span>" +
         "<div class=\"voice-speed-grid\" role=\"group\" aria-label=\"Velocidade da fala\">" +
           "<button type=\"button\" class=\"voice-speed-card" + (currentRate <= 0.9 ? " active" : "") + "\" " + action("setVoiceRateDirect", [0.85]) + " aria-label=\"Ritmo Tartaruga: Calmo e Pausado\">" +
-            "<img src=\"assets/images/context/turtle-slow.svg\" alt=\"\" class=\"speed-card-img\">" +
+            "<img src=\"assets/images/context/turtle-slow.webp\" alt=\"Tartaruga: ritmo mais lento\" class=\"speed-card-img\">" +
             "<strong>Tartaruga</strong>" +
             "<small>Calmo · 0.85×</small>" +
           "</button>" +
@@ -4702,7 +4598,7 @@ function settings() {
             "<small>Padrão · 1.08×</small>" +
           "</button>" +
           "<button type=\"button\" class=\"voice-speed-card" + (currentRate > 1.15 ? " active" : "") + "\" " + action("setVoiceRateDirect", [1.3]) + " aria-label=\"Ritmo Coelho: Ágil e Animado\">" +
-            "<img src=\"assets/images/context/rabbit-fast.svg\" alt=\"\" class=\"speed-card-img\">" +
+            "<img src=\"assets/images/context/rabbit-fast.webp\" alt=\"Coelho: ritmo mais rápido\" class=\"speed-card-img\">" +
             "<strong>Coelho</strong>" +
             "<small>Ágil · 1.30×</small>" +
           "</button>" +
@@ -4719,7 +4615,7 @@ function settings() {
   const visualCard =
     "<div class=\"settings-section-card settings-card-visual\">" +
       "<div class=\"settings-section-header\">" +
-        "<img src=\"assets/images/context/comfort-heart.svg\" alt=\"\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.svg'\">" +
+        "<img src=\"assets/images/context/comfort-heart.webp\" alt=\"Coração: conforto\" class=\"settings-card-icon-img\" onerror=\"this.onerror=null;this.src='assets/images/ui/settings.webp'\">" +
         "<div><h2>Visual e Conforto Sensorial</h2><p>Ajuste movimento, espaço e tempo para evitar sobrecarga.</p></div>" +
       "</div>" +
       "<div class=\"setting-row\">" +
@@ -4964,7 +4860,7 @@ function progressCategoryPanel() {
   const percent = Math.round(completedCount / active.modules.length * 100);
   const tabs = "<div class=\"progress-category-tabs\" role=\"group\" aria-label=\"Áreas do progresso\">" + categories.map(function (category) {
     const selected = category.key === active.key;
-    return "<button aria-pressed=\"" + selected + "\" class=\"progress-category-tab" + (selected ? " selected" : "") + "\" " + action("setProgressCategory", [category.key]) + ">" + (category.logo ? "<img src=\"" + category.logo + "\" alt=\"\">" : sym("category")) + "<span>" + esc(category.label) + "<small>" + category.modules.filter(function (_, index) { return state.completed[category.key + "-" + index]; }).length + "/" + category.modules.length + "</small></span></button>";
+    return "<button aria-pressed=\"" + selected + "\" class=\"progress-category-tab" + (selected ? " selected" : "") + "\" " + action("setProgressCategory", [category.key]) + ">" + (category.logo ? "<img src=\"" + category.logo + "\" alt=\"" + esc(category.label) + "\">" : sym("category")) + "<span>" + esc(category.label) + "<small>" + category.modules.filter(function (_, index) { return state.completed[category.key + "-" + index]; }).length + "/" + category.modules.length + "</small></span></button>";
   }).join("") + "</div>";
   const cards = "<div class=\"progress-page-grid\" role=\"group\" aria-label=\"Fases da área selecionada\">" + items.map(function (entry) {
     return moduleCard(moduleOverview(active, entry.index), true);
@@ -4991,23 +4887,12 @@ function setProgressPage(page) {
   go("adult", { preserveScroll: true, skipNarration: true });
 }
 
-function setProgressView(view) {
-  state.progressView = view === "achievements" ? "achievements" : "summary";
-  go("adult", { preserveScroll: true, skipNarration: true });
-}
-
-function setAchievementPage(page) {
-  state.achievementPage = Math.max(0, Math.min(1, Math.floor(Number(page) || 0)));
-  go("adult", { preserveScroll: true, skipNarration: true });
-}
-
 function adult() {
   const entries = categories.flatMap(function (category) { return category.modules.map(function (_, index) { return moduleOverview(category, index); }); });
   const completedCount = entries.filter(function (entry) { return entry.done; }).length;
   const startedCount = entries.filter(function (entry) { return entry.started; }).length;
   const next = recommendedModule();
   const allDone = completedCount === totalModules;
-  const achievements = state.progressView === "achievements";
   const message = allDone ? "Você concluiu todos os módulos. Escolha um para revisar." : "Cada etapa conta. Continue no seu ritmo.";
   const hero = "<div class=\"progress-hero-banner card\"><div class=\"progress-hero-left\"><h1>Meu progresso</h1>" +
     "<div class=\"progress-speech-bubble\" id=\"mascotBubble\"><b>" + message + "</b>" +
@@ -5017,53 +4902,12 @@ function adult() {
     "<div class=\"metric-info\"><span>Módulos concluídos</span><strong>" + completedCount + " de " + totalModules + "</strong></div></div>" +
     "<div class=\"progress-metric-card\">" + sym("play_circle") + "<div class=\"metric-info\"><span>Em andamento</span><strong>" + startedCount + " " + (startedCount === 1 ? "módulo" : "módulos") + "</strong></div></div></div>";
   const continuation = "<section class=\"progress-resume-card card\"><div><h2>" + (allDone ? "Tudo concluído" : next.started ? "Continue de onde parou" : "Seu próximo módulo") + "</h2>" +
-    "<p>" + esc(next.category.label) + "</p></div><img src=\"" + next.module.photo + "\" alt=\"\"><div><h3>" + esc(next.module.title) + "</h3><p>" + esc(next.detail) + "</p></div>" +
+    "<p>" + esc(next.category.label) + "</p></div><img src=\"" + next.module.photo + "\" alt=\"" + esc(next.module.topic.name) + "\"><div><h3>" + esc(next.module.title) + "</h3><p>" + esc(next.detail) + "</p></div>" +
     "<button class=\"primary progress-continue\" " + action("openModule", [next.category.key, next.index, true]) + ">" + sym(next.done ? "replay" : "play_arrow") + "<span>" + next.action + " módulo</span></button></section>";
-  const powers = [
-    { title: "Mestre do Mouse", desc: "Clicar com precisão e arrastar no computador", catKey: "computer", icon: "mouse" },
-    { title: "Digitador Ágil", desc: "Localizar letras e digitar no teclado físico", catKey: "computer", icon: "keyboard" },
-    { title: "Explorador Windows", desc: "Organizar janelas, pastas e menu Iniciar", catKey: "windows", icon: "window" },
-    { title: "Escritor Digital", desc: "Criar textos, mudar cores e salvar no Word", catKey: "word", icon: "edit_note" },
-    { title: "Apresentador Show", desc: "Criar slides bonitos com imagens no PowerPoint", catKey: "powerpoint", icon: "co_present" },
-    { title: "Organizador de Dados", desc: "Entender células, tabelas e somas no Excel", catKey: "excel", icon: "table_chart" }
-  ];
-
-  const powersHtml = "<div class=\"progress-powers-section card\">" +
-    "<div class=\"progress-section-header\">" +
-      "<div>" +
-        "<h3>" + sym("auto_awesome", "section-title-icon") + " Suas conquistas</h3>" +
-        "<p>Reconheça cada etapa da sua jornada.</p>" +
-      "</div>" +
-    "</div>" +
-    "<div class=\"progress-powers-grid\">" +
-      powers.slice(state.achievementPage * 3, state.achievementPage * 3 + 3).map(function (p) {
-        const catItem = categories.find(function (c) { return c.key === p.catKey; });
-        const catDoneCount = catItem ? catItem.modules.filter(function (_, i) {
-          return state.completed[p.catKey + "-" + i];
-        }).length : 0;
-        const isUnlocked = catDoneCount > 0;
-        const isMaster = catDoneCount >= 8;
-
-        return "<div class=\"power-card " + (isUnlocked ? "power-unlocked" : "power-locked") + "\">" +
-          "<div class=\"power-icon-box\">" + sym(p.icon, "power-icon") + "</div>" +
-          "<div class=\"power-text\">" +
-            "<b>" + p.title + "</b>" +
-            "<p>" + p.desc + "</p>" +
-            "<span class=\"power-status-tag\">" +
-              (isMaster ? sym("verified") + " Nível Mestre" : isUnlocked ? sym("star") + " Despertado" : sym("lock") + " Pronto para despertar") +
-            "</span>" +
-          "</div>" +
-        "</div>";
-      }).join("") +
-    "</div>" +
-  "</div>";
-
-  const achievementPager = "<div class=\"desktop-pager achievement-pager\" role=\"group\" aria-label=\"Páginas de conquistas\"><button class=\"secondary-button\" " + action("setAchievementPage", [state.achievementPage - 1]) + (state.achievementPage === 0 ? " disabled" : "") + ">" + sym("arrow_back") + "Anterior</button><span>Página " + (state.achievementPage + 1) + " de 2</span><button class=\"secondary-button\" " + action("setAchievementPage", [state.achievementPage + 1]) + (state.achievementPage === 1 ? " disabled" : "") + ">Próxima" + sym("arrow_forward") + "</button></div>";
-  const switchView = "<button class=\"secondary-button progress-view-toggle\" aria-controls=\"progress-detail\" aria-expanded=\"" + achievements + "\" " + action("setProgressView", [achievements ? "summary" : "achievements"]) + ">" + sym(achievements ? "arrow_back" : "emoji_events") + "<span>" + (achievements ? "Voltar ao progresso" : "Ver conquistas") + "</span></button>";
   const footer = "<div class=\"progress-footer-actions\"><button class=\"secondary-button progress-nav-btn\" " + action("go", ["modules"]) + ">" + sym("apps") + "<span>Escolher módulo</span></button><button class=\"secondary-button progress-home-btn\" " + action("go", ["home"]) + ">" + sym("home") + "<span>Voltar ao início</span></button></div>";
-  return layout("<section class=\"section progress-dashboard-section progress-redesign" + (achievements ? " show-achievements" : "") + "\"><div class=\"progress-dashboard\">" + hero + metrics +
-    "<div class=\"progress-desktop-body\"><div class=\"progress-categories-col\"" + (achievements ? " hidden" : "") + ">" + progressCategoryPanel() + "</div>" +
-    "<div class=\"progress-powers-col\" id=\"progress-detail\">" + (achievements ? powersHtml + achievementPager : continuation) + switchView + "</div></div>" + footer + "</div></section>");
+  return layout('<section class="section progress-dashboard-section progress-redesign"><div class="progress-dashboard">' + hero + metrics +
+    '<div class="progress-desktop-body"><div class="progress-categories-col">' + progressCategoryPanel() + '</div>' +
+    '<div class="progress-resume-col" id="progress-detail">' + continuation + '</div></div>' + footer + '</div></section>');
 }
 
 function voicePageContent(page) {
@@ -5320,6 +5164,9 @@ function go(page, options) {
   voiceController.setContext(state.page, currentVoiceVisit);
   const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, game: game, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
   document.getElementById("app").innerHTML = pages[page]();
+  document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+    tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+  });
   initializeVoiceControls();
   document.body.classList.toggle("reduce-motion", state.reduceMotion);
   document.body.dataset.density = state.visualDensity;
@@ -5350,6 +5197,32 @@ function go(page, options) {
   if (page === "lesson") setupLessonSwipe();
   if (!options || !options.skipNarration) readPage(page);
 }
+
+
+document.addEventListener("keydown", function (event) {
+  const current = event.target.closest && event.target.closest('[role="tab"]');
+  if (!current || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  const group = current.closest('[role="tablist"]');
+  if (!group) return;
+  const tabs = Array.from(group.querySelectorAll('[role="tab"]')).filter(function (tab) { return !tab.disabled; });
+  if (!tabs.length) return;
+  event.preventDefault();
+  const index = tabs.indexOf(current);
+  const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[next].focus();
+  tabs[next].click();
+});
+
+// WebP is served first; PNG fallback also works when the app is opened offline.
+document.addEventListener("error", function (event) {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const src = img.getAttribute("src") || "";
+  if (src.endsWith(".webp")) {
+    img.onerror = null;
+    img.src = src.replace(/\.webp$/, ".png");
+  }
+}, true);
 
 document.addEventListener("pointermove", function (event) {
   if (state.selection) {

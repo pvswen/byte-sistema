@@ -5,7 +5,7 @@
   var controlsNamespace = namespace.controls = namespace.controls || {};
 
   function icon(name) {
-    return "<span class=\"sym\" aria-hidden=\"true\">" + name + "</span>";
+    return '<img class="sym" src="assets/images/icons/' + name + '.webp" alt="' + name.replace(/_/g, ' ') + '" aria-hidden="true" width="24" height="24">';
   }
 
   function escapeHtml(value) {
