@@ -4357,8 +4357,26 @@
     font-size: var(--text-body);
   }
 
+  .page-activity .question-card .activity-visual-col {
+    padding: var(--space-2) var(--space-2) var(--space-3) !important;
+  }
+
+  .page-activity .activity-visual-col > .question-prompt-text {
+    min-height: 76px !important;
+    padding: var(--space-2) var(--space-2) var(--space-2) calc(80px + var(--space-3)) !important;
+  }
+
   .activity-photo-frame {
-    height: 0;
+    height: auto !important;
+    min-height: 110px !important;
+    max-height: 160px !important;
+    flex: 1 1 auto !important;
+  }
+
+  .activity-photo-frame .activity-photo-img {
+    height: 100% !important;
+    max-height: 160px !important;
+    object-fit: contain !important;
   }
 
   .answer-option,

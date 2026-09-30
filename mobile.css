@@ -1617,3 +1617,561 @@ body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
   text-align: center ;
   }
 }
+
+/* ==========================================================================
+   REFATURAÇÃO DE TELAS EM TELAS MENORES (< 992px e 480p)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .desktop-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-height: 0;
+    margin-bottom: var(--space-2);
+    width: 100%;
+  }
+
+  .desktop-toolbar .desktop-context,
+  .desktop-toolbar .desktop-voice-toggle {
+    display: none !important;
+  }
+
+  .desktop-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .desktop-toolbar .voice-panel,
+  .voice-panel {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 4px 10px !important;
+    margin: 0 auto 8px auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: var(--radius-card);
+    gap: 6px !important;
+  }
+
+  .desktop-toolbar .session-return {
+    display: inline-flex;
+    margin: 0;
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--radius-card);
+    font-size: var(--text-body-sm, 14px);
+  }
+
+  .desktop-toolbar .session-return small {
+    display: none;
+  }
+
+  /* Progress Redesign em Telas Menores */
+  .progress-redesign {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-desktop-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-category-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 8px 12px;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: var(--text-body-sm, 14px);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .progress-redesign .progress-category-tab.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .progress-redesign .progress-category-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-page-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .progress-redesign .module-browser-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    gap: 4px var(--space-2);
+    padding: 10px 14px;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    align-content: center;
+    min-height: 72px;
+    box-sizing: border-box;
+  }
+
+  .progress-redesign .module-card-copy {
+    display: contents;
+  }
+
+  .progress-redesign .module-browser-card > .trail-icon {
+    display: none;
+  }
+
+  .progress-redesign .module-card-copy b {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: var(--text-body-sm, 14px);
+    line-height: 1.3;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-redesign .module-stage-detail {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-redesign .module-card-status {
+    display: flex;
+    grid-column: 1;
+    grid-row: 3;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .progress-redesign .module-browser-card .trail-action-btn {
+    display: flex;
+    grid-column: 2;
+    grid-row: 3;
+    align-items: center;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    gap: var(--space-1);
+    color: var(--ink-2);
+    background: none;
+    border: none;
+    font-size: 12px;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .progress-redesign .module-browser-card .sym {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    max-width: 16px;
+    max-height: 16px;
+    object-fit: contain;
+  }
+
+  .progress-redesign .progress-resume-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .progress-redesign .progress-resume-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    box-sizing: border-box;
+  }
+
+  .progress-redesign .progress-resume-card > img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+  }
+
+  /* Catalog Redesign em Telas Menores */
+  .catalog-redesign {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .catalog-redesign .category-section-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .catalog-redesign .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .catalog-redesign .category-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 12px;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .catalog-redesign .category-card.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .catalog-redesign .cat-card-icon-wrap {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .catalog-redesign .cat-card-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .catalog-redesign .cat-card-details b {
+    font-size: var(--text-body-sm, 14px);
+    font-weight: 600;
+    display: block;
+  }
+
+  .catalog-redesign .cat-card-details small {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .catalog-redesign .adventure-trail-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .catalog-redesign .trail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .catalog-redesign .trail-header h2 {
+    margin: 0;
+    font-size: var(--text-heading-sm, 18px);
+  }
+
+  .catalog-redesign .catalog-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .catalog-redesign .adventure-trail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .catalog-redesign .module-browser-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: 2px var(--space-2);
+    padding: 10px 12px;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    align-content: center;
+    min-height: 72px;
+    box-sizing: border-box;
+  }
+
+  .catalog-redesign .module-browser-card > .trail-icon {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+    align-self: center;
+    object-fit: contain;
+  }
+
+  .catalog-redesign .module-card-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .catalog-redesign .module-card-copy b {
+    font-size: var(--text-body-sm, 14px);
+    font-weight: 600;
+    display: block;
+  }
+
+  .catalog-redesign .module-stage-detail {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .catalog-redesign .module-card-status {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 12px;
+  }
+
+  .catalog-redesign .module-browser-card .trail-action-btn {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px 0 0;
+    color: var(--ink-2);
+    background: none;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .catalog-redesign .module-browser-card .sym {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+  }
+
+  .catalog-redesign .module-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  /* Activity Redesign em Telas Menores */
+  .activity-desktop-split {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  /* Settings em Telas Menores */
+  .settings-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-2);
+    width: 100%;
+    margin-bottom: var(--space-3);
+  }
+
+  .settings-tab {
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-card);
+    font-weight: 700;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .settings-tab.selected {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+
+  .settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 991px) {
+  .progress-redesign .progress-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-redesign .adventure-trail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Telas compactas em altura (480p landscape: 854x480, 800x480, etc.) */
+@media (max-height: 520px) {
+  .shell {
+    padding-top: 6px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .topbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 38px !important;
+    margin-bottom: 4px !important;
+    gap: 6px !important;
+    padding: 0 !important;
+  }
+
+  .topbar .brand {
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .topbar .brand-logo {
+    height: 28px !important;
+    width: auto !important;
+  }
+
+  .topbar .brand-wordmark {
+    display: none !important;
+  }
+
+  .nav.app-navigation {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    gap: 4px !important;
+  }
+
+  .nav.app-navigation .nav-destination {
+    min-height: 36px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    gap: 4px !important;
+  }
+
+  .topbar .comfort-shortcut {
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+  }
+
+  .desktop-toolbar {
+    margin-bottom: 4px !important;
+  }
+
+  .desktop-toolbar .voice-panel,
+  .voice-panel {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 2px 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .voice-panel-actions .voice-control-button {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 2px 6px !important;
+  }
+
+  .question-card,
+  .lesson-card,
+  .completion-card {
+    padding: 10px !important;
+  }
+
+  .activity-photo-frame {
+    min-height: 90px !important;
+    max-height: 130px !important;
+  }
+
+  .activity-photo-frame .activity-photo-img {
+    max-height: 130px !important;
+    object-fit: contain !important;
+  }
+}
