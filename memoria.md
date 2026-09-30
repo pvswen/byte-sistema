@@ -2198,3 +2198,15 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
   - Botões de áudio e prévia (.preview-btn e .test-mascot-voice-btn): unificados com altura mínima de 48px, texto e ícone em --primary, fundo acolhedor e estados táteis de hover e active.
   - Cartões de velocidade da voz (.voice-speed-card): estado ativo refinado com fundo menta (--primary-soft) e borda esmeralda 2px, eliminando o fundo cinza apagado anterior.
 30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes 100% aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.browser.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.browser.test.js (131 módulos) e git diff --check.
+
+## 2026-09-30 — Unificação da Aparência do Mascote na UI com a Logo e Favicon
+30/09/2026: Mascote na UI (byte-mascot.webp, byte-mascot.png, byte-mascot-speaking.webp, byte-mascot-speaking.png) unificado com a identidade oficial da logo e favicon:
+  - Chassi squircle em gradiente esmeralda/teal (#34d399, #10b981, #28665f) com borda interna de realce de luz (#6ee7b7) e sombra suave.
+  - Visor do monitor com fundo verde escuro acolhedor (#122b27, #1b433d) e brilho menta translúcido.
+  - Olhos expressivos com base branca, pupilas profundas (#0f2926) e duplo brilho de vida (#ffffff e #a7f3d0).
+  - Bochechas coradas em menta suave (#34d399) com opacidade acolhedora.
+  - Anteninha com esfera luminosa esmeralda, reflexo e ondas de transmissão de sinal.
+  - Base e pés do monitor estritamente nos tons oficiais da marca (#28665f e #1d514c).
+  - Estado de fala (byte-mascot-speaking) com cavidade bucal expressiva, linguinha amigável e realce de sinal na antena.
+  - Resolução de alta fidelidade (660×750, densidade 3x) com canal alfa transparente limpo (channels: 4, hasAlpha: true); manifest.json atualizado com tamanhos de arquivo exatos.
+30/09/2026 — Todas as etapas concluídas; pendências: nenhuma. Suítes 100% aprovadas: node --check app.js, desktop.test.js (72 layouts zero-scroll), mascot.browser.test.js (24 telas), voice.unit.test.js, voice.browser.test.js, journey.browser.test.js, redesign.browser.test.js (131 módulos) e git diff --check.
