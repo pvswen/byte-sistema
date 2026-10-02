@@ -44,3 +44,7 @@ As suítes usam Playwright e Edge. Os caminhos podem ser definidos por `BYTE_PLA
 A linha de base exclui apenas o antigo `gameType`. Seus hashes anteriores e tipos removidos ficam registrados para reconstruir a projeção original e comprovar que títulos, temas, lições, perguntas, respostas e cinco palavras por módulo foram preservados.
 
 Histórico em `memoria.md`; levantamento e resultado em `validation/remodelagem-fase0.md` e `validation/remodelagem-report.json`.
+
+## Jogos educativos — JavaScript e Canvas
+
+O novo trabalho segue [`PLANO_JOGOS_CANVAS.md`](PLANO_JOGOS_CANVAS.md): jogos após o caça-palavras, JavaScript puro e Canvas 2D, sem dependências ou bundler. O reconhecimento e a linha de base precedem a implementação do motor.
