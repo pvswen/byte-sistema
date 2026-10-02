@@ -4719,3 +4719,300 @@
   .crossword-panel-col .crossword-actions > button { font-size: 13px; padding: 6px; min-height: 44px; gap: 4px; }
   .crossword-panel-col .crossword-actions > .primary { grid-column: 1 / -1; }
 }
+
+/* Canvas game shell: isolated from lesson, question and word-search layouts. */
+.page-shell-game .canvas-game-screen {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.page-shell-game .canvas-game-header {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+}
+.page-shell-game .canvas-game-header h1 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.page-shell-game .canvas-game-header > span {
+  grid-column: 2;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.page-shell-game .canvas-game-header .back-link { grid-row: 1 / span 2; }
+.page-shell-game .canvas-game-workspace {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 16px;
+}
+.page-shell-game .canvas-game-guide {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px;
+  background: var(--primary-soft);
+  border-radius: var(--radius-button);
+}
+.page-shell-game .canvas-game-byte {
+  width: 80px;
+  height: 80px;
+  display: block;
+  object-fit: contain;
+  grid-row: 1 / span 2;
+  justify-self: center;
+}
+.page-shell-game .canvas-game-guide p {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.page-shell-game #canvas-game-instruction { font-weight: 700; }
+.page-shell-game .canvas-game-guide p:not(#canvas-game-instruction) {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.page-shell-game #canvas-game-listen { grid-column: 1 / -1; }
+.page-shell-game .canvas-game-play {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  gap: 16px;
+}
+.page-shell-game #byte-game-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  touch-action: none;
+}
+.page-shell-game #canvas-game-status {
+  margin: 0;
+  min-height: 24px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.page-shell-game .canvas-game-inputs {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.page-shell-game .canvas-game-actions {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.page-shell-game .canvas-game-actions > button { flex: 1 1 140px; }
+.page-shell-game .canvas-game-screen button {
+  min-width: 48px;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.page-shell-game .canvas-game-inputs button:not(.primary) {
+  color: var(--ink);
+  background: var(--primary-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  font-weight: 700;
+}
+.page-shell-game .canvas-game-inputs button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+.page-shell-game .canvas-game-screen [hidden] { display: none !important; }
+.page-shell-game :is(button, a, canvas):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* The game alone uses a fixed workspace on tablets and short landscape screens. */
+@media (min-width: 992px), (min-width: 760px) and (max-height: 520px) {
+  html:has(.page-shell-game), body:has(.page-shell-game) {
+    height: 100% !important;
+    min-height: 0;
+    overflow: hidden !important;
+  }
+  .shell.page-shell-game,
+  .shell.page-shell-game.has-app-navigation:has(.has-journey) {
+    width: 100%;
+    max-width: none;
+    height: 100dvh !important;
+    min-height: 0;
+    margin: 0;
+    padding: 12px !important;
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    grid-template-rows: 48px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .page-shell-game .topbar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-width: 0;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 16px !important;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .page-shell-game .topbar .brand { min-height: 48px; justify-content: center; }
+  .page-shell-game .topbar .brand-logo { width: 116px !important; height: 44px !important; }
+  .page-shell-game .nav.app-navigation {
+    position: static !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px !important;
+    width: 100%;
+    min-height: 0;
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .page-shell-game .nav.app-navigation .nav-destination {
+    min-height: 48px !important;
+    justify-content: flex-start;
+    gap: 8px !important;
+    padding: 8px !important;
+    font-size: 15px !important;
+  }
+  .page-shell-game .topbar .comfort-shortcut {
+    margin-top: auto;
+    width: 100%;
+    min-height: 48px !important;
+    padding: 8px !important;
+  }
+  .page-shell-game .desktop-toolbar {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .page-shell-game .desktop-toolbar .desktop-context,
+  .page-shell-game .desktop-toolbar .desktop-voice-toggle { display: inline-flex; }
+  .page-shell-game .desktop-toolbar .desktop-context { flex-direction: column; line-height: 1.25; }
+  .page-shell-game .desktop-toolbar .voice-panel { display: none !important; }
+  .page-shell-game .desktop-toolbar-actions { min-width: 0; margin-left: auto; gap: 8px; }
+  .page-shell-game .desktop-toolbar .session-return { display: none; }
+  .page-shell-game .desktop-voice-toggle { min-height: 48px; padding: 8px 12px; }
+  .page-shell-game main#main-content.page.has-journey {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    overflow: visible;
+  }
+  .page-shell-game .canvas-game-screen {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    padding: 16px;
+  }
+  .page-shell-game .canvas-game-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .page-shell-game .canvas-game-header > span { grid-column: 3; grid-row: 1; }
+  .page-shell-game .canvas-game-header .back-link { grid-row: 1; }
+  .page-shell-game .canvas-game-workspace { grid-template-columns: 192px minmax(0, 1fr); }
+  .page-shell-game .canvas-game-guide {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 12px;
+  }
+  .page-shell-game .canvas-game-byte { width: 112px; height: 112px; grid-row: auto; }
+  .page-shell-game #canvas-game-listen { grid-column: auto; }
+  .page-shell-game .canvas-game-play {
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
+    align-content: stretch;
+  }
+  .page-shell-game #byte-game-canvas { height: 100%; aspect-ratio: auto; }
+  .page-shell-game .canvas-game-inputs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .page-shell-game .canvas-game-inputs button { padding: 8px 4px; font-size: 14px; }
+  .page-shell-game .canvas-game-actions { flex-wrap: nowrap; }
+  .page-shell-game .canvas-game-actions > button { flex: 1 1 0; }
+  .page-shell-game .has-journey > .module-journey.slim-journey {
+    order: 0;
+    position: static;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    display: grid;
+    grid-template-rows: 4px auto;
+    gap: 8px;
+  }
+  .page-shell-game .journey-compact-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .page-shell-game .journey-macro-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .page-shell-game .macro-step-pill { min-height: 48px; padding: 6px; font-size: 14px; }
+  .page-shell-game .macro-step-pill .step-text { font-size: 14px; }
+}
+
+@media (min-width: 760px) and (max-height: 520px) {
+  .shell.page-shell-game,
+  .shell.page-shell-game.has-app-navigation:has(.has-journey) { padding: 8px !important; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 16px; }
+  .page-shell-game .topbar { gap: 8px !important; }
+  .page-shell-game .nav.app-navigation .nav-destination { font-size: 14px !important; }
+  .page-shell-game main#main-content.page.has-journey { gap: 8px; }
+  .page-shell-game .canvas-game-screen { padding: 8px 12px; gap: 8px; }
+  .page-shell-game .canvas-game-header h1 { font-size: 22px; }
+  .page-shell-game .canvas-game-workspace { grid-template-columns: 156px minmax(0, 1fr); }
+  .page-shell-game .canvas-game-guide { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .page-shell-game .canvas-game-byte { width: 64px; height: 64px; grid-column: 1; grid-row: 1; }
+  .page-shell-game #canvas-game-listen { grid-column: 2; grid-row: 1; align-self: center; padding: 8px 4px; font-size: 13px; }
+  .page-shell-game #canvas-game-instruction { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
+  .page-shell-game .canvas-game-guide p:not(#canvas-game-instruction) { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
+  .page-shell-game .canvas-game-play { gap: 8px; }
+  .page-shell-game #canvas-game-status { min-height: 20px; font-size: 14px; }
+  .page-shell-game .canvas-game-inputs button { font-size: 13px; }
+  .page-shell-game .canvas-game-actions button { padding: 8px; font-size: 14px; }
+  .page-shell-game .journey-progress-pill { min-height: 28px; font-size: 13px; }
+  .page-shell-game .macro-step-pill .step-icon { width: 18px; height: 18px; flex-basis: 18px; }
+  .page-shell-game .macro-step-pill .step-count-badge { display: none; }
+}

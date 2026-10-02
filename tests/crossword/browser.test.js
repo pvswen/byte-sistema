@@ -2,8 +2,6 @@
 
 const assert = require("assert");
 const fs = require("fs");
-const path = require("path");
-const { pathToFileURL } = require("url");
 let chromium;
 for (const candidate of [process.env.BYTE_PLAYWRIGHT, "playwright", "C:/Users/Pedro/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js"].filter(Boolean)) {
   try { chromium = require(candidate).chromium; break; } catch (_) {}
@@ -130,11 +128,11 @@ async function checkViewport(browser, viewport) {
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));
-    await page.goto(pathToFileURL(path.resolve(__dirname, "../../index.html")).href);
+    await page.goto(process.env.BYTE_URL || "http://127.0.0.1:4173/");
     if (viewport.width === 320) await checkPuzzleCatalog(page);
     await page.evaluate(() => { openModule("windows", 0); go(prepareModuleStage("crossword"), { skipNarration: true }); });
     await settle(page);
-    assert.strictEqual(await page.locator(".macro-step-pill").count(), 3);
+    assert.strictEqual(await page.locator(".macro-step-pill").count(), 4, "Aplicativos incluem jogo após o caça-palavras");
     assert.strictEqual(await page.locator(".puzzle-cell").count(), 100);
     assert.strictEqual(await page.locator(".word-chip").count(), 5);
     assert.strictEqual(await page.locator('.word-grid[role="grid"]').count(), 1, "Grade com semântica acessível");
@@ -237,7 +235,19 @@ async function checkViewport(browser, viewport) {
     }
     assert.strictEqual((await found(page)).length, 5);
     await page.locator('[onclick*="finishModule"]').click();
-    assert.deepStrictEqual(await page.evaluate(() => [state.page, state.completed["windows-0"]]), ["complete", true], "Conclui somente após as cinco palavras");
+    assert.deepStrictEqual(await page.evaluate(() => [state.page, Boolean(state.completed["windows-0"])]), ["game", false], "Cinco palavras abrem o jogo; conclusão do aplicativo exige a nova etapa");
+    await page.waitForFunction(() => window.byteGameDiagnostics().active && !window.byteGameDiagnostics().pending);
+    assert.strictEqual(await page.evaluate(() => window.byteGameDiagnostics().snapshot.status), "ready", "Jogo aguarda a ação do participante");
+
+    await page.evaluate(() => { openModule("computer", 1); go(prepareModuleStage("crossword"), { skipNarration: true }); });
+    await settle(page);
+    assert.strictEqual(await page.locator(".macro-step-pill").count(), 3, "Computador conserva o fluxo de três etapas");
+    assert.strictEqual(await page.evaluate(() => window.byteGameDiagnostics().active), false, "Trocar de módulo descarta o jogo anterior");
+    await page.evaluate(() => finishModule());
+    assert.strictEqual(await page.evaluate(() => state.page), "crossword", "Computador também exige as cinco palavras para concluir");
+    for (let index = 0; index < 5; index++) await tapWord(page, await solution(page, index), viewport.hasTouch);
+    await page.locator('[onclick*="finishModule"]').click();
+    assert.deepStrictEqual(await page.evaluate(() => [state.page, state.completed["computer-1"]]), ["complete", true], "Computador conclui diretamente após as cinco palavras");
     assert.deepStrictEqual(errors, [], "Caça-palavras sem erros de execução");
   } catch (error) {
     error.stack = viewport.width + "×" + viewport.height + " (" + (viewport.hasTouch ? "toque" : "mouse") + ")\n" + error.stack;

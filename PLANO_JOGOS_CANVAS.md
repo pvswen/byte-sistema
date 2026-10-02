@@ -2,7 +2,7 @@
 
 02/10/2026. Pedido vigente: jogos em JavaScript puro, ES modules e Canvas 2D, sem dependências ou bundler. Este plano substitui a proposta anterior, removida a pedido de Pedro.
 
-**Estado:** Bloco 0 concluído; próximo: Bloco 1. Branch: `codex/jogos-educativos-canvas`. Executar um bloco por vez, validar, registrar e fazer commit antes de parar. Não pedir confirmação para começar os blocos já solicitados.
+**Estado:** Blocos 0 e 1 concluídos; próximo: Bloco 2 — Windows 11. Branch: `codex/jogos-educativos-canvas`. Executar um bloco por vez, validar, registrar e fazer commit antes de parar. Não pedir confirmação para começar os blocos já solicitados.
 
 ## Escopo e conteúdo
 
@@ -45,7 +45,7 @@ Cada fase deve ensinar o tema real do módulo, usando `module.topic`, `stageInde
 | Bloco | Entrega | Validação e commit |
 |---|---|---|
 | 0 — Reconhecimento | Ler memória, verificar status, criar branch, localizar fluxo/conclusão/dados/voz/testes, estabelecer linha de base. A limpeza da proposta anterior foi solicitada separadamente por Pedro. | Sintaxe, desktop e mobile sem screenshots; cinco linhas de achados em `memoria.md`. `bloco 0: reconhecimento dos jogos Canvas` |
-| 1 — Motor e integração | `games/engine.js`; casca com orientação/Byte, Canvas e ações Pausar/Ouvir/Pular; fase mínima com quadrado móvel. Inserir jogo após caça-palavras nos quatro aplicativos. | `tests/games/browser.test.js`: entrada, movimento, pausa, saída, conclusão, listeners e cargas tardias. Desktop/mobile passam. `bloco 1: motor de jogos + integração` |
+| 1 — Motor e integração — concluído | `games/engine.js` (14.972 bytes); casca com Byte, Canvas e ações Pausar/Ouvir/Pular; fase mínima (640 bytes) após caça-palavras nos quatro aplicativos. | Jogos: 9 grupos/6 layouts, entrada, pausa, retomada, conclusão, descarte e cargas tardias. Desktop 66/mobile 77 layouts, voz unit/browser, jornada e caça-palavras OK. `bloco 1: motor de jogos + integração` |
 | 2 — Windows 11 | `games/windows11.js`, dados por módulo e três fases, sprites. Gravidade, salto, plataformas, coletáveis e perguntas nos checkpoints. | Testes específicos de física/objetivos/tentativas/checkpoint e alinhamento curricular. `bloco 2: jogo Windows 11` |
 | 3 — Word 365 | `games/word365.js` e dados. Documento-alvo em Canvas e ferramentas coletáveis que o transformam. | Testes de coleta correta/incorreta, transformação, retomada e três fases. `bloco 3: jogo Word 365` |
 | 4 — Excel 365 | `games/excel365.js` e dados. Grade com movimento discreto, respostas verificáveis e desfazer ilimitado. | Testes de células, valores, soluções, desfazer, checkpoint e conclusão. `bloco 4: jogo Excel 365` |
