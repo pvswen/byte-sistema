@@ -19,13 +19,15 @@ for (const candidate of [
 const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
 const report = {
   status: "running",
-  validationDate: "2026-09-30",
+  validationDate: "2026-10-03",
   viewports: [],
   fillChecks: [],
   dynamicChecks: [],
   pageErrors: [],
   consoleErrors: [],
-  resourceFailures: []
+  resourceFailures: [],
+  backlog: [],
+  scope: process.env.BYTE_LAYOUT_ROUTES || "all"
 };
 const viewports = [
   { width: 1200, height: 768 },
@@ -33,15 +35,36 @@ const viewports = [
   { width: 1366, height: 768 },
   { width: 1440, height: 900 },
   { width: 1920, height: 960 },
-  { width: 1920, height: 1080 }
+  { width: 1920, height: 1080 },
+  { width: 1360, height: 768 },
+  { width: 1280, height: 768 },
+  { width: 1280, height: 600 },
+  { width: 1024, height: 768 },
+  { width: 800, height: 600 },
+  { width: 1366, height: 657 },
+  { width: 1280, height: 657 },
+  { width: 1024, height: 657 },
+  { width: 800, height: 500 }
 ];
 const routes = ["welcome", "home", "profile", "tutorial", "modules", "lesson", "activity", "crossword", "settings", "adult", "complete"];
+const selectedRoutes = process.env.BYTE_LAYOUT_ROUTES ? process.env.BYTE_LAYOUT_ROUTES.split(",").map((name) => name.trim()).filter(Boolean) : routes;
+for (const name of selectedRoutes) assert.ok(routes.includes(name), "Rota de teste desconhecida: " + name);
+let currentCase = {};
+
+function recordFailure(check, details) {
+  report.backlog.push({ ...currentCase, check, details });
+}
+
+const softAssert = Object.fromEntries(["ok", "strictEqual", "deepStrictEqual"].map((method) => [method, (...args) => {
+  try { assert[method](...args); } catch (error) { recordFailure("state", error.message); }
+}]));
 
 async function settle(page) {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
 async function openRoute(page, name) {
+  currentCase = { ...page.viewportSize(), route: name };
   await page.evaluate((destination) => {
     if (destination === "lesson") openModule("computer", 0);
     if (destination === "activity") { state.questionsCompleted = []; state.questionIndex = 0; }
@@ -53,6 +76,7 @@ async function openRoute(page, name) {
 
 async function geometry(page, label, checkImages) {
   await settle(page);
+  await page.keyboard.press("Tab");
   const metrics = await page.evaluate(async ({ verifyImages }) => {
     const visible = (element) => {
       const style = getComputedStyle(element);
@@ -66,7 +90,20 @@ async function geometry(page, label, checkImages) {
       brokenImages = images.filter((image) => image.naturalWidth === 0).map((image) => image.getAttribute("src"));
     }
     const controls = Array.from(document.querySelectorAll("button, a[href], input, select, [tabindex]:not([tabindex='-1'])"))
-      .filter((element) => visible(element) && !element.matches(".skip-link:not(:focus)") && getComputedStyle(element).position !== "fixed");
+      .filter((element) => visible(element) && !element.matches(".skip-link"));
+    const identify = (element) => element.id ? "#" + element.id : element.tagName.toLowerCase() + "." + String(element.getAttribute("class") || "").trim().replace(/\s+/g, ".");
+    const inside = (child, parent, margin = 0) => child.left - margin >= parent.left - 1 && child.top - margin >= parent.top - 1 && child.right + margin <= parent.right + 1 && child.bottom + margin <= parent.bottom + 1;
+    const viewport = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+    const textNodes = (element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const result = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const parent = node.parentElement;
+        if (node.textContent.trim() && parent && visible(parent) && !parent.closest("svg, [aria-hidden='true'], .sr-only, .skip-link, script, style")) result.push(parent);
+      }
+      return [...new Set(result)];
+    };
     const outside = controls.map((element) => {
       const rect = element.getBoundingClientRect();
       return {
@@ -91,6 +128,103 @@ async function geometry(page, label, checkImages) {
         (/auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 2);
     }).map((element) => element.tagName.toLowerCase() + "." + String(element.className).trim().replace(/\s+/g, "."));
     const root = document.documentElement;
+    const readingSelector = ".instruction, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
+    const fontFailures = [];
+    for (const element of textNodes(document.querySelector("main"))) {
+      if (element.closest("h1, h2, h3, h4, h5, h6, .puzzle-cell")) continue;
+      const control = element.closest("button, a[href], input, select, [role='button'], [role='switch']");
+      const reading = element.closest(readingSelector);
+      const floor = reading ? 18 : control ? 17 : 16;
+      const style = getComputedStyle(element);
+      const font = parseFloat(style.fontSize);
+      const lineHeight = parseFloat(style.lineHeight) / font;
+      if (font < floor - 0.01 || (reading && (!Number.isFinite(lineHeight) || lineHeight < 1.4 - 0.01))) {
+        fontFailures.push({ element: identify(element), text: element.textContent.trim().slice(0, 48), font, floor, ...(reading ? { lineHeight } : {}) });
+      }
+    }
+    for (const control of controls.filter((element) => !element.matches(".puzzle-cell"))) {
+      for (const element of textNodes(control)) {
+        const font = parseFloat(getComputedStyle(element).fontSize);
+        if (font < 16.99 && !fontFailures.some((failure) => failure.element === identify(element))) fontFailures.push({ element: identify(element), text: element.textContent.trim().slice(0, 48), font, floor: 17 });
+      }
+      if (control.matches("input, select") && parseFloat(getComputedStyle(control).fontSize) < 16.99) fontFailures.push({ element: identify(control), font: parseFloat(getComputedStyle(control).fontSize), floor: 17 });
+    }
+    const buttonFailures = controls.filter((element) => element.matches("button, input, select, [role='button'], [role='switch'], a.primary, a.secondary-button") && !element.matches(".puzzle-cell")).flatMap((element) => {
+      const rect = element.getBoundingClientRect();
+      const iconOnly = !textNodes(element).length && !element.matches("input, select");
+      const floor = iconOnly ? 44 : innerHeight <= 700 ? 44 : 48;
+      return rect.height < floor - 0.01 || (iconOnly && rect.width < 43.99) ? [{ element: identify(element), width: rect.width, height: rect.height, floor, iconOnly }] : [];
+    });
+    const pictureFailures = Array.from(document.querySelectorAll(".lesson-photo-img, .activity-photo-img")).flatMap((element) => {
+      const rect = element.getBoundingClientRect();
+      return !visible(element) || Math.min(rect.width, rect.height) < 159.99 || !inside(rect, viewport) ? [{ element: identify(element), width: rect.width, height: rect.height, visible: visible(element) }] : [];
+    });
+    const mascotFailures = [];
+    const mascots = Array.from(document.querySelectorAll(".mascot-button"));
+    if (!mascots.some(visible)) mascotFailures.push({ reason: "Byte ausente ou oculto" });
+    for (const element of mascots.filter(visible)) {
+      const graphic = element.querySelector("svg, img") || element;
+      const rect = graphic.getBoundingClientRect();
+      if (!visible(graphic) || Math.min(rect.width, rect.height) < 71.99 || !inside(rect, viewport)) mascotFailures.push({ element: identify(element), width: rect.width, height: rect.height, reason: "Byte deve caber e medir pelo menos 72px" });
+    }
+    const bubbleFailures = Array.from(document.querySelectorAll(".mascot-bubble, .welcome-dialog-bubble, [class*='speech-bubble']")).filter(visible).flatMap((element) => {
+      const parent = element.closest(".home-feature-companion, .welcome-hero-zone, [class*='mascot-zone'], .progress-hero") || element.parentElement;
+      const rect = element.getBoundingClientRect();
+      return !inside(rect, viewport) || !inside(rect, parent.getBoundingClientRect()) ? [{ element: identify(element), parent: identify(parent), reason: "Balão fora do contêiner" }] : [];
+    });
+    const textClipping = [];
+    const walker = document.createTreeWalker(document.querySelector(".shell"), NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const element = node.parentElement;
+      if (!node.textContent.trim() || !element || !visible(element) || element.closest("svg, [aria-hidden='true'], .sr-only, .skip-link, .routine-badge, .question-panel-number, .stepper-circle, script, style")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = Array.from(range.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0);
+      const control = element.closest("button, a[href], input, select, [role='button'], [role='switch']");
+      let reason = rects.some((rect) => !inside(rect, viewport)) ? "Texto fora do viewport" : "";
+      if (!reason && control && !control.matches("a:not(.primary):not(.secondary-button), .puzzle-cell")) {
+        const box = control.getBoundingClientRect();
+        const style = getComputedStyle(control);
+        const contentBox = {
+          left: box.left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth),
+          top: box.top + parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth),
+          right: box.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth),
+          bottom: box.bottom - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth)
+        };
+        if (rects.some((rect) => !inside(rect, contentBox))) reason = "Texto fora da área de conteúdo de " + identify(control);
+      }
+      for (let parent = element; !reason && parent && parent !== document.body; parent = parent.parentElement) {
+        const style = getComputedStyle(parent);
+        if (/hidden|clip|auto|scroll/.test(style.overflowX + " " + style.overflowY) && rects.some((rect) => !inside(rect, parent.getBoundingClientRect()))) reason = "Texto cortado por " + identify(parent);
+      }
+      if (reason) textClipping.push({ element: identify(element), text: node.textContent.trim().slice(0, 48), reason });
+    }
+    const focusFailures = [];
+    const previouslyFocused = document.activeElement;
+    for (const element of controls.filter((control) => !control.disabled && control.tabIndex >= 0)) {
+      element.focus({ preventScroll: true });
+      const style = getComputedStyle(element);
+      const width = parseFloat(style.outlineWidth) || 0;
+      const floor = innerHeight <= 620 ? 2 : 3;
+      const margin = Math.max(0, width + (parseFloat(style.outlineOffset) || 0));
+      const rect = element.getBoundingClientRect();
+      let reason = document.activeElement !== element ? "Controle não recebe foco" : style.outlineStyle === "none" || width < floor - 0.01 ? "Foco abaixo de " + floor + "px" : !inside(rect, viewport, margin) ? "Foco fora do viewport" : "";
+      for (let parent = element.parentElement; !reason && parent && parent !== document.body; parent = parent.parentElement) {
+        const parentStyle = getComputedStyle(parent);
+        if (/hidden|clip|auto|scroll/.test(parentStyle.overflowX + " " + parentStyle.overflowY) && !inside(rect, parent.getBoundingClientRect(), margin)) reason = "Foco cortado por " + identify(parent);
+      }
+      if (!reason && margin > 0) {
+        const neighbor = controls.find((other) => {
+          if (other === element || element.contains(other) || other.contains(element)) return false;
+          const otherRect = other.getBoundingClientRect();
+          return Math.min(rect.right + margin, otherRect.right) - Math.max(rect.left - margin, otherRect.left) > 1 && Math.min(rect.bottom + margin, otherRect.bottom) - Math.max(rect.top - margin, otherRect.top) > 1;
+        });
+        if (neighbor) reason = "Foco sobrepõe " + identify(neighbor);
+      }
+      if (reason) focusFailures.push({ element: identify(element), outlineWidth: width, reason });
+    }
+    if (previouslyFocused && previouslyFocused.isConnected) previouslyFocused.focus({ preventScroll: true });
     return {
       route: state.page,
       scrollX: Math.round(window.scrollX),
@@ -101,17 +235,22 @@ async function geometry(page, label, checkImages) {
       blocked,
       innerScrollers,
       brokenImages,
+      fontFailures,
+      buttonFailures,
+      pictureFailures,
+      mascotFailures,
+      bubbleFailures,
+      textClipping,
+      focusFailures,
       visibleControls: controls.length
     };
   }, { verifyImages: Boolean(checkImages) });
-  assert.ok(metrics.documentOverflowX <= 2, label + ": rolagem horizontal de " + metrics.documentOverflowX + "px");
-  assert.ok(metrics.documentOverflowY <= 2, label + ": rolagem vertical de " + metrics.documentOverflowY + "px");
-  assert.ok(Math.abs(metrics.scrollX) <= 2, label + ": viewport deslocado " + metrics.scrollX + "px no eixo X");
-  assert.ok(Math.abs(metrics.scrollY) <= 2, label + ": viewport deslocado " + metrics.scrollY + "px no eixo Y");
-  assert.deepStrictEqual(metrics.outside, [], label + ": controles fora do viewport");
-  assert.deepStrictEqual(metrics.blocked, [], label + ": controles encobertos");
-  assert.deepStrictEqual(metrics.innerScrollers, [], label + ": rolagem interna encontrada");
-  assert.deepStrictEqual(metrics.brokenImages, [], label + ": imagens quebradas");
+  currentCase = { ...page.viewportSize(), route: metrics.route, state: label };
+  for (const [check, failed, details] of [
+    ["page-scroll-x", metrics.documentOverflowX > 2 || Math.abs(metrics.scrollX) > 2, { overflow: metrics.documentOverflowX, scroll: metrics.scrollX }],
+    ["page-scroll-y", metrics.documentOverflowY > 2 || Math.abs(metrics.scrollY) > 2, { overflow: metrics.documentOverflowY, scroll: metrics.scrollY }],
+    ...["outside", "blocked", "innerScrollers", "brokenImages", "fontFailures", "buttonFailures", "pictureFailures", "mascotFailures", "bubbleFailures", "textClipping", "focusFailures"].map((check) => [check, metrics[check].length > 0, metrics[check]])
+  ]) if (failed) recordFailure(check, details);
   return metrics;
 }
 
@@ -171,26 +310,32 @@ async function fillGeometry(page, route, label) {
     return checks;
   }, route);
   const failures = result.filter((check) => check.missing || (check.failures && check.failures.length));
-  assert.deepStrictEqual(failures, [], label + ": painéis não preenchem suas trilhas");
+  if (failures.length) recordFailure("panel-fill", failures);
   return result;
 }
 
 async function matrix(page) {
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    for (const name of routes) {
-      await openRoute(page, name);
-      const metrics = await geometry(page, viewport.width + "x" + viewport.height + " / " + name, true);
-      const fills = await fillGeometry(page, name, viewport.width + "x" + viewport.height + " / " + name);
-      if (name !== "welcome") {
-        assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos no desktop");
-        const currentDestinations = await page.locator(".app-navigation [aria-current=page]").count();
-        if (["profile", "tutorial"].includes(name)) assert.strictEqual(currentDestinations, 0, "Tela auxiliar sem destino falso em " + name);
-        else assert.strictEqual(currentDestinations, 1, "Um destino atual em " + name);
-        assert.ok(await page.locator(".desktop-toolbar").isVisible(), "Barra de contexto visível em " + name);
+    for (const name of selectedRoutes) {
+      currentCase = { ...viewport, route: name };
+      try {
+        await openRoute(page, name);
+        const metrics = await geometry(page, viewport.width + "x" + viewport.height + " / " + name, true);
+        const fills = await fillGeometry(page, name, viewport.width + "x" + viewport.height + " / " + name);
+        if (name !== "welcome") {
+          softAssert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos no desktop");
+          const currentDestinations = await page.locator(".app-navigation [aria-current=page]").count();
+          if (["profile", "tutorial"].includes(name)) softAssert.strictEqual(currentDestinations, 0, "Tela auxiliar sem destino falso em " + name);
+          else softAssert.strictEqual(currentDestinations, 1, "Um destino atual em " + name);
+          softAssert.ok(await page.locator(".desktop-toolbar").isVisible(), "Barra de contexto visível em " + name);
+        }
+        report.viewports.push({ ...viewport, route: name, controls: metrics.visibleControls });
+        report.fillChecks.push({ ...viewport, route: name, checks: fills.length });
+      } catch (error) {
+        recordFailure("route-error", String(error.message || error));
+        report.viewports.push({ ...viewport, route: name, error: String(error.message || error) });
       }
-      report.viewports.push({ width: viewport.width, height: viewport.height, route: name, controls: metrics.visibleControls });
-      report.fillChecks.push({ width: viewport.width, height: viewport.height, route: name, checks: fills.length });
     }
   }
 }
@@ -208,17 +353,17 @@ async function dynamicStates(page) {
       primary: document.querySelectorAll(".home-dashboard .primary").length
     };
   });
-  assert.ok(homeMascotGeometry.mascotWidth >= 110, "Mascote inicial deve ter destaque no desktop compacto");
-  assert.ok(homeMascotGeometry.contained, "Mascote deve estar contido na região de orientação da tela inicial");
-  assert.strictEqual(homeMascotGeometry.primary, 1, "Início deve ter uma ação primária");
+  softAssert.ok(homeMascotGeometry.mascotWidth >= 110, "Mascote inicial deve ter destaque no desktop compacto");
+  softAssert.ok(homeMascotGeometry.contained, "Mascote deve estar contido na região de orientação da tela inicial");
+  softAssert.strictEqual(homeMascotGeometry.primary, 1, "Início deve ter uma ação primária");
   report.dynamicChecks.push("mascote raster e continuidade clara na tela inicial");
 
   await openRoute(page, "settings");
   for (const panel of ["visual", "sound", "voice"]) {
     await page.evaluate((value) => setSettingsPanel(value), panel);
     await geometry(page, "ajustes / " + panel, true);
-    assert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1);
-    assert.strictEqual(await page.locator("#settings-panel").getAttribute("aria-labelledby"), "settings-tab-" + panel);
+    softAssert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1);
+    softAssert.strictEqual(await page.locator("#settings-panel").getAttribute("aria-labelledby"), "settings-tab-" + panel);
   }
   report.dynamicChecks.push("3 painéis de ajustes");
 
@@ -231,7 +376,7 @@ async function dynamicStates(page) {
       await page.evaluate((value) => setModulePage(value), index);
       await geometry(page, "mapa / " + key + " / " + (index + 1), index === 0);
       const cards = await page.locator(".trail-node").count();
-      assert.ok(cards >= 1 && cards <= 6, "Cada página do mapa deve mostrar até seis fases");
+      softAssert.ok(cards >= 1 && cards <= 6, "Cada página do mapa deve mostrar até seis fases");
       modulePages += 1;
     }
   }
@@ -245,22 +390,22 @@ async function dynamicStates(page) {
     for (let index = 0; index < pages; index += 1) {
       await page.evaluate((value) => setProgressPage(value), index);
       await geometry(page, "progresso / " + key + " / " + (index + 1), index === 0);
-      assert.ok(await page.locator(".progress-page-card").count() <= 6, "Cada página de progresso deve mostrar até seis fases");
+      softAssert.ok(await page.locator(".progress-page-card").count() <= 6, "Cada página de progresso deve mostrar até seis fases");
       progressPages += 1;
     }
   }
   report.dynamicChecks.push(progressPages + " páginas de progresso em 5 áreas");
 
   await page.evaluate(() => { openModule("computer", 0); state.questionsCompleted = []; state.questionIndex = 0; go(prepareModuleStage("activity"), { skipNarration: true }); });
-  assert.strictEqual(await page.locator(".question-dots-track").isVisible(), false, "Trilha de 16 pontos deve ser removida do desktop");
-  assert.strictEqual(await page.locator(".activity-options-actions").count(), 0, "Área de áudio vazia não deve ocupar espaço");
+  softAssert.strictEqual(await page.locator(".question-dots-track").isVisible(), false, "Trilha de 16 pontos deve ser removida do desktop");
+  softAssert.strictEqual(await page.locator(".activity-options-actions").count(), 0, "Área de áudio vazia não deve ocupar espaço");
   await page.evaluate(() => { state.voiceMode = "manual"; go(prepareModuleStage("activity"), { skipNarration: true }); });
-  assert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 80, "Mascote do questionário deve ficar maior no desktop");
-  assert.strictEqual(await page.locator(".answer-speaker-btn").count(), 4, "Áudios individuais continuam disponíveis no mobile");
-  assert.strictEqual(await page.locator(".answer-speaker-btn:visible").count(), 0, "Áudios individuais redundantes ficam ocultos no desktop");
-  assert.ok(await page.locator(".alternatives-listen-button").isVisible(), "Áudio consolidado das alternativas deve ficar visível");
+  softAssert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 80, "Mascote do questionário deve ficar maior no desktop");
+  softAssert.strictEqual(await page.locator(".answer-speaker-btn").count(), 4, "Áudios individuais continuam disponíveis no mobile");
+  softAssert.strictEqual(await page.locator(".answer-speaker-btn:visible").count(), 0, "Áudios individuais redundantes ficam ocultos no desktop");
+  softAssert.ok(await page.locator(".alternatives-listen-button").isVisible(), "Áudio consolidado das alternativas deve ficar visível");
   await page.locator("#helpButton").click();
-  assert.ok(await page.locator("#helpButton").isHidden(), "A ação de dica deve desaparecer após abrir a dica");
+  softAssert.ok(await page.locator("#helpButton").isHidden(), "A ação de dica deve desaparecer após abrir a dica");
   await geometry(page, "atividade / dica", false);
   await page.evaluate(() => {
     const question = currentModule().questions[state.questionIndex];
@@ -284,19 +429,19 @@ async function dynamicStates(page) {
     await geometry(page, "lição / " + key, true);
     await page.evaluate(() => go(prepareModuleStage("crossword"), { skipNarration: true }));
     const remainingTag = page.locator(".words-remaining-tag");
-    if (await remainingTag.count()) assert.strictEqual(await remainingTag.isVisible(), false, "Contador redundante não deve competir com o progresso principal");
-    assert.strictEqual(await page.locator(".word-chip").count(), 5, "Banco deve preservar as cinco palavras");
+    if (await remainingTag.count()) softAssert.strictEqual(await remainingTag.isVisible(), false, "Contador redundante não deve competir com o progresso principal");
+    softAssert.strictEqual(await page.locator(".word-chip").count(), 5, "Banco deve preservar as cinco palavras");
     const crosswordFlow = await page.evaluate(() => {
       const instruction = document.querySelector(".crossword-instruction").getBoundingClientRect();
       const layout = document.querySelector(".crossword-desktop-layout").getBoundingClientRect();
       return { instructionBottom: instruction.bottom, layoutTop: layout.top };
     });
-    assert.ok(crosswordFlow.instructionBottom <= crosswordFlow.layoutTop + 1, "Instrução não deve sobrepor a grade");
+    softAssert.ok(crosswordFlow.instructionBottom <= crosswordFlow.layoutTop + 1, "Instrução não deve sobrepor a grade");
     await geometry(page, "caça-palavras / " + key, false);
   }
   report.dynamicChecks.push("lição e caça-palavras nas 5 áreas");
 
-  assert.strictEqual(await page.locator('button[role="listitem"]').count(), 0, "Botões devem preservar a semântica nativa");
+  softAssert.strictEqual(await page.locator('button[role="listitem"]').count(), 0, "Botões devem preservar a semântica nativa");
 }
 
 async function screenshots(page) {
@@ -346,13 +491,22 @@ async function main() {
     await page.goto("file:///" + file, { waitUntil: "load" });
     fs.mkdirSync(validationDirectory, { recursive: true });
     await matrix(page);
-    await dynamicStates(page);
+    if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados dinâmicos omitidos no escopo filtrado: " + selectedRoutes.join(", "));
+    else {
+      try { await dynamicStates(page); }
+      catch (error) { recordFailure("dynamic-error", String(error.message || error)); }
+    }
     if (process.env.BYTE_SCREENSHOTS === "1") await screenshots(page);
-    assert.deepStrictEqual(report.pageErrors, [], "Erros JavaScript encontrados");
-    assert.deepStrictEqual(report.consoleErrors, [], "Erros de console encontrados");
-    assert.deepStrictEqual(report.resourceFailures, [], "Falhas de recursos encontradas");
-    report.status = "passed";
-    console.log("desktop browser test: ok (" + report.viewports.length + " layouts; " + report.dynamicChecks.join("; ") + ")");
+    for (const check of ["pageErrors", "consoleErrors", "resourceFailures"]) if (report[check].length) recordFailure(check, report[check]);
+    report.status = report.backlog.length ? "failed" : "passed";
+    if (report.backlog.length) {
+      for (const failure of report.backlog.slice(0, 40)) {
+        const details = Array.isArray(failure.details) && failure.details.length > 2 ? [...failure.details.slice(0, 2), "+" + (failure.details.length - 2) + " itens no relatório"] : failure.details;
+        console.error("FAIL " + failure.width + "x" + failure.height + " / " + failure.route + " / " + failure.check + ": " + JSON.stringify(details));
+      }
+      if (report.backlog.length > 40) console.error("FAIL " + (report.backlog.length - 40) + " grupos adicionais registrados em validation/desktop-report.json");
+      process.exitCode = 1;
+    } else console.log("OK (" + report.viewports.length + " layouts; escopo " + report.scope + ")");
   } finally {
     await browser.close();
   }

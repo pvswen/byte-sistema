@@ -70,6 +70,23 @@
   --title-md: 26px;
   --title-lg: 38px;
   --focus-ring: 3px solid var(--primary);
+  /* Desktop geometry responds to both width and useful window height. */
+  --layout-space-xs: clamp(4px, .65vh, 8px);
+  --layout-space-sm: clamp(8px, 1.3vh, 12px);
+  --layout-space-md: clamp(12px, 1.8vh, 16px);
+  --layout-space-lg: clamp(16px, 2.5vh, 24px);
+  --layout-space-xl: clamp(20px, 3.2vh, 32px);
+  --layout-edge: clamp(8px, 1.2vh, 12px);
+  --layout-panel-pad: clamp(8px, 1.6vh, 16px);
+  --layout-rail: clamp(120px, 12vw, 176px);
+  --layout-control: clamp(48px, 7vh, 52px);
+  --layout-icon: clamp(22px, 3.4vh, 28px);
+  --layout-byte-hero: clamp(72px, min(14vw, 21vh), 176px);
+  --layout-byte-helper: clamp(72px, min(9vw, 13vh), 104px);
+  --layout-title: clamp(24px, min(2.4vw, 4vh), 30px);
+  --layout-display: clamp(26px, min(3vw, 5vh), 38px);
+  --text-label: 17px;
+  --text-secondary: 16px;
   /* Only short state transitions. No continuous decorative animation. */
   --motion-fast: 150ms;
   --dur-xs: 100ms;

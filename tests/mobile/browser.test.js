@@ -77,14 +77,15 @@ async function assertLayout(page, width, name, scale) {
       overflowingElements,
       navigation: bounds && { height: bounds.height, bottom: bounds.bottom, position: getComputedStyle(navigation).position },
       reserve: parseFloat(getComputedStyle(root).getPropertyValue("--app-nav-height")) || 0,
-      viewportHeight: window.innerHeight
+      viewportHeight: window.innerHeight,
+      desktop: matchMedia('(min-width: 1200px), (min-width: 992px) and (orientation: landscape) and (min-height: 500px), (min-width: 768px) and (max-width: 991px) and (orientation: landscape) and (min-height: 500px)').matches
     };
   });
   report.layouts.push({ width, route: name, fontScale: scale, ...metrics });
   assert.ok(metrics.overflow <= 2, name + " / " + width + "px / fonte " + scale + "%: overflow horizontal de " + metrics.overflow + "px; " + metrics.overflowingElements.join(", "));
   if (name !== "welcome") {
     assert.strictEqual(await page.locator(".app-navigation .nav-destination").count(), 4, "Quatro destinos persistentes em " + name);
-    if (width >= 1200) {
+    if (metrics.desktop) {
       assert.ok(await page.locator(".desktop-voice-toggle").isVisible(), "O botão de voz deve permanecer visível em " + name);
     } else {
       assert.ok(await page.locator(".voice-panel").isVisible(), "O painel de voz deve permanecer visível em " + name);
