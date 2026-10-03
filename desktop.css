@@ -4822,6 +4822,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.page-shell-game .canvas-game-question { min-width: 0; }
+.page-shell-game .canvas-game-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.page-shell-game .canvas-game-answers button { text-align: left; justify-content: flex-start; }
+.page-shell-game .canvas-game-event-icon { width: 20px; height: 20px; vertical-align: middle; margin-right: 8px; }
 .page-shell-game .canvas-game-actions {
   min-width: 0;
   display: flex;

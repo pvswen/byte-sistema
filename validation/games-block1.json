@@ -331,12 +331,12 @@
       "width": 320,
       "height": 844,
       "horizontalOverflow": 0,
-      "verticalOverflow": 950,
+      "verticalOverflow": 811,
       "canvas": {
         "left": 27,
         "right": 293,
-        "top": 1192.109375,
-        "bottom": 1325.109375
+        "top": 1053.25,
+        "bottom": 1186.25
       },
       "controls": [
         {
@@ -345,8 +345,8 @@
           "height": 48,
           "left": 27,
           "right": 187.40625,
-          "top": 636.40625,
-          "bottom": 684.40625
+          "top": 579.125,
+          "bottom": 627.125
         },
         {
           "id": "canvas-game-listen",
@@ -354,8 +354,8 @@
           "height": 52,
           "left": 39,
           "right": 281,
-          "top": 1112.109375,
-          "bottom": 1164.109375
+          "top": 973.25,
+          "bottom": 1025.25
         },
         {
           "id": "left",
@@ -363,8 +363,8 @@
           "height": 64.78125,
           "left": 27,
           "right": 105,
-          "top": 1381.109375,
-          "bottom": 1445.890625
+          "top": 1242.25,
+          "bottom": 1307.03125
         },
         {
           "id": "right",
@@ -372,8 +372,8 @@
           "height": 64.78125,
           "left": 121,
           "right": 199,
-          "top": 1381.109375,
-          "bottom": 1445.890625
+          "top": 1242.25,
+          "bottom": 1307.03125
         },
         {
           "id": "up",
@@ -381,8 +381,8 @@
           "height": 64.78125,
           "left": 215,
           "right": 293,
-          "top": 1381.109375,
-          "bottom": 1445.890625
+          "top": 1242.25,
+          "bottom": 1307.03125
         },
         {
           "id": "down",
@@ -390,8 +390,8 @@
           "height": 64.78125,
           "left": 27,
           "right": 105,
-          "top": 1461.890625,
-          "bottom": 1526.671875
+          "top": 1323.03125,
+          "bottom": 1387.8125
         },
         {
           "id": "action",
@@ -399,8 +399,8 @@
           "height": 64.78125,
           "left": 121,
           "right": 199,
-          "top": 1461.890625,
-          "bottom": 1526.671875
+          "top": 1323.03125,
+          "bottom": 1387.8125
         },
         {
           "id": "confirm",
@@ -408,8 +408,8 @@
           "height": 64.78125,
           "left": 215,
           "right": 293,
-          "top": 1461.890625,
-          "bottom": 1526.671875
+          "top": 1323.03125,
+          "bottom": 1387.8125
         },
         {
           "id": "canvas-game-start",
@@ -417,8 +417,8 @@
           "height": 52,
           "left": 27,
           "right": 293,
-          "top": 1542.671875,
-          "bottom": 1594.671875
+          "top": 1403.8125,
+          "bottom": 1455.8125
         },
         {
           "id": "canvas-game-pause",
@@ -426,8 +426,8 @@
           "height": 52,
           "left": 27,
           "right": 293,
-          "top": 1610.671875,
-          "bottom": 1662.671875
+          "top": 1471.8125,
+          "bottom": 1523.8125
         }
       ],
       "internalScroll": []
@@ -436,12 +436,12 @@
       "width": 390,
       "height": 844,
       "horizontalOverflow": 0,
-      "verticalOverflow": 681,
+      "verticalOverflow": 629,
       "canvas": {
         "left": 27,
         "right": 363,
-        "top": 956.828125,
-        "bottom": 1124.828125
+        "top": 904.640625,
+        "bottom": 1072.640625
       },
       "controls": [
         {
@@ -450,8 +450,8 @@
           "height": 48,
           "left": 27,
           "right": 187.40625,
-          "top": 550.1875,
-          "bottom": 598.1875
+          "top": 524.09375,
+          "bottom": 572.09375
         },
         {
           "id": "canvas-game-listen",
@@ -459,8 +459,8 @@
           "height": 52,
           "left": 39,
           "right": 351,
-          "top": 876.828125,
-          "bottom": 928.828125
+          "top": 824.640625,
+          "bottom": 876.640625
         },
         {
           "id": "left",
@@ -468,8 +468,8 @@
           "height": 64.78125,
           "left": 27,
           "right": 128.328125,
-          "top": 1180.828125,
-          "bottom": 1245.609375
+          "top": 1128.640625,
+          "bottom": 1193.421875
         },
         {
           "id": "right",
@@ -477,8 +477,8 @@
           "height": 64.78125,
           "left": 144.328125,
           "right": 245.65625,
-          "top": 1180.828125,
-          "bottom": 1245.609375
+          "top": 1128.640625,
+          "bottom": 1193.421875
         },
         {
           "id": "up",
@@ -486,8 +486,8 @@
           "height": 64.78125,
           "left": 261.65625,
           "right": 363,
-          "top": 1180.828125,
-          "bottom": 1245.609375
+          "top": 1128.640625,
+          "bottom": 1193.421875
         },
         {
           "id": "down",
@@ -495,8 +495,8 @@
           "height": 64.78125,
           "left": 27,
           "right": 128.328125,
-          "top": 1261.609375,
-          "bottom": 1326.390625
+          "top": 1209.421875,
+          "bottom": 1274.203125
         },
         {
           "id": "action",
@@ -504,8 +504,8 @@
           "height": 64.78125,
           "left": 144.328125,
           "right": 245.65625,
-          "top": 1261.609375,
-          "bottom": 1326.390625
+          "top": 1209.421875,
+          "bottom": 1274.203125
         },
         {
           "id": "confirm",
@@ -513,8 +513,8 @@
           "height": 64.78125,
           "left": 261.65625,
           "right": 363,
-          "top": 1261.609375,
-          "bottom": 1326.390625
+          "top": 1209.421875,
+          "bottom": 1274.203125
         },
         {
           "id": "canvas-game-start",
@@ -522,8 +522,8 @@
           "height": 52,
           "left": 27,
           "right": 187,
-          "top": 1342.390625,
-          "bottom": 1394.390625
+          "top": 1290.203125,
+          "bottom": 1342.203125
         },
         {
           "id": "canvas-game-pause",
@@ -531,8 +531,8 @@
           "height": 52,
           "left": 203,
           "right": 363,
-          "top": 1342.390625,
-          "bottom": 1394.390625
+          "top": 1290.203125,
+          "bottom": 1342.203125
         }
       ],
       "internalScroll": []
@@ -644,8 +644,10 @@
     }
   ],
   "sizes": {
-    "engine.js": 14972,
-    "proof.js": 640
+    "engine.js": 15000,
+    "proof.js": 640,
+    "windows-data.js": 8856,
+    "windows11.js": 5268
   },
   "pageErrors": [],
   "consoleErrors": [],

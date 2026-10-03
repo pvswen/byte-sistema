@@ -527,6 +527,9 @@ const canvasGameProgress = readStoredObject("byte-canvas-games-v1", {});
 function hasCanvasGame(categoryKey) {
   return ["windows", "word", "excel", "powerpoint"].includes(categoryKey || state.activeCategory);
 }
+function canvasContentVersion(categoryKey) {
+  return (categoryKey || state.activeCategory) === "windows" ? "windows-1" : "proof-1";
+}
 Object.values(moduleProgress).forEach(function (saved) {
   if (!saved || typeof saved !== "object") return;
   if (saved.page === "game" && saved.canvasStageVersion !== 1) saved.page = "crossword";
@@ -714,7 +717,8 @@ function moduleJourney(phase) {
   const questionProgress = questionsDone ? 1 : module.questions.length ? (state.questionsCompleted.length / module.questions.length) : 0;
   const wordsProgress = crosswordDone ? 1 : module.words.length ? (state.foundWords.length / module.words.length) : 0;
   const includesGame = hasCanvasGame();
-  const gameDone = Boolean(state.completed[moduleProgressKey()] || canvasGameProgress[moduleProgressKey()]?.done);
+  const gameProgress = canvasGameProgress[moduleProgressKey()];
+  const gameDone = Boolean(state.completed[moduleProgressKey()] || (gameProgress?.content === canvasContentVersion() && gameProgress.done));
   const percentage = Math.round((lessonProgress + questionProgress + wordsProgress + (includesGame && gameDone ? 1 : 0)) / (includesGame ? 4 : 3) * 100);
 
   const steps = [
@@ -3238,7 +3242,7 @@ function finishModule() {
     go("game");
     return;
   }
-  if (state.page === "game" && (!hasCanvasGame() || !canvasGameProgress[moduleProgressKey()]?.done)) return;
+  if (state.page === "game" && (!hasCanvasGame() || canvasGameProgress[moduleProgressKey()]?.content !== canvasContentVersion() || !canvasGameProgress[moduleProgressKey()]?.done)) return;
   state.completed[state.activeCategory + "-" + state.moduleIndex] = true;
   saveProgress();
   if (state.page === "crossword") state.finalTime = formatTime(elapsedTime());
@@ -3249,6 +3253,7 @@ function finishModule() {
 let canvasGameInstance = null;
 let canvasGameVisit = 0;
 let canvasGameKey = null;
+let canvasGameContent = null;
 let canvasGamePending = false;
 let canvasGamesCreated = 0;
 let canvasGamesDestroyed = 0;
@@ -3264,7 +3269,7 @@ function saveCanvasGames() {
 
 function persistCanvasSnapshot(key, snapshot) {
   const previous = canvasGameProgress[key];
-  canvasGameProgress[key] = { version: 1, content: "proof-1", done: Boolean(previous?.done), snapshot: snapshot };
+  canvasGameProgress[key] = { version: 1, content: canvasGameContent, done: Boolean(previous?.content === canvasGameContent && previous.done), snapshot: snapshot };
   saveCanvasGames();
 }
 
@@ -3279,26 +3284,29 @@ function disposeCanvasGame() {
     canvasGameInstance = null;
   }
   canvasGameKey = null;
+  canvasGameContent = null;
 }
 
 function canvasGameScreen() {
   const module = currentModule();
+  const windows = state.activeCategory === "windows";
   return layout(
     '<section class="canvas-game-screen" aria-labelledby="canvas-game-title">' +
       '<header class="canvas-game-header"><button id="canvas-game-exit" class="back-link" ' + action("go", ["modules"]) + '>' + sym("arrow_back") + ' Sair do jogo</button><h1 id="canvas-game-title">Jogo · ' + esc(module.topic.name) + '</h1><span id="canvas-game-phase">Preparação</span></header>' +
       '<div class="canvas-game-workspace"><aside class="canvas-game-guide">' +
         '<img class="canvas-game-byte" src="assets/images/characters/byte-mascot.webp" alt="Byte, seu companheiro de aprendizagem" width="112" height="112">' +
-        '<p id="canvas-game-instruction">Leve o quadrado até o alvo e pressione Enter para confirmar.</p>' +
-        '<p class="canvas-game-help">Setas ou WASD movem. Espaço age. Enter confirma. P ou Esc pausa.</p>' +
+        '<p id="canvas-game-instruction">' + (windows ? 'Recolha três pistas do tema e confirme no checkpoint.' : 'Leve o quadrado até o alvo e pressione Enter para confirmar.') + '</p>' +
+        '<p class="canvas-game-help">Setas ou WASD movem. Espaço ' + (windows ? 'pula' : 'age') + '. Enter confirma. P ou Esc pausa.</p>' +
         '<button id="canvas-game-listen" class="secondary-button" ' + action("listenCanvasGame", []) + '>' + sym("hearing") + ' Ouvir</button>' +
       '</aside><div class="canvas-game-play">' +
         '<canvas id="byte-game-canvas" width="640" height="320" tabindex="0" role="img" aria-label="Área de prática: um quadrado deve alcançar o alvo" aria-describedby="canvas-game-instruction canvas-game-status">Use as setas ou os botões para levar o quadrado ao alvo.</canvas>' +
         '<p id="canvas-game-status" role="status" aria-live="polite" aria-atomic="true">Preparando o jogo…</p>' +
         '<div id="canvas-game-controls" class="canvas-game-inputs" role="group" aria-label="Controles do jogo">' +
           [['left', 'Esquerda'], ['right', 'Direita'], ['up', 'Cima'], ['down', 'Baixo'], ['action', 'Ação'], ['confirm', 'Confirmar']].map(function (input) {
-            return '<button type="button" class="secondary-button" data-game-input="' + input[0] + '" aria-label="' + input[1] + '" disabled>' + input[1] + '</button>';
+            const label = windows && input[0] === 'action' ? 'Pular' : input[1];
+            return '<button type="button" class="secondary-button" data-game-input="' + input[0] + '" aria-label="' + label + '" disabled>' + label + '</button>';
           }).join('') +
-        '</div><div class="canvas-game-actions">' +
+        '</div><div id="canvas-game-question" class="canvas-game-question" role="group" aria-labelledby="canvas-game-question-prompt" hidden><h2 id="canvas-game-question-prompt" class="sr-only"></h2><div class="canvas-game-answers"></div></div><div class="canvas-game-actions">' +
           '<button id="canvas-game-start" class="primary" disabled ' + action("startCanvasGame", []) + '>Iniciar jogo</button>' +
           '<button id="canvas-game-pause" class="secondary-button" disabled ' + action("pauseCanvasGame", []) + '>Pausar</button>' +
           '<button id="canvas-game-skip" class="tertiary" hidden ' + action("skipCanvasGame", []) + '>Pular esta fase</button>' +
@@ -3313,6 +3321,8 @@ function updateCanvasControls(snapshot) {
   if (!start) return;
   const status = snapshot?.status;
   const running = status === "running";
+  const interaction = snapshot?.interaction;
+  const asking = interaction?.kind === "question";
   start.hidden = running;
   start.disabled = canvasGamePending || (!canvasGameInstance && !canvasLoadError);
   start.textContent = canvasLoadError ? "Tentar novamente" : status === "paused" ? "Retomar jogo" : "Iniciar jogo";
@@ -3325,10 +3335,34 @@ function updateCanvasControls(snapshot) {
     button.classList.toggle("primary", running && button.dataset.gameInput === "confirm");
     button.classList.toggle("secondary-button", !(running && button.dataset.gameInput === "confirm"));
   });
+  document.getElementById("canvas-game-controls").hidden = asking;
+  const question = document.getElementById("canvas-game-question");
+  const wasAsking = !question.hidden;
+  question.hidden = !asking;
+  if (asking) {
+    const stamp = JSON.stringify([snapshot.phaseId, interaction.prompt, interaction.options]);
+    const changed = question.dataset.stamp !== stamp;
+    const changedSelection = question.dataset.selected !== String(interaction.selected);
+    if (changed) {
+      question.dataset.stamp = stamp;
+      document.getElementById("canvas-game-question-prompt").textContent = interaction.prompt;
+      question.querySelector(".canvas-game-answers").innerHTML = interaction.options.map(function (option, index) {
+        return '<button type="button" data-game-answer="' + index + '" ' + action("answerCanvasGame", [index]) + '>' + String.fromCharCode(65 + index) + ' · ' + esc(option) + '</button>';
+      }).join("");
+    }
+    question.dataset.selected = String(interaction.selected);
+    question.querySelectorAll("[data-game-answer]").forEach(function (button, index) {
+      button.disabled = !running;
+      button.tabIndex = index === interaction.selected ? 0 : -1;
+      button.setAttribute("aria-pressed", String(index === interaction.selected));
+      button.className = running && index === interaction.selected ? "primary" : "secondary-button";
+    });
+    if (running && (changed || changedSelection)) question.querySelector('[data-game-answer="' + interaction.selected + '"]').focus({ preventScroll: true });
+  } else if (wasAsking && running) document.getElementById("byte-game-canvas").focus({ preventScroll: true });
   if (snapshot) {
     document.getElementById("canvas-game-phase").textContent = snapshot.phaseTitle || "Preparação";
-    document.getElementById("canvas-game-instruction").textContent = snapshot.instruction;
-    document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + snapshot.instruction);
+    document.getElementById("canvas-game-instruction").textContent = asking ? interaction.prompt : snapshot.instruction;
+    document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + (asking ? interaction.prompt : snapshot.instruction));
   }
 }
 
@@ -3337,15 +3371,18 @@ async function mountCanvasGame() {
   const visit = ++canvasGameVisit;
   const key = moduleProgressKey();
   const module = currentModule();
+  const windows = state.activeCategory === "windows";
+  const content = canvasContentVersion();
   const isCurrent = function () { return visit === canvasGameVisit && state.page === "game" && key === moduleProgressKey(); };
   canvasGamePending = true;
   canvasLoadError = "";
   updateCanvasControls(null);
   document.getElementById("canvas-game-status").textContent = "Preparando o jogo…";
+  let game;
   try {
     // file:// disallows browser ES module imports; report before causing a CORS error.
     if (location.protocol === "file:") throw new Error("Abra Byte por HTTP local para usar os jogos. A instrução está no README.");
-    const [engine, proof] = await Promise.all([import("./games/engine.js"), import("./games/proof.js")]);
+    const [engine, gameModule] = await Promise.all([import("./games/engine.js"), windows ? import("./games/windows11.js") : import("./games/proof.js")]);
     if (!isCurrent()) return;
     const style = getComputedStyle(document.body);
     const palette = {};
@@ -3353,18 +3390,21 @@ async function mountCanvasGame() {
     let lastWrite = performance.now();
     let previousUI = "";
     const saved = canvasGameProgress[key];
+    game = windows ? gameModule.createWindowsGame(module, { palette: palette }) : { phases: gameModule.createProofPhases(module) };
     canvasGameKey = key;
+    canvasGameContent = content;
     canvasGameInstance = engine.createEngine({
       canvas: document.getElementById("byte-game-canvas"), controls: document.getElementById("canvas-game-controls"),
-      phases: proof.createProofPhases(module), calm: motionIsReduced() || document.body.dataset.calm === "1", palette: palette,
-      saved: saved?.version === 1 && saved.content === "proof-1" && !saved.done ? saved.snapshot : null,
+      phases: game.phases, extension: game.extension, spriteUrl: game.spriteUrl,
+      calm: motionIsReduced() || document.body.dataset.calm === "1", palette: palette,
+      saved: saved?.version === 1 && saved.content === content && !saved.done ? saved.snapshot : null,
       isInputBlocked: function () { return state.speaking; },
       onEvent: function (message) {
-        if (isCurrent()) document.getElementById("canvas-game-status").textContent = String(message);
+        if (isCurrent()) document.getElementById("canvas-game-status").innerHTML = (String(message).startsWith("Muito bem!") ? sym("check_circle", "canvas-game-event-icon") : "") + '<span>' + esc(String(message)) + '</span>';
       },
       onProgress: function (snapshot) {
         if (!isCurrent()) return;
-        const stamp = snapshot.status + ":" + snapshot.phaseIndex + ":" + snapshot.attempts;
+        const stamp = snapshot.status + ":" + snapshot.phaseIndex + ":" + snapshot.attempts + ":" + JSON.stringify([snapshot.interaction, snapshot.extra]);
         if (stamp !== previousUI) {
           previousUI = stamp;
           updateCanvasControls(snapshot);
@@ -3378,14 +3418,14 @@ async function mountCanvasGame() {
       onComplete: function (snapshot) {
         if (!isCurrent()) return;
         canvasLastCompleted = snapshot;
-        canvasGameProgress[key] = { version: 1, content: "proof-1", done: true, snapshot: snapshot };
+        canvasGameProgress[key] = { version: 1, content: content, done: true, snapshot: snapshot };
         saveCanvasGames();
         finishModule();
       }
     });
     canvasGamesCreated++;
     const instance = canvasGameInstance;
-    await instance.ready;
+    await Promise.all([instance.ready, game.ready]);
     if (!isCurrent() || instance !== canvasGameInstance) return;
     canvasGamePending = false;
     updateCanvasControls(instance.getSnapshot());
@@ -3397,7 +3437,7 @@ async function mountCanvasGame() {
       canvasLastDisposed = canvasGameInstance.getSnapshot();
       canvasGamesDestroyed++;
       canvasGameInstance = null;
-    }
+    } else game?.extension?.destroy();
     canvasGamePending = false;
     canvasLoadFailures++;
     canvasLoadError = String(error.message || error);
@@ -3411,7 +3451,14 @@ function startCanvasGame() {
   if (!canvasGameInstance) { mountCanvasGame(); return; }
   canvasGameInstance.start();
   updateCanvasControls(canvasGameInstance.getSnapshot());
-  document.getElementById("byte-game-canvas").focus({ preventScroll: true });
+  const interaction = canvasGameInstance.getSnapshot().interaction;
+  const focus = interaction?.kind === "question" ? document.querySelector('[data-game-answer="' + interaction.selected + '"]') : document.getElementById("byte-game-canvas");
+  focus?.focus({ preventScroll: true });
+}
+
+function answerCanvasGame(index) {
+  if (state.speaking || state.page !== "game" || !Number.isInteger(index) || index < 0 || index > 3) return;
+  canvasGameInstance?.interact("answer:" + index);
 }
 
 function pauseCanvasGame() {
@@ -3428,7 +3475,7 @@ function skipCanvasGame() {
   if (state.speaking || state.page !== "game") return;
   if (canvasGameInstance) { canvasGameInstance.skip(); return; }
   if (canvasGamePending || canvasLoadFailures < 3) return;
-  canvasGameProgress[moduleProgressKey()] = { version: 1, content: "proof-1", done: true, reason: "unavailable" };
+  canvasGameProgress[moduleProgressKey()] = { version: 1, content: canvasContentVersion(), done: true, reason: "unavailable" };
   saveCanvasGames();
   finishModule();
 }
@@ -3938,6 +3985,12 @@ function voicePageContent(page) {
     return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Toque na primeira e na última letra, ou deslize em linha reta. Procure nas linhas, colunas e diagonais, nos dois sentidos. No teclado, mova com as setas, marque o início e o fim com Enter ou Espaço e cancele com Esc. Toque em uma palavra da lista para ver sua dica." };
   }
   if (page === "game") {
+    if (state.activeCategory === "windows") {
+      const snapshot = canvasGameInstance?.getSnapshot();
+      const question = snapshot?.interaction;
+      const text = question?.kind === "question" ? question.prompt + " " + question.options.map(function (option, index) { return "Opção " + String.fromCharCode(65 + index) + ": " + option + "."; }).join(" ") : (snapshot?.instruction || "Recolha três pistas de " + module.topic.name + " e confirme no checkpoint.") + " Use as setas ou W A S D para mover, Espaço para pular e Enter para confirmar.";
+      return { id: "windows-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (question ? "question" : "route"), text: text + " P ou Escape pausa. Você pode sair quando quiser." };
+    }
     return { id: "canvas-game-" + scope, text: "Prática dos controles para " + module.topic.name + ". Leve o quadrado até o alvo usando as setas, W A S D ou os botões na tela. Pressione Enter para confirmar. P ou Escape pausa a prática. Você pode ouvir a instrução e sair quando quiser." };
   }
   if (page === "complete") {
