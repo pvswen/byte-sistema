@@ -523,12 +523,26 @@ const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
 const moduleProgress = readStoredObject("byte-module-progress", {});
 const moduleStages = ["lesson", "activity", "crossword"];
+let migratedProgress = false;
 Object.values(moduleProgress).forEach(function (saved) {
   if (!saved || typeof saved !== "object") return;
-  if (saved.page === "game") saved.page = "crossword";
-  delete saved.gameStep;
-  delete saved.gameSolved;
+  if (saved.page === "game") { saved.page = "crossword"; migratedProgress = true; }
+  ["gameStep", "gameSolved", "canvasStageVersion", "finalTime"].forEach(function (key) {
+    if (Object.prototype.hasOwnProperty.call(saved, key)) { delete saved[key]; migratedProgress = true; }
+  });
 });
+try {
+  // Discard data from removed stages while retaining lessons, answers and words.
+  Array.from({ length: localStorage.length }, function (_, index) { return localStorage.key(index); }).forEach(function (key) {
+    if (/^byte-.*(?:games?|python|pyodide)(?:-|$)/i.test(key)) localStorage.removeItem(key);
+  });
+  const active = readStoredObject("byte-active-module", null);
+  if (active?.page === "game") {
+    delete active.page;
+    localStorage.setItem("byte-active-module", JSON.stringify(active));
+  }
+  if (migratedProgress) localStorage.setItem("byte-module-progress", JSON.stringify(moduleProgress));
+} catch (_) { /* Migration still applies for this session if storage is unavailable. */ }
 const savedBrowse = readStoredObject("byte-browse", {});
 let progressModuleKey = null;
 const state = {

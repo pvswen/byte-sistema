@@ -37,7 +37,7 @@ As células do caça-palavras mantêm a geometria necessária à grade 10×10. A
 
 ## 2. Reservar o espaço do Byte em cada tela
 
-Usar uma área própria no layout, com um mascote principal visível por tela. O balão fica próximo ao Byte e dentro dessa área, sem cobrir imagens relevantes, instruções, respostas ou controles. Ilustrações didáticas dos simuladores não devem ser removidas por essa regra.
+Usar uma área própria no layout, com um mascote principal visível por tela. O balão fica próximo ao Byte e dentro dessa área, sem cobrir imagens relevantes, instruções, respostas ou controles. Imagens educativas das lições devem permanecer visíveis.
 
 Os tamanhos abaixo são faixas de largura propostas. Nos desktops compactos, reduzir primeiro o espaço ornamental e o tamanho do mascote dentro da faixa; preservar leitura e interação.
 
@@ -50,7 +50,6 @@ Os tamanhos abaixo são faixas de largura propostas. Nos desktops compactos, red
 | Modules | Junto ao título e à orientação da área; 72–96 px. | Separar filtros, início da atividade e paginação; paginação com tratamento secundário. |
 | Lesson | No painel de explicação; 96–120 px. | Alinhar anterior/próximo e preservar o espaço de leitura da lição. |
 | Activity | No painel “1. Observe com calma”; 96–120 px. | Uniformizar A–D; separar respostas, “Ouvir alternativas” e avanço. |
-| Game | No painel de orientação à esquerda; 96–120 px. | Manter aproximadamente 31/69 entre orientação e jogo; controles não invadem a área de arraste. |
 | Crossword | Junto às instruções, fora da grade; 96–120 px. | Agrupar ações externas sem apertar nem cobrir a grade. |
 | Complete | Ao lado do resumo; 120–160 px. | Destacar a continuidade e manter as demais ações secundárias. |
 | Settings | Próximo ao cabeçalho do painel; 72–96 px. | Regularizar espaçamento de abas, escolhas, ajustes e teste de voz. |
@@ -101,7 +100,7 @@ Usar o estado de reprodução já fornecido pelo controlador de voz. O clique em
 1. **Fundação:** definir espaçamentos dos controles, área reservada do Byte, tokens de movimento e estados visuais de fala. Consultar apenas trechos necessários do código; não ler `memoria.md` integralmente nem repetir inspeções já realizadas.
 2. **Bloco A — welcome, home, profile, tutorial:** aplicar o sistema de botões e a composição inicial do mascote.
 3. **Bloco B — lesson, activity:** preservar a hierarquia de leitura e estabilizar respostas, dicas, áudio e avanço.
-4. **Bloco C — game, crossword, complete:** preservar as áreas de interação, a grade e os espaços dos controles durante todos os estados.
+4. **Bloco C — crossword, complete:** preservar a grade e os espaços dos controles durante todos os estados.
 5. **Bloco D — modules, adult, settings:** revisar filtros, paginação, escolhas de conforto e todos os painéis de voz.
 6. **Fechamento:** consolidar regras duplicadas afetadas pelo trabalho, retirar overrides que deixaram de ser necessários e registrar até 10 linhas datadas em `memoria.md`.
 

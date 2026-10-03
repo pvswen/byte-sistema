@@ -73,7 +73,6 @@ async function main() {
       const expected = baseline.categories.find(item => item.key === category.key).modules.find(item => item.id === module.id);
       assert.ok(expected, "Módulo esperado: " + module.id);
       assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(module)).digest("hex"), expected.hash, "Conteúdo pedagógico preservado: " + module.id);
-      assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify({ ...module, gameType: expected.excludedGameType })).digest("hex"), expected.legacyHash, "Projeção anterior auditada: " + module.id);
       assert.strictEqual(module.lessons.length, 3);
       assert.strictEqual(module.questions.length, 16);
       assert.strictEqual(module.words.length, 5);
@@ -83,11 +82,6 @@ async function main() {
       }
     }
     assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(catalog)).digest("hex"), baseline.hash, "Ordem e conteúdo do catálogo preservados");
-    const legacyCatalog = catalog.map(category => ({ ...category, modules: category.modules.map(module => {
-      const expected = baseline.categories.find(item => item.key === category.key).modules.find(item => item.id === module.id);
-      return { ...module, gameType: expected.excludedGameType };
-    }) }));
-    assert.strictEqual(crypto.createHash("sha256").update(JSON.stringify(legacyCatalog)).digest("hex"), baseline.legacyCatalogHash, "Catálogo anterior reconstruído; somente gameType excluído");
     assert.deepStrictEqual(await page.evaluate(() => categories.flatMap(category => category.modules.filter(module => Object.prototype.hasOwnProperty.call(module, "game")).map(module => module.id))), [], "Jogos removidos de todos os módulos");
     assert.deepStrictEqual(await page.evaluate(() => Object.keys(state).filter(key => /^game/i.test(key))), [], "Estado de jogos removido");
 

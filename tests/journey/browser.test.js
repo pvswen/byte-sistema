@@ -36,6 +36,7 @@ async function main() {
     assert.strictEqual(await page.evaluate(() => { finishModule(); return Boolean(state.completed["computer-0"]); }), false);
     assert.deepStrictEqual(await page.evaluate(() => Object.keys(state).filter(key => /^game/i.test(key))), [], "Sem estado de jogos");
     assert.strictEqual(await page.evaluate(() => typeof gameAction), "undefined", "Ações de jogos removidas");
+    assert.deepStrictEqual(await page.evaluate(() => [typeof window.byteGameDiagnostics, document.querySelectorAll('#byte-game-canvas, [data-game-input]').length]), ["undefined", 0], "Motor e controles dos jogos removidos");
     await page.evaluate(() => { setLessonStep(2); nextLesson(); });
     assert.strictEqual(await page.evaluate(() => state.page), "lesson", "última aba não libera as anteriores");
     await page.evaluate(() => { nextLesson(); nextLesson(); nextLesson(); });
@@ -106,6 +107,47 @@ async function main() {
       const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem("byte-module-progress"))["computer-1"]);
       assert.strictEqual(persisted.page, "crossword", "Rota migrada gravada no armazenamento");
       assert.ok(!Object.keys(persisted).some(key => /^game/i.test(key)), "Campos antigos de jogos eliminados ao salvar");
+    }
+    // Canvas and Python saves are discarded while each learning stage is retained.
+    for (const wordCount of [2, 5]) {
+      const retained = await page.evaluate(count => {
+        const module = categories.find(category => category.key === "windows").modules[0];
+        const progress = JSON.parse(localStorage.getItem("byte-module-progress"));
+        progress["windows-0"] = {
+          lessons: [0, 1, 2], questions: module.questions.map((_, index) => index),
+          lessonIndex: 2, questionIndex: 15, page: "game", canvasStageVersion: 1,
+          finalTime: "02:41", foundWords: module.words.slice(0, count), round: 1
+        };
+        localStorage.setItem("byte-module-progress", JSON.stringify(progress));
+        localStorage.setItem("byte-active-module", JSON.stringify({ categoryKey: "windows", index: 0, page: "game" }));
+        for (const key of ["byte-canvas-games-v1", "byte-game-progress", "byte-python-progress", "byte-pyodide-cache"]) {
+          localStorage.setItem(key, JSON.stringify({ "windows-0": { version: 1, content: "windows-1", done: false, snapshot: { phaseIndex: 1 } } }));
+        }
+        localStorage.setItem("byte-settings", JSON.stringify({ sound: true, music: false, volume: .43, reduceMotion: true, visualDensity: "normal" }));
+        return { completed: localStorage.getItem("byte-completed"), computerProgress: progress["computer-1"] };
+      }, wordCount);
+      await page.reload();
+      const sanitized = await page.evaluate(() => {
+        const progress = JSON.parse(localStorage.getItem("byte-module-progress"));
+        return {
+          progress: progress["windows-0"], computerProgress: progress["computer-1"], active: JSON.parse(localStorage.getItem("byte-active-module")),
+          removedKeys: ["byte-canvas-games-v1", "byte-game-progress", "byte-python-progress", "byte-pyodide-cache"].map(key => localStorage.getItem(key)),
+          completed: localStorage.getItem("byte-completed"), intro: localStorage.getItem("byte-intro-done"), tutorial: localStorage.getItem("byte-tutorial-done"),
+          preferences: [state.sound, state.music, state.volume, state.reduceMotion]
+        };
+      });
+      assert.deepStrictEqual(sanitized.removedKeys, [null, null, null, null], "Armazenamentos Canvas e Python eliminados ao iniciar");
+      assert.strictEqual(sanitized.progress.page, "crossword", "Rota Canvas convertida antes de retomar");
+      assert.deepStrictEqual(sanitized.active, { categoryKey: "windows", index: 0 }, "Missão ativa elimina a rota antiga antes de retomar");
+      assert.ok(!["gameStep", "gameSolved", "canvasStageVersion", "finalTime"].some(key => Object.prototype.hasOwnProperty.call(sanitized.progress, key)), "Campos da etapa removida não permanecem no progresso");
+      assert.deepStrictEqual(sanitized.computerProgress, retained.computerProgress, "Progresso de outro módulo preservado");
+      assert.strictEqual(sanitized.completed, retained.completed, "Conclusões anteriores preservadas");
+      assert.deepStrictEqual([sanitized.intro, sanitized.tutorial, ...sanitized.preferences], ["1", "1", true, false, .43, true], "Tutorial e preferências preservados");
+      await page.evaluate(() => resumeSession());
+      assert.deepStrictEqual(await page.evaluate(() => [state.page, state.lessonsCompleted.length, state.questionsCompleted.length, state.foundWords.length, state.round]), ["crossword", 3, 16, wordCount, 1], "Retoma o aprendizado anterior ao Canvas");
+      assert.deepStrictEqual(await unlocked(), [true, true, true], "Aplicativo retoma com três etapas");
+      await page.evaluate(() => finishModule());
+      assert.deepStrictEqual(await page.evaluate(() => [state.page, Boolean(state.completed["windows-0"])]), wordCount === 5 ? ["complete", true] : ["crossword", false], "Conclui diretamente somente com cinco palavras");
     }
     // Invalid/duplicate persisted indices cannot satisfy the prerequisites.
     await page.evaluate(() => {
