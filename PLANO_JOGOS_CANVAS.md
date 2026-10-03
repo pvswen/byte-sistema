@@ -2,7 +2,7 @@
 
 02/10/2026. Pedido vigente: jogos em JavaScript puro, ES modules e Canvas 2D, sem dependências ou bundler. Este plano substitui a proposta anterior, removida a pedido de Pedro.
 
-**Estado:** Blocos 0–3 concluídos; próximo: Bloco 4 — Excel 365. Pedro solicitou os Blocos 2 e 3 na mesma retomada, com commits separados. Branch: `codex/jogos-educativos-canvas`. Cada bloco mantém validação, registro e commit separados. Não pedir confirmação para começar os blocos já solicitados.
+**Estado:** Blocos 0–4 concluídos; próximo: Bloco 5 — PowerPoint 365, já solicitado junto ao Bloco 4 nesta retomada. Branch: `codex/jogos-educativos-canvas`. Cada bloco mantém validação, registro e commit separados. Não pedir confirmação para começar os blocos já solicitados.
 
 ## Escopo e conteúdo
 
@@ -48,7 +48,7 @@ Cada fase deve ensinar o tema real do módulo, usando `module.topic`, `stageInde
 | 1 — Motor e integração — concluído | `games/engine.js` (14.972 bytes); casca com Byte, Canvas e ações Pausar/Ouvir/Pular; fase mínima (640 bytes) após caça-palavras nos quatro aplicativos. | Jogos: 9 grupos/6 layouts, entrada, pausa, retomada, conclusão, descarte e cargas tardias. Desktop 66/mobile 77 layouts, voz unit/browser, jornada e caça-palavras OK. `bloco 1: motor de jogos + integração` |
 | 2 — Windows 11 — concluído | `games/windows11.js` (5.268 bytes), `windows-data.js` (8.856 bytes), três fases para os 30 módulos; sprites locais. Motor compartilhado (15.000 bytes) com física, extensões e perguntas. | 90 percursos físicos e 270 respostas incorretas, seis layouts de pergunta, checkpoints/retomada/voz/descarte/importação tardia; regressões de jogos, desktop/mobile, voz, jornada e caça-palavras OK. `bloco 2: jogo Windows 11` |
 | 3 — Word 365 — concluído | `games/word365.js` (6.806 bytes), `word-data.js` (8.341 bytes), três fases nos 30 módulos, documento-alvo e ferramentas com requisitos do tema; motor preservado em 15.000 bytes. | 90 documentos-alvo, 270 erros, 90 saltos de fase, seleção antes de formatação, coletas/checkpoint/documento/tempo retomados, seis layouts e voz/toque/descarte. Regressões compartilhadas, Windows, desktop/mobile e voz OK. `bloco 3: jogo Word 365` |
-| 4 — Excel 365 | `games/excel365.js` e dados. Grade com movimento discreto, respostas verificáveis e desfazer ilimitado. | Testes de células, valores, soluções, desfazer, checkpoint e conclusão. `bloco 4: jogo Excel 365` |
+| 4 — Excel 365 — concluído | `games/excel365.js` (9.550 bytes), `excel-data.js` (4.711 bytes), 30 módulos/90 fases. Grade com movimento discreto, respostas verificáveis e desfazer ilimitado; motor preservado em 15.000 bytes. | 90 soluções/replays, células/linhas/colunas/somas reais, 400 undos consecutivos, retomada, 270 erros/90 saltos, voz/toque e seis layouts. Regressões compartilhadas/Windows/Word/desktop/mobile/voz OK. `bloco 4: jogo Excel 365` |
 | 5 — PowerPoint 365 | `games/powerpoint365.js` e dados. Plataforma com montagem em sequência, reutilizando física do motor. | Testes de ordem, ferramentas do tema, fases e ausência de física duplicada. `bloco 5: jogo PowerPoint 365` |
 | 6 — Fechamento | Remover apenas código/CSS/dados/testes antigos órfãos; consolidar regras; conferir todos os IDs, limites de JS e licenças. | Tamanhos exigidos, conforto, voz desligada/manual/automática, contraste, navegação rápida sem jogo/áudio fantasma. Sintaxe, diff, desktop/mobile/games/voz unit/browser. Commit final. |
 

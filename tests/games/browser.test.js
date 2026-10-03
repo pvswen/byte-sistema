@@ -57,7 +57,7 @@ async function newSession(browser, { viewport = { width: 1280, height: 720 }, ha
 }
 
 // Exercise the app's real prerequisite gates; do not replace finishModule or the engine.
-async function openGame(page, category = "excel", index = 0, elapsedSeconds = 0) {
+async function openGame(page, category = "powerpoint", index = 0, elapsedSeconds = 0) {
   await page.evaluate(({ category, index, elapsedSeconds }) => {
     openModule(category, index);
     const module = currentModule();
@@ -107,14 +107,14 @@ async function checkGatesAndLazyLoading(browser) {
   page.on("request", request => { if (/\/games\//.test(request.url())) requests.push(request.url()); });
   try {
     assert.deepStrictEqual(await page.evaluate(() => performance.getEntriesByType("resource").filter(entry => /\/games\//.test(entry.name)).map(entry => entry.name)), [], "A página inicial não carrega os jogos");
-    await page.evaluate(() => { openModule("excel", 0); go("game", { skipNarration: true }); });
+    await page.evaluate(() => { openModule("powerpoint", 0); go("game", { skipNarration: true }); });
     assert.strictEqual(await page.evaluate(() => state.activeCategory), "computer", "Primeiro módulo continua obrigatório");
     assert.notStrictEqual(await screen(page), "game");
     assert.strictEqual(await page.locator(".macro-step-pill").count(), 3, "Computador conserva três etapas");
     await page.evaluate(() => {
       state.completed["computer-0"] = true;
       saveProgress();
-      openModule("excel", 0);
+      openModule("powerpoint", 0);
       go("game", { skipNarration: true });
     });
     assert.strictEqual(await screen(page), "lesson", "Jogo bloqueado antes das lições");
@@ -135,12 +135,12 @@ async function checkGatesAndLazyLoading(browser) {
     await openGame(page);
     assert.ok(requests.length > 0, "Importação dinâmica somente ao abrir a tela");
     assert.strictEqual(await page.locator(".macro-step-pill").count(), 4, "Aplicativos recebem a quarta etapa");
-    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["excel-0"])), false, "Caça-palavras não conclui o aplicativo antes do jogo");
+    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["powerpoint-0"])), false, "Caça-palavras não conclui o aplicativo antes do jogo");
     assert.strictEqual((await snapshot(page)).status, "ready", "Fase não começa automaticamente");
     assert.strictEqual((await snapshot(page)).activeLoop, false);
     await page.locator("#canvas-game-exit").click();
     await assertDisposed(page);
-    for (const category of ["windows", "word", "powerpoint"]) {
+    for (const category of ["windows", "word", "excel"]) {
       await openGame(page, category);
       assert.strictEqual(await page.locator(".macro-step-pill").count(), 4);
       await page.locator("#canvas-game-exit").click();
@@ -164,11 +164,11 @@ async function checkGatesAndLazyLoading(browser) {
 async function checkInputPauseResumeAndCompletion(browser) {
   const { context, page } = await newSession(browser, { holdSpeech: true });
   try {
-    await openGame(page, "excel", 0, 83);
+    await openGame(page, "powerpoint", 0, 83);
     const crosswordTime = await page.evaluate(() => state.finalTime);
     assert.strictEqual(crosswordTime, "01:23", "Tempo do caça-palavras capturado antes do jogo");
     assert.deepStrictEqual(await page.evaluate(() => {
-      const progress = JSON.parse(localStorage.getItem("byte-module-progress"))["excel-0"];
+      const progress = JSON.parse(localStorage.getItem("byte-module-progress"))["powerpoint-0"];
       return [progress.canvasStageVersion, progress.finalTime];
     }), [1, crosswordTime], "Tempo persiste junto à versão da etapa Canvas");
     const canvas = page.locator("#byte-game-canvas");
@@ -267,12 +267,12 @@ async function checkInputPauseResumeAndCompletion(browser) {
     await page.locator("#canvas-game-skip").click();
     if (await screen(page) === "game") await page.locator("#canvas-game-start").click();
     await page.waitForFunction(() => state.page === "complete");
-    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["excel-0"])), true, "Pular usa a conclusão central do módulo");
+    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["powerpoint-0"])), true, "Pular usa a conclusão central do módulo");
     assert.strictEqual(await page.locator(".completion-time strong").innerText(), crosswordTime, "Conclusão conserva o tempo do caça-palavras após recarregar");
     await assertDisposed(page);
     check("Três tentativas por ação, ajuda textual, pular e conclusão central");
 
-    await openGame(page, "excel", 1);
+    await openGame(page, "powerpoint", 1);
     await startGame(page);
     await page.keyboard.down("ArrowRight");
     try { await page.waitForFunction(() => window.byteGameDiagnostics().snapshot.player.x >= 550, null, { timeout: 9000 }); }
@@ -282,7 +282,7 @@ async function checkInputPauseResumeAndCompletion(browser) {
     const result = await diagnostics(page);
     assert.strictEqual(result.lastCompleted?.status, "complete", "Motor confirmou a fase");
     assert.strictEqual(result.lastCompleted?.activeLoop, false, "Fase concluída não mantém RAF");
-    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["excel-1"])), true, "Última fase usa finishModule automaticamente");
+    assert.strictEqual(await page.evaluate(() => Boolean(state.completed["powerpoint-1"])), true, "Última fase usa finishModule automaticamente");
     await assertDisposed(page);
     check("Objetivo pelo teclado, confirmação, ausência de loop após sucesso");
   } finally { await context.close(); }
@@ -296,7 +296,7 @@ async function checkLateImport(browser) {
   try {
     const loaded = page.waitForResponse(response => /\/games\/engine\.js(?:\?|$)/.test(response.url()));
     await page.evaluate(() => {
-      openModule("excel", 0);
+      openModule("powerpoint", 0);
       const module = currentModule();
       state.lessonsCompleted = module.lessons.map((_, index) => index);
       state.questionsCompleted = module.questions.map((_, index) => index);
