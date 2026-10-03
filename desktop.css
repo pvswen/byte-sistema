@@ -3672,6 +3672,295 @@
   .crossword-panel-col .crossword-actions > button { min-height: 48px; height: auto; padding: 8px 10px; font-size: var(--text-secondary); }
   .crossword-keyboard-help { margin: 0; text-align: left; font-size: var(--text-secondary); line-height: 1.35; }
 
+  /* Bloco 2: Welcome e Profile */
+  #app .shell.page-shell-welcome {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    position: relative;
+  }
+  #app .page-shell-welcome .desktop-toolbar { grid-column: 1; justify-content: flex-end; }
+  #app .shell.page-shell-welcome .topbar {
+    position: absolute; top: 97px; left: 17px; width: 72px;
+    padding: 0 !important; background: transparent; border: 0; box-shadow: none;
+  }
+  #app .shell.page-shell-welcome .topbar .brand { padding: 0; min-height: var(--control-min-size); }
+  #app .shell.page-shell-welcome .topbar .brand-logo { width: 64px !important; height: 28px !important; }
+  #app .page-shell-welcome main#main-content { grid-column: 1; grid-row: 1; }
+  #app .page-welcome .welcome-card-modern {
+    padding: 8px !important; min-height: 0; height: 100%;
+  }
+  #app .page-welcome .welcome-desktop-grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    gap: 8px !important; height: 100%; min-height: 0;
+  }
+  #app .page-welcome .welcome-left-col {
+    grid-template-rows: auto minmax(0, 1fr); gap: 8px; height: 100%; min-height: 0;
+  }
+  #app .page-welcome .welcome-right-col {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px;
+    height: 100%; min-height: 0;
+  }
+  #app .page-welcome .welcome-hero-zone {
+    display: grid !important; grid-template-columns: 72px minmax(0, 1fr) !important;
+    height: auto; gap: 8px !important; align-items: center !important;
+    justify-content: stretch !important; margin: 0 !important;
+  }
+  #app .page-welcome .welcome-mascot-pod {
+    --byte-size-screen: 72px;
+    width: 72px !important; height: calc(80px + var(--control-min-size));
+    padding: 0; margin: 0 !important; align-self: start;
+    justify-content: flex-start !important;
+  }
+  #app .page-welcome .welcome-mascot-avatar { width: 72px !important; height: 72px !important; }
+  #app .page-welcome .welcome-dialog-bubble {
+    display: grid !important; grid-template-columns: minmax(0, 1fr);
+    width: 100% !important; min-width: 0; margin: 0 !important;
+    padding: 6px; gap: 4px; text-align: left;
+  }
+  #app .page-welcome .welcome-dialog-bubble h1 { font-size: 20px; line-height: 1.2; margin: 0; }
+  #app .page-welcome .welcome-dialog-text { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-welcome .dialog-bubble-tail { display: none; }
+  #app .page-welcome .welcome-bubble-listen-btn {
+    display: flex !important; flex-direction: row !important;
+    padding: 4px 6px; width: 100% !important; margin: 4px 0 0 !important;
+  }
+  #app .page-welcome .welcome-routine-container {
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px;
+    min-height: 0; height: 100%; margin: 0;
+  }
+  #app .page-welcome .welcome-routine-title { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-welcome .welcome-routine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: minmax(0, 1fr); height: 100%; gap: 6px !important;
+  }
+  #app .page-welcome .routine-card {
+    display: grid; grid-template-rows: 28px minmax(0, 1fr);
+    align-content: start; align-items: start; min-height: 0;
+    padding: 6px; gap: 4px; border-radius: 12px;
+  }
+  #app .page-welcome .routine-badge { top: 6px; right: 6px; width: 22px; height: 22px; }
+  #app .page-welcome .routine-icon-box { width: 28px; height: 28px; padding: 0; }
+  #app .page-welcome .routine-info b { display: block; font-size: 17px; line-height: 1.4; margin: 0; }
+  #app .page-welcome .routine-info p {
+    display: block !important; font-size: 18px; line-height: 1.4; margin: 4px 0 0;
+  }
+  #app .page-welcome .welcome-comfort-zone {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0; padding: 6px; gap: 8px;
+  }
+  #app .page-welcome .comfort-zone-header h2 {
+    font-size: clamp(20px, 3vh, 24px); line-height: 1.2; margin: 0 0 4px;
+  }
+  #app .page-welcome .comfort-zone-header p { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-welcome .voice-cards-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px !important;
+    margin: 0; min-height: 0;
+  }
+  #app .page-welcome .voice-option-card {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr);
+    min-width: 0; min-height: 0; padding: 4px; gap: 6px;
+  }
+  #app .page-welcome .voice-option-icon, #app .page-welcome .voice-option-icon .sym { width: 24px; height: 24px; }
+  #app .page-welcome .voice-option-text { min-width: 0; }
+  #app .page-welcome .voice-option-text b { margin: 0; }
+  #app .page-welcome .voice-option-text small { display: block; }
+  #app .page-welcome .voice-arrow { display: none; }
+  #app .page-welcome .welcome-music-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0; padding: 6px; margin: 0; gap: 4px 8px;
+  }
+  #app .page-welcome .music-row-label, #app .page-welcome .music-row-label > div { display: contents; }
+  #app .page-welcome .music-row-label .music-icon { display: none; }
+  #app .page-welcome .music-row-label b { grid-column: 1; grid-row: 1; font-size: 17px; line-height: 1.4; }
+  #app .page-welcome .music-row-label small { grid-column: 1 / -1; grid-row: 2; font-size: 16px; line-height: 1.4; }
+  #app .page-welcome .welcome-music-row .toggle { grid-column: 2; grid-row: 1; padding: 4px 6px; min-width: 0; }
+  #app .page-welcome .welcome-start-btn { padding: 4px 6px; gap: 6px; }
+  #app .page-welcome .welcome-start-btn .sym { width: 24px; height: 24px; }
+  #app .page-profile .profile-card { padding: 8px !important; }
+  #app .page-profile .profile-desktop-grid {
+    grid-template-columns: minmax(0, .46fr) minmax(0, .54fr);
+    gap: 8px !important;
+  }
+  #app .page-profile .profile-left-col {
+    grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; padding: 8px;
+  }
+  #app .page-profile .profile-left-col > h1 { font-size: 24px; line-height: 1.2; margin: 0; }
+  #app .page-profile .profile-left-col > p { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-profile .profile-mascot-zone {
+    --byte-size-screen: 72px;
+    display: grid !important; grid-template-rows: 72px auto;
+    height: 100%; min-height: 0; padding: 8px; gap: 8px;
+    align-content: center; align-items: center !important; justify-content: stretch !important;
+  }
+  #app .page-profile .profile-mascot { width: 72px !important; height: 72px !important; }
+  #app .page-profile .profile-speech-bubble {
+    width: 100% !important; min-width: 0; margin: 0 !important; padding: 6px;
+    font-size: 18px; line-height: 1.4; gap: 8px;
+  }
+  #app .page-profile .profile-speech-bubble b { font-size: 18px; line-height: 1.4; }
+  #app .page-profile .profile-speech-bubble::before { display: none; }
+  #app .page-profile .mascot-listen-pill {
+    flex-direction: row !important; width: 100% !important; padding: 4px 6px;
+  }
+  #app .page-profile .profile-right-col { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+  #app .page-profile .level-list { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #app .page-profile .level-choice { min-width: 0; padding: 6px; gap: 6px; }
+  #app .page-profile .level-choice .sym.profile-icon { width: 24px; height: 24px; flex-basis: 24px; }
+  #app .page-profile .profile-choice-icon { width: 20px; height: 20px; }
+  #app .page-profile .profile-note { font-size: 16px; line-height: 1.4; margin: 0; }
+
+  /* Bloco 2: Home */
+  #app .page-home .home-dashboard {
+    height: 100%; min-height: 0; min-width: 0;
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 54px auto auto minmax(0, 1.56fr) minmax(0, 1fr) auto auto;
+    gap: 4px; overflow: visible;
+  }
+  #app .page-home :is(.home-greeting, .home-feature, .home-feature-copy,
+      .home-paths, .home-path-grid, .home-section-heading, .home-summary,
+      .home-summary > div, .home-footer) { display: contents !important; }
+  #app .page-home .home-greeting > div {
+    grid-column: 1 / 9; grid-row: 1;
+    min-width: 0; display: flex; flex-wrap: wrap;
+    align-content: center; align-items: baseline; gap: 0 4px;
+  }
+  #app .page-home .home-greeting .eyebrow {
+    font-size: 16px !important; line-height: 1.2 !important;
+    letter-spacing: 0; margin: 0; font-weight: 500;
+  }
+  #app .page-home .home-greeting h1 {
+    font-size: clamp(18px, 1.6vw, 22px); line-height: 1.2;
+    margin: 0;
+  }
+  #app .page-home .home-greeting p {
+    flex: 1 0 100%; font-size: 18px; line-height: 1.4; margin: 0;
+  }
+  #app .page-home .home-welcome-tag {
+    grid-column: 9 / 13; grid-row: 1; align-self: end;
+    justify-self: start; min-height: 0; margin: 0; padding: 0;
+    font-size: 16px; line-height: 1.2;
+  }
+  #app .page-home .home-section-heading h2,
+  #app .page-home .home-section-heading > span {
+    grid-column: 9 / 13; grid-row: 1; margin: 0;
+    font-size: 17px; line-height: 1.2;
+  }
+  #app .page-home .home-section-heading h2 { align-self: start; }
+  #app .page-home .home-section-heading > span { align-self: center; font-size: 16px; }
+  #app .page-home .home-feature-copy > h2 {
+    grid-column: 1 / 9; grid-row: 2; min-width: 0;
+    font-size: clamp(18px, 1.6vw, 24px); line-height: 1.2; margin: 0;
+  }
+  #app .page-home .home-feature-copy > .eyebrow {
+    grid-column: 9 / 13; grid-row: 2; align-self: center;
+    font-size: 16px !important; line-height: 1.2 !important;
+    font-weight: 600; letter-spacing: 0; margin: 0;
+  }
+  #app .page-home .home-feature-copy > p {
+    grid-column: 1 / 9; grid-row: 3; min-width: 0;
+    font-size: 18px; line-height: 1.4; margin: 0;
+  }
+  #app .page-home .home-feature-copy > .mission-play-btn {
+    grid-column: 9 / 13; grid-row: 3;
+    align-self: stretch; width: 100%; min-width: 0;
+    margin: 0; padding: 4px !important; gap: 4px !important;
+  }
+  #app .page-home .mission-play-btn > .sym:first-child { width: 16px; height: 16px; flex-basis: 16px; }
+  #app .page-home .mission-play-btn > .sym:last-child { display: none; }
+  #app .page-home .home-feature-companion {
+    grid-column: 1 / 7; grid-row: 4;
+    height: 100%; min-height: 0; min-width: 0;
+    display: flex !important; flex-direction: row !important;
+    align-items: center; justify-content: flex-start;
+    gap: 4px; padding: 4px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--primary-soft);
+  }
+  #app .page-home .home-feature-companion .home-mascot {
+    width: 72px !important; height: 72px !important;
+    min-width: 72px !important; min-height: 72px !important; padding: 0;
+  }
+  #app .page-home .home-feature-companion .mascot-bubble {
+    flex: 1 1 0; width: auto !important; min-width: 0; max-width: none;
+    margin: 0; padding: 4px; font-size: 18px; font-weight: 400; line-height: 1.4;
+  }
+  #app .page-home .home-feature-companion .bubble-audio-indicator { display: none; }
+  #app .page-home .home-path-card {
+    min-width: 0; min-height: 0; height: 100%; width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-rows: 24px auto auto;
+    align-content: center; align-items: center; justify-content: stretch;
+    gap: 0 4px; padding: 2px !important; border: 1px solid var(--line); border-radius: 8px;
+  }
+  #app .page-home .home-path-card:nth-child(1) { grid-column: 7 / 10; grid-row: 4; }
+  #app .page-home .home-path-card:nth-child(2) { grid-column: 10 / 13; grid-row: 4; }
+  #app .page-home .home-path-card:nth-child(3) { grid-column: 1 / 5; grid-row: 5; }
+  #app .page-home .home-path-card:nth-child(4) { grid-column: 5 / 9; grid-row: 5; }
+  #app .page-home .home-path-card:nth-child(5) { grid-column: 9 / 13; grid-row: 5; }
+  #app .page-home .home-dashboard .home-path-card img {
+    grid-column: 1; grid-row: 1;
+    width: 24px !important; height: 24px !important;
+    margin: 0; object-fit: contain;
+  }
+  #app .page-home .home-dashboard .home-path-card b {
+    grid-column: 2; grid-row: 1; margin: 0;
+  }
+  #app .page-home .home-dashboard .home-path-card > span { grid-column: 1 / -1; grid-row: 2; }
+  #app .page-home .home-dashboard .home-path-card small { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+  #app .page-home .home-dashboard .home-path-card :is(b, span, small) {
+    min-width: 0; font-size: 17px !important; line-height: 1.2 !important;
+    text-align: left; overflow: visible; white-space: normal;
+  }
+  #app .page-home .home-path-card small > .sym { display: none; }
+  #app .page-home .home-summary > div > .sym,
+  #app .page-home .home-footer > .sym { display: none; }
+  #app .page-home .home-summary > div > span {
+    grid-column: 1 / 5; grid-row: 6; align-self: center;
+    min-width: 0; font-size: 16px; line-height: 1.4;
+  }
+  #app .page-home .home-summary > div > span :is(b, small) {
+    display: block; margin: 0; font-size: 16px; line-height: 1.4;
+  }
+  #app .page-home .home-summary .text-button {
+    grid-column: 5 / 8; grid-row: 6;
+    width: 100%; min-width: 0; margin: 0; padding: 4px !important;
+  }
+  #app .page-home .home-summary .text-button > .sym { display: none; }
+  #app .page-home .home-dashboard .home-help-link {
+    grid-column: 8 / 13; grid-row: 6;
+    width: 100%; min-width: 0; margin: 0; padding: 4px !important;
+    font-size: 17px; line-height: 1.2 !important;
+  }
+  #app .page-home .home-help-link > .sym { display: none; }
+  #app .page-home .home-dashboard .home-help-link :is(b, small) {
+    display: inline; margin: 0; font-size: 17px !important; line-height: 1.2 !important;
+  }
+  #app .page-home .home-feature-note {
+    grid-column: 1 / 7; grid-row: 7; align-self: center;
+    font-size: 16px; line-height: 1.4; min-width: 0; gap: 4px;
+  }
+  #app .page-home .home-feature-note > .sym { display: none; }
+  #app .page-home .home-footer > span {
+    grid-column: 7 / 10; grid-row: 7; align-self: center;
+    font-size: 16px; line-height: 1.4; min-width: 0;
+  }
+  #app .page-home .home-dashboard .home-footer > .text-button {
+    grid-column: 10 / 13; grid-row: 7;
+    width: 100%; min-width: 0; padding: 4px !important; margin: 0;
+    line-height: 1.2 !important;
+  }
+  #app .page-home :is(button, [role="button"]):focus-visible {
+    outline: 3px solid #143f37 !important;
+    outline-offset: -3px !important;
+  }
+  #app .page-home .primary:focus-visible {
+    outline-color: #fff !important;
+    box-shadow: inset 0 0 0 6px #143f37;
+  }
+
   /* Shared floors and geometry; individual screen reflow follows in later blocks. */
   :root {
     --space-1: var(--layout-space-xs);
@@ -3710,6 +3999,7 @@
     padding: var(--layout-panel-pad) !important;
     margin: 0 !important;
     min-height: 0 !important;
+    padding-inline: 4px !important;
   }
   #app .shell .topbar .brand { width: 100%; }
   #app .shell .topbar .brand-logo { width: min(128px, 100%) !important; height: 44px !important; }
@@ -3718,6 +4008,7 @@
     font-size: var(--text-label) !important;
     min-height: var(--control-min-size) !important;
     padding: var(--control-padding-block) 8px !important;
+    white-space: normal !important;
   }
   #app .shell .nav.app-navigation {
     position: static !important;
@@ -3778,13 +4069,99 @@
   }
   #app .shell .mascot-button, #app .shell .welcome-mascot-avatar {
     width: max(72px, var(--byte-size-screen)) !important;
-    height: max(72px, var(--byte-size-screen)) !important;
+    height: auto !important;
     min-width: 72px !important; min-height: 72px !important;
     aspect-ratio: 1; padding: 0; flex-shrink: 0;
   }
   #app .page-home, #app .page-welcome, #app .page-complete { --byte-size-screen: var(--layout-byte-hero); }
   #app .page-tutorial, #app .page-modules, #app .page-activity, #app .page-adult,
   #app .page-crossword, #app .page-settings { --byte-size-screen: var(--layout-byte-helper); }
+
+  /* Bloco 2: the tutorial keeps the instructions beside its practice area. */
+  #app .page-tutorial .tutorial-section,
+  #app .page-tutorial .tutorial-card-modern {
+    height: 100% !important; min-height: 0 !important; max-height: none !important;
+  }
+  #app .page-tutorial .tutorial-card-modern {
+    display: grid !important; grid-template-rows: minmax(0, 1fr);
+    padding: var(--desktop-panel-pad) !important;
+  }
+  #app .page-tutorial .tutorial-desktop-grid {
+    height: 100%; min-height: 0;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+    gap: var(--layout-space-sm) !important;
+  }
+  #app .page-tutorial .tutorial-left-col {
+    display: grid !important; min-width: 0;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: var(--layout-space-sm) !important;
+  }
+  #app .page-tutorial .tutorial-top-nav { width: 100%; flex-wrap: wrap; gap: 8px; }
+  #app .page-tutorial .tutorial-top-nav .back-link { padding: 6px 8px; }
+  #app .page-tutorial .calm-badge { font-size: 16px; padding: 4px 6px; white-space: normal; }
+  #app .page-tutorial .tutorial-stepper { padding: 6px; gap: 4px; }
+  #app .page-tutorial .tutorial-stepper-node { gap: 4px; }
+  #app .page-tutorial .stepper-circle { width: 24px; height: 24px; font-size: 16px; flex: 0 0 24px; }
+  #app .page-tutorial .stepper-label { font-size: 16px; line-height: 1.4; }
+  #app .page-tutorial .stepper-line { margin: 0; min-width: 4px; }
+  #app .page-tutorial .tutorial-header-modern {
+    display: grid !important; grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto auto; align-content: center; align-items: center;
+    min-height: 0; height: 100%; text-align: left;
+    gap: var(--layout-space-sm); padding: var(--desktop-panel-pad) !important;
+  }
+  #app .page-tutorial .tutorial-header-modern > .tutorial-mascot {
+    grid-column: 1; grid-row: 1; width: 72px !important; height: 72px !important;
+  }
+  #app .page-tutorial .tutorial-header-text { grid-column: 2; grid-row: 1; min-width: 0; }
+  #app .page-tutorial .tutorial-header-text h1 { font-size: var(--layout-title); line-height: 1.2; margin: 0 0 8px; }
+  #app .page-tutorial .tutorial-header-text p { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-tutorial .tutorial-header-modern > .mascot-floating-bubble {
+    position: static !important; inset: auto !important; transform: none !important;
+    grid-column: 1 / -1; grid-row: 2; width: 100% !important; max-width: none !important;
+    margin: 0; padding: 8px; font-size: 18px; line-height: 1.4;
+  }
+  #app .page-tutorial .tutorial-right-col {
+    display: grid !important; grid-template-rows: minmax(176px, 1fr) auto auto auto;
+    height: 100%; min-width: 0; min-height: 0;
+    gap: var(--layout-space-sm) !important;
+  }
+  #app .page-tutorial :is(.tutorial-demo-box, .drag-demo-assisted) {
+    min-height: 176px !important; height: 100%; margin: 0;
+    padding: 8px !important; min-width: 0;
+  }
+  #app .page-tutorial .tutorial-demo-box { display: grid; align-content: center; justify-items: center; }
+  #app .page-tutorial :is(.magic-touch-btn, .advance-practice-btn) {
+    min-width: 0 !important; width: 100%; min-height: var(--control-min-size);
+    max-width: 100%; padding: 8px !important; white-space: normal;
+  }
+  #app .page-tutorial .drag-demo-assisted {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) 72px;
+    align-items: center; justify-items: center; gap: 8px;
+  }
+  #app .page-tutorial .drag-target {
+    width: min(100%, 180px) !important; min-width: 0;
+    height: 160px !important; min-height: 160px;
+    padding: 6px !important; gap: 4px;
+  }
+  #app .page-tutorial .drag-target :is(b, small) { display: block !important; font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-tutorial .drag-star { width: 72px !important; height: 72px !important; margin: 0; }
+  #app .page-tutorial :is(.tutorial-feedback-text, .tutorial-waiting-pill) {
+    font-size: 18px !important; line-height: 1.4 !important;
+    min-height: 0; margin: 0 !important; padding: 6px 8px !important;
+    gap: 8px; white-space: normal;
+  }
+  #app .page-tutorial .tutorial-actions-modern { margin: 0 !important; min-height: 0; height: auto; }
+  #app .page-tutorial .tutorial-audio-bar { margin: 0 !important; }
+  #app .shell .nav.app-navigation .nav-destination { padding-inline: 4px !important; gap: 4px !important; }
+  #app .shell .bubble-text { font-size: 18px !important; line-height: 1.4 !important; }
+  #app .shell .desktop-toolbar .session-return:focus-visible {
+    outline-width: 3px !important;
+    outline-offset: -3px !important;
+  }
+  #app .page-welcome .welcome-dialog-text[role="button"] {
+    min-height: var(--control-min-size);
+  }
 }
 
 @media (min-width: 992px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px),
@@ -3925,6 +4302,21 @@
 
   .power-text p {
     display: none;
+  }
+
+  #app .shell .nav.app-navigation .nav-destination {
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+  #app .shell .topbar .comfort-shortcut {
+    flex-direction: column !important;
+    width: 100%;
+    padding: 6px 4px !important;
+    gap: 4px;
+    white-space: normal !important;
   }
 }
 

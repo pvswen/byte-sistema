@@ -23,6 +23,7 @@ const report = {
   viewports: [],
   fillChecks: [],
   dynamicChecks: [],
+  stateChecks: [],
   pageErrors: [],
   consoleErrors: [],
   resourceFailures: [],
@@ -76,7 +77,9 @@ async function openRoute(page, name) {
 
 async function geometry(page, label, checkImages) {
   await settle(page);
+  await page.evaluate(() => document.querySelector("main").focus({ preventScroll: true }));
   await page.keyboard.press("Tab");
+  await page.evaluate(() => document.querySelector("main").focus({ preventScroll: true }));
   const metrics = await page.evaluate(async ({ verifyImages }) => {
     const visible = (element) => {
       const style = getComputedStyle(element);
@@ -114,13 +117,13 @@ async function geometry(page, label, checkImages) {
         bottom: Math.round(rect.bottom)
       };
     }).filter((rect) => rect.left < -1 || rect.top < -1 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1);
-    const blocked = controls.filter((element) => {
+    const blocked = controls.flatMap((element) => {
       const rect = element.getBoundingClientRect();
       const x = Math.max(0, Math.min(innerWidth - 1, rect.left + rect.width / 2));
       const y = Math.max(0, Math.min(innerHeight - 1, rect.top + rect.height / 2));
       const hit = document.elementFromPoint(x, y);
-      return hit && hit !== element && !element.contains(hit);
-    }).map((element) => (element.innerText || element.getAttribute("aria-label") || element.tagName).trim().replace(/\s+/g, " ").slice(0, 42));
+      return hit && hit !== element && !element.contains(hit) ? [{ element: identify(element), label: (element.innerText || element.getAttribute("aria-label") || element.tagName).trim().replace(/\s+/g, " ").slice(0, 42), coveredBy: identify(hit) }] : [];
+    });
     const innerScrollers = Array.from(document.querySelectorAll("main *")).filter((element) => {
       if (!visible(element)) return false;
       const style = getComputedStyle(element);
@@ -128,7 +131,7 @@ async function geometry(page, label, checkImages) {
         (/auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 2);
     }).map((element) => element.tagName.toLowerCase() + "." + String(element.className).trim().replace(/\s+/g, "."));
     const root = document.documentElement;
-    const readingSelector = ".instruction, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
+    const readingSelector = ".instruction, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .tutorial-feedback-text, .tutorial-waiting-pill, .comfort-zone-header p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
     const fontFailures = [];
     for (const element of textNodes(document.querySelector("main"))) {
       if (element.closest("h1, h2, h3, h4, h5, h6, .puzzle-cell")) continue;
@@ -340,12 +343,138 @@ async function matrix(page) {
   }
 }
 
+async function onboardingStates(page) {
+  const onboarding = ["welcome", "home", "profile", "tutorial"].filter((name) => selectedRoutes.includes(name));
+  if (!onboarding.length) return;
+  const baseline = await page.evaluate(() => ({
+    state: JSON.parse(JSON.stringify(state)),
+    voice: voicePreferences.get(),
+    progress: JSON.parse(JSON.stringify(moduleProgress)),
+    progressKey: progressModuleKey,
+    storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])),
+    messages: Object.fromEntries(Object.entries(mascotScreenMessages).map(([name, messages]) => [name, messages.slice()])),
+    indices: { ...mascotScreenIndices },
+    longestSession: categories.flatMap((category) => category.modules.map((module, index) => ({ categoryKey: category.key, index, title: module.title }))).sort((a, b) => b.title.length - a.title.length)[0]
+  }));
+  const restore = async () => page.evaluate((saved) => {
+    tutorialCancelDrag();
+    cancelSpeech("layout-fixture");
+    Object.assign(state, saved.state);
+    Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]);
+    Object.assign(moduleProgress, saved.progress);
+    progressModuleKey = saved.progressKey;
+    localStorage.clear();
+    Object.entries(saved.storage).forEach(([key, value]) => localStorage.setItem(key, value));
+    Object.entries(saved.messages).forEach(([name, messages]) => mascotScreenMessages[name].splice(0, Infinity, ...messages));
+    Object.keys(mascotScreenIndices).forEach((key) => delete mascotScreenIndices[key]);
+    Object.assign(mascotScreenIndices, saved.indices);
+    voiceController.configure(saved.voice);
+    window.__layoutHoldSpeech = false;
+  }, baseline);
+  const visit = async (name, label, values, action, freshProgress = false) => {
+    await restore();
+    currentCase = { ...page.viewportSize(), route: name, state: label };
+    try {
+      await page.evaluate(({ destination, values, freshProgress }) => {
+        Object.assign(state, values);
+        if (freshProgress) {
+          Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]);
+          progressModuleKey = null;
+          state.lessonsCompleted = [];
+          state.questionsCompleted = [];
+          state.foundWords = [];
+        }
+        voiceController.configure({ mode: values.voiceMode || "off" });
+        state.narration = state.voiceMode !== "off";
+        go(destination, { skipNarration: true });
+      }, { destination: name, values, freshProgress });
+      await settle(page);
+      if (action) await action();
+      await geometry(page, label, true);
+      await fillGeometry(page, name, label);
+      report.stateChecks.push({ ...page.viewportSize(), route: name, state: label });
+    } catch (error) { recordFailure("onboarding-state-error", String(error.message || error)); }
+  };
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await page.keyboard.press("Tab");
+    await page.locator(".skip-link").focus();
+    const skipLink = await page.locator(".skip-link").boundingBox();
+    currentCase = { ...viewport, route: await page.evaluate(() => state.page), state: "Atalho de teclado para o conteúdo" };
+    softAssert.ok(skipLink && skipLink.x >= 0 && skipLink.y >= 0 && skipLink.x + skipLink.width <= viewport.width && skipLink.y + skipLink.height <= viewport.height, "Atalho de teclado fica visível ao receber foco");
+    await page.keyboard.press("Enter");
+    softAssert.strictEqual(await page.evaluate(() => document.activeElement.id), "main-content", "Enter no atalho move o foco para o conteúdo");
+    if (onboarding.includes("welcome")) {
+      for (const mode of ["off", "manual", "automatic"]) for (const music of [false, true]) {
+        await visit("welcome", "welcome / voz " + mode + " / música " + music, { voiceMode: mode, music }, async () => {
+          softAssert.strictEqual(await page.locator(".welcome-music-row [role=switch]").getAttribute("aria-checked"), String(music), "Escolha de música preservada");
+        });
+      }
+    }
+    if (onboarding.includes("home")) {
+      for (const scenario of [
+        { label: "conhecer Byte", values: { tutorialDone: false, activeModule: null, activeModulePage: null }, cta: "Conhecer o Byte" },
+        { label: "escolher perfil", values: { tutorialDone: true, level: 0, activeModule: null, activeModulePage: null }, cta: "Escolher meu ritmo" },
+        { label: "começar", values: { tutorialDone: true, level: 1, activeModule: null, activeModulePage: null, completed: {} }, cta: "Começar a aprender", fresh: true },
+        { label: "sessão anterior concluída / " + baseline.longestSession.title, values: { tutorialDone: true, level: 1, activeCategory: baseline.longestSession.categoryKey, moduleIndex: baseline.longestSession.index, completed: { "computer-0": true, [baseline.longestSession.categoryKey + "-" + baseline.longestSession.index]: true }, activeModule: { categoryKey: baseline.longestSession.categoryKey, index: baseline.longestSession.index }, activeModulePage: "crossword" }, cta: "Continuar de onde parei", session: true }
+      ]) {
+        await visit("home", "home / " + scenario.label, scenario.values, async () => {
+          softAssert.ok((await page.locator(".mission-play-btn").innerText()).includes(scenario.cta), "CTA Home: " + scenario.cta);
+          if (scenario.session) {
+            softAssert.strictEqual(await page.locator(".session-return").count(), 1, "Sessão longa tem botão real de retomada");
+            softAssert.strictEqual(await page.locator(".session-return b").innerText(), baseline.longestSession.title, "Retomada mostra o maior título real do catálogo");
+          }
+        }, scenario.fresh);
+      }
+    }
+    if (onboarding.includes("profile")) for (const level of [1, 2, 3]) {
+      await visit("profile", "profile / apoio " + level, { level }, async () => {
+        softAssert.strictEqual(await page.locator(".level-choice.chosen").count(), 1, "Um perfil escolhido");
+        softAssert.ok(await page.locator(".level-choice").nth(level - 1).evaluate((element) => element.classList.contains("chosen")), "Perfil " + level + " permanece escolhido");
+      });
+    }
+    if (onboarding.includes("tutorial")) {
+      for (const step of [0, 1, 2]) for (const done of [false, true]) {
+        await visit("tutorial", "tutorial / passo " + step + " / concluído " + done, { tutorialStep: step, tutorialStepDone: done, tutorialDragging: false, tutorialDragOver: false }, async () => {
+          softAssert.strictEqual(await page.locator(".tutorial-next-btn").count(), done ? 1 : 0, "Avanço só após praticar o passo " + step);
+        });
+      }
+      await visit("tutorial", "tutorial / estrela sobre o encaixe", { tutorialStep: 1, tutorialStepDone: false }, async () => {
+        await page.evaluate(() => {
+          const star = document.querySelector(".drag-star");
+          const start = star.getBoundingClientRect();
+          const target = document.querySelector(".drag-target").getBoundingClientRect();
+          tutorialStartDrag({ preventDefault() {}, currentTarget: star, clientX: start.left + start.width / 2, clientY: start.top + start.height / 2 });
+          tutorialMoveDrag({ preventDefault() {}, clientX: target.left + target.width / 2, clientY: target.top + target.height / 2 });
+        });
+        softAssert.ok(await page.locator(".drag-target.target-hover").count(), "Encaixe reconhece estrela durante o arraste");
+      });
+    }
+    for (const name of onboarding) for (const step of name === "tutorial" ? [0, 1, 2] : [null]) for (const mode of ["off", "manual"]) {
+      await visit(name, name + (step === null ? "" : " / passo " + step + " concluído") + " / Byte mensagem longa / voz " + mode + " / Super Tranquilo", { voiceMode: mode, reduceMotion: true, visualDensity: "low", ...(step === null ? {} : { tutorialStep: step, tutorialStepDone: true }) }, async () => {
+        await page.evaluate((name) => {
+          const messages = mascotScreenMessages[name];
+          messages.push("Aqui você pode aprender no seu ritmo. Você pode pedir uma dica sempre que precisar.");
+          mascotScreenIndices[name] = messages.length - 2;
+          window.__layoutHoldSpeech = true;
+        }, name);
+        await page.locator(".mascot-button").first().click({ timeout: 1000 });
+        await settle(page);
+        softAssert.ok((await page.locator("#mascotBubble").innerText()).includes("Você pode pedir uma dica"), "Clique do Byte mostra a mensagem longa");
+        softAssert.strictEqual(await page.locator("body").getAttribute("data-calm"), "1", "Super Tranquilo mantém a tela calma");
+      });
+    }
+  }
+  await restore();
+  report.dynamicChecks.push("Estados de onboarding em " + viewports.length + " viewports: " + onboarding.join(", "));
+}
+
 async function dynamicStates(page) {
   await page.setViewportSize({ width: 1200, height: 768 });
 
   await openRoute(page, "home");
   const homeMascotGeometry = await page.evaluate(() => {
-    const zone = document.querySelector(".home-feature").getBoundingClientRect();
+    const zone = document.querySelector(".home-feature-companion").getBoundingClientRect();
     const mascot = document.querySelector(".home-mascot").getBoundingClientRect();
     return {
       mascotWidth: mascot.width,
@@ -353,7 +482,7 @@ async function dynamicStates(page) {
       primary: document.querySelectorAll(".home-dashboard .primary").length
     };
   });
-  softAssert.ok(homeMascotGeometry.mascotWidth >= 110, "Mascote inicial deve ter destaque no desktop compacto");
+  softAssert.ok(homeMascotGeometry.mascotWidth >= 72, "Mascote inicial respeita o piso de 72px");
   softAssert.ok(homeMascotGeometry.contained, "Mascote deve estar contido na região de orientação da tela inicial");
   softAssert.strictEqual(homeMascotGeometry.primary, 1, "Início deve ter uma ação primária");
   report.dynamicChecks.push("mascote raster e continuidade clara na tela inicial");
@@ -475,6 +604,22 @@ async function main() {
       localStorage.setItem("byte-level", "1");
       localStorage.setItem("byte-completed", JSON.stringify({ "computer-0": true }));
       localStorage.setItem("byte-voice-settings", JSON.stringify({ version: 1, mode: "off", voiceURI: "", language: "pt-BR", rate: 1.08, volume: 0.75 }));
+      let activeUtterance = null;
+      let speechTimer = null;
+      Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: function (text) { this.text = text; } });
+      Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+        getVoices: () => [{ name: "Português de teste", voiceURI: "layout-pt", lang: "pt-BR", localService: true, default: true }],
+        speak(utterance) {
+          activeUtterance = utterance;
+          queueMicrotask(() => {
+            if (activeUtterance !== utterance) return;
+            if (utterance.onstart) utterance.onstart({});
+            if (!window.__layoutHoldSpeech) speechTimer = setTimeout(() => { if (activeUtterance === utterance && utterance.onend) utterance.onend({}); }, 20);
+          });
+        },
+        cancel() { clearTimeout(speechTimer); activeUtterance = null; },
+        pause() {}, resume() {}, addEventListener() {}, removeEventListener() {}
+      } });
     });
     await context.addInitScript(require("../helpers/module-stage-fixture"));
     const page = await context.newPage();
@@ -491,7 +636,8 @@ async function main() {
     await page.goto("file:///" + file, { waitUntil: "load" });
     fs.mkdirSync(validationDirectory, { recursive: true });
     await matrix(page);
-    if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados dinâmicos omitidos no escopo filtrado: " + selectedRoutes.join(", "));
+    await onboardingStates(page);
+    if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, mapas, progresso, atividade, lição e caça-palavras");
     else {
       try { await dynamicStates(page); }
       catch (error) { recordFailure("dynamic-error", String(error.message || error)); }
