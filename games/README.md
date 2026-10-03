@@ -1,6 +1,6 @@
-# Motor Canvas — Blocos 1 e 2
+# Motor Canvas — Blocos 1–3
 
-`engine.js`: 15.000 bytes; `proof.js`: 640 bytes; `windows11.js`: 5.268 bytes; `windows-data.js`: 8.856 bytes, sem minificação. `.gitattributes` mantém LF nestes módulos. Sem biblioteca, bundler ou assets novos.
+`engine.js`: 15.000 bytes; `proof.js`: 640 bytes; `windows11.js`: 5.268 bytes; `windows-data.js`: 8.856 bytes; `word365.js`: 6.806 bytes; `word-data.js`: 8.341 bytes, sem minificação. `.gitattributes` mantém LF nestes módulos. Sem biblioteca, bundler ou assets novos.
 
 ## Contrato
 
@@ -19,14 +19,20 @@
 
 Importação dinâmica em `mountCanvasGame()` somente na tela Jogo, servida por HTTP. `go()` invalida a visita e descarta a instância; callbacks atrasados não alteram outra tela. `pagehide` salva e descarta; retorno do cache de navegação recria uma instância parada.
 
-Storage `byte-canvas-games-v1`: versão, conteúdo (`windows-1` ou `proof-1`), conclusão e snapshot por chave de módulo. A retomada de página usa `canvasStageVersion: 1`. Snapshot de prova não é reutilizado no jogo curricular; conclusões anteriores continuam preservadas. A conclusão permanece em `finishModule()`.
+Storage `byte-canvas-games-v1`: versão, conteúdo (`windows-1`, `word-1` ou `proof-1`), conclusão e snapshot por chave de módulo. A retomada de página usa `canvasStageVersion: 1`. Snapshot de prova não é reutilizado no jogo curricular; conclusões anteriores continuam preservadas. A conclusão permanece em `finishModule()`.
 
 `window.byteGameDiagnostics()` confere instâncias e descarte. A prova continua nos aplicativos dos blocos pendentes. Windows usa `createWindowsGame(module, {palette})` e `createWindowsPhases(module)`, 30 módulos/90 fases, coleção preservada após erro, checkpoint e pergunta final. Limites: 15.000 bytes no motor e 25.000 por jogo.
 
 Assets Windows reutilizados: Byte WebP (27.820 bytes, arte local MIT); ícones `desktop_windows`, `apps`, `window`, `category`, `description`, `power_settings_new` (Material Icons Rounded, Apache 2.0). Fontes e licenças já registradas em `assets/images/README.md`/manifesto; sem downloads, SVG ou imagens novas por IA.
+
+Word: `createWordGame(module, {palette})` usa `createWordPhases(module)`, com `documentInitial`, `documentTarget`, `previewFields` e ferramentas `{correct, effect, requires?}`. Espaço coleta por AABB; efeitos são atribuições simples e requisitos preservam a ordem curricular. Passar ou coletar novamente não altera o documento. Cada acerto salva checkpoint; erro mantém as ferramentas corretas. Enter no portal exige três ferramentas e igualdade do estado ao alvo.
+
+Snapshot Word em `extra`: `collected`, `document`, `supportCue`, `documentSummary`, `targetSummary`. A retomada recompõe o documento pelos IDs válidos e requisitos cumpridos, sem confiar no objeto salvo. Ouvir lê o significado/ação/cuidado curricular e os resumos; cursor estático distingue ausência (`-1`) e posições válidas (`0..N`). Sprites reutilizados: Byte MIT, ícones Material Rounded Apache 2.0 e logomarca Word já atribuída à Microsoft no manifesto existente.
 
 ## Validação
 
 Com `node tools/preview-server.js` ativo, execute `node tests/games/browser.test.js`. Relatório em `validation/games-block1.json`; sem screenshots. A suíte verifica seis tamanhos, descarte, importação tardia, retomada, controles e conclusão. A pausa por aba oculta é testada com evento `visibilitychange` controlado, pois Edge não oferece override CDP de visibilidade.
 
 `node tests/games/windows.test.js` registra `validation/games-windows-block2.json`: todos os 90 percursos com teclado e RAF controlado, erros/salto de fase, perguntas em seis layouts, toque, voz, retomada e cargas tardias. Esse scheduler acelera a física sem teletransportar o personagem; a integração também percorre três fases reais pelo DOM.
+
+`node tests/games/word.test.js` registra `validation/games-word-block3.json`: 90 documentos-alvo, idempotência, requisitos/erros, retomada, cursor, contraste das cores de texto, seis layouts, toque e importação tardia. A suíte compartilhada usa a prova de Excel enquanto os aplicativos restantes aguardam seus blocos.

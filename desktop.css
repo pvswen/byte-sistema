@@ -4830,6 +4830,8 @@
 }
 .page-shell-game .canvas-game-answers button { text-align: left; justify-content: flex-start; }
 .page-shell-game .canvas-game-event-icon { width: 20px; height: 20px; vertical-align: middle; margin-right: 8px; }
+.page-shell-game [data-game-kind="word"] .canvas-game-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page-shell-game [data-game-kind="word"] #canvas-game-help > span { display: block; }
 .page-shell-game .canvas-game-actions {
   min-width: 0;
   display: flex;
@@ -4981,6 +4983,8 @@
   }
   .page-shell-game #byte-game-canvas { height: 100%; aspect-ratio: auto; }
   .page-shell-game .canvas-game-inputs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .page-shell-game [data-game-kind="word"] .canvas-game-workspace { grid-template-columns: 232px minmax(0, 1fr); }
+  .page-shell-game [data-game-kind="word"] .canvas-game-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .page-shell-game .canvas-game-inputs button { padding: 8px 4px; font-size: 14px; }
   .page-shell-game .canvas-game-actions { flex-wrap: nowrap; }
   .page-shell-game .canvas-game-actions > button { flex: 1 1 0; }

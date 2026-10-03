@@ -36,6 +36,7 @@ node tests/journey/browser.test.js
 node tests/crossword/browser.test.js
 node tests/games/browser.test.js
 node tests/games/windows.test.js
+node tests/games/word.test.js
 node tests/mascot/browser.test.js
 node tests/redesign/browser.test.js
 git diff --check
@@ -49,8 +50,10 @@ Histórico em `memoria.md`; levantamento e resultado em `validation/remodelagem-
 
 ## Jogos educativos — JavaScript e Canvas
 
-O trabalho segue [`PLANO_JOGOS_CANVAS.md`](PLANO_JOGOS_CANVAS.md): JavaScript puro e Canvas 2D, sem dependências ou bundler. Windows 11 tem três fases de plataforma por módulo: recolher pistas, alcançar o checkpoint e responder uma pergunta do tema. Byte usa o sprite atual, com saltos baixos, chão contínuo e sem perigos. Word, Excel e PowerPoint ainda usam a preparação do motor, até seus respectivos blocos.
+O trabalho segue [`PLANO_JOGOS_CANVAS.md`](PLANO_JOGOS_CANVAS.md): JavaScript puro e Canvas 2D, sem dependências ou bundler. Windows 11 tem três fases de plataforma por módulo: recolher pistas, alcançar o checkpoint e responder uma pergunta do tema. Byte usa o sprite atual, com saltos baixos, chão contínuo e sem perigos. Word tem três fases de coleta e transformação de um documento-alvo. Excel e PowerPoint ainda usam a preparação do motor, até seus respectivos blocos.
 
 Setas/WASD ou botões movem, Espaço age e Enter confirma no alvo. P/Esc e Pausar interrompem; Ouvir pausa e usa o controlador de voz atual. Depois de três respostas incorretas é possível pular a fase. Se o carregamento falhar três vezes, a mesma opção evita bloquear o módulo. Sair salva a posição e remove o motor. Contrato e tamanhos em [`games/README.md`](games/README.md).
 
 No Windows, Espaço pula e Enter abre a pergunta no checkpoint após recolher as três pistas. Setas/WASD escolhem uma resposta, Enter confirma e os quatro botões aceitam toque. Um erro retorna ao checkpoint com as pistas preservadas. A conclusão exige terminar ou pular as três fases. O relatório `validation/games-windows-block2.json` cobre 30 módulos, 90 percursos físicos e perguntas em seis tamanhos; a física é exercitada com RAF controlado, sem alterar a posição do personagem nos testes.
+
+No Word, esquerda/direita ou A/D movem Byte. Espaço ou Coletar usa a ferramenta ao lado dele; passar por uma ferramenta não a escolhe. As três ferramentas corretas mudam o documento conforme o tema: abrir, escrever, corrigir, formatar ou salvar. A seleção precede a formatação e o nome precede salvar. Um erro mantém os efeitos corretos e retorna ao último checkpoint. Enter em Conferir avança somente quando o documento corresponde ao alvo. O relatório `validation/games-word-block3.json` cobre 30 módulos/90 fases, erros, retomada, voz, toque e seis layouts, sem screenshots.

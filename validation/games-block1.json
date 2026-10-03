@@ -647,7 +647,9 @@
     "engine.js": 15000,
     "proof.js": 640,
     "windows-data.js": 8856,
-    "windows11.js": 5268
+    "windows11.js": 5268,
+    "word-data.js": 8341,
+    "word365.js": 6732
   },
   "pageErrors": [],
   "consoleErrors": [],

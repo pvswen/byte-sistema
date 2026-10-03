@@ -528,7 +528,8 @@ function hasCanvasGame(categoryKey) {
   return ["windows", "word", "excel", "powerpoint"].includes(categoryKey || state.activeCategory);
 }
 function canvasContentVersion(categoryKey) {
-  return (categoryKey || state.activeCategory) === "windows" ? "windows-1" : "proof-1";
+  const key = categoryKey || state.activeCategory;
+  return key === "windows" ? "windows-1" : key === "word" ? "word-1" : "proof-1";
 }
 Object.values(moduleProgress).forEach(function (saved) {
   if (!saved || typeof saved !== "object") return;
@@ -3290,20 +3291,21 @@ function disposeCanvasGame() {
 function canvasGameScreen() {
   const module = currentModule();
   const windows = state.activeCategory === "windows";
+  const word = state.activeCategory === "word";
   return layout(
-    '<section class="canvas-game-screen" aria-labelledby="canvas-game-title">' +
+    '<section class="canvas-game-screen" data-game-kind="' + (windows ? 'windows' : word ? 'word' : 'proof') + '" aria-labelledby="canvas-game-title">' +
       '<header class="canvas-game-header"><button id="canvas-game-exit" class="back-link" ' + action("go", ["modules"]) + '>' + sym("arrow_back") + ' Sair do jogo</button><h1 id="canvas-game-title">Jogo · ' + esc(module.topic.name) + '</h1><span id="canvas-game-phase">Preparação</span></header>' +
       '<div class="canvas-game-workspace"><aside class="canvas-game-guide">' +
         '<img class="canvas-game-byte" src="assets/images/characters/byte-mascot.webp" alt="Byte, seu companheiro de aprendizagem" width="112" height="112">' +
-        '<p id="canvas-game-instruction">' + (windows ? 'Recolha três pistas do tema e confirme no checkpoint.' : 'Leve o quadrado até o alvo e pressione Enter para confirmar.') + '</p>' +
-        '<p class="canvas-game-help">Setas ou WASD movem. Espaço ' + (windows ? 'pula' : 'age') + '. Enter confirma. P ou Esc pausa.</p>' +
+        '<p id="canvas-game-instruction">' + (windows ? 'Recolha três pistas do tema e confirme no checkpoint.' : word ? 'Recolha as ferramentas para criar o documento-alvo.' : 'Leve o quadrado até o alvo e pressione Enter para confirmar.') + '</p>' +
+        '<p id="canvas-game-help" class="canvas-game-help">Setas ou WASD movem. Espaço ' + (windows ? 'pula' : word ? 'coleta' : 'age') + '. Enter confirma. P ou Esc pausa.</p>' +
         '<button id="canvas-game-listen" class="secondary-button" ' + action("listenCanvasGame", []) + '>' + sym("hearing") + ' Ouvir</button>' +
       '</aside><div class="canvas-game-play">' +
         '<canvas id="byte-game-canvas" width="640" height="320" tabindex="0" role="img" aria-label="Área de prática: um quadrado deve alcançar o alvo" aria-describedby="canvas-game-instruction canvas-game-status">Use as setas ou os botões para levar o quadrado ao alvo.</canvas>' +
         '<p id="canvas-game-status" role="status" aria-live="polite" aria-atomic="true">Preparando o jogo…</p>' +
         '<div id="canvas-game-controls" class="canvas-game-inputs" role="group" aria-label="Controles do jogo">' +
           [['left', 'Esquerda'], ['right', 'Direita'], ['up', 'Cima'], ['down', 'Baixo'], ['action', 'Ação'], ['confirm', 'Confirmar']].map(function (input) {
-            const label = windows && input[0] === 'action' ? 'Pular' : input[1];
+            const label = input[0] === 'action' ? windows ? 'Pular' : word ? 'Coletar' : input[1] : input[1];
             return '<button type="button" class="secondary-button" data-game-input="' + input[0] + '" aria-label="' + label + '" disabled>' + label + '</button>';
           }).join('') +
         '</div><div id="canvas-game-question" class="canvas-game-question" role="group" aria-labelledby="canvas-game-question-prompt" hidden><h2 id="canvas-game-question-prompt" class="sr-only"></h2><div class="canvas-game-answers"></div></div><div class="canvas-game-actions">' +
@@ -3332,6 +3334,7 @@ function updateCanvasControls(snapshot) {
   document.getElementById("canvas-game-skip").hidden = !(snapshot?.canSkip || (!canvasGameInstance && canvasLoadFailures >= 3));
   document.querySelectorAll("[data-game-input]").forEach(function (button) {
     button.disabled = !running;
+    button.hidden = state.activeCategory === "word" && ["up", "down"].includes(button.dataset.gameInput);
     button.classList.toggle("primary", running && button.dataset.gameInput === "confirm");
     button.classList.toggle("secondary-button", !(running && button.dataset.gameInput === "confirm"));
   });
@@ -3363,6 +3366,10 @@ function updateCanvasControls(snapshot) {
     document.getElementById("canvas-game-phase").textContent = snapshot.phaseTitle || "Preparação";
     document.getElementById("canvas-game-instruction").textContent = asking ? interaction.prompt : snapshot.instruction;
     document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + (asking ? interaction.prompt : snapshot.instruction));
+    if (state.activeCategory === "word" && snapshot.extra) {
+      document.getElementById("canvas-game-help").innerHTML = '<span>Alvo: ' + esc(snapshot.extra.targetSummary) + '.</span> <span>Agora: ' + esc(snapshot.extra.documentSummary) + '.</span>';
+      document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + snapshot.instruction + " Alvo: " + snapshot.extra.targetSummary + ". Agora: " + snapshot.extra.documentSummary + ".");
+    }
   }
 }
 
@@ -3372,6 +3379,7 @@ async function mountCanvasGame() {
   const key = moduleProgressKey();
   const module = currentModule();
   const windows = state.activeCategory === "windows";
+  const word = state.activeCategory === "word";
   const content = canvasContentVersion();
   const isCurrent = function () { return visit === canvasGameVisit && state.page === "game" && key === moduleProgressKey(); };
   canvasGamePending = true;
@@ -3382,7 +3390,7 @@ async function mountCanvasGame() {
   try {
     // file:// disallows browser ES module imports; report before causing a CORS error.
     if (location.protocol === "file:") throw new Error("Abra Byte por HTTP local para usar os jogos. A instrução está no README.");
-    const [engine, gameModule] = await Promise.all([import("./games/engine.js"), windows ? import("./games/windows11.js") : import("./games/proof.js")]);
+    const [engine, gameModule] = await Promise.all([import("./games/engine.js"), windows ? import("./games/windows11.js") : word ? import("./games/word365.js") : import("./games/proof.js")]);
     if (!isCurrent()) return;
     const style = getComputedStyle(document.body);
     const palette = {};
@@ -3390,7 +3398,7 @@ async function mountCanvasGame() {
     let lastWrite = performance.now();
     let previousUI = "";
     const saved = canvasGameProgress[key];
-    game = windows ? gameModule.createWindowsGame(module, { palette: palette }) : { phases: gameModule.createProofPhases(module) };
+    game = windows ? gameModule.createWindowsGame(module, { palette: palette }) : word ? gameModule.createWordGame(module, { palette: palette }) : { phases: gameModule.createProofPhases(module) };
     canvasGameKey = key;
     canvasGameContent = content;
     canvasGameInstance = engine.createEngine({
@@ -3990,6 +3998,11 @@ function voicePageContent(page) {
       const question = snapshot?.interaction;
       const text = question?.kind === "question" ? question.prompt + " " + question.options.map(function (option, index) { return "Opção " + String.fromCharCode(65 + index) + ": " + option + "."; }).join(" ") : (snapshot?.instruction || "Recolha três pistas de " + module.topic.name + " e confirme no checkpoint.") + " Use as setas ou W A S D para mover, Espaço para pular e Enter para confirmar.";
       return { id: "windows-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (question ? "question" : "route"), text: text + " P ou Escape pausa. Você pode sair quando quiser." };
+    }
+    if (state.activeCategory === "word") {
+      const snapshot = canvasGameInstance?.getSnapshot();
+      const text = (snapshot?.instruction || "Recolha as ferramentas para criar o documento-alvo de " + module.topic.name + ".") + " " + (snapshot?.extra?.supportCue || module.topic.meaning) + (snapshot?.extra ? " Alvo: " + snapshot.extra.targetSummary + ". Agora: " + snapshot.extra.documentSummary + "." : "");
+      return { id: "word-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (snapshot?.extra?.collected.length || 0), text: text + " Setas esquerda e direita ou A e D movem. Espaço ou Coletar usa a ferramenta. Enter confirma em Conferir. P ou Escape pausa." };
     }
     return { id: "canvas-game-" + scope, text: "Prática dos controles para " + module.topic.name + ". Leve o quadrado até o alvo usando as setas, W A S D ou os botões na tela. Pressione Enter para confirmar. P ou Escape pausa a prática. Você pode ouvir a instrução e sair quando quiser." };
   }
