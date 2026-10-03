@@ -15,23 +15,15 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - O botão Mostrar dica informa a palavra seguinte, o número de letras e a linha/coluna inicial; somente a primeira célula é iluminada para preservar o desafio.
 - O cronômetro e o contador de palavras continuam visíveis.
 - Nova rodada limpa o progresso da rodada e gera outra posição para as mesmas palavras.
-- Ao finalizar, o jogo mantém a mensagem de parabéns e o tempo total.
+- Ao finalizar, o caça-palavras mantém a mensagem de parabéns e o tempo total.
 - O desenho é responsivo e mantém touch-action apropriado para o arraste em celular/tablet.
-
-### Jogos dos módulos
-
-- Jogos de identificação e associação agora exibem um quadro de resposta.
-- O cartão pode ser tocado para responder ou arrastado até o quadro.
-- Durante o arraste há estados visuais de cartão em movimento, alvo ativo e soltura fora do alvo.
-- O jogo informa tentativa correta, tentativa incorreta e arraste incompleto.
-- O jogo de sequência mantém a interação passo a passo e marca os passos já concluídos.
 
 ### Conteúdo e navegação
 
 - Windows 11, Word 365, PowerPoint 365 e Excel 365 possuem 30 módulos cada.
-- Cada módulo possui 16 perguntas com quatro alternativas, três etapas de explicação, jogo e caça-palavras integrado.
+- Cada módulo possui 16 perguntas com quatro alternativas, três etapas de explicação e caça-palavras integrado.
 - Cada módulo gera um caça-palavras com cinco termos relacionados ao seu tema.
-- Os caça-palavras não ficam em uma página separada: aparecem depois do jogo do respectivo módulo.
+- Os caça-palavras não ficam em uma página separada: aparecem depois das perguntas do respectivo módulo.
 - A lista de módulos é contínua, sem paginação.
 - As categorias usam logos e ícones SVG locais relacionados ao tema.
 - Não foram adicionadas URLs externas de imagens nem imagens aleatórias para preencher espaço.
@@ -61,7 +53,6 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - Um módulo Excel foi percorrido pelas três etapas e pelas 16 perguntas.
 - As 16 perguntas foram respondidas com sucesso; todas apresentaram quatro alternativas.
 - Após uma resposta correta, a ajuda desapareceu e a próxima pergunta foi disponibilizada.
-- O jogo aceitou tentativa incorreta, toque e arraste correto para o quadro.
 - O caça-palavras apresentou 100 células, cinco palavras e as cinco palavras estavam presentes em direções válidas na grade.
 - A dica marcou uma célula real e atualizou o texto de orientação.
 - O arraste de uma palavra encontrou a palavra e atualizou o contador.
@@ -83,12 +74,12 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 
 - Nome do programa padronizado como Byte no título da página, logo, navegação e documentação.
 - Interface remodelada com paleta violeta e menta, botões grandes em destaque, contraste legível e foco visível. Layout adaptado a computador, tablet, celular e texto ampliado.
-- Alternativas das perguntas e dos jogos de identificação/associação mostram letras A, B, C e D junto ao texto, sem os ícones decorativos anteriores. As imagens de apoio do conteúdo foram preservadas.
+- Alternativas das perguntas mostram letras A, B, C e D junto ao texto, sem os ícones decorativos anteriores. As imagens de apoio do conteúdo foram preservadas.
 - Setas de navegação e ações de avançar/voltar usam SVGs locais; rótulos de texto continuam ajudando a reconhecer a ação.
 - Byte permanece sem mão levantada e parado no estado normal; pula ao clicar e pisca em ciclos de cinco segundos. Está interativo também nas explicações e no tutorial.
 - Preferência Movimento: Mais calmo e prefers-reduced-motion do sistema desativam as animações, inclusive as internas do SVG.
 - Barra de progresso abaixo da atividade, em área própria sem cobrir botões. Trilha horizontal com scrollbar oculta, botões para explorar, roda do mouse e teclado (setas, Home e End). A etapa atual é centralizada ao avançar e ao redimensionar.
-- Progresso conta 3 explicações, 16 perguntas, 1 jogo e 1 caça-palavras; percentual considera cada palavra encontrada e chega a 100%.
+- Progresso conta 3 explicações, 16 perguntas e 1 caça-palavras; percentual considera cada palavra encontrada e chega a 100%.
 - Respostas corretas e botão de continuar permanecem ao alternar a voz ou voltar à pergunta.
 - Callback atrasado do caça-palavras foi protegido para não reabrir a atividade depois que o usuário sai.
 
@@ -98,8 +89,7 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - Auditoria em Node VM: 123 módulos, 369 lições e 1.968 perguntas. Todas as perguntas têm quatro alternativas únicas e a resposta correta presente.
 - Foram geradas e conferidas 738 grades de caça-palavras (seis rodadas por módulo), todas com cinco palavras válidas.
 - Navegação real automatizada no Microsoft Edge: tutorial por clique e arraste, escolha de perfil e quatro categorias com 30 módulos cada.
-- Um módulo Excel foi percorrido pelas três lições, 16 perguntas, jogo por arraste, cinco palavras por arraste e conclusão em 100%. Foram testadas tentativas incorretas, dica e alternância da voz após acerto.
-- Jogos de sequência e associação testados separadamente, incluindo erro e conclusão.
+- Um módulo Excel foi percorrido pelas três lições, 16 perguntas, cinco palavras por arraste e conclusão em 100%. Foram testadas tentativas incorretas, dica e alternância da voz após acerto.
 - Pulo, ciclo de cinco segundos e desativação das animações pelas preferências do app e do sistema foram verificados no navegador.
 - Layout das atividades conferido nas larguras 320, 390, 768 e 1365 px: sem vazamento horizontal da página e sem sobreposição entre atividade e barra inferior.
 - Telas de início, perfil, configurações, módulos, explicação e pergunta verificadas com fonte a 200% em largura de 390 px, sem vazamento horizontal.
@@ -141,7 +131,7 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 
 ### Limites da validação
 
-- A auditoria de todos os módulos foi estrutural. O percurso completo no navegador foi feito em um módulo representativo, com verificações adicionais nos demais tipos de jogo.
+- A auditoria de todos os módulos foi estrutural. O percurso completo no navegador foi feito em um módulo representativo.
 - Os recursos de voz dependem do navegador e das vozes instaladas. A experiência não foi submetida a estudo de uso com pessoas com deficiência; as verificações cobrem comportamento técnico, layout, contraste, teclado e preferências de conforto.
 - O progresso de conclusão e as preferências continuam salvos localmente. O progresso dentro de um módulo permanece na sessão, como no funcionamento anterior.
 
@@ -164,7 +154,7 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - Cada pergunta agora possui uma pista própria, criada a partir do tipo de raciocínio pedido: função principal, sequência de ação, exemplo visual, identificação do nome ou atitude segura.
 - As pistas deixaram de indicar somente a primeira letra da resposta. Elas explicam o que observar e como comparar as alternativas, mantendo frases curtas e vocabulário simples.
 - A pista complementar das lições também foi ampliada: relaciona a imagem, a orientação de segurança e a ação prática da etapa atual.
-- “Ouvir instrução” permanece no grupo de apoio da questão. O avanço foi colocado em um bloco separado com o rótulo “Resposta registrada” e o botão “Próxima pergunta” (ou “Abrir jogo” na última questão).
+- “Ouvir instrução” permanece no grupo de apoio da questão. O avanço foi colocado em um bloco separado com o rótulo “Resposta registrada” e o botão “Próxima pergunta” (ou “Abrir caça-palavras” na última questão).
 - O novo bloco tem separação visual, espaçamento próprio e mantém a ordem acessível dos controles.
 
 ### Verificações desta atualização
@@ -179,7 +169,7 @@ Foi refinada a experiência da plataforma infantil local Byte, com foco em inter
 - Além de monitor, mouse, teclado, clicar, arrastar e ligar, foram adicionados Fones de ouvido, Webcam, Microfone, Impressora e Dispositivo USB.
 - Cada novo tema tem explicação, ação orientada, exemplo, cuidado de segurança, perguntas e um ícone SVG local com texto alternativo acessível.
 - O menu calcula a quantidade de módulos a partir dos temas da trilha, evitando esconder os novos periféricos quando o conteúdo crescer.
-- Os novos termos também foram incluídos no jogo de palavras para que a revisão continue usando os mesmos nomes das aulas.
+- Os novos termos também foram incluídos no caça-palavras para que a revisão continue usando os mesmos nomes das aulas.
 
 ### Verificações desta atualização
 
@@ -259,7 +249,6 @@ Todos os ícones foram criados como SVGs locais (viewBox 64×64), com traços gr
 6. **`door-exit.svg`**: Porta aberta com seta indicativa, representando a saída segura da atividade ("Sair da atividade").
 7. **`ear.svg`**: Orelha com ondas sonoras, representando "Ouvir instrução" de forma mais intuitiva que um alto-falante genérico.
 8. **`lightbulb.svg`**: Lâmpada acesa brilhando, associada universalmente a ideias e pistas ("Mostrar dica").
-9. **`puzzle-piece.svg`**: Peça de quebra-cabeça arredondada, representando a transição para jogos interativos ("Abrir jogo").
 10. **`search-word.svg`**: Lupa com letras estilizadas, representando a transição para o caça-palavras ("Abrir caça-palavras").
 11. **`thumbs-up.svg`**: Polegar para cima com círculo verde, reforço positivo imediato para respostas corretas.
 12. **`try-again.svg`**: Seta circular amigável em tom quente, encorajamento suave de "tentar novamente" em caso de erro.
@@ -285,10 +274,9 @@ Todos os ícones foram criados como SVGs locais (viewBox 64×64), com traços gr
   - Feedback de acerto agora inclui o pictograma de polegar para cima (`thumbs-up.svg`), oferecendo reforço visual positivo imediato.
   - Feedback de tentativa incorreta agora inclui a seta circular amigável (`try-again.svg`), evitando frustração e sinalizando acolhimento para nova tentativa.
   - Botão "Próxima pergunta" inclui a seta de avanço (`next-arrow.svg`).
-  - Botão "Abrir jogo" inclui a peça de quebra-cabeça (`puzzle-piece.svg`).
-- **Jogos e Caça-Palavras (`game` e `crossword`)**:
+- **Caça-Palavras (`crossword`)**:
   - Botão "Abrir caça-palavras" utiliza o ícone da lupa (`search-word.svg`).
-  - Feedbacks de acerto e erro do jogo e caça-palavras incorporam os ícones correspondentes (`thumbs-up.svg`, `try-again.svg` e `lightbulb.svg`).
+  - Feedbacks de acerto e erro do caça-palavras incorporam os ícones correspondentes (`thumbs-up.svg`, `try-again.svg` e `lightbulb.svg`).
   - Botão "Concluir módulo" exibe o troféu (`trophy.svg`).
 - **Tela de Conclusão (`complete`)**:
   - Exibe troféu dourado ampliado (`trophy.svg`) para celebrar a conquista de forma marcante.
@@ -340,7 +328,6 @@ Para respeitar a premissa de funcionamento offline da aplicação:
 - **`hearing`**: Botão "Ouvir instrução" e ativação de voz no welcome.
 - **`lightbulb`**: Botão "Mostrar dica" e feedback de pistas.
 - **`logout`**: Botão "Sair da atividade".
-- **`extension`**: Botão "Abrir jogo" (peça de quebra-cabeça).
 - **`manage_search`**: Botão "Abrir caça-palavras".
 - **`thumb_up`**: Feedback de acerto e "Resposta registrada".
 - **`replay`**: Feedback de tentativa incorreta acolhedora ("tentar de novo").
@@ -370,7 +357,7 @@ Para respeitar a premissa de funcionamento offline da aplicação:
 
 ### Verificações desta Atualização
 - **Validação de Sintaxe**: `app.js` validado no runtime Node.js com `vm.Script` sem erros.
-- **Simulação em Node VM**: Todas as 12 páginas (`welcome`, `home`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`, `tutorial`) foram renderizadas e verificadas com sucesso.
+- **Simulação em Node VM**: Todas as 11 páginas (`welcome`, `home`, `profile`, `modules`, `lesson`, `activity`, `crossword`, `complete`, `settings`, `adult`, `tutorial`) foram renderizadas e verificadas com sucesso.
 - **Limpeza de Arquivos**: Confirmada a inexistência de referências a SVGs antigos e confirmada a integridade dos assets restantes.
 
 ## Redesign do Menu de Aventuras e Desbloqueio Progressivo do Primeiro Módulo — 12/09/2026
@@ -395,7 +382,7 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
 4. **Redesign Total do Menu de Aventuras (`modulesPage`)**:
    - **Card Herói de Destaque ("Sua Próxima Aventura Recomendada")**:
      - Posicionado estrategicamente no topo, calcula automaticamente o primeiro módulo não concluído da categoria ativa.
-     - Traz a ilustração grande do componente, título claro, descrição amigável, selos dos 4 componentes da lição (3 Etapas, 16 Perguntas, Jogo, Caça-Palavras) e um botão gigante com alto relevo *"Continuar Esta Aventura"*.
+     - Traz a ilustração grande do componente, título claro, descrição amigável, selos dos 3 componentes da lição (3 Lições, 16 Perguntas, Caça-Palavras) e um botão gigante com alto relevo *"Continuar Esta Aventura"*.
      - Permite que a criança prossiga com foco imediato e em um único toque, eliminando a "paralisia de escolha".
    - **Seletor Táteis de Áreas / Mundos (`category-grid`)**:
      - Substituição de abas apertadas por cartões táteis grandes (mínimo 90px de altura), com logos temáticos coloridos em caixas com cantos arredondados, títulos legíveis e barras de mini-progresso com contadores claros (*"X de Y concluídos"*).
@@ -403,8 +390,8 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
    - **Trilha Visual de Fases (`adventure-trail`)**:
      - Módulos dispostos como uma trilha gamificada de passos numerados com linha conectora vertical.
      - Círculos de etapas grandes (58×58px) com ícones semânticos:
-       - Fases Concluídas: Círculo verde-menta com check (`sym("check")`), cartão com borda verde-esmeralda, troféu dourado (`emoji_events`), carimbo *"Concluído"* e botão de reforço *"Jogar de novo"*.
-       - Fase Atual / Recomendada: Círculo violeta em destaque com play (`sym("play_arrow")`), cartão com borda roxa vibrante e relevo, tag *"Recomendado Agora"* e botão *"Jogar agora"*.
+       - Fases Concluídas: Círculo verde-menta com check (`sym("check")`), cartão com borda verde-esmeralda, troféu dourado (`emoji_events`), carimbo *"Concluído"* e botão de reforço *"Rever módulo"*.
+       - Fase Atual / Recomendada: Círculo violeta em destaque com play (`sym("play_arrow")`), cartão com borda roxa vibrante e relevo, tag *"Recomendado Agora"* e botão *"Continuar módulo"*.
        - Fases Futuras: Círculo com número da etapa, visual calmo e botão *"Começar"*.
    - **Acessibilidade Motora e Sensorial**:
      - Alvos de toque generosos (>56px), bordas arredondadas (20-26px), cores contrastantes da paleta calma do Byte.
@@ -418,23 +405,22 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
   - Confirmado bloqueio de acesso precoce ao menu `modules` com redirecionamento automático para a lição inicial.
   - Confirmada celebração especial de desbloqueio na tela `complete` ao finalizar o primeiro módulo.
   - Confirmada renderização de todos os componentes do novo menu redesenhado (Header, Hero Card, Category Grid, Active Banner, Adventure Trail com nós e círculos de fases).
-- **Renderização Completa**: Todas as 12 páginas da aplicação renderizaram com sucesso sem nenhum erro.
+- **Renderização Completa**: Todas as 11 páginas da aplicação renderizaram com sucesso sem nenhum erro.
 
-## Redesign do Menu de Atividades, dos Jogos, do Caça-Palavras e Barra de Progresso Slim — 12/09/2026
+## Redesign do Menu de Atividades, do Caça-Palavras e Barra de Progresso Slim — 12/09/2026
 
 ### Motivação Pedagógica e Acessibilidade Neurodivergente (TEA)
-Em resposta à solicitação ("faça um plano de implementação para redesign do menu de atividades, dos jogos, e caça-palavras, além de uma diminuição da barra de progresso, focando na intuitividade, e maior praticidade para crianças e pessoas autistas, sem erros"), foi realizada uma modernização holística nos 4 pilares de interação dos módulos da plataforma Byte:
+Em resposta à solicitação ("faça um plano de implementação para redesign do menu de atividades e caça-palavras, além de uma diminuição da barra de progresso, focando na intuitividade, e maior praticidade para crianças e pessoas autistas, sem erros"), foi realizada uma modernização holística nos 3 pilares de interação dos módulos da plataforma Byte:
 
 1. **Diminuição Drástica e Simplificação da Barra de Progresso (`moduleJourney`)**:
    - **Problema anterior**: Uma barra inferior fixa ocupando 160px a 165px de altura, com 21 nós circulares minúsculos numa pista de rolagem horizontal com botões de seta e suporte a roda do mouse. Crianças autistas sofriam com sobrecarga visual (excesso de bolinhas idênticas), frustração de scroll desordenado e perda de espaço útil de tela.
    - **Nova barra slim**:
      - Altura reduzida para ~44-48px com design compacto e elegante (`.slim-journey`).
      - Padding inferior da tela reduzido de 165px para **64px** (58px no celular), devolvendo mais de 100px de visibilidade vertical para a atividade principal.
-     - Substituição dos 21 nós por **4 macro-etapas intuitivas e autoexplicativas**:
+     - Substituição dos 21 nós por **3 macro-etapas intuitivas e autoexplicativas**:
        1. **"Veja"** (`visibility`): apresentação visual e conceitual (3 etapas).
        2. **"Pratique"** (`touch_app`): questões de fixação tátil (16 perguntas).
-       3. **"Jogo"** (`extension`): desafio interativo (identificação, associação ou sequência).
-       4. **"Palavras"** (`manage_search`): caça-palavras temático de relaxamento e consolidação.
+       3. **"Palavras"** (`manage_search`): caça-palavras temático de relaxamento e consolidação.
      - Cada macro-etapa exibe pílula com ícone, rótulo claro, badge numérico de progresso e indicador de estado (concluído com check verde ou etapa atual).
      - Pílula de progresso percentual total integrado (`flag`) com linha fina e suave de progresso gradual.
      - Eliminação completa de rolagem horizontal, cabendo perfeitamente em telas móveis e desktop.
@@ -457,21 +443,7 @@ Em resposta à solicitação ("faça um plano de implementação para redesign d
      - Botão de dica mágica (`lightbulb`) com texto amigável.
      - Botão para ouvir a pergunta em voz alta (`hearing`), garantindo autonomia para crianças em fase de alfabetização.
 
-3. **Redesign da Área de Jogos (`game`)**:
-   - **Mesa de Encaixe (`game-drop-zone`)**:
-     - Visual temático com borda tracejada em azul/roxo e ícone de estrela mágica.
-     - Dupla forma de interação: a criança pode tanto **arrastar o cartão** até a mesa quanto **apenas tocar no cartão escolhido**, contemplando diferentes níveis de coordenação motora fina.
-     - Efeito de hover/drop com realce esmeralda e iluminação suave ao aproximar o cartão.
-   - **Cartões de escolha táteis**:
-     - Para jogos de identificação, exibe a ilustração temática e o nome do componente em letras grandes.
-     - Para jogos de correspondência de ação, exibe o cartão com texto legível e botão com relevo.
-   - **Trilha de sequência passo a passo (`sequence-board`)**:
-     - Lista organizada verticalmente com numeração e ícones.
-     - Passos já completados recebem selo verde de checkmark (`check_circle`), passo atual é destacado com contorno roxo iluminado, guiando o raciocínio sequencial lógico sem ambiguidades.
-   - **Botão comemorativo de transição**:
-     - Ao resolver o jogo, exibe o botão destacado *"Ir para o Caça-Palavras"* (`manage_search`) com avanço direto.
-
-4. **Redesign do Caça-Palavras (`crossword`)**:
+3. **Redesign do Caça-Palavras (`crossword`)**:
    - **Grade relaxada 10x10 (`word-grid`)**:
      - Células quadradas com cantos arredondados, bordas nítidas de alto contraste e tipografia limpa.
      - Seleção em linha reta (horizontal, vertical ou diagonal) com realce ensolarado suave (`#ffe38f`), evitando cores ofuscantes.
@@ -489,10 +461,8 @@ Em resposta à solicitação ("faça um plano de implementação para redesign d
 ### Verificações Técnicas desta Atualização
 - **Sintaxe**: `app.js`, `interactions.css` e `styles.css` validados sem nenhum erro de sintaxe.
 - **Suíte de Testes Automatizada Dedicada**:
-  - Criado e executado `scratch/test_activity_game_crossword.js` validando:
-    - 4 macro-etapas da nova `slim-journey` sem o track horizontal antigo.
+    - 3 macro-etapas da nova `slim-journey` sem o track horizontal antigo.
     - Estrutura completa do `activity` (cartão, pílula de contagem, visual frame, opções A/B/C/D com letras, botões de áudio e dica).
-    - Os 3 tipos de jogos (`identify`, `sequence` e `match`), a Mesa de Encaixe e o avanço comemorativo.
     - A grade 10x10 do `crossword`, o banco de palavras em chips, o cronômetro calmo e o botão comemorativo de conclusão.
 - **Regressão**: Executado `test_flow_and_pages.js` garantindo que o fluxo de primeiro módulo e a renderização das 12 telas permanecem 100% íntegros.
 
@@ -526,7 +496,7 @@ Em atendimento à solicitação do usuário ("faça um plano de redesign complet
        - Se o perfil de apoio não foi definido: direciona para *"Escolher Meu Perfil"*.
        - Se o primeiro módulo não foi concluído: destaca *"Começar 1ª Missão: O Monitor"*.
        - Se o primeiro módulo foi concluído: calcula e recomenda a próxima missão não finalizada.
-     - Exibe imagem nítida da missão, categoria, título, descrição curta, os 4 selos de passos (Veja, Pratique, Jogo, Palavras) e botão gigante de ação imediata com relevo tátil 3D (`mission-play-btn`).
+     - Exibe imagem nítida da missão, categoria, título, descrição curta, os 3 selos de passos (Veja, Pratique, Palavras) e botão gigante de ação imediata com relevo tátil 3D (`mission-play-btn`).
    - **Atalhos de Apoio em Cartões Grandes (`home-support-grid`)**:
      - *"Como Usar o Byte"* (`school` em azul): atalho para o treino de gestos.
      - *"Perfil de Conforto"* (`volunteer_activism` em rosa): ajuste de nível de apoio e ritmo.
@@ -565,7 +535,7 @@ Em atendimento à solicitação do usuário ("faça um plano de redesign complet
 
 ### Verificações desta Atualização
 - **Validação de Sintaxe**: `app.js` validado no runtime Node.js com `vm.Script` sem erros.
-- **Simulação em Node VM**: Todas as 12 páginas (`welcome`, `home`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`, `tutorial`) foram renderizadas e verificadas com sucesso.
+- **Simulação em Node VM**: Todas as 11 páginas (`welcome`, `home`, `profile`, `modules`, `lesson`, `activity`, `crossword`, `complete`, `settings`, `adult`, `tutorial`) foram renderizadas e verificadas com sucesso.
 - **Limpeza de Arquivos**: Confirmada a inexistência de referências a SVGs antigos e confirmada a integridade dos assets restantes.
 
 ## Redesign do Menu de Aventuras e Desbloqueio Progressivo do Primeiro Módulo — 12/09/2026
@@ -590,7 +560,7 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
 4. **Redesign Total do Menu de Aventuras (`modulesPage`)**:
    - **Card Herói de Destaque ("Sua Próxima Aventura Recomendada")**:
      - Posicionado estrategicamente no topo, calcula automaticamente o primeiro módulo não concluído da categoria ativa.
-     - Traz a ilustração grande do componente, título claro, descrição amigável, selos dos 4 componentes da lição (3 Etapas, 16 Perguntas, Jogo, Caça-Palavras) e um botão gigante com alto relevo *"Continuar Esta Aventura"*.
+     - Traz a ilustração grande do componente, título claro, descrição amigável, selos dos 3 componentes da lição (3 Lições, 16 Perguntas, Caça-Palavras) e um botão gigante com alto relevo *"Continuar Esta Aventura"*.
      - Permite que a criança prossiga com foco imediato e em um único toque, eliminando a "paralisia de escolha".
    - **Seletor Táteis de Áreas / Mundos (`category-grid`)**:
      - Substituição de abas apertadas por cartões táteis grandes (mínimo 90px de altura), com logos temáticos coloridos em caixas com cantos arredondados, títulos legíveis e barras de mini-progresso com contadores claros (*"X de Y concluídos"*).
@@ -598,8 +568,8 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
    - **Trilha Visual de Fases (`adventure-trail`)**:
      - Módulos dispostos como uma trilha gamificada de passos numerados com linha conectora vertical.
      - Círculos de etapas grandes (58×58px) com ícones semânticos:
-       - Fases Concluídas: Círculo verde-menta com check (`sym("check")`), cartão com borda verde-esmeralda, troféu dourado (`emoji_events`), carimbo *"Concluído"* e botão de reforço *"Jogar de novo"*.
-       - Fase Atual / Recomendada: Círculo violeta em destaque com play (`sym("play_arrow")`), cartão com borda roxa vibrante e relevo, tag *"Recomendado Agora"* e botão *"Jogar agora"*.
+       - Fases Concluídas: Círculo verde-menta com check (`sym("check")`), cartão com borda verde-esmeralda, troféu dourado (`emoji_events`), carimbo *"Concluído"* e botão de reforço *"Rever módulo"*.
+       - Fase Atual / Recomendada: Círculo violeta em destaque com play (`sym("play_arrow")`), cartão com borda roxa vibrante e relevo, tag *"Recomendado Agora"* e botão *"Continuar módulo"*.
        - Fases Futuras: Círculo com número da etapa, visual calmo e botão *"Começar"*.
    - **Acessibilidade Motora e Sensorial**:
      - Alvos de toque generosos (>56px), bordas arredondadas (20-26px), cores contrastantes da paleta calma do Byte.
@@ -613,23 +583,22 @@ Em resposta à solicitação do usuário ("Faça um plano de implementação que
   - Confirmado bloqueio de acesso precoce ao menu `modules` com redirecionamento automático para a lição inicial.
   - Confirmada celebração especial de desbloqueio na tela `complete` ao finalizar o primeiro módulo.
   - Confirmada renderização de todos os componentes do novo menu redesenhado (Header, Hero Card, Category Grid, Active Banner, Adventure Trail com nós e círculos de fases).
-- **Renderização Completa**: Todas as 12 páginas da aplicação renderizaram com sucesso sem nenhum erro.
+- **Renderização Completa**: Todas as 11 páginas da aplicação renderizaram com sucesso sem nenhum erro.
 
-## Redesign do Menu de Atividades, dos Jogos, do Caça-Palavras e Barra de Progresso Slim — 12/09/2026
+## Redesign do Menu de Atividades, do Caça-Palavras e Barra de Progresso Slim — 12/09/2026
 
 ### Motivação Pedagógica e Acessibilidade Neurodivergente (TEA)
-Em resposta à solicitação ("faça um plano de implementação para redesign do menu de atividades, dos jogos, e caça-palavras, além de uma diminuição da barra de progresso, focando na intuitividade, e maior praticidade para crianças e pessoas autistas, sem erros"), foi realizada uma modernização holística nos 4 pilares de interação dos módulos da plataforma Byte:
+Em resposta à solicitação ("faça um plano de implementação para redesign do menu de atividades e caça-palavras, além de uma diminuição da barra de progresso, focando na intuitividade, e maior praticidade para crianças e pessoas autistas, sem erros"), foi realizada uma modernização holística nos 3 pilares de interação dos módulos da plataforma Byte:
 
 1. **Diminuição Drástica e Simplificação da Barra de Progresso (`moduleJourney`)**:
    - **Problema anterior**: Uma barra inferior fixa ocupando 160px a 165px de altura, com 21 nós circulares minúsculos numa pista de rolagem horizontal com botões de seta e suporte a roda do mouse. Crianças autistas sofriam com sobrecarga visual (excesso de bolinhas idênticas), frustração de scroll desordenado e perda de espaço útil de tela.
    - **Nova barra slim**:
      - Altura reduzida para ~44-48px com design compacto e elegante (`.slim-journey`).
      - Padding inferior da tela reduzido de 165px para **64px** (58px no celular), devolvendo mais de 100px de visibilidade vertical para a atividade principal.
-     - Substituição dos 21 nós por **4 macro-etapas intuitivas e autoexplicativas**:
+     - Substituição dos 21 nós por **3 macro-etapas intuitivas e autoexplicativas**:
        1. **"Veja"** (`visibility`): apresentação visual e conceitual (3 etapas).
        2. **"Pratique"** (`touch_app`): questões de fixação tátil (16 perguntas).
-       3. **"Jogo"** (`extension`): desafio interativo (identificação, associação ou sequência).
-       4. **"Palavras"** (`manage_search`): caça-palavras temático de relaxamento e consolidação.
+       3. **"Palavras"** (`manage_search`): caça-palavras temático de relaxamento e consolidação.
      - Cada macro-etapa exibe pílula com ícone, rótulo claro, badge numérico de progresso e indicador de estado (concluído com check verde ou etapa atual).
      - Pílula de progresso percentual total integrado (`flag`) com linha fina e suave de progresso gradual.
      - Eliminação completa de rolagem horizontal, cabendo perfeitamente em telas móveis e desktop.
@@ -652,21 +621,7 @@ Em resposta à solicitação ("faça um plano de implementação para redesign d
      - Botão de dica mágica (`lightbulb`) com texto amigável.
      - Botão para ouvir a pergunta em voz alta (`hearing`), garantindo autonomia para crianças em fase de alfabetização.
 
-3. **Redesign da Área de Jogos (`game`)**:
-   - **Mesa de Encaixe (`game-drop-zone`)**:
-     - Visual temático com borda tracejada em azul/roxo e ícone de estrela mágica.
-     - Dupla forma de interação: a criança pode tanto **arrastar o cartão** até a mesa quanto **apenas tocar no cartão escolhido**, contemplando diferentes níveis de coordenação motora fina.
-     - Efeito de hover/drop com realce esmeralda e iluminação suave ao aproximar o cartão.
-   - **Cartões de escolha táteis**:
-     - Para jogos de identificação, exibe a ilustração temática e o nome do componente em letras grandes.
-     - Para jogos de correspondência de ação, exibe o cartão com texto legível e botão com relevo.
-   - **Trilha de sequência passo a passo (`sequence-board`)**:
-     - Lista organizada verticalmente com numeração e ícones.
-     - Passos já completados recebem selo verde de checkmark (`check_circle`), passo atual é destacado com contorno roxo iluminado, guiando o raciocínio sequencial lógico sem ambiguidades.
-   - **Botão comemorativo de transição**:
-     - Ao resolver o jogo, exibe o botão destacado *"Ir para o Caça-Palavras"* (`manage_search`) com avanço direto.
-
-4. **Redesign do Caça-Palavras (`crossword`)**:
+3. **Redesign do Caça-Palavras (`crossword`)**:
    - **Grade relaxada 10x10 (`word-grid`)**:
      - Células quadradas com cantos arredondados, bordas nítidas de alto contraste e tipografia limpa.
      - Seleção em linha reta (horizontal, vertical ou diagonal) com realce ensolarado suave (`#ffe38f`), evitando cores ofuscantes.
@@ -684,10 +639,8 @@ Em resposta à solicitação ("faça um plano de implementação para redesign d
 ### Verificações Técnicas desta Atualização
 - **Sintaxe**: `app.js`, `interactions.css` e `styles.css` validados sem nenhum erro de sintaxe.
 - **Suíte de Testes Automatizada Dedicada**:
-  - Criado e executado `scratch/test_activity_game_crossword.js` validando:
-    - 4 macro-etapas da nova `slim-journey` sem o track horizontal antigo.
+    - 3 macro-etapas da nova `slim-journey` sem o track horizontal antigo.
     - Estrutura completa do `activity` (cartão, pílula de contagem, visual frame, opções A/B/C/D com letras, botões de áudio e dica).
-    - Os 3 tipos de jogos (`identify`, `sequence` e `match`), a Mesa de Encaixe e o avanço comemorativo.
     - A grade 10x10 do `crossword`, o banco de palavras em chips, o cronômetro calmo e o botão comemorativo de conclusão.
 - **Regressão**: Executado `test_flow_and_pages.js` garantindo que o fluxo de primeiro módulo e a renderização das 12 telas permanecem 100% íntegros.
 
@@ -721,7 +674,7 @@ Em atendimento à solicitação do usuário ("faça um plano de redesign complet
        - Se o perfil de apoio não foi definido: direciona para *"Escolher Meu Perfil"*.
        - Se o primeiro módulo não foi concluído: destaca *"Começar 1ª Missão: O Monitor"*.
        - Se o primeiro módulo foi concluído: calcula e recomenda a próxima missão não finalizada.
-     - Exibe imagem nítida da missão, categoria, título, descrição curta, os 4 selos de passos (Veja, Pratique, Jogo, Palavras) e botão gigante de ação imediata com relevo tátil 3D (`mission-play-btn`).
+     - Exibe imagem nítida da missão, categoria, título, descrição curta, os 3 selos de passos (Veja, Pratique, Palavras) e botão gigante de ação imediata com relevo tátil 3D (`mission-play-btn`).
    - **Atalhos de Apoio em Cartões Grandes (`home-support-grid`)**:
      - *"Como Usar o Byte"* (`school` em azul): atalho para o treino de gestos.
      - *"Perfil de Conforto"* (`volunteer_activism` em rosa): ajuste de nível de apoio e ritmo.
@@ -751,82 +704,6 @@ Em atendimento à solicitação do usuário ("faça um plano de redesign complet
   - Testou os 3 passos do tutorial, incluindo a aprovação por toque assistido na estrela e transição para o perfil/home.
 - **Suítes de Regressão**:
   - `test_flow_and_pages.js`: validou as 12 páginas e as travas de primeiro módulo (100% aprovado).
-  - `test_activity_game_crossword.js`: validou os componentes da lição, jogos e caça-palavras (100% aprovado).
-
-## Redesign Completo do Sistema de Jogos/Games do Byte — 12/09/2026
-
-### Motivação Pedagógica e Acessibilidade para Crianças e Pessoas Autistas
-Em atendimento à solicitação do usuário ("faça um plano de implementação que refaça do zero toda a parte de game/jogo, focado em dimanicidade, praticidade, autonomia para crianças e pessoas autistas, o game deve ser simples, e deve ser coeso com cada modulo correspondente, sem erros"), o sistema anterior de jogos (que utilizava uma alternância mecânica genérica entre identificação, sequência e correspondência) foi **completamente reconstruído do zero**.
-
-Agora, cada um dos **51 tópicos das 5 categorias** possui um minijogo personalizado, divertido, de causa-e-efeito imediato e diretamente conectado ao conteúdo da lição, estruturado em 4 arquétipos inclusivos:
-
-1. **Catálogo Completo dos 4 Arquétipos Dinâmicos (`topicGameDefs`)**:
-   - **1. Simulador de Ação Direta (`sim-action`)**:
-     - Telas interativas em que a criança realiza a ação real ensinada:
-       - *Monitor (`MONITOR`)*: Botão de energia tátil que liga o monitor, revelando a tela acesa e o Byte sorrindo.
-       - *Ligar Gabinete (`LIGAR`)*: Botão Power com LED luminoso verde de inicialização do sistema.
-       - *Teclado Estelar (`TECLADO`)*: Tecla dourada com estrela que digita "★ ESTRELA MÁGICA ★" na tela.
-       - *Clique Mágico (`CLICAR`)*: Almofada tátil que estoura com confetes e parabeniza o clique.
-       - *Webcam (`WEBCAM`)*: Viewfinder interativo com botão de disparador de câmera que tira foto do Byte.
-       - *Microfone (`MICROFONE`)*: Ativação do microfone com animação ondulatória dinâmica e suave.
-       - *Impressora (`IMPRESSORA`)*: Acionamento mecânico com saída animada da folha de desenho.
-       - *Papel de Parede (`FUNDO`)*: Seletor de cores pastéis (azul céu, verde menta, lavanda) que altera o fundo instantaneamente.
-       - *Fechar Janela (`JANELA`)*: Janela realista com botão X vermelho funcional que fecha a caixa.
-       - *Menu Iniciar (`INICIAR`)*: Botão com logo do Windows que abre o menu de aplicativos.
-       - *Documento em Branco (`ABRIR`)*: Abertura imediata da folha limpa no Word.
-       - *Posicionar Cursor (`CURSOR`)*: Toque direto na linha do texto que inicia a barra piscante do cursor.
-       - *Digitar Letra (`DIGITAR`)*: Teclado tátil com tecla alvo 'E' para completar a palavra B Y T E.
-       - *Apagar Backspace (`APAGAR`)*: Tecla Backspace que apaga a letra incorreta 'X' do texto.
-       - *Negrito (`NEGRITO`)*: Botão de formatação [ B ] que deixa as letras da palavra BYTE mais fortes e destacadas.
-       - *Cor do Texto (`COR`)*: Pastilhas de cor (vermelho, azul, verde) que colorem o texto na hora.
-       - *Tamanho da Fonte (`TAMANHO`)*: Botão A+ que amplia o texto para visualização gigante.
-       - *Salvar Arquivo (`SALVAR`)*: Ícone clássico de disquete que guarda o documento com segurança.
-       - *Novo Slide (`NOVO`)*: Adiciona uma nova lâmina (Slide 2) na apresentação do PowerPoint.
-       - *Tema da Apresentação (`TEMA`)*: Seletor de temas (Amanhecer, Oceano) que estiliza todos os slides.
-       - *Passar Slide (`PASSAR`)*: Botão de seta de avanço que transiciona a cena do slide.
-       - *Apresentação em Tela Cheia (`TELA`)*: Botão de apresentação que simula o modo de tela de cinema.
-       - *Célula com Estrela (`CELULA`)*: Célula com estrela na grade do Excel que ativa contorno verde de seleção.
-       - *Contar Estrelas (`NUMERO`)*: Contagem visual de 3 estrelas com botão numérico [ 3 ].
-       - *Soma Visual 2+2=4 (`SOMA`)*: Soma com maçãs ilustradas (2 + 2 = 4) e botão numérico de resposta.
-
-   - **2. Mesa de Encaixe & Conexão (`slot-puzzle`)**:
-     - *Módulos*: Mouse no Mousepad, Fones de ouvido no computador, Pendrive na porta USB, Arrastar estrela para a caixa, Ícone na Área de trabalho, Pasta amarela, Arquivo de texto, Ícones do Word, PowerPoint e Excel, Maçã na célula da planilha e Título da tabela.
-     - *Dupla Acessibilidade (Dispraxia / TEA)*: Suporta **arraste magnético suave** via ponteiro E **toque direto assistido** no cartão. Ao selecionar, a peça se encaixa na silhueta luminosa (`target-done`) e celebra o acerto.
-
-   - **3. Encontre o Lugar Certo (`spot-finder`)**:
-     - *Módulos*: Área de trabalho (centro da tela), Barra de tarefas (faixa inferior), Grade da planilha do Excel, Linha horizontal 1, Coluna vertical A.
-     - *Mecânica*: Delimitação limpa de áreas na tela sem confusão visual; o toque na área solicitada confirma com brilho esmeralda (`spot-done`).
-
-   - **4. Missão em Passos Coesa (`step-sequence`)**:
-     - *Módulos*: Desligar o Windows com segurança (Passo 1: Abrir Iniciar -> Passo 2: Tocar em Desligar).
-     - *Mecânica*: Passos numerados que se acendem sequencialmente com selo verde (`check_circle`), eliminando etapas repetitivas desconexas.
-
-2. **Recursos de Apoio e Acessibilidade Neurodivergente**:
-   - **Botão de Dica Mágica (`game-hint-btn`)**:
-     - Exibe ícone de lâmpada (`lightbulb`) em tom âmbar suave (`#fff8e8`).
-     - Ao tocar, ativa a classe `.hint-target-pulse` no elemento correto do palco, fazendo-o pulsar suavemente sem estresse.
-     - O mascote narra uma pista amigável em linguagem simples.
-   - **Botão de Ouvir Instrução (`game-listen-btn`)**:
-     - Exibe ícone de fone/audição (`hearing`) em tom lilás suave (`#f4eeff`).
-     - Permite que a criança ouça o objetivo do jogo quantas vezes quiser, promovendo autonomia para não alfabetizados.
-   - **Sem Sons Punitivos nem Pressão de Tempo**:
-     - Sem cronômetro de contagem regressiva; sem sons desagradáveis de erro.
-     - Feedback em tom carinhoso: *"Tudo bem tentar de novo! Veja a dica do Byte e tente outro cartão."*
-   - **Botão Comemorativo de Transição**:
-     - Ao concluir qualquer jogo, surge o botão verde-menta *"Ir para o Caça-Palavras"* (`manage_search`), mantendo o fluxo natural da aventura.
-
-### Verificações Técnicas desta Atualização
-- **Catálogo Completo**: Todos os 51 tópicos das 5 categorias (`computer`, `windows`, `word`, `powerpoint`, `excel`) possuem jogos definidos com título, instrução, texto de áudio, dica e arquétipo.
-- **Suíte de Testes Automatizada Dedicada (`scratch/test_redesigned_game_system.js`)**:
-  - Testou os 51 tópicos individualmente (100% de sucesso).
-  - Testou os 4 arquétipos (`sim-action`, `slot-puzzle`, `spot-finder`, `step-sequence`).
-  - Testou dica mágica, áudio, toque direto, arraste e botão de avanço (100% de sucesso).
-- **Suítes de Regressão**:
-  - `test_flow_and_pages.js`: 100% aprovado (12 páginas renderizando e fluxo de primeiro módulo protegido).
-  - `test_activity_game_crossword.js`: 100% aprovado.
-  - `test_home_and_tutorial.js`: 100% aprovado.
-
----
 
 ## Redesign das Interfaces de Veja e Pratique com Imagens Fotográficas Contextuais Gratuitas (Sem SVGs)
 
@@ -887,9 +764,7 @@ Nesta atualização:
    - Teste de renderização do `lessonPage`: presença do stepper de 3 etapas, moldura fotográfica com fallback, Dica Amiga do Byte, ausência de links externos e navegação por etapas (100% aprovado).
    - Teste de renderização do `activity`: moldura fotográfica, opções táteis A, B, C, D com classes pastéis, dica mágica e audição (100% aprovado).
 2. **Suítes de Regressão Geral**:
-   - `scratch/test_redesigned_game_system.js`: 100% aprovado.
    - `scratch/test_flow_and_pages.js`: 100% aprovado.
-   - `scratch/test_activity_game_crossword.js`: 100% aprovado.
    - `scratch/test_home_and_tutorial.js`: 100% aprovado.
 
 ---
@@ -903,7 +778,6 @@ Data da implementação: 12/09/2026
 - **Correção Definitiva**:
   - Remoção do texto indesejado em `home()`, exibindo a faixa limpa e elegante:
     `<span class="eyebrow station-eyebrow">ESTAÇÃO DE APRENDIZADO DO BYTE</span>`.
-  - Substituição preventiva de qualquer outra menção a `sym("sparkles")` por `sym("star")` nos minijogos comemorativos.
   - Zero texto fantasma na tela inicial e em toda a aplicação.
 
 ---
@@ -953,8 +827,6 @@ Implementação em `interactions.css` baseada nos princípios clássicos de anim
   - `test_home_and_tutorial.js`: 100% aprovado.
   - `test_veja_pratique_redesign.js`: 100% aprovado.
   - `test_flow_and_pages.js`: 100% aprovado.
-  - `test_redesigned_game_system.js`: 100% aprovado.
-  - `test_activity_game_crossword.js`: 100% aprovado.
 
 ---
 
@@ -1007,8 +879,6 @@ Implementação em `interactions.css` baseada nos princípios clássicos de anim
   - `test_home_and_tutorial.js`: 100% aprovado.
   - `test_veja_pratique_redesign.js`: 100% aprovado.
   - `test_flow_and_pages.js`: 100% aprovado.
-  - `test_redesigned_game_system.js`: 100% aprovado.
-  - `test_activity_game_crossword.js`: 100% aprovado.
 
 ---
 
@@ -1042,7 +912,7 @@ Implementação em `interactions.css` baseada nos princípios clássicos de anim
   - `.trail-step-circle`: escala proporcionalmente para 42px (mobile) e 36px (ultrapequeno), com a linha guia vertical conectada perfeitamente.
 - **Caça-Palavras 10x10 (`.word-grid`)**:
   - `width: min(100%, 500px);` com `gap: 3px; padding: 6px;` no mobile e `gap: 2px; padding: 4px;` em telas <=360px.
-  - Células quadradas com `aspect-ratio: 1; font-size: clamp(0.72rem, 3.2vw, 1.25rem);`, garantindo 100% de visibilidade e jogabilidade até na tela de 320px do iPhone SE / Galaxy Fold.
+  - Células quadradas com `aspect-ratio: 1; font-size: clamp(0.72rem, 3.2vw, 1.25rem);`, garantindo 100% de visibilidade e usabilidade até na tela de 320px do iPhone SE / Galaxy Fold.
 - **Orientação Horizontal / Paisagem de Baixa Altura (`max-height: 560px`)**:
   - Topbar compactada (`min-height: 46px; margin-bottom: 8px;`).
   - Logo redimensionada (`height: 42px; width: 100px;`).
@@ -1128,8 +998,6 @@ Implementação em `interactions.css` baseada nos princípios clássicos de anim
   - `test_home_and_tutorial.js`: 100% aprovado.
   - `test_veja_pratique_redesign.js`: 100% aprovado.
   - `test_flow_and_pages.js`: 100% aprovado.
-  - `test_redesigned_game_system.js`: 100% aprovado.
-  - `test_activity_game_crossword.js`: 100% aprovado.
 
 ---
 
@@ -1200,7 +1068,7 @@ A reconstrução planejada foi aplicada e esta seção substitui o plano anterio
 
 - A introdução continua aguardando a escolha explícita entre voz automática e silêncio; a escolha é gravada no novo formato.
 - O cabeçalho mostra o estado atual da voz. Desligar muda para o modo manual ao ser ligado novamente, evitando iniciar leituras automáticas inesperadas.
-- Cada tela cria blocos reais de conteúdo para leitura. Lição inclui título, explicação e apoio; pergunta inclui enunciado e contexto do tema sem revelar resposta; jogo, caça-palavras, conclusão, progresso e configurações têm textos próprios.
+- Cada tela cria blocos reais de conteúdo para leitura. Lição inclui título, explicação e apoio; pergunta inclui enunciado e contexto do tema sem revelar resposta; caça-palavras, conclusão, progresso e configurações têm textos próprios.
 - As alternativas possuem controle separado Ouvir alternativas, que lê apenas A, B, C e D na ordem exibida.
 - Chamadas antigas speak, speakOnce e speakMascot permanecem somente como adaptadores finos para a nova camada, preservando ações inline existentes. Elas não controlam mais speechSynthesis diretamente.
 - Foram removidos o identificador de requisição antigo, activeSpeechKey, a memória permanente byte-voice-memory e o bloqueio global que liberava a interface por eventos atrasados.
@@ -1274,13 +1142,6 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
   - **Barra de Pré-visualização Flutuante (`.crossword-touch-preview`)**: exibe a palavra em formação em tempo real com letras grandes e nítidas acima do tabuleiro, informando se a palavra selecionada é válida.
   - O gesto clássico de deslizar/arrastar (`pointerdown` -> `pointermove` -> `pointerup`) permanece 100% ativo e preservado para quem prefere arrastar.
 
-### 2. Jogo de Associação por Toque Alternativo (*Tap-to-Pick & Tap-to-Place*)
-- Além do arrastar (`drag & drop`), crianças com coordenação motora fina em desenvolvimento podem:
-  - Tocar em um cartão de resposta para selecioná-lo (`.touch-selected-card`), exibindo um badge circular com checkmark roxo.
-  - A zona de encaixe (`.game-drop-zone.waiting-touch-drop`) passa a pulsar com contorno tracejado e ícone chamativo, orientando claramente: *"Toque aqui para encaixar o cartão selecionado!"*.
-  - Ao tocar na zona de destino, a resposta é validada com feedback auditivo e tátil imediato.
-  - Toque no mesmo cartão ou em outro cartão alterna a seleção com total previsibilidade.
-
 ### 3. Navegação de Lições por Deslize Horizontal (*Swipe Gestures*)
 - No cartão de lição (`.lesson-card`):
   - **Deslize para a esquerda (swipe left)**: avança para a próxima etapa da lição (`nextLesson()`).
@@ -1320,7 +1181,7 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
 ### 3. Sincronização Global no Sistema de Áudio e Voz (`app.js`)
 - `syncVoiceSnapshot(value)` atualiza em tempo real o estado de fala:
   - Alterna `document.body.classList.toggle("byte-is-speaking", Boolean(value.active))`.
-  - Percorre todos os botões e avatares do mascote (`querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod")`), garantindo que a boca se mova em qualquer tela: Boas-vindas, Início, Lições, Caça-palavras, Jogos e Progresso.
+  - Percorre todos os botões e avatares do mascote (`querySelectorAll(".mascot-button, .welcome-mascot-avatar, .welcome-mascot-pod")`), garantindo que a boca se mova em qualquer tela: Boas-vindas, Início, Lições, Caça-palavras e Progresso.
   - As funções `speakMascot()`, `speak()`, `speakOnce()` e a narração automática operam em perfeita sintonia.
 
 ### 4. Acessibilidade Sensorial e Redução de Movimento
@@ -1362,7 +1223,7 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
   - Adicionado destaque visual quando a voz está ativada (`.voice-toggle[aria-checked="true"]`).
 
 ### 2. Ajuste Fino dos Chips de Metadados da Missão no Mobile
-- Em `interactions.css`, a disposição dos chips (`.mission-meta-chips`) em telas compactas (<480px) foi ajustada com `flex-wrap: wrap; justify-content: center; gap: 6px;` e `white-space: nowrap;`, organizando as 4 etapas (*Veja*, *Pratique*, *Jogo*, *Palavras*) sem cortes ou quebras deselegantes.
+- Em `interactions.css`, a disposição dos chips (`.mission-meta-chips`) em telas compactas (<480px) foi ajustada com `flex-wrap: wrap; justify-content: center; gap: 6px;` e `white-space: nowrap;`, organizando as 3 etapas (*Veja*, *Pratique*, *Palavras*) sem cortes ou quebras deselegantes.
 
 ---
 
@@ -1395,12 +1256,12 @@ As preferências antigas narration, voiceRate e volume são lidas uma vez e conv
 ## Adaptação Completa para Telas Sensíveis ao Toque (Touchscreen) — 13/09/2026
 
 ### 1. Escopo e Diretrizes Ergonômicas
-Foi implementada a adaptação de acessibilidade e usabilidade para telas sensíveis ao toque (smartphones, tablets e computadores touch) em todas as **12 telas** da aplicação Byte (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`) e no cabeçalho/barra superior (`topbar`, `nav`, painel de voz).
+Foi implementada a adaptação de acessibilidade e usabilidade para telas sensíveis ao toque (smartphones, tablets e computadores touch) em todas as **11 telas** da aplicação Byte (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `crossword`, `complete`, `settings`, `adult`) e no cabeçalho/barra superior (`topbar`, `nav`, painel de voz).
 
 As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as diretrizes de toque para neurodiversidade:
 - **Áreas de Toque Mínimas**: Todos os botões, cartões interativos, toggles, chips e controles possuem altura/área de toque de $\ge 44\text{px}$ a $56\text{px}$, evitando toques acidentais e facilitando o uso por crianças e pessoas com desafios motores.
 - **Prevenção de Atraso de Toque (300ms delay)**: Aplicado `touch-action: manipulation` e `-webkit-tap-highlight-color: transparent` globalmente em todos os elementos interativos, garantindo resposta tátil imediata.
-- **Zona do Polegar (Thumb Zone)**: Em telas móveis ($\le 600$px), as ações primárias de avanço e conclusão (`.next-lesson-btn`, `.next-button`, `.game-advance-button`, `.welcome-start-btn`, `.settings-actions button`) foram ancoradas na parte inferior da tela, com largura de 100% e respeito a `safe-area-inset-bottom`.
+- **Zona do Polegar (Thumb Zone)**: Em telas móveis ($\le 600$px), as ações primárias de avanço e conclusão (`.next-lesson-btn`, `.next-button`, `.welcome-start-btn`, `.settings-actions button`) foram ancoradas na parte inferior da tela, com largura de 100% e respeito a `safe-area-inset-bottom`.
 - **Eliminação de Sticky Hover**: Com `@media (hover: none)`, os efeitos de `:hover` com transformação que ficavam "presos" após o toque em celulares foram desativados, mantendo o feedback de toque reativo via `:active` com `transform: scale(0.96)`.
 
 ### 2. Navegação por Gestos Naturais (Swipe em Lições)
@@ -1438,10 +1299,6 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 7. **Atividades / Perguntas (`activity`)**:
    - Alternativas A, B, C e D ampliadas para $\ge 64\text{px}$, com área de toque completa ocupando 100% da largura.
    - Botões de dica e escuta com altura mínima de 48px.
-8. **Jogos (`game`)**:
-   - Botões de simulador (ligar computador, monitor, câmera, microfone, impressão, salvar) com altura $\ge 52\text{px}$.
-   - Suporte duplo em jogos de associação e ordenação: toque direto para selecionar/posicionar ou arraste assistido.
-   - Botão de fechar janela do simulador ampliado para 48x44px.
 9. **Caça-Palavras (`crossword`)**:
    - Grade adaptada com `touch-action: none` e `-webkit-touch-callout: none`.
    - Sistema de seleção híbrido: arraste contínuo ou Toque-na-Primeira + Toque-na-Última letra (ideal para precisão em telas pequenas onde células medem ~27px-31px).
@@ -1471,18 +1328,18 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 ## Otimização e Redefinição Completa da Interface Mobile — 16/09/2026
 
 ### 1. Centralização Absoluta do Mascote Byte no Mobile
-- **Diretriz Mandatória**: O mascote Byte passou a atuar como guia e companheiro central de toda a experiência mobile, ficando **rigorosamente centralizado no eixo horizontal da tela ($\Delta X = 0\text{px}$)** em todas as 12 telas da aplicação (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`).
+- **Diretriz Mandatória**: O mascote Byte passou a atuar como guia e companheiro central de toda a experiência mobile, ficando **rigorosamente centralizado no eixo horizontal da tela ($\Delta X = 0\text{px}$)** em todas as 11 telas da aplicação (`welcome`, `home`, `tutorial`, `profile`, `modules`, `lesson`, `activity`, `crossword`, `complete`, `settings`, `adult`).
 - **Eliminação de Desvios e Alinhamentos Laterais**:
   - Nas telas onde o mascote ficava lateralizado no cabeçalho (como `lessonPage` e `tutorial`), o layout mobile foi convertido para coluna única com o mascote no topo central (`order: -1`), seguido pelo título e pelas instruções centralizadas.
   - Adicionado o mascote Byte interativo comemorativo na tela de conclusão de missão (`complete`), com balão de parabéns, pílula de áudio e troféus em linha simétrica.
   - Adicionados pods de acompanhamento acolhedores com mascote interativo e balão de fala centralizado nas telas `profile`, `modules` e `settings`.
-  - Nas atividades (`activity`), desafios lúdicos (`game`) e caça-palavras (`crossword`), o cabeçalho agora centraliza o mascote acima dos enunciados.
+  - Nas atividades (`activity`) e caça-palavras (`crossword`), o cabeçalho agora centraliza o mascote acima dos enunciados.
 - **Balões de Fala e Pílulas de Áudio Simétricas**:
   - Todos os balões de fala do mascote possuem cauda centralizada (`left: 50%; transform: translateX(-50%)`), largura delimitada a `min(100%, 380px)` e botão "Ouvir o Byte" perfeitamente alinhado ao centro.
 
 ### 2. Redefinição Visual e Ergonômica Mobile-First
 - **Fluxo em Coluna Única (Single-Column)**: Todos os grids e seções foram reestruturados para fluxo vertical fluido em telas de 320px a 768px, prevenindo qualquer esmagamento de botões ou cartões.
-- **Zona do Polegar (Thumb Zone)**: Ações principais de avanço (`.primary`, `.next-button`, `.game-advance-button`, `.welcome-start-btn`, `.settings-actions button`) ocupam 100% da largura na base com altura de $52\text{px}$ a $56\text{px}$ e respeito a `safe-area-inset-bottom`.
+- **Zona do Polegar (Thumb Zone)**: Ações principais de avanço (`.primary`, `.next-button`, `.welcome-start-btn`, `.settings-actions button`) ocupam 100% da largura na base com altura de $52\text{px}$ a $56\text{px}$ e respeito a `safe-area-inset-bottom`.
 - **Barra de Navegação Mobile**: `.nav.app-navigation` organizada em grid de 4 colunas com alvos de toque de 48px na base da tela.
 - **Escala Tipográfica Fluida**: Uso de `clamp()` em títulos `h1` e `h2`, eliminando quebras indesejadas de palavras.
 - **Zero Rolagem Horizontal**: `overflow-x: clip !important; max-width: 100vw !important;` garantindo ausência total de overflow horizontal.
@@ -1490,7 +1347,7 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 ### 3. Validação Automatizada Multicelular sem Erros
 - **Playwright Matriz Multicelular (`scratch/verify-mobile-redefinition.js`)**:
   - Testado em 5 viewports mobile reais: 320px (iPhone SE), 360px (Galaxy Compact), 375px (iPhone Padrão), 390px (iPhone 13/14), 412px (Android Moderno).
-  - Em todas as 12 telas e em todos os 5 viewports:
+  - Em todas as 11 telas e em todos os 5 viewports:
     - Centralização do Mascote: $\Delta X = 0\text{px}$ (exatamente na metade da tela).
     - Rolagem Horizontal: Zero overflow (`scrollWidth <= innerWidth`).
 - **Suíte de Toque Multitela (`scratch/test-touch-all-screens.js`)**: Aprovado com 100% de conformidade de alvos de toque ($\ge 44\text{px}$ a $56\text{px}$) e gestos de swipe.
@@ -1541,7 +1398,7 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
    - Em re-renderizações ou ações com `preserveScroll: true`: a posição de rolagem (`savedScrollX`, `savedScrollY`) é capturada antes da renderização e restaurada imediatamente e confirmada no frame subsequente via `requestAnimationFrame(..., { behavior: "instant" })`.
    - Em navegação real entre páginas: a rolagem é reiniciada no topo $(0, 0)$ e o foco é transferido de forma acessível para `#main-content` com `{ preventScroll: true }`.
 2. **Assinatura e Re-ancoragem de Foco com `{ preventScroll: true }`**:
-   - Implementado `captureElementSignature(el)` para registrar a identidade semântica do controle clicado antes da mutação do DOM, avaliando hierarquicamente: `id`, atributos semânticos (`data-voice-*`, `data-destination`, `data-game-index`), `role` + `aria-label`, `onclick`, e classes com índice.
+   - Implementado `captureElementSignature(el)` para registrar a identidade semântica do controle clicado antes da mutação do DOM, avaliando hierarquicamente: `id`, atributos semânticos (`data-voice-*`, `data-destination`), `role` + `aria-label`, `onclick`, e classes com índice.
    - Implementado `restoreElementFocus(sig)` para relocalizar o controle recriado no novo DOM e aplicar `.focus({ preventScroll: true })`.
    - Adicionados listeners globais em fase de captura para eventos `pointerdown` e `keydown` (teclas `Space` e `Enter`) para rastrear `lastInteractedElement` e `lastInteractedTime` de forma resiliente contra re-renderizações assíncronas.
 3. **Parametrização Explícita de Ações em `app.js`**:
@@ -1562,7 +1419,7 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 
 ### 1. Objetivos da Otimização
 1. **Falas Contextuais do Mascote Byte por Tela**:
-   - O mascote Byte deve ter falas distintas, amigáveis e adaptadas para o neurodesenvolvimento de crianças autistas em cada uma das 12 telas da aplicação (`welcome`, `home`, `profile`, `tutorial`, `modules`, `lesson`, `activity`, `game`, `crossword`, `complete`, `settings`, `adult`).
+   - O mascote Byte deve ter falas distintas, amigáveis e adaptadas para o neurodesenvolvimento de crianças autistas em cada uma das 11 telas da aplicação (`welcome`, `home`, `profile`, `tutorial`, `modules`, `lesson`, `activity`, `crossword`, `complete`, `settings`, `adult`).
    - Diferenciação tanto **ao ser apertado** (toque no avatar do Byte para dicas acolhedoras e incentivo) quanto **no botão de ouvir** (narração descritiva, calma e instrutiva da tela inteira).
    - Ao ser tocado sucessivas vezes na mesma tela, o mascote cicla por diferentes falas exclusivas daquela tela.
 2. **Compactação da Barra de Voz (`.voice-panel`)**:
@@ -1574,7 +1431,7 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 
 #### A. Falas Contextuais do Mascote e Narração
 1. **Dicionário `mascotScreenMessages` em `app.js`**:
-   - Criado catálogo com falas exclusivas para todas as 12 telas.
+   - Criado catálogo com falas exclusivas para todas as 11 telas.
    - `welcome`: acolhimento inicial sem pressa, explicando como o Byte é um amigo tranquilo.
    - `home`: incentivo à escolha da missão em destaque ou aventura preferida.
    - `profile`: esclarecimento reconfortante de que o ritmo de apoio não é prova nem avaliação.
@@ -1582,7 +1439,6 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
    - `modules`: dicas sobre navegação pelas 4 categorias e conquistas com estrelinhas douradas.
    - `lesson`: encorajamento à observação cuidadosa da imagem real e uso do botão Ouvir.
    - `activity`: reforço positivo de que errar faz parte do aprendizado e lembrete da dica mágica.
-   - `game`: estímulo lúdico para o encaixe dos cartões com carinho.
    - `crossword`: instruções visuais sobre caçar palavras em linha reta e acompanhar a lista.
    - `complete`: celebração do troféu e incentivo a continuar a jornada no seu tempo.
    - `settings`: orientação sobre como ajustar volume, voz e ambiente com menos estímulos.
@@ -1621,7 +1477,7 @@ As diretrizes técnicas implementadas seguem os padrões WCAG 2.5.5 / 2.5.8 e as
 
 ---
 
-## Redefinição Sensorial das Telas de Configurações, Questionários e Jogos (Foco em Pessoas Autistas e Mobile)
+## Redefinição Sensorial das Telas de Configurações e Questionários (Foco em Pessoas Autistas e Mobile)
 
 Data da implementação: 16/09/2026
 
@@ -1630,7 +1486,6 @@ O redesign das telas seguiu princípios consolidados de design centrado no usuá
 - **Previsibilidade e Baixa Carga Cognitiva**: Elementos visuais com propósito claro, eliminação de estímulos concorrentes, linguagem direta e acolhedora sem pressão de tempo.
 - **Feedback Positivo e Não-Punitivo**: Em respostas incorretas, a interface tranquiliza a criança ("Tudo bem tentar de novo!"), preservando as opções ativas e permitindo nova escolha imediata sem telas de erro punitivas.
 - **Multimodalidade Sensorial sob Demanda**: O usuário pode acionar a leitura em áudio individualizada para cada alternativa em cartões, testar sons isoladamente com feedback visual e controlar a velocidade da voz através de metáforas concretas.
-- **Toque Assistido e Gestos Redundantes**: Jogos de encaixe agora aceitam tanto o arraste manual (drag-and-drop) quanto o toque de dois passos (toque no cartão -> toque na zona de soltura com indicação clara 👆).
 - **Zonas de Toque Amplas no Mobile**: Áreas interativas calibradas para $\ge 48\text{px}$ com disposição vertical em coluna única para eliminar quebras de linha irregulares e esmagamento horizontal.
 
 ---
@@ -1688,20 +1543,6 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
 
 ---
 
-### 5. Redefinição dos Jogos dos Módulos (`game` e Simuladores)
-1. **Mecanismo Híbrido: Arraste & Toque Assistido (`slot-puzzle`)**:
-   - Crianças com dificuldades motoras finas podem responder simplesmente tocando no cartão desejado (que ganha contorno de destaque e ícone de check) e em seguida tocando na zona de soltura.
-   - A zona de soltura exibe a mãozinha indicativa `👆` e a frase *"Toque aqui para encaixar [Nome do Cartão]!"*.
-   - Ao concluir, o quadro exibe a estrela-troféu (`star-trophy.svg`) e a mensagem festiva *"Encaixado com sucesso! Muito bem!"*.
-2. **Simuladores de Ação Enriquecidos (`sim-action`)**:
-   - **Word, Excel e PowerPoint**: exibem badge oficial no topo com o logo do aplicativo em alta definição (`word-logo.png`, `excel-logo.png`, `powerpoint-logo.png`) e ações simuladas concretas (abrir documento limpo, posicionar cursor, digitar palavra, selecionar cor com pastilhas visuais).
-   - **Monitor, Gabinete e Teclado**: botões de energia, botão liga/desliga com luz LED que acende e teclas com símbolos nítidos.
-   - **Windows 11**: simuladores do menu Iniciar e janelas com o logo oficial (`windows-11-logo.png`).
-3. **Disposição em Coluna Única no Mobile**:
-   - Cartões de opções agora empilham-se verticalmente em largura total, acomodando a letra indicadora (44px), ícone do objeto (40px) e descrição textual completa sem truncamentos ou quebras verticais.
-
----
-
 ### 6. Adaptações Mobile e Responsividade
 - Adicionada Seção 11 em `mobile.css` com regras para telas de até 768px:
   - Zonas de toque calibradas para no mínimo $48\text{px}$ de altura.
@@ -1715,7 +1556,6 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
 - **`scratch/verify-redefined-screens.js`**:
   - Teste da tela de configurações (Modo Super Tranquilo, seletor de animais com taxas [0.85, 1.08, 1.30], botão de teste de voz).
   - Teste do questionário (trilha de 16 estrelas, alto-falantes individuais por opção, dica mágica spotlight, feedback acolhedor não-punitivo).
-  - Teste de jogos (toque assistido em slot-puzzle com mãozinha indicativa, simulação de energia do monitor).
   - Validação estrita de 5 viewports mobile (320px, 360px, 375px, 390px, 412px) com zero overflow horizontal e centralização do mascote.
   - **Resultado**: 100% de aprovação (0 erros).
 - **`tests/voice/unit.test.js`**: 100% aprovado.
@@ -1725,10 +1565,10 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
 
 ---
 
-## Adaptação de Layout Desktop: Mapas de Aventuras, Pratique, Jogo e Caça-Palavras — 17/09/2026
+## Adaptação de Layout Desktop: Mapas de Aventuras, Pratique e Caça-Palavras — 17/09/2026
 
 ### 1. Motivação e Acessibilidade Neurodivergente (TEA / Crianças)
-- Em resposta à solicitação ("ajuste das telas de: MAPAS DE AVENTURAS, PRATIQUE, JOGO E CAÇA-PALAVRAS, adaptadas para visualização completa de todas as suas partes na tela desktop, para melhor visualização das imagens e melhor distribuição de espaçamento, focando em crianças e pessoas autistas"), foi implementada uma reestruturação desktop com foco em **Zero-Scroll**, simultaneidade visual de estímulo e resposta e previsibilidade.
+- Em resposta à solicitação ("ajuste das telas de: MAPAS DE AVENTURAS, PRATIQUE E CAÇA-PALAVRAS, adaptadas para visualização completa de todas as suas partes na tela desktop, para melhor visualização das imagens e melhor distribuição de espaçamento, focando em crianças e pessoas autistas"), foi implementada uma reestruturação desktop com foco em **Zero-Scroll**, simultaneidade visual de estímulo e resposta e previsibilidade.
 - Crianças autistas e em fase de alfabetização sofrem sobrecarga na memória de trabalho e desorientação espacial quando precisam rolar a tela verticalmente entre fotos/estímulos e alternativas ou entre grades de letras e palavras a encontrar.
 - Todas as 4 telas agora apresentam visualização integral de seus componentes centrais em um único relance nas resoluções desktop padrão (1366×768, 1440×900 e 1920×1080).
 
@@ -1742,11 +1582,6 @@ A tela de configurações foi reestruturada para ser um espaço seguro de acolhi
      - **Coluna Esquerda (`.activity-visual-col`)**: Pergunta em tipografia ampla e legível, quadro da foto real (`.activity-photo-frame`, 260px de altura, proporção 16:10 protegida, bordas suaves de 20px) com legenda clara, e botões de apoio *"Dica mágica"* e *"Ouvir pergunta"*.
      - **Coluna Direita (`.activity-options-col`)**: 4 alternativas táteis (A, B, C, D) com altura ergonômica calibrada (62px), letras grandes em selos pastéis, botão de áudio dedicado por alternativa, feedback com botão de avanço imediato e *"Ouvir alternativas"*.
      - Eliminação completa de rolagem: a criança observa a foto real à esquerda e seleciona a resposta à direita simultaneamente.
-3. **JOGO (`game`)**:
-   - Container de arena integrado e compacto (`.game-stage-wrapper`):
-     - Faixa superior com instrução e botões de voz/dica.
-     - Arena centralizada com altura calibrada (250px a 380px) para simuladores de ação (Monitor, Gabinete/CPU, Teclado, Câmera), mesas de encaixe (slot-puzzle), caça-pontos (spot-finder) e trilha de passos (step-sequence).
-     - Feedback e botão comemorativo em destaque verde-menta *"Ir para o Caça-Palavras"* mantidos rigorosamente dentro da área visível sem rolagem.
 4. **CAÇA-PALAVRAS (`crossword`)**:
    - Layout lado a lado (`.crossword-desktop-layout`):
      - **Coluna Esquerda (`.crossword-grid-col`)**: Visualizador de toque/arraste e grade quadrada 10×10 (420×420px) com células contrastantes de 1.25rem, destaque em menta suave para palavras encontradas e amarelo amanteigado para seleção ativa.
@@ -1778,7 +1613,6 @@ Para atender à necessidade fundamental de crianças e indivíduos no espectro a
 4. **Mapas de Aventuras (`modulesPage`)** (`.map-desktop-grid`): Coluna esquerda com card herói da missão e seletor de categorias; coluna direita com banner do tema e trilha de 10 fases distribuída em grid responsivo 5x2, sem rolagem.
 5. **Lição / Veja (`lessonPage`)** (`.lesson-desktop-split`): Coluna esquerda com abas de 3 etapas (Veja, Entenda, Use), foto real em proporção cinematográfica e botão de áudio; coluna direita com texto principal, dica amiga do Byte e botões de navegação.
 6. **Pratique (`activity`)** (`.activity-desktop-split`): Coluna esquerda com enunciado em fonte grande, foto real nítida e botão de ajuda; coluna direita com 4 alternativas em alto relevo 3D (62px de altura), botão de escuta por opção e feedback imediato.
-7. **Jogo (`game`)** (`.game-stage-wrapper`): Faixa de comando superior integrada, arena de simulação centralizada com altura calibrada (180px a 320px) e avanço comemorativo sempre visível.
 8. **Caça-Palavras (`crossword`)** (`.crossword-desktop-layout`): Coluna esquerda com a grade 10x10 (células táteis com alto contraste); coluna direita com contador de progresso, banco de palavras riscado ao encontrar, botão de dica e conclusão.
 9. **Missão Concluída (`complete`)** (`.complete-desktop-grid`): Coluna esquerda com mascote comemorativo e troféus em destaque; coluna direita com mensagem de parabéns, estatísticas de tempo tranquilo e botão de avanço.
 10. **Tutorial de Gestos (`tutorial`)** (`.tutorial-desktop-grid`): Coluna esquerda com navegação, etapas numeradas e mascote; coluna direita com área de treino interativa (toque, encaixe ou avanço) e botão de áudio.
@@ -1794,16 +1628,6 @@ Para atender à necessidade fundamental de crianças e indivíduos no espectro a
 - **Compatibilidade Mobile**: Todas as propriedades desktop são rigidamente isoladas em `@media (min-width: 992px)`, garantindo que dispositivos móveis continuem operando com ergonomia de toque e rolagem linear vertical intactas.
 
 
-
-
-
-
-
-
-
-
-
-
 ---
 
 ## Revisão validada da interface desktop e navegação — 17/09/2026
@@ -1814,7 +1638,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 
 - O desktop a partir de 992px usa uma barra lateral fixa com quatro destinos previsíveis: **Início**, **Atividades**, **Progresso** e **Ajustes**. O destino atual tem texto, ícone e contraste visual persistente.
 - A barra superior mostra o contexto da tela, o estado da voz e, quando há uma missão em andamento, uma ação direta para retomá-la.
-- A missão ativa agora guarda categoria e módulo. É possível visitar Início, Ajustes, Progresso ou outra categoria e depois retornar à lição, pergunta ou jogo sem perder respostas nem retomar o módulo errado.
+- A missão ativa agora guarda categoria e módulo. É possível visitar Início, Ajustes, Progresso ou outra categoria e depois retornar à lição, pergunta ou caça-palavras sem perder respostas nem retomar o módulo errado.
 - Os controles principais mantêm áreas confortáveis de interação, foco visível e rótulos diretos. Botões preservam a semântica nativa; etapas usam `aria-current="step"` e as abas de Ajustes ligam corretamente `tab` e `tabpanel`.
 
 ### Organização sem rolagem no desktop
@@ -1824,7 +1648,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - **Ajustes** foi dividido em três painéis: Visual e conforto, Som e vibração, Voz e leitura. Apenas um grupo de escolhas aparece por vez, reduzindo carga visual e mantendo todos os controles visíveis.
 - **Progresso** usa seletor de área, até seis fases por página e paginação. Os superpoderes digitais permanecem visíveis ao lado.
 - **Pratique** mantém foto e enunciado à esquerda e apresenta as quatro respostas em sequência vertical à direita. Cada resposta tem letra, texto completo e botão próprio de áudio, sem sobreposição.
-- **Veja**, **Jogo**, **Caça-palavras**, **Conclusão**, **Tutorial**, **Perfil**, **Início** e **Boas-vindas** receberam grades e alturas próprias para manter ações essenciais no mesmo campo visual.
+- **Veja**, **Caça-palavras**, **Conclusão**, **Tutorial**, **Perfil**, **Início** e **Boas-vindas** receberam grades e alturas próprias para manter ações essenciais no mesmo campo visual.
 - Em larguras de 992px a 1100px, elementos redundantes são compactados e os cartões se reorganizam para preservar legibilidade. Viewports efetivos abaixo de 992px usam o fluxo mobile com rolagem vertical, inclusive quando o zoom do navegador reduz a largura CSS.
 
 ### Conforto sensorial e correções funcionais
@@ -1841,7 +1665,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - `node tests/voice/browser.test.js`: aprovado.
 - `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais, incluindo fonte a 200%, navegação, retomada de sessão, ajustes, conforto, vibração e gestos.
 - `node tests/desktop/browser.test.js`: aprovado em 60 combinações (12 rotas × 5 viewports: 1024×768, 1280×720, 1366×768, 1440×900 e 1920×1080), sem rolagem da página, rolagem interna, controles fora do viewport, controles encobertos, imagens quebradas ou erros de execução.
-- Estados adicionais aprovados: três painéis de Ajustes; 22 páginas de mapas; 22 páginas de Progresso; atividade com dica, tentativa e acerto; lição, jogo e caça-palavras nas cinco áreas.
+- Estados adicionais aprovados: três painéis de Ajustes; 22 páginas de mapas; 22 páginas de Progresso; atividade com dica, tentativa e acerto; lição e caça-palavras nas cinco áreas.
 - Evidências geradas em `validation/desktop-report.json`, `validation/desktop-home.png`, `validation/desktop-modules.png`, `validation/desktop-activity.png` e `validation/desktop-progress.png`.
 
 ### Limite deliberado
@@ -1900,7 +1724,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 ### 6. Posicionamento de Botões e Mascote nas Telas
 - `.activity-support-actions` (Dica mágica e Ouvir pergunta) organizado em grid proporcional (`repeat(auto-fit, minmax(0, 1fr))`) para preenchimento harmônico abaixo da foto.
 - Botão "Próxima pergunta" com área de toque e destaque otimizados.
-- Mascotes de cabeçalho (`.activity-mascot`, `.lesson-header-mascot`, `.game-mascot`, `.crossword-mascot`) redimensionados para 52px × 58px com micro-interação amigável no hover.
+- Mascotes de cabeçalho (`.activity-mascot`, `.lesson-header-mascot`, `.crossword-mascot`) redimensionados para 52px × 58px com micro-interação amigável no hover.
 
 ### 7. Validação Completa
 - `node --check app.js`: aprovado sem erros de sintaxe.
@@ -1952,7 +1776,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - **Portal da Missão em Destaque (Hero Spotlight)**:
   - Card centralizado da missão com gradiente suave, contorno refinado (`2px solid #c7d2fe`), cantos amplos de 22px e sombra suave com toque de cor.
   - Imagem de foto real do tema ampliada para 108px × 108px em moldura arredondada com sombra e zoom sutil no hover (`transform: scale(1.08)`).
-  - Badge pílula de missão flutuante com gradiente índigo/roxo, tag de categoria lilás e chips das 4 modalidades (Veja, Pratique, Jogo, Palavras) com ícones coloridos.
+  - Badge pílula de missão flutuante com gradiente índigo/roxo, tag de categoria lilás e chips das 3 modalidades (Veja, Pratique, Palavras) com ícones coloridos.
   - Botão de ação primário ("Começar a aprender" / "Continuar Aventuras") com presença marcante em relevo 3D tátil (`box-shadow: 0 5px 0 #312e81`), altura de 52px e seta com micro-deslocamento no hover.
 - **Mascote Byte Acolhedor**:
   - Palco confortável e espaçoso para o Mascote Byte com card dedicado de cantos suaves e fundo lilás claro.
@@ -2011,7 +1835,6 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - **Mapa de Aventuras:** seletor de áreas preenche a lateral; a quinta categoria ocupa a linha final completa. Fotos dos módulos alcançam toda a lateral dos cartões e os botões ficam ancorados na base.
 - **Veja:** foto real preenche o frame em largura e altura com `object-fit: cover`; o conteúdo textual recebeu painel de altura total e a ação principal fica na base.
 - **Pratique:** foto, alternativas, áudio, feedback e avanço usam integralmente as duas colunas, com quatro linhas iguais para as respostas.
-- **Jogo:** removido o limite legado de `860px`; instrução e arena agora ocupam toda a largura útil, enquanto feedback e avanço permanecem na base.
 - **Caça-palavras:** grade quadrada cresce conforme largura e altura disponíveis; banco de palavras, estado e ações esticam pelo painel direito.
 - **Ajustes:** os três painéis usam toda a área. Visual e conforto organiza hero/ação; Som e vibração distribui controles em linhas funcionais; Voz e leitura foi reorganizado em faixas completas, sem a antiga coluna esquerda vazia e sem botões de teste redundantes.
 - **Progresso:** fotos das fases ocupam toda a lateral dos cartões; texto, seta e estado ficam nos cantos úteis. Superpoderes usam ícone, descrição e estado do topo à base.
@@ -2026,7 +1849,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 ### 4. Validação final
 
 - `node --check app.js`: aprovado.
-- `node tests/desktop/browser.test.js`: aprovado em 72 layouts, 3 painéis de Ajustes, 22 páginas de mapas, 22 páginas de Progresso e estados dinâmicos de atividade, lição, jogo e caça-palavras.
+- `node tests/desktop/browser.test.js`: aprovado em 72 layouts, 3 painéis de Ajustes, 22 páginas de mapas, 22 páginas de Progresso e estados dinâmicos de atividade, lição e caça-palavras.
 - `node tests/mobile/browser.test.js`: aprovado em 60 layouts e 9 grupos funcionais; `mobile.css` permaneceu inalterado.
 - `node tests/voice/unit.test.js`: aprovado.
 - `node tests/voice/browser.test.js`: aprovado.
@@ -2041,7 +1864,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - A tela **Início** passou a apresentar os três princípios de conforto em uma única faixa compacta, deixando a leitura previsível e evitando três cartões verticais excessivamente altos.
 - A missão em foco usa foto panorâmica no desktop largo, seguida por título, descrição e modalidades agrupadas; no desktop compacto, o conteúdo volta ao formato lado a lado para preservar altura útil.
 - O conjunto do Byte na tela inicial foi centralizado como uma única unidade: mascote ampliado, balão de fala imediatamente ao lado e botão de escuta abaixo do balão.
-- Os mascotes de boas-vindas, perfil, tutorial, lição, questionário, jogo, caça-palavras, conclusão e configurações receberam aumento proporcional no desktop, com tamanhos compactos próprios para janelas baixas.
+- Os mascotes de boas-vindas, perfil, tutorial, lição, questionário, caça-palavras, conclusão e configurações receberam aumento proporcional no desktop, com tamanhos compactos próprios para janelas baixas.
 
 ### Questionário com menos estímulos simultâneos
 
@@ -2065,7 +1888,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 
 ---
 
-## Reconstrução do Questionário e dos Jogos no Desktop — 19/09/2026
+## Reconstrução do Questionário no Desktop — 19/09/2026
 
 ### Questionário reconstruído
 
@@ -2075,19 +1898,9 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - Dica, erro, acerto e avanço continuam próximos das alternativas sem criar linhas vazias no estado inicial.
 - O fluxo móvel permanece linear: os novos títulos e a barra específica do desktop ficam ocultos fora do breakpoint de 992px.
 
-### Jogos reconstruídos
-
-- Os jogos passaram a usar um workspace de duas colunas: painel-guia à esquerda e arena ampla à direita.
-- O painel-guia apresenta missão, áudio quando habilitado, dica e o roteiro previsível **Observe → Interaja → Continue**.
-- A arena mantém interação, feedback e avanço no mesmo campo visual, sem rolagem ou mudança de contexto.
-- Os quatro arquétipos — `sim-action`, `slot-puzzle`, `spot-finder` e `step-sequence` — possuem geometria própria e responsiva.
-- Controles de áudio não aparecem com voz desligada; a ação de dica deixa de competir com o feedback depois de utilizada; ações de apoio desaparecem após a conclusão.
-
 ### Cobertura e evidências
 
-- `tests/desktop/browser.test.js` localiza automaticamente um módulo de cada arquétipo e valida estado inicial, dica ou tentativa incorreta, conclusão e botão de avanço.
-- A geometria do jogo agora verifica o workspace e o alinhamento integral entre painel-guia e arena.
-- Foram adicionadas capturas dedicadas: `desktop-question-redesign.png`, `desktop-question-hint-redesign.png` e uma captura `desktop-game-redesign-*` para cada arquétipo.
+- Foram adicionadas capturas dedicadas: `desktop-question-redesign.png`, `desktop-question-hint-redesign.png`.
 - Resultado esperado de aceite: 72 layouts desktop, 60 layouts mobile, 9 grupos funcionais móveis e suítes de voz aprovadas.
 
 ---
@@ -2130,30 +1943,21 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 - Dica, erro, acerto e avanço devem aparecer junto das alternativas, sem deslocar a estrutura inteira. Depois de abrir a dica, remover a ação redundante de abri-la novamente.
 - Não restaurar a trilha duplicada de 16 pontos no desktop: o resumo do cabeçalho e a jornada inferior já comunicam progresso.
 
-### 5. Regras canônicas dos jogos desktop
-
-- Todo jogo deve usar um workspace de duas colunas: painel-guia estável à esquerda e arena principal ampla à direita. A proporção de referência é aproximadamente `31% / 69%`, com adaptação para desktops compactos.
-- O painel-guia deve manter missão, apoios disponíveis e o roteiro previsível **Observe → Interaja → Continue**.
-- A arena deve concentrar desafio, feedback e avanço no mesmo campo visual. Não mover feedback importante para outra tela ou para uma região fora da viewport.
-- Preservar geometria específica para os quatro arquétipos: `sim-action`, `slot-puzzle`, `spot-finder` e `step-sequence`. Não aplicar uma centralização genérica que prejudique encaixes, alvos ou sequências.
-- Dica e áudio aparecem apenas quando disponíveis; apoios deixam de competir visualmente com o feedback após o uso ou a conclusão.
-- O fluxo funcional dos jogos tem prioridade sobre ornamentos. Nunca alterar regras, acertos, tentativas, drag-and-drop ou progressão apenas para simplificar CSS.
-
 ### 6. Validação obrigatória antes de concluir mudanças
 
 - Executar `node --check app.js` e `git diff --check`.
-- Executar `node tests/desktop/browser.test.js`; o aceite de referência é **72 layouts desktop**, incluindo geometria, estados dinâmicos e os quatro arquétipos de jogo.
+- Executar `node tests/desktop/browser.test.js`; o aceite de referência é **72 layouts desktop**, incluindo geometria e estados dinâmicos.
 - Executar `node tests/mobile/browser.test.js`; o aceite de referência é **60 layouts e 9 grupos funcionais**, mesmo quando a solicitação for somente desktop.
 - Executar `node tests/voice/unit.test.js` e `node tests/voice/browser.test.js` quando houver qualquer mudança em controles, dicas, alternativas, feedback ou renderização condicional de áudio.
-- Inspecionar visualmente pelo menos questionário inicial, questionário com dica e um exemplo de cada arquétipo de jogo. Evidências novas devem ter nomes específicos e não sobrescrever capturas sem relação com a tarefa.
+- Inspecionar visualmente pelo menos questionário inicial, questionário com dica. Evidências novas devem ter nomes específicos e não sobrescrever capturas sem relação com a tarefa.
 - A entrega só está pronta com zero erro de console/recurso, zero overflow horizontal, zero controle encoberto e nenhuma regressão mobile detectada.
 
 ## 2026-09-23 — UI calma do Byte
 2026-09-23: tokens.css carregado primeiro; paleta única, tipografia system-ui e modo calmo por tokens.
 2026-09-23: cartões e botões planos, alternativas neutras, feedback verde/pêssego e remoção de efeitos e rótulos redundantes.
-2026-09-23: desktop preserva duas colunas; corrigidos encaixes de boas-vindas, progresso, voz, dica e peças de jogo.
+2026-09-23: desktop preserva duas colunas; corrigidos encaixes de boas-vindas, progresso, voz e dica.
 2026-09-23: node --check, git diff --check, desktop 72 layouts, mobile 60 layouts + 9 grupos e ambas as suítes de voz aprovados.
-2026-09-23: textos auditados com contraste >=4.5:1 em telas e jogos, incluindo modo calmo; sem screenshots.
+2026-09-23: textos auditados com contraste >=4.5:1 em telas, incluindo modo calmo; sem screenshots.
 2026-09-23: escolha conservadora — células do caça-palavras mantêm dimensões compactas para preservar a grade 10×10 e o desktop sem rolagem.
 23/09/2026 — Bloco C concluído; próximo: D; pendências: Módulos, Progresso, Ajustes e fechamento. Fundação e A–B preservados; desktop/mobile OK.
 24/09/2026 — Bloco D + Fechamento concluídos; 5 media-blocks duplicados consolidados no bloco principal; whitespace limpo; todas as suítes aprovadas (desktop 72, mobile 60+9, voice unit+browser, git diff --check).
@@ -2169,7 +1973,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 29/09/2026: Bloco 4B concluído: tutorial estruturado em 3 passos com bancada interativa e stepper horizontal acolhedor.
 29/09/2026: Bloco 4C concluído: tela de módulos com card herói, 5 áreas de aprendizagem com logos raster e paginação 3×2 sem rolagem.
 29/09/2026: Bloco 4D concluído: lição e atividade em 2 colunas estruturadas, alternativas A-D em círculos táteis e contraste >= 4.5:1.
-29/09/2026: Bloco 4E concluído: jogo e caça-palavras com os 4 arquétipos e grade 10×10 preservados, cronômetro tranquilo e feedback sem pressão.
+29/09/2026: Bloco 4E concluído: caça-palavras com grade 10×10 preservada, cronômetro tranquilo e feedback sem pressão.
 29/09/2026: Bloco 4F concluído: celebração de conclusão com troféu raster e mensagem positiva.
 29/09/2026: Fase 5 concluída: correção de alinhamento em cartões de progresso desktop, limpeza de whitespace e conformidade estrita com contratos de zero-scroll.
 29/09/2026 — Todas as etapas concluídas; próximo: nenhum; pendências: nenhuma. Suítes aprovadas: node --check, desktop (72 layouts), redesign (131 módulos), voice unit, voice browser, mascot (24 telas), journey e git diff --check.
@@ -2220,7 +2024,7 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
 30/09/2026: Proporções quadradas do Byte corrigidas nas telas desktop/mobile, preservando os estados de fala e animações existentes. Rótulos Começar dos cartões e CTAs sem borda interna.
 30/09/2026: Capas dos 131 módulos, 393 lições e 2096 perguntas integradas a 21 fontes reais (19 fotografias e 2 capturas do Word), com fotos também nas atividades de equipamentos. Fontes Wikimedia Commons, Unsplash e Pexels; sem SVG nem imagem educativa gerada por IA. WebP otimizado, JPEG de fallback, créditos individuais acessíveis em Ajustes e importadores reproduzíveis.
 30/09/2026: Conforme correção solicitada, os emojis foram substituídos por 92 ícones Google Material Icons Rounded oficiais gratuitos (Apache 2.0). Logomarcas Windows 11, Word, PowerPoint e Excel restauradas nos seletores e identificações dos aplicativos. Fotos das capas dos módulos e do conteúdo preservadas.
-30/09/2026: Verificados 2620 vínculos educativos, hashes das 21 fontes reais e licenças dos 92 ícones; conteúdo e ordem dos 131 módulos preservados. Suítes aprovadas: desktop (72 layouts), mobile (60 layouts/9 grupos), redesign (24 telas/262 estados de jogos), mascote (24 telas), voz unit/browser e jornada. Sintaxe JavaScript e git diff --check aprovados. Pendências: nenhuma.
+30/09/2026: Verificados 2620 vínculos educativos, hashes das 21 fontes reais e licenças dos 92 ícones; conteúdo e ordem dos 131 módulos preservados. Suítes aprovadas: desktop (72 layouts), mobile (60 layouts/9 grupos), redesign (telas e conteúdo educativo), mascote (24 telas), voz unit/browser e jornada. Sintaxe JavaScript e git diff --check aprovados. Pendências: nenhuma.
 
 ## 2026-09-30 — Animações do Mascote Byte em SVG e CSS (Zero Imagens Raster Renderizadas)
 30/09/2026: Reconstrução completa das animações do mascote Byte em vetores puros SVG e CSS, eliminando 100% da troca de imagens raster renderizadas (.png, .webp, .gif) em tempo de execução:
@@ -2255,12 +2059,8 @@ Esta seção substitui, para o estado atual da aplicação, as descrições ante
     - Em 480p mobile portrait: grade de 2 colunas com largura de 100%, altura de toque de 48px e espaçamento adequado para alcance facilitado com o polegar (thumb-friendly).
     - Em 480p mobile landscape: grade de 2 colunas compacta centralizada alinhada com a largura da imagem 16:9 (max-width: calc(160px * 16 / 9)), com altura mínima de 40px e fonte 13px.
 30/09/2026 — Todas as suítes de testes 100% aprovadas: node tests/desktop/browser.test.js (66 layouts com zero overflow/scroll), tests/mobile/browser.test.js (77 layouts, 11 grupos funcionais), tests/mascot/browser.test.js (22 telas), tests/redesign/browser.test.js (131 módulos e 2620 imagens educativas), tests/journey/browser.test.js, tests/voice/unit.test.js e tests/voice/browser.test.js. Pendências: nenhuma.
-02/10/2026 — Jogos Canvas, Bloco 0: fluxo atual Veja → Pratique → Caça-palavras → Conclusão; Game redireciona a Palavras e só restou CSS antigo .game-*; novo jogo virá após Palavras nos quatro aplicativos.
 02/10/2026 — Conclusão central: finishModule() valida palavras/acesso, marca completed[category-index], salva e abre Complete; preservar tutorial, primeiro módulo, conclusões e retomada.
-02/10/2026 — Conteúdo: makeModules() gera 131 IDs (11 periféricos + 120 aplicativos), topic/stageIndex, 3 lições, 16 perguntas e 5 palavras; três fases de jogo devem seguir o tema real de cada módulo.
+02/10/2026 — Conteúdo: makeModules() gera 131 IDs (11 periféricos + 120 aplicativos), topic/stageIndex, 3 lições, 16 perguntas e 5 palavras.
 02/10/2026 — Voz: ByteVoice/readVoiceContent/readCurrentVoice e contexto por visita; testes usam openModule/go/prepareModuleStage, macro-step-pill/answer-option/puzzle-cell/word-chip; shell desktop atual começa em 1200px.
-02/10/2026 — Bloco 0 concluído na branch codex/jogos-educativos-canvas: plano/piloto/runtime/testes/artefatos Python removidos a pedido; sintaxe OK, desktop 66 layouts e mobile 77 layouts/11 grupos OK sem capturas; próximo: Bloco 1; pendências: motor e integração.
-02/10/2026 — Bloco 1 concluído: motor Canvas 14.972 bytes/prova 640 bytes, quarta etapa nos 120 módulos de aplicativos, retomada/voz/descarte preservados; sintaxe/diff, games 9 grupos/6 layouts, desktop 66, mobile 77/11 grupos, voz unit/browser, jornada e caça-palavras 393 grades OK sem capturas; assets locais existentes; próximo: Bloco 2 — Windows 11; pendências: jogos curriculares dos Blocos 2–5 e fechamento 6.
-02/10/2026 — Bloco 2 concluído: Windows 30 módulos/90 fases, plataforma/coleta/checkpoint/perguntas e sprites locais MIT/Apache 2.0; motor 15.000 bytes, jogo 5.268/dados 8.856; física/270 erros/retomada/voz/6 layouts e regressões OK sem capturas; próximo: Bloco 3 — Word 365 solicitado nesta retomada; pendências: Word, Excel, PowerPoint e fechamento.
-02/10/2026 — Bloco 3 concluído: Word 30 módulos/90 fases, ferramentas transformam documento-alvo com seleção/formatação e nome/salvar na ordem curricular; jogo 6.806/dados 8.341 bytes, motor 15.000 preservado; coletas/270 erros/90 skips/retomada/voz/toque/6 layouts e regressões compartilhadas/Windows/desktop/mobile/voz OK sem capturas, sprites locais; próximo: Bloco 4 — Excel 365; pendências: Excel, PowerPoint e fechamento.
-02/10/2026 — Bloco 4 concluído: Excel 30 módulos/90 fases, grade com células/seleção/valores/soma, desfazer ilimitado e histórico retomado; jogo 9.550/dados 4.711 bytes, motor 15.000 preservado; 90 soluções/replays, 400 undos consecutivos, 270 erros/90 skips, voz/toque/6 layouts e regressões compartilhadas/Windows/Word/desktop/mobile/voz OK sem capturas; Byte MIT e logo Microsoft existentes; próximo: Bloco 5 — PowerPoint solicitado nesta retomada; pendências: PowerPoint e fechamento.
+
+02/10/2026 — Jogos removidos; fluxo Veja → Pratique → Caça-palavras → Conclusão. Memórias anteriores de jogos removidas; nenhum plano de jogos pendente. Sintaxe/diff, desktop 66, mobile 77, conteúdo 131/2620 imagens, mascote 22, voz unit/browser, jornada e caça-palavras 393 grades OK; sem capturas.

@@ -563,7 +563,7 @@
   min-height: 48px;
   }
 
-  .shell button:active:not(:disabled):not(.dragging):not(.game-dragging) {
+  .shell button:active:not(:disabled):not(.dragging) {
   transform: none;
   filter: none;
   transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
@@ -649,19 +649,18 @@
 
   /* 3. UNIVERSAL MASCOT CENTERING: Strict Viewport Centering */
   .hero-station-mascot-zone,
-  .welcome-hero-zone,
-  .welcome-mascot-pod,
-  .tutorial-header-modern,
-  .lesson-header,
-  .profile-mascot-zone,
-  .modules-mascot-zone,
-  .completion-mascot-zone,
-  .settings-mascot-zone,
-  .progress-hero-banner,
-  .progress-hero-mascot,
-  .question-header-banner,
-  .game-header-banner,
-  .crossword-header-banner {
+.welcome-hero-zone,
+.welcome-mascot-pod,
+.tutorial-header-modern,
+.lesson-header,
+.profile-mascot-zone,
+.modules-mascot-zone,
+.completion-mascot-zone,
+.settings-mascot-zone,
+.progress-hero-banner,
+.progress-hero-mascot,
+.question-header-banner,
+.crossword-header-banner {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -673,19 +672,18 @@
   }
 
   .mascot-button,
-  .home-mascot,
-  .welcome-mascot-avatar,
-  .tutorial-mascot,
-  .lesson-header-mascot,
-  .profile-mascot,
-  .modules-mascot,
-  .activity-mascot,
-  .game-mascot,
-  .crossword-mascot,
-  .completion-mascot,
-  .settings-mascot,
-  .progress-mascot-btn,
-  .mascot {
+.home-mascot,
+.welcome-mascot-avatar,
+.tutorial-mascot,
+.lesson-header-mascot,
+.profile-mascot,
+.modules-mascot,
+.activity-mascot,
+.crossword-mascot,
+.completion-mascot,
+.settings-mascot,
+.progress-mascot-btn,
+.mascot {
   margin-left: auto !important;
   margin-right: auto !important;
   display: flex !important;
@@ -829,15 +827,13 @@
   margin: 14px auto !important;
   }
 
-  /* Screen 7, 8, 9: Activity, Game, Crossword Headers */
+  /* Screen 7, 8, 9: Activity, Crossword Headers */
   .question-header-banner,
-  .game-header-banner,
-  .crossword-header-banner {
+.crossword-header-banner {
   gap: 10px !important;
   }
   .activity-mascot,
-  .game-mascot,
-  .crossword-mascot {
+.crossword-mascot {
   width: 74px !important;
   height: 74px !important;
   aspect-ratio: 1 / 1 !important;
@@ -914,14 +910,13 @@
 
   /* 5. Mobile Thumb Zone: Action Buttons Docked & Spaced */
   .welcome-bottom-action,
-  .settings-actions,
-  .lesson-actions,
-  .activity-bottom,
-  .question-actions,
-  .crossword-actions,
-  .game-solved-actions,
-  .tutorial-actions-modern,
-  .next-step-actions {
+.settings-actions,
+.lesson-actions,
+.activity-bottom,
+.question-actions,
+.crossword-actions,
+.tutorial-actions-modern,
+.next-step-actions {
   display: flex !important;
   flex-direction: column !important;
   gap: 10px !important;
@@ -930,14 +925,13 @@
   }
 
   .primary,
-  .secondary-button,
-  .next-button,
-  .welcome-start-btn,
-  .game-advance-button,
-  .next-lesson-btn,
-  .hero-unlock-button,
-  .hint-btn,
-  .listen-button {
+.secondary-button,
+.next-button,
+.welcome-start-btn,
+.next-lesson-btn,
+.hero-unlock-button,
+.hint-btn,
+.listen-button {
   min-height: 52px !important;
   touch-action: manipulation !important;
   border-radius: var(--radius-button) ;
@@ -1167,9 +1161,8 @@
   }
 
   .lesson-stage-pill,
-  .question-badge-pill,
-  .game-badge-pill,
-  .timer-box {
+.question-badge-pill,
+.timer-box {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1186,11 +1179,10 @@
   }
 
   .activity-top .back-link .sym,
-  .question-nav-bar .back-link .sym,
-  .lesson-stage-pill .sym,
-  .question-badge-pill .sym,
-  .game-badge-pill .sym,
-  .timer-box .sym {
+.question-nav-bar .back-link .sym,
+.lesson-stage-pill .sym,
+.question-badge-pill .sym,
+.timer-box .sym {
   margin: 0 !important;
   line-height: 1 ;
   font-size: 20px !important;
@@ -1253,15 +1245,14 @@
 
   /* Action Buttons with Icons */
   .primary,
-  .secondary-button,
-  .help,
-  .listen-button,
-  .game-listen-btn,
-  .hero-play-btn,
-  .mascot-listen-pill,
-  .welcome-start-btn,
-  .next-step-actions button,
-  .tutorial-actions-modern button {
+.secondary-button,
+.help,
+.listen-button,
+.hero-play-btn,
+.mascot-listen-pill,
+.welcome-start-btn,
+.next-step-actions button,
+.tutorial-actions-modern button {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1400,7 +1391,7 @@
   font-size: 20px !important;
   }
 
-  /* 11. Redefined Screens Mobile Enhancements (Settings, Activity, Game) */
+  /* 11. Redefined Screens Mobile Enhancements (Settings, Activity) */
   /* Settings Screen on Mobile */
   .settings-comfort-hero {
   flex-direction: column !important;
@@ -1494,83 +1485,6 @@
   min-height: 48px !important;
   justify-content: center !important;
   }
-
-  /* Game Screen on Mobile */
-  .slot-puzzle-stage {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-  width: 100% !important;
-  }
-  .game-drop-zone {
-  min-height: 90px !important;
-  padding: var(--space-3) 12px !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  }
-  .game-cards {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  width: 100% !important;
-  }
-  .game-choice {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  min-height: 68px !important;
-  padding: 12px var(--space-3) !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  gap: 12px !important;
-  text-align: left ;
-  }
-  .game-choice b {
-  flex: 1 1 auto !important;
-  white-space: normal !important;
-  word-break: normal !important;
-  font-size: var(--text-body);
-  line-height: 1.35 ;
-  }
-  .game-choice .answer-letter {
-  flex: 0 0 44px !important;
-  width: 44px !important;
-  height: 44px !important;
-  }
-  .game-choice .choice-icon {
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  height: 40px !important;
-  object-fit: contain !important;
-  }
-  .sim-stage {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  }
-  .sim-stage button {
-  min-height: 52px !important;
-  width: 100% !important;
-  }
-  .color-chips-row,
-  .color-options-row,
-  .number-buttons-row,
-  .theme-chips-row {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: var(--space-2) !important;
-  justify-content: center !important;
-  width: 100% !important;
-  }
-  .color-chip-btn,
-  .color-choice-btn,
-  .theme-chip-btn,
-  .num-btn {
-  min-height: 48px !important;
-  flex: 1 1 90px !important;
-  }
 }
 
 
@@ -1585,9 +1499,9 @@ html:has(body.reduce-motion) {
   scroll-behavior: auto !important;
 }
 
-body.reduce-motion button:hover:not(.dragging):not(.game-dragging),
-body.reduce-motion button:active:not(.dragging):not(.game-dragging),
-body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
+body.reduce-motion button:hover:not(.dragging),
+body.reduce-motion button:active:not(.dragging),
+body.reduce-motion button:focus-visible:not(.dragging) {
   transform: none !important;
 }
 
@@ -1598,9 +1512,9 @@ body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
   scroll-behavior: auto !important;
   }
 
-  button:hover:not(.dragging):not(.game-dragging),
-  button:active:not(.dragging):not(.game-dragging),
-  button:focus-visible:not(.dragging):not(.game-dragging) {
+  button:hover:not(.dragging),
+button:active:not(.dragging),
+button:focus-visible:not(.dragging) {
   transform: none !important;
   }
 }
@@ -1613,9 +1527,8 @@ body.reduce-motion button:focus-visible:not(.dragging):not(.game-dragging) {
   }
 
   .lesson-stage-pill,
-  .question-badge-pill,
-  .game-badge-pill,
-  .timer-box {
+.question-badge-pill,
+.timer-box {
   max-width: 100% !important;
   flex-shrink: 1 !important;
   white-space: normal !important;

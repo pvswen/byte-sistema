@@ -11,8 +11,10 @@
 * {
   box-sizing: border-box; }
 
-.desktop-context, .desktop-voice-toggle, .question-progress-summary,
-.question-panel-heading, .game-guide-eyebrow, .game-guide-steps { display: none; }
+.desktop-context,
+.desktop-voice-toggle,
+.question-progress-summary,
+.question-panel-heading { display: none; }
 
 html {
   scroll-behavior: auto;
@@ -33,13 +35,26 @@ body {
 }
 
 small { font-size: inherit; }
-.key-cap.dummy { font-size: var(--text-body); }
 
 button, input, select, textarea {
   font: inherit; }
-button, a, input, select, textarea, [role="button"], [role="tab"], [role="switch"],
-.puzzle-cell, .game-choice, .answer-option, .toggle, .level-choice, .category-card,
-.trail-card, .progress-mod-thumb, .hero-play-btn, .sequence-choice, .voice-option-card {
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"],
+[role="switch"],
+.puzzle-cell,
+.answer-option,
+.toggle,
+.level-choice,
+.category-card,
+.trail-card,
+.progress-mod-thumb,
+.hero-play-btn,
+.voice-option-card {
   touch-action: manipulation;
   -webkit-tap-highlight-color: var(--transparent);
 }
@@ -59,12 +74,10 @@ button:active:not(:disabled),
 .primary:active:not(:disabled),
 .secondary-button:active:not(:disabled),
 .puzzle-cell:active,
-.game-choice:active,
 .answer-option:active,
 .level-choice:active,
 .category-card:active,
 .trail-card:active,
-.sequence-choice:active,
 .voice-option-card:active {
   transform: none;
   transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
@@ -1123,164 +1136,6 @@ input:focus-visible,
 .drag-feedback.incomplete {
   color: var(--retry-ink); }
 
-.game-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  max-width: 720px;
-  margin: 18px auto;
-}
-
-.game-board {
-  max-width: 700px;
-  margin: 18px auto;
-  padding: var(--space-3);
-  background: var(--bg);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.game-drop-zone {
-  display: grid;
-  min-height: 112px;
-  place-items: center;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  color: var(--ink-2);
-  text-align: center;
-  background: var(--surface);
-  border: 3px dashed var(--ok);
-  border-radius: var(--radius-card);
-  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
-}
-
-.game-drop-zone img {
-  width: 34px;
-  height: 34px;
-}
-
-.game-drop-zone small {
-  font-weight: 700;
-}
-
-.game-drop-zone.drop-hover {
-  color: var(--ok);
-  background: var(--bg);
-  border-color: var(--ok);
-  border-style: solid;
-  transform: none;
-  box-shadow: var(--shadow-soft);
-}
-
-.game-choice {
-  display: grid;
-  min-height: 145px;
-  place-items: center;
-  gap: 9px;
-  padding: var(--space-3);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
-  font-weight: 700;
-  touch-action: none;
-  user-select: none;
-  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), opacity var(--motion-fast);
-}
-
-.game-choice:hover,
-.sequence-choice:hover {
-  background: var(--bg);
-  border-color: var(--primary);
-}
-
-.game-choice.game-dragging {
-  position: relative;
-  z-index: 3;
-  transform: translate(var(--game-drag-x, 0), var(--game-drag-y, 0)) scale(1.04);
-  border-color: var(--ok);
-  box-shadow: var(--shadow-soft);
-}
-
-.game-interaction-feedback {
-  min-height: 28px;
-  margin: 10px 0 0;
-  color: var(--ink-2);
-  font-weight: 700;
-  text-align: center;
-}
-
-.game-interaction-feedback.active {
-  color: var(--ink); }
-.game-interaction-feedback.ready {
-  color: var(--ok); }
-.game-interaction-feedback.incomplete {
-  color: var(--ink); }
-
-.sequence-board {
-  max-width: 620px;
-  margin: 18px auto;
-  padding: 14px;
-  background: var(--bg);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.sequence-board .game-interaction-feedback {
-  margin-top: 0;
-}
-
-.game-choice img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-}
-
-.game-choice.text-choice {
-  display: flex;
-  min-height: 92px;
-  text-align: left;
-}
-
-.sequence-list {
-  display: grid;
-  gap: 10px;
-  max-width: 600px;
-  margin: 18px auto;
-}
-
-.sequence-choice {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: var(--space-3);
-  color: var(--ink);
-  text-align: left;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
-  font-weight: 700;
-}
-
-.sequence-choice > span {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: none;
-  place-items: center;
-  color: var(--surface);
-  background: var(--primary);
-  border-radius: var(--radius-circle);
-}
-
-.sequence-choice.sequence-done {
-  background: var(--bg);
-  border-color: var(--ok);
-}
-
 .word-grid {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -1644,8 +1499,7 @@ body[data-density="low"] .level-list {
   gap: 22px; }
 body[data-density="low"] .module-row {
   padding: var(--space-4); }
-body[data-density="low"] .quiz-options,
-body[data-density="low"] .game-cards {
+body[data-density="low"] .quiz-options {
   gap: var(--space-4); }
 body[data-density="low"] .answer-option {
   min-height: 116px; }
@@ -1760,8 +1614,7 @@ body.is-dragging {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px; }
   .quiz-options,
-  .game-cards,
-  .summary {
+.summary {
   grid-template-columns: 1fr; }
   .answer-option {
   min-height: 86px;
@@ -2092,7 +1945,6 @@ body.is-dragging {
    ========================================================================== */
 .card,
 .section,
-.slot-puzzle-stage,
 .word-grid,
 .drag-demo-assisted {
   overscroll-behavior-y: contain;
@@ -2156,7 +2008,7 @@ body.is-dragging {
 }
 
 /* ==========================================================================
-   REDEFINED SCREENS: SETTINGS, ACTIVITY (QUIZ) & GAMES
+   REDEFINED SCREENS: SETTINGS, ACTIVITY (QUIZ)
    Sensory-friendly, high-contrast, autistic-inclusive design
    ========================================================================== */
 
@@ -2606,96 +2458,6 @@ body.is-dragging {
   gap: 12px;
   font-size: var(--text-body);
   line-height: 1.4;
-}
-
-/* --- 3. GAMES SCREEN (ENHANCED ARENA) --- */
-.drop-waiting-banner,
-.drop-done-banner,
-.drop-prompt-banner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  text-align: center;
-  padding: var(--space-2);
-}
-
-.drop-touch-pointer {
-  font-size: var(--text-body);
-  animation: none;
-}
-
-
-
-.drop-touch-callout {
-  color: var(--primary);
-  font-weight: 650;
-  font-size: var(--text-body);
-}
-
-.drop-celebration-star,
-.screen-trophy-img,
-.flash-star-img,
-.sheet-star-img,
-.cinema-trophy-img,
-.save-star-img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  animation: none;
-}
-
-
-
-.drop-pecs-icon,
-.bubble-pecs-img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-}
-
-/* Simulation Devices */
-.screen-device-icon,
-.cpu-device-icon,
-.keyboard-device-img,
-.webcam-top-img,
-.mic-top-img,
-.printer-top-img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin: 0 auto 6px auto;
-  display: block;
-}
-
-.sim-app-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 6px 14px;
-  margin-bottom: 12px;
-  font-weight: 650;
-  font-size: var(--text-body);
-  color: var(--ink);
-}
-
-.sim-app-logo {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.win-taskbar-logo,
-.win-menu-logo,
-.win-logo-btn {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-  vertical-align: middle;
 }
 
 /* ==========================================================================

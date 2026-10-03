@@ -113,7 +113,7 @@ Arquivo principal: `desktop.css`.
 4. Nos `.trail-node`, distribuir foto no canto superior/esquerdo, título e etapa no corpo, e estado/ação no canto inferior/direito, sem centralização vertical do conjunto.
 5. Em `.lesson-desktop-split`, esticar as duas colunas; a foto preencherá a região visual e texto, dica e ações usarão linhas explícitas até a base.
 
-### Etapa 5 — corrigir Pratique, Jogo e Caça-palavras
+### Etapa 5 — corrigir Pratique e Caça-palavras
 
 Arquivos: `desktop.css` e, apenas quando necessário para agrupamento, `app.js`.
 
@@ -121,10 +121,9 @@ Arquivos: `desktop.css` e, apenas quando necessário para agrupamento, `app.js`.
 2. Manter pergunta no topo, foto em `minmax(0, 1fr)` e ações de apoio na base da coluna esquerda.
 3. Manter as quatro alternativas como quatro linhas iguais; no desktop, remover os quatro áudios laterais redundantes e oferecer uma única ação “Ouvir alternativas”, preservando os áudios individuais no mobile.
 4. Reservar uma linha própria para feedback e avanço somente quando eles existirem, sem deixar espaço fantasma no estado inicial.
-5. Aplicar o mesmo padrão cabeçalho/corpo/ação ao jogo, fazendo cenário e controles ocuparem toda a área da divisão.
-6. No caça-palavras, esticar o painel da grade e o painel de palavras/estado; apresentar as cinco palavras como checklist retangular em duas colunas, remover instruções de toque redundantes no desktop e ancorar as ações na base.
-7. Ocultar a trilha duplicada de 16 pontos no desktop, pois o cabeçalho e a jornada inferior já comunicam a etapa atual.
-8. Confirmar os estados dinâmicos de dica, tentativa incorreta, resposta correta, voz ligada e voz desligada.
+5. No caça-palavras, esticar o painel da grade e o painel de palavras/estado; apresentar as cinco palavras como checklist retangular em duas colunas, remover instruções de toque redundantes no desktop e ancorar as ações na base.
+6. Ocultar a trilha duplicada de 16 pontos no desktop, pois o cabeçalho e a jornada inferior já comunicam a etapa atual.
+7. Confirmar os estados dinâmicos de dica, tentativa incorreta, resposta correta, voz ligada e voz desligada.
 
 ### Etapa 6 — corrigir Ajustes
 
@@ -168,7 +167,7 @@ A implementação só estará concluída quando:
 - seção raiz e painel principal coincidirem com a área útil de `main`, respeitando apenas o gap documentado;
 - colunas e painéis expansíveis chegarem ao topo e à base de suas trilhas com diferença máxima de `2px`;
 - nenhum gap estrutural exceder o token previsto sem estar explicitamente marcado como respiro intencional;
-- os estados dinâmicos de Ajustes, Mapa, Progresso, Pratique, Veja, Jogo e Caça-palavras continuarem válidos;
+- os estados dinâmicos de Ajustes, Mapa, Progresso, Pratique, Veja e Caça-palavras continuarem válidos;
 - `node --check app.js`, testes de voz, teste desktop e teste mobile passarem sem regressão;
 - `mobile.css` permanecer sem alterações, salvo se uma regressão comprovada exigir correção isolada.
 
@@ -192,7 +191,7 @@ Além dos testes geométricos:
 
 Cada commit deve manter a suíte existente verde. Alterações estruturais em `app.js` devem ser pequenas e justificadas; a maior parte da correção pertence a `desktop.css`.
 
-## 9. Extensão executada — reconstrução do questionário e dos jogos
+## 9. Extensão executada — reconstrução do questionário
 
 ### Questionário desktop
 
@@ -202,17 +201,9 @@ Cada commit deve manter a suíte existente verde. Alterações estruturais em `a
 4. Exibir progresso em barra curta, evitando a antiga repetição de 16 marcadores.
 5. Reservar espaço para dica, erro e avanço apenas quando o estado existir.
 
-### Jogos desktop
-
-1. Separar a missão e os apoios em um painel-guia fixo à esquerda.
-2. Destinar a maior região à arena interativa e manter o feedback imediatamente abaixo dela.
-3. Usar o roteiro estável **Observe → Interaja → Continue** em todos os módulos.
-4. Adaptar a arena aos quatro arquétipos existentes: ação direta, encaixe, localização e sequência.
-5. Ocultar controles de voz quando a voz estiver desligada e remover a ação de dica depois que ela for ativada.
-
 ### Aceite específico
 
-- validar estado inicial, dica ou tentativa, e conclusão dos quatro arquétipos;
-- validar as duas colunas do questionário e do jogo em todos os seis viewports desktop;
+- validar estado inicial, dica, tentativa e resposta correta do questionário;
+- validar as duas colunas do questionário em todos os seis viewports desktop;
 - preservar integralmente a disposição mobile;
-- gerar evidências próprias para questionário, questionário com dica e os quatro tipos de jogo.
+- gerar evidências próprias para questionário e questionário com dica.

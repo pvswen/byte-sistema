@@ -522,21 +522,27 @@ function action(name, args) {
 const savedSettings = readStoredObject("byte-settings", {});
 const completed = readStoredObject("byte-completed", {});
 const moduleProgress = readStoredObject("byte-module-progress", {});
-const moduleStages = ["lesson", "activity", "crossword", "game"];
-const canvasGameProgress = readStoredObject("byte-canvas-games-v1", {});
-function hasCanvasGame(categoryKey) {
-  return ["windows", "word", "excel", "powerpoint"].includes(categoryKey || state.activeCategory);
-}
-function canvasContentVersion(categoryKey) {
-  const key = categoryKey || state.activeCategory;
-  return { windows: "windows-1", word: "word-1", excel: "excel-1" }[key] || "proof-1";
-}
+const moduleStages = ["lesson", "activity", "crossword"];
+let migratedProgress = false;
 Object.values(moduleProgress).forEach(function (saved) {
   if (!saved || typeof saved !== "object") return;
-  if (saved.page === "game" && saved.canvasStageVersion !== 1) saved.page = "crossword";
-  delete saved.gameStep;
-  delete saved.gameSolved;
+  if (saved.page === "game") { saved.page = "crossword"; migratedProgress = true; }
+  ["gameStep", "gameSolved", "canvasStageVersion", "finalTime"].forEach(function (key) {
+    if (Object.prototype.hasOwnProperty.call(saved, key)) { delete saved[key]; migratedProgress = true; }
+  });
 });
+try {
+  // Discard data from removed stages while retaining lessons, answers and words.
+  Array.from({ length: localStorage.length }, function (_, index) { return localStorage.key(index); }).forEach(function (key) {
+    if (/^byte-.*(?:games?|python|pyodide)(?:-|$)/i.test(key)) localStorage.removeItem(key);
+  });
+  const active = readStoredObject("byte-active-module", null);
+  if (active?.page === "game") {
+    delete active.page;
+    localStorage.setItem("byte-active-module", JSON.stringify(active));
+  }
+  if (migratedProgress) localStorage.setItem("byte-module-progress", JSON.stringify(moduleProgress));
+} catch (_) { /* Migration still applies for this session if storage is unavailable. */ }
 const savedBrowse = readStoredObject("byte-browse", {});
 let progressModuleKey = null;
 const state = {
@@ -639,14 +645,13 @@ function moduleAccess() {
   const done = Boolean(state.completed[moduleProgressKey()]);
   const lessons = done || module.lessons.every(function (_, index) { return state.lessonsCompleted.includes(index); });
   const questions = lessons && (done || module.questions.every(function (_, index) { return state.questionsCompleted.includes(index); }));
-  const words = questions && (done || module.words.every(function (word) { return state.foundWords.includes(word); }));
-  return { lesson: true, activity: lessons, crossword: questions, game: hasCanvasGame() && words, complete: done };
+  return { lesson: true, activity: lessons, crossword: questions, complete: done };
 }
 
 function accessibleModulePage(page) {
   const access = moduleAccess();
   if (access[page]) return page;
-  return !access.activity ? "lesson" : !access.crossword ? "activity" : hasCanvasGame() && access.game ? "game" : "crossword";
+  return !access.activity ? "lesson" : !access.crossword ? "activity" : "crossword";
 }
 
 function saveModuleProgress() {
@@ -657,8 +662,7 @@ function saveModuleProgress() {
     lessonIndex: state.lessonIndex, questionIndex: state.questionIndex,
     foundWords: state.foundWords.slice(), foundPaths: state.foundPaths, round: state.round,
     crosswordStartedAt: state.crosswordStartedAt,
-    page: state.activeModulePage || "lesson",
-    ...(hasCanvasGame() ? { canvasStageVersion: 1, finalTime: state.finalTime } : {})
+    page: state.activeModulePage || "lesson"
   };
   try {
     localStorage.setItem("byte-module-progress", JSON.stringify(moduleProgress));
@@ -691,7 +695,6 @@ function restoreModuleProgress() {
   }
   state.round = Number.isSafeInteger(saved.round) && saved.round >= 0 ? saved.round : 0;
   state.crosswordStartedAt = Number.isFinite(saved.crosswordStartedAt) && saved.crosswordStartedAt > 0 ? saved.crosswordStartedAt : 0;
-  state.finalTime = typeof saved.finalTime === "string" && /^\d{1,12}:\d{2}$/.test(saved.finalTime) ? saved.finalTime : "";
   progressModuleKey = moduleProgressKey();
   return moduleStages.includes(saved.page) ? accessibleModulePage(saved.page) : "lesson";
 }
@@ -717,10 +720,7 @@ function moduleJourney(phase) {
   const lessonProgress = lessonDone ? 1 : module.lessons.length ? (state.lessonsCompleted.length / module.lessons.length) : 0;
   const questionProgress = questionsDone ? 1 : module.questions.length ? (state.questionsCompleted.length / module.questions.length) : 0;
   const wordsProgress = crosswordDone ? 1 : module.words.length ? (state.foundWords.length / module.words.length) : 0;
-  const includesGame = hasCanvasGame();
-  const gameProgress = canvasGameProgress[moduleProgressKey()];
-  const gameDone = Boolean(state.completed[moduleProgressKey()] || (gameProgress?.content === canvasContentVersion() && gameProgress.done));
-  const percentage = Math.round((lessonProgress + questionProgress + wordsProgress + (includesGame && gameDone ? 1 : 0)) / (includesGame ? 4 : 3) * 100);
+  const percentage = Math.round((lessonProgress + questionProgress + wordsProgress) / 3 * 100);
 
   const steps = [
     {
@@ -752,7 +752,6 @@ function moduleJourney(phase) {
     }
   ];
 
-  if (includesGame) steps.push({ id: "game", icon: "touch_app", label: "Jogo", badge: gameDone ? "1/1" : "0/1", current: phase === "game", done: gameDone, target: "game" });
   return "<section class=\"module-journey slim-journey\" aria-label=\"Progresso da missão atual\">" +
     "<div class=\"journey-bar-slim\" role=\"progressbar\" aria-label=\"Progresso total da missão\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + percentage + "\">" +
       "<span style=\"width:" + percentage + "%\"></span>" +
@@ -1404,7 +1403,7 @@ function startTimer() {
 }
 
 function layout(content) {
-  const inModule = ["lesson", "activity", "crossword", "game", "complete"].includes(state.page);
+  const inModule = ["lesson", "activity", "crossword", "complete"].includes(state.page);
   const voiceMode = voicePreferences ? voicePreferences.get().mode : (state.narration ? "automatic" : "off");
   const voiceIcon = sym(voiceMode === "off" ? "volume_off" : "volume_up", "nav-icon");
   const voiceLabel = voiceMode === "off" ? "Voz desligada" : voiceMode === "manual" ? "Voz manual" : "Voz automática";
@@ -1436,7 +1435,7 @@ function layout(content) {
   const sessionReturnHtml = (state.activeModulePage && !inModule && (state.page === "settings" || state.page === "adult" || state.page === "home" || state.page === "modules")) ?
     ("<button class=\"session-return\" " + action("resumeSession", []) + " aria-label=\"Retomar missão atual\">" +
       sym("play_arrow", "session-icon") +
-      "<span>Retomar missão: <b>" + esc(sessionModuleTitle) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : state.activeModulePage === "game" ? "Jogo" : "Caça-palavras") + ")</small></span>" +
+      "<span>Retomar missão: <b>" + esc(sessionModuleTitle) + "</b> <small>(" + (state.activeModulePage === "lesson" ? "Lição" : state.activeModulePage === "activity" ? "Pratique" : "Caça-palavras") + ")</small></span>" +
     "</button>") : "";
   const comfortShortcut = state.page === "welcome" ? "" :
     ("<button class=\"comfort-shortcut\" role=\"button\" aria-pressed=\"" + Boolean(state.comfortBefore) + "\" " + action("toggleComfort", []) + " aria-label=\"Menos estímulos\">" +
@@ -1446,7 +1445,7 @@ function layout(content) {
   const voiceToggle = state.page === "welcome" ? "" :
     ("<button class=\"desktop-voice-toggle voice-toggle\" data-voice-control role=\"switch\" aria-checked=\"" + (voiceMode !== "off") + "\" aria-label=\"" + voiceLabel + "\" title=\"" + voiceLabel + "\" " + action("toggleNarration", []) + ">" +
       voiceIcon + "<span class=\"voice-label\">" + voiceLabel + "</span></button>");
-  const pageLabels = { home: "Início", modules: "Áreas de aprendizagem", lesson: "Veja", activity: "Pratique", crossword: "Caça-palavras", game: "Jogo", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
+  const pageLabels = { home: "Início", modules: "Áreas de aprendizagem", lesson: "Veja", activity: "Pratique", crossword: "Caça-palavras", complete: "Missão concluída", profile: "Perfil de apoio", tutorial: "Tutorial", settings: "Ajustes", adult: "Progresso" };
   const desktopToolbar = state.page === "welcome" ? "" :
     ("<div class=\"desktop-toolbar\"><div class=\"desktop-context\"><span>Você está em</span><strong>" + esc(pageLabels[state.page] || "Byte") + "</strong></div><div class=\"desktop-toolbar-actions\">" + sessionReturnHtml + voiceToggle + voicePanel + "</div></div>");
   return "<a class=\"skip-link\" href=\"#main-content\">Ir para a atividade</a><div class=\"shell page-shell-" + state.page + (state.page !== "welcome" ? " has-app-navigation" : "") + "\" data-page=\"" + state.page + "\"><header class=\"topbar\"><button class=\"brand\" " + action("go", ["home"]) + " aria-label=\"Voltar ao início\"><img class=\"brand-logo\" src=\"" + asset.logo + "\" alt=\"Byte\"><span class=\"brand-wordmark\">byte<span>.</span></span></button><nav class=\"nav app-navigation\" aria-label=\"Navegação principal\">" + navigation + "</nav>" + comfortShortcut + "</header>" + desktopToolbar + "<main id=\"main-content\" class=\"page page-" + state.page + (inModule ? " has-journey" : "") + "\" tabindex=\"-1\">" + content + (inModule ? moduleJourney(state.page) : "") + "</main></div>";
@@ -2147,15 +2146,14 @@ function moduleOverview(category, index) {
   const questions = lessons === module.lessons.length ? count(progress.questions, module.questions.length) : 0;
   const questionsDone = questions === module.questions.length;
   const words = questionsDone && Array.isArray(progress.foundWords) ? new Set(progress.foundWords.filter(function (word) { return module.words.includes(word); })).size : 0;
-  const unlocked = { lesson: true, activity: lessons === module.lessons.length, crossword: questionsDone, game: hasCanvasGame(category.key) && words === module.words.length };
-  const next = !unlocked.activity ? "lesson" : !unlocked.crossword ? "activity" : unlocked.game ? "game" : "crossword";
+  const unlocked = { lesson: true, activity: lessons === module.lessons.length, crossword: questionsDone };
+  const next = !unlocked.activity ? "lesson" : !unlocked.crossword ? "activity" : "crossword";
   const page = moduleStages.includes(progress.page) && unlocked[progress.page] ? progress.page : next;
   const started = Boolean(saved) && !done && !locked;
   const details = {
     lesson: "Veja · " + lessons + "/" + module.lessons.length + " etapas",
     activity: "Pratique · " + questions + "/" + module.questions.length + " respostas",
-    crossword: "Palavras · " + words + "/" + module.words.length + " encontradas",
-    game: "Jogo · prática final"
+    crossword: "Palavras · " + words + "/" + module.words.length + " encontradas"
   };
   return {
     category: category, module: module, index: index, done: done, locked: locked, started: started, page: page,
@@ -2901,7 +2899,7 @@ function crossword() {
               "</button>" +
               (isFinished ?
                 "<button class=\"primary celebratory-button next-button\" " + action("finishModule", []) + ">" +
-                  sym("emoji_events", "action-icon") + " <span>" + (hasCanvasGame() ? "Abrir jogo" : "Concluir módulo") + "</span> " + sym("arrow_forward", "action-icon") +
+                  sym("emoji_events", "action-icon") + " <span>Concluir módulo</span> " + sym("arrow_forward", "action-icon") +
                 "</button>" : "") +
             "</div>" +
           "</div>" +
@@ -3116,7 +3114,7 @@ function evaluateCrosswordSelection(cells) {
     state.crosswordHintWord = "";
     const wordLabel = crosswordLabels[match] || match.toLowerCase();
     const allWordsFound = state.foundWords.length === module.words.length;
-    const foundText = allWordsFound ? "Muito bem! Você encontrou " + wordLabel + ". Todas as palavras foram encontradas. Clique em " + (hasCanvasGame() ? "Abrir jogo." : "Concluir módulo.") : "Muito bem! Você encontrou " + wordLabel + ".";
+    const foundText = allWordsFound ? "Muito bem! Você encontrou " + wordLabel + ". Todas as palavras foram encontradas. Clique em Concluir módulo." : "Muito bem! Você encontrou " + wordLabel + ".";
     state.lastMessage = allWordsFound ? "Muito bem! Todas as palavras foram encontradas." : "Muito bem! Palavra encontrada: " + wordLabel + ".";
     state.lastMessageClass = "success";
     playSound("reward");
@@ -3236,289 +3234,14 @@ function newRound() {
 }
 
 function finishModule() {
-  if (!["crossword", "game"].includes(state.page) || !moduleAccess().crossword) return;
-  if (!state.completed[moduleProgressKey()] && !currentModule().words.every(function (word) { return state.foundWords.includes(word); })) return;
-  if (hasCanvasGame() && state.page === "crossword") {
-    state.finalTime = formatTime(elapsedTime());
-    go("game");
-    return;
-  }
-  if (state.page === "game" && (!hasCanvasGame() || canvasGameProgress[moduleProgressKey()]?.content !== canvasContentVersion() || !canvasGameProgress[moduleProgressKey()]?.done)) return;
+  if (state.page !== "crossword" || !moduleAccess().crossword || !currentModule().words.every(function (word) { return state.foundWords.includes(word); })) return;
+  const seconds = elapsedTime();
   state.completed[state.activeCategory + "-" + state.moduleIndex] = true;
   saveProgress();
-  if (state.page === "crossword") state.finalTime = formatTime(elapsedTime());
+  state.finalTime = formatTime(seconds);
   stopTimer();
   go("complete");
 }
-
-let canvasGameInstance = null;
-let canvasGameVisit = 0;
-let canvasGameKey = null;
-let canvasGameContent = null;
-let canvasGamePending = false;
-let canvasGamesCreated = 0;
-let canvasGamesDestroyed = 0;
-let canvasLastDisposed = null;
-let canvasLastCompleted = null;
-let canvasLoadFailures = 0;
-let canvasLoadError = "";
-
-function saveCanvasGames() {
-  try { localStorage.setItem("byte-canvas-games-v1", JSON.stringify(canvasGameProgress)); }
-  catch (_) { /* The current attempt remains available in this session. */ }
-}
-
-function persistCanvasSnapshot(key, snapshot) {
-  const previous = canvasGameProgress[key];
-  canvasGameProgress[key] = { version: 1, content: canvasGameContent, done: Boolean(previous?.content === canvasGameContent && previous.done), snapshot: snapshot };
-  saveCanvasGames();
-}
-
-function disposeCanvasGame() {
-  canvasGameVisit++;
-  canvasGamePending = false;
-  if (canvasGameInstance) {
-    persistCanvasSnapshot(canvasGameKey, canvasGameInstance.getSnapshot());
-    canvasGameInstance.destroy();
-    canvasLastDisposed = canvasGameInstance.getSnapshot();
-    canvasGamesDestroyed++;
-    canvasGameInstance = null;
-  }
-  canvasGameKey = null;
-  canvasGameContent = null;
-}
-
-function canvasGameScreen() {
-  const module = currentModule();
-  const windows = state.activeCategory === "windows";
-  const word = state.activeCategory === "word";
-  const excel = state.activeCategory === "excel";
-  return layout(
-    '<section class="canvas-game-screen" data-game-kind="' + (windows ? 'windows' : word ? 'word' : excel ? 'excel' : 'proof') + '" aria-labelledby="canvas-game-title">' +
-      '<header class="canvas-game-header"><button id="canvas-game-exit" class="back-link" ' + action("go", ["modules"]) + '>' + sym("arrow_back") + ' Sair do jogo</button><h1 id="canvas-game-title">Jogo · ' + esc(module.topic.name) + '</h1><span id="canvas-game-phase">Preparação</span></header>' +
-      '<div class="canvas-game-workspace"><aside class="canvas-game-guide">' +
-        '<img class="canvas-game-byte" src="assets/images/characters/byte-mascot.webp" alt="Byte, seu companheiro de aprendizagem" width="112" height="112">' +
-        '<p id="canvas-game-instruction">' + (windows ? 'Recolha três pistas do tema e confirme no checkpoint.' : word ? 'Recolha as ferramentas para criar o documento-alvo.' : excel ? 'Caminhe pelas células e resolva o objetivo da planilha.' : 'Leve o quadrado até o alvo e pressione Enter para confirmar.') + '</p>' +
-        '<p id="canvas-game-help" class="canvas-game-help">Setas ou WASD movem. Espaço ' + (windows ? 'pula' : word ? 'coleta' : excel ? 'aplica' : 'age') + '. Enter confirma. P ou Esc pausa.</p>' +
-        '<button id="canvas-game-listen" class="secondary-button" ' + action("listenCanvasGame", []) + '>' + sym("hearing") + ' Ouvir</button>' +
-      '</aside><div class="canvas-game-play">' +
-        '<canvas id="byte-game-canvas" width="640" height="320" tabindex="0" role="img" aria-label="Área de prática: um quadrado deve alcançar o alvo" aria-describedby="canvas-game-instruction canvas-game-status">Use as setas ou os botões para levar o quadrado ao alvo.</canvas>' +
-        '<p id="canvas-game-status" role="status" aria-live="polite" aria-atomic="true">Preparando o jogo…</p>' +
-        '<div id="canvas-game-controls" class="canvas-game-inputs" role="group" aria-label="Controles do jogo">' +
-          [['left', 'Esquerda'], ['right', 'Direita'], ['up', 'Cima'], ['down', 'Baixo'], ['action', 'Ação'], ['confirm', 'Confirmar']].map(function (input) {
-            const label = input[0] === 'action' ? windows ? 'Pular' : word ? 'Coletar' : excel ? 'Aplicar' : input[1] : input[1];
-            return '<button type="button" class="secondary-button" data-game-input="' + input[0] + '" aria-label="' + label + '" disabled>' + label + '</button>';
-          }).join('') +
-        '</div><div id="canvas-game-question" class="canvas-game-question" role="group" aria-labelledby="canvas-game-question-prompt" hidden><h2 id="canvas-game-question-prompt" class="sr-only"></h2><div class="canvas-game-answers"></div></div><div class="canvas-game-actions">' +
-          '<button id="canvas-game-start" class="primary" disabled ' + action("startCanvasGame", []) + '>Iniciar jogo</button>' +
-          '<button id="canvas-game-pause" class="secondary-button" disabled ' + action("pauseCanvasGame", []) + '>Pausar</button>' +
-          '<button id="canvas-game-undo" class="secondary-button" hidden disabled ' + action("undoCanvasGame", []) + '>Desfazer</button>' +
-          '<button id="canvas-game-skip" class="tertiary" hidden ' + action("skipCanvasGame", []) + '>Pular esta fase</button>' +
-        '</div></div></div>' +
-    '</section>'
-  );
-}
-
-function updateCanvasControls(snapshot) {
-  if (state.page !== "game") return;
-  const start = document.getElementById("canvas-game-start");
-  if (!start) return;
-  const status = snapshot?.status;
-  const running = status === "running";
-  const interaction = snapshot?.interaction;
-  const asking = interaction?.kind === "question";
-  start.hidden = running;
-  start.disabled = canvasGamePending || (!canvasGameInstance && !canvasLoadError);
-  start.textContent = canvasLoadError ? "Tentar novamente" : status === "paused" ? "Retomar jogo" : "Iniciar jogo";
-  const pause = document.getElementById("canvas-game-pause");
-  pause.disabled = !running;
-  pause.setAttribute("aria-pressed", String(status === "paused"));
-  const undo = document.getElementById("canvas-game-undo");
-  undo.hidden = state.activeCategory !== "excel";
-  undo.disabled = !running || !snapshot?.extra?.canUndo;
-  document.getElementById("canvas-game-skip").hidden = !(snapshot?.canSkip || (!canvasGameInstance && canvasLoadFailures >= 3));
-  document.querySelectorAll("[data-game-input]").forEach(function (button) {
-    button.disabled = !running;
-    button.hidden = state.activeCategory === "word" && ["up", "down"].includes(button.dataset.gameInput);
-    button.classList.toggle("primary", running && button.dataset.gameInput === "confirm");
-    button.classList.toggle("secondary-button", !(running && button.dataset.gameInput === "confirm"));
-  });
-  document.getElementById("canvas-game-controls").hidden = asking;
-  const question = document.getElementById("canvas-game-question");
-  const wasAsking = !question.hidden;
-  question.hidden = !asking;
-  if (asking) {
-    const stamp = JSON.stringify([snapshot.phaseId, interaction.prompt, interaction.options]);
-    const changed = question.dataset.stamp !== stamp;
-    const changedSelection = question.dataset.selected !== String(interaction.selected);
-    if (changed) {
-      question.dataset.stamp = stamp;
-      document.getElementById("canvas-game-question-prompt").textContent = interaction.prompt;
-      question.querySelector(".canvas-game-answers").innerHTML = interaction.options.map(function (option, index) {
-        return '<button type="button" data-game-answer="' + index + '" ' + action("answerCanvasGame", [index]) + '>' + String.fromCharCode(65 + index) + ' · ' + esc(option) + '</button>';
-      }).join("");
-    }
-    question.dataset.selected = String(interaction.selected);
-    question.querySelectorAll("[data-game-answer]").forEach(function (button, index) {
-      button.disabled = !running;
-      button.tabIndex = index === interaction.selected ? 0 : -1;
-      button.setAttribute("aria-pressed", String(index === interaction.selected));
-      button.className = running && index === interaction.selected ? "primary" : "secondary-button";
-    });
-    if (running && (changed || changedSelection)) question.querySelector('[data-game-answer="' + interaction.selected + '"]').focus({ preventScroll: true });
-  } else if (wasAsking && running) document.getElementById("byte-game-canvas").focus({ preventScroll: true });
-  if (snapshot) {
-    document.getElementById("canvas-game-phase").textContent = snapshot.phaseTitle || "Preparação";
-    document.getElementById("canvas-game-instruction").textContent = asking ? interaction.prompt : snapshot.instruction;
-    document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + (asking ? interaction.prompt : snapshot.instruction));
-    if (state.activeCategory === "word" && snapshot.extra) {
-      document.getElementById("canvas-game-help").innerHTML = '<span>Alvo: ' + esc(snapshot.extra.targetSummary) + '.</span> <span>Agora: ' + esc(snapshot.extra.documentSummary) + '.</span>';
-      document.getElementById("byte-game-canvas").setAttribute("aria-label", "Jogo de " + currentModule().topic.name + ". " + snapshot.instruction + " Alvo: " + snapshot.extra.targetSummary + ". Agora: " + snapshot.extra.documentSummary + ".");
-    }
-    if (state.activeCategory === "excel" && snapshot.extra) {
-      document.getElementById("canvas-game-help").innerHTML = '<span>Alvo: ' + esc(snapshot.extra.targetSummary) + '.</span> <span>Agora: ' + esc(snapshot.extra.gridSummary) + '.</span>';
-      document.getElementById("byte-game-canvas").setAttribute("aria-label", "Planilha de " + currentModule().topic.name + ". " + snapshot.instruction + " Alvo: " + snapshot.extra.targetSummary + ". Agora: " + snapshot.extra.gridSummary + ". Desfazer ou Z volta um passo.");
-    }
-  }
-}
-
-async function mountCanvasGame() {
-  if (canvasGamePending || canvasGameInstance || state.page !== "game") return;
-  const visit = ++canvasGameVisit;
-  const key = moduleProgressKey();
-  const module = currentModule();
-  const windows = state.activeCategory === "windows";
-  const word = state.activeCategory === "word";
-  const excel = state.activeCategory === "excel";
-  const content = canvasContentVersion();
-  const isCurrent = function () { return visit === canvasGameVisit && state.page === "game" && key === moduleProgressKey(); };
-  canvasGamePending = true;
-  canvasLoadError = "";
-  updateCanvasControls(null);
-  document.getElementById("canvas-game-status").textContent = "Preparando o jogo…";
-  let game;
-  try {
-    // file:// disallows browser ES module imports; report before causing a CORS error.
-    if (location.protocol === "file:") throw new Error("Abra Byte por HTTP local para usar os jogos. A instrução está no README.");
-    const [engine, gameModule] = await Promise.all([import("./games/engine.js"), windows ? import("./games/windows11.js") : word ? import("./games/word365.js") : excel ? import("./games/excel365.js") : import("./games/proof.js")]);
-    if (!isCurrent()) return;
-    const style = getComputedStyle(document.body);
-    const palette = {};
-    for (const [name, token] of Object.entries({ bg: "--bg", surface: "--surface", ink: "--ink", primary: "--primary", success: "--ok-soft", border: "--line" })) palette[name] = style.getPropertyValue(token).trim();
-    let lastWrite = performance.now();
-    let previousUI = "";
-    const saved = canvasGameProgress[key];
-    game = windows ? gameModule.createWindowsGame(module, { palette: palette }) : word ? gameModule.createWordGame(module, { palette: palette }) : excel ? gameModule.createExcelGame(module, { palette: palette }) : { phases: gameModule.createProofPhases(module) };
-    canvasGameKey = key;
-    canvasGameContent = content;
-    canvasGameInstance = engine.createEngine({
-      canvas: document.getElementById("byte-game-canvas"), controls: document.getElementById("canvas-game-controls"),
-      phases: game.phases, extension: game.extension, spriteUrl: game.spriteUrl,
-      calm: motionIsReduced() || document.body.dataset.calm === "1", palette: palette,
-      saved: saved?.version === 1 && saved.content === content && !saved.done ? saved.snapshot : null,
-      isInputBlocked: function () { return state.speaking; },
-      onEvent: function (message) {
-        if (isCurrent()) document.getElementById("canvas-game-status").innerHTML = (String(message).startsWith("Muito bem!") ? sym("check_circle", "canvas-game-event-icon") : "") + '<span>' + esc(String(message)) + '</span>';
-      },
-      onProgress: function (snapshot) {
-        if (!isCurrent()) return;
-        const stamp = snapshot.status + ":" + snapshot.phaseIndex + ":" + snapshot.attempts + ":" + JSON.stringify([snapshot.interaction, snapshot.extra]);
-        if (stamp !== previousUI) {
-          previousUI = stamp;
-          updateCanvasControls(snapshot);
-          persistCanvasSnapshot(key, snapshot);
-          lastWrite = performance.now();
-        } else if (performance.now() - lastWrite >= 1000) {
-          persistCanvasSnapshot(key, snapshot);
-          lastWrite = performance.now();
-        }
-      },
-      onComplete: function (snapshot) {
-        if (!isCurrent()) return;
-        canvasLastCompleted = snapshot;
-        canvasGameProgress[key] = { version: 1, content: content, done: true, snapshot: snapshot };
-        saveCanvasGames();
-        finishModule();
-      }
-    });
-    canvasGamesCreated++;
-    const instance = canvasGameInstance;
-    await Promise.all([instance.ready, game.ready]);
-    if (!isCurrent() || instance !== canvasGameInstance) return;
-    canvasGamePending = false;
-    updateCanvasControls(instance.getSnapshot());
-    document.getElementById("canvas-game-status").textContent = "Tudo pronto. Inicie quando quiser.";
-  } catch (error) {
-    if (!isCurrent()) return;
-    if (canvasGameInstance) {
-      canvasGameInstance.destroy();
-      canvasLastDisposed = canvasGameInstance.getSnapshot();
-      canvasGamesDestroyed++;
-      canvasGameInstance = null;
-    } else game?.extension?.destroy();
-    canvasGamePending = false;
-    canvasLoadFailures++;
-    canvasLoadError = String(error.message || error);
-    document.getElementById("canvas-game-status").textContent = location.protocol === "file:" ? canvasLoadError : "Não foi possível preparar o jogo. Tente novamente ou saia para voltar depois.";
-    updateCanvasControls(null);
-  }
-}
-
-function startCanvasGame() {
-  if (state.speaking || state.page !== "game") return;
-  if (!canvasGameInstance) { mountCanvasGame(); return; }
-  canvasGameInstance.start();
-  updateCanvasControls(canvasGameInstance.getSnapshot());
-  const interaction = canvasGameInstance.getSnapshot().interaction;
-  const focus = interaction?.kind === "question" ? document.querySelector('[data-game-answer="' + interaction.selected + '"]') : document.getElementById("byte-game-canvas");
-  focus?.focus({ preventScroll: true });
-}
-
-function answerCanvasGame(index) {
-  if (state.speaking || state.page !== "game" || !Number.isInteger(index) || index < 0 || index > 3) return;
-  canvasGameInstance?.interact("answer:" + index);
-}
-
-function undoCanvasGame() {
-  if (state.page !== "game" || state.activeCategory !== "excel" || state.speaking) return;
-  canvasGameInstance?.interact("undo");
-  if (canvasGameInstance?.getSnapshot().status === "running") document.getElementById("byte-game-canvas").focus({ preventScroll: true });
-}
-
-window.addEventListener("keydown", function (event) {
-  if (event.defaultPrevented || event.repeat || event.code !== "KeyZ" || state.page !== "game" || state.activeCategory !== "excel" || state.speaking || event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-  event.preventDefault();
-  undoCanvasGame();
-});
-
-function pauseCanvasGame() {
-  if (state.page === "game") canvasGameInstance?.pause();
-}
-
-function listenCanvasGame() {
-  if (state.page !== "game") return;
-  canvasGameInstance?.pause();
-  readCurrentVoice("manual");
-}
-
-function skipCanvasGame() {
-  if (state.speaking || state.page !== "game") return;
-  if (canvasGameInstance) { canvasGameInstance.skip(); return; }
-  if (canvasGamePending || canvasLoadFailures < 3) return;
-  canvasGameProgress[moduleProgressKey()] = { version: 1, content: canvasContentVersion(), done: true, reason: "unavailable" };
-  saveCanvasGames();
-  finishModule();
-}
-
-window.byteGameDiagnostics = function () {
-  return structuredClone({ pending: canvasGamePending, active: Boolean(canvasGameInstance), created: canvasGamesCreated,
-    destroyed: canvasGamesDestroyed, snapshot: canvasGameInstance?.getSnapshot() || null,
-    lastCompleted: canvasLastCompleted, lastDisposed: canvasLastDisposed });
-};
-window.addEventListener("pagehide", disposeCanvasGame);
-window.addEventListener("pageshow", function (event) {
-  if (event.persisted && state.page === "game") mountCanvasGame();
-});
 
 function complete() {
   const module = currentModule();
@@ -4014,26 +3737,6 @@ function voicePageContent(page) {
   if (page === "crossword") {
     return { id: "crossword-" + scope + "-" + state.round, text: "Caça-palavras do tema " + module.topic.name + ". Encontre " + module.words.length + " palavras. Toque na primeira e na última letra, ou deslize em linha reta. Procure nas linhas, colunas e diagonais, nos dois sentidos. No teclado, mova com as setas, marque o início e o fim com Enter ou Espaço e cancele com Esc. Toque em uma palavra da lista para ver sua dica." };
   }
-  if (page === "game") {
-    if (state.activeCategory === "windows") {
-      const snapshot = canvasGameInstance?.getSnapshot();
-      const question = snapshot?.interaction;
-      const text = question?.kind === "question" ? question.prompt + " " + question.options.map(function (option, index) { return "Opção " + String.fromCharCode(65 + index) + ": " + option + "."; }).join(" ") : (snapshot?.instruction || "Recolha três pistas de " + module.topic.name + " e confirme no checkpoint.") + " Use as setas ou W A S D para mover, Espaço para pular e Enter para confirmar.";
-      return { id: "windows-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (question ? "question" : "route"), text: text + " P ou Escape pausa. Você pode sair quando quiser." };
-    }
-    if (state.activeCategory === "word") {
-      const snapshot = canvasGameInstance?.getSnapshot();
-      const text = (snapshot?.instruction || "Recolha as ferramentas para criar o documento-alvo de " + module.topic.name + ".") + " " + (snapshot?.extra?.supportCue || module.topic.meaning) + (snapshot?.extra ? " Alvo: " + snapshot.extra.targetSummary + ". Agora: " + snapshot.extra.documentSummary + "." : "");
-      return { id: "word-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (snapshot?.extra?.collected.length || 0), text: text + " Setas esquerda e direita ou A e D movem. Espaço ou Coletar usa a ferramenta. Enter confirma em Conferir. P ou Escape pausa." };
-    }
-    if (state.activeCategory === "excel") {
-      const snapshot = canvasGameInstance?.getSnapshot();
-      const extra = snapshot?.extra;
-      const text = (snapshot?.instruction || "Resolva o objetivo da planilha de " + module.topic.name + ".") + " " + (extra?.supportCue || module.topic.meaning) + (extra ? " Alvo: " + extra.targetSummary + ". Agora: " + extra.gridSummary + "." : "");
-      return { id: "excel-game-" + scope + "-" + (snapshot?.phaseIndex || 0) + "-" + (extra?.history?.length || 0), text: text + " Setas ou W A S D movem uma célula. Espaço aplica ou seleciona. Enter confere. Desfazer ou Z volta um passo, sem limite. P ou Escape pausa." };
-    }
-    return { id: "canvas-game-" + scope, text: "Prática dos controles para " + module.topic.name + ". Leve o quadrado até o alvo usando as setas, W A S D ou os botões na tela. Pressione Enter para confirmar. P ou Escape pausa a prática. Você pode ouvir a instrução e sair quando quiser." };
-  }
   if (page === "complete") {
     const isFirstModuleUnlock = state.activeCategory === "computer" && state.moduleIndex === 0;
     if (isFirstModuleUnlock) {
@@ -4177,8 +3880,7 @@ function restoreElementFocus(sig) {
 }
 
 function go(page, options) {
-  if (page === "game" && !hasCanvasGame()) page = "crossword";
-  disposeCanvasGame();
+  if (page === "game") page = "crossword"; // Resume the removed legacy stage.
   releaseSelectionPointer();
   state.selection = null;
   state.touchCrosswordStart = null;
@@ -4224,8 +3926,7 @@ function go(page, options) {
   const focusSignature = captureElementSignature(elementToFocus);
 
   state.page = page;
-  if (page === "game") { canvasLoadFailures = 0; canvasLoadError = ""; }
-  if (["lesson", "activity", "crossword", "game"].includes(page)) {
+  if (["lesson", "activity", "crossword"].includes(page)) {
     state.activeModulePage = page;
   } else if (page === "complete") {
     state.activeModulePage = null;
@@ -4236,7 +3937,7 @@ function go(page, options) {
 
   currentVoiceVisit = state.page + "-" + navigationVersion;
   voiceController.setContext(state.page, currentVoiceVisit);
-  const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, crossword: crossword, game: canvasGameScreen, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
+  const pages = { welcome: welcome, home: home, profile: profile, modules: modulesPage, lesson: lessonPage, activity: activity, crossword: crossword, complete: complete, settings: settings, adult: adult, tutorial: tutorial };
   document.getElementById("app").innerHTML = pages[page]();
   document.querySelectorAll('[role="tab"]').forEach(function (tab) {
     tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
@@ -4269,7 +3970,6 @@ function go(page, options) {
   if (state.music) startBackgroundMusic();
   if (page === "crossword") startTimer();
   if (page === "lesson") setupLessonSwipe();
-  if (page === "game") mountCanvasGame();
   if (!options || !options.skipNarration) readPage(page);
 }
 
