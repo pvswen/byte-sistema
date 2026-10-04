@@ -3961,37 +3961,37 @@
     box-shadow: inset 0 0 0 6px #143f37;
   }
 
-  /* Bloco 3: lesson and practice progress stays below the content. */
-  #app .shell main#main-content:is(.page-lesson, .page-activity).has-journey {
+  /* Module progress stays below the content throughout the learning journey. */
+  #app .shell main#main-content:is(.page-lesson, .page-activity, .page-crossword, .page-complete).has-journey {
     grid-template-rows: minmax(0, 1fr) auto !important;
     gap: 4px !important;
   }
-  #app :is(.page-lesson, .page-activity) > .section { grid-row: 1; }
-  #app :is(.page-lesson, .page-activity) .module-journey.slim-journey {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) > .section { grid-row: 1; }
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .module-journey.slim-journey {
     position: static !important; inset: auto !important; grid-row: 2;
     width: 100% !important; height: auto !important; min-height: 0;
     margin: 0 !important; padding: 0 !important;
     display: grid !important; grid-template-rows: 4px auto; gap: 4px;
   }
-  #app :is(.page-lesson, .page-activity) .journey-compact-body {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-compact-body {
     display: grid !important; grid-template-columns: auto minmax(0, 1fr);
     gap: 4px; min-height: 0;
   }
-  #app :is(.page-lesson, .page-activity) .journey-progress-pill { min-height: 0; padding: 2px 4px; }
-  #app :is(.page-lesson, .page-activity) .journey-macro-steps {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-progress-pill { min-height: 0; padding: 2px 4px; }
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-macro-steps {
     display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
   }
-  #app :is(.page-lesson, .page-activity) .macro-step-pill {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill {
     display: flex !important; flex-direction: row !important; justify-content: center;
     padding: 2px 4px !important; gap: 4px !important; height: auto !important;
   }
-  #app :is(.page-lesson, .page-activity) .macro-step-pill :is(.step-text, .step-count-badge) {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill :is(.step-text, .step-count-badge) {
     font-size: 17px !important; line-height: 1.2 !important; padding: 0;
   }
-  #app :is(.page-lesson, .page-activity) .macro-step-pill :is(.step-icon, .step-indicator-icon) {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill :is(.step-icon, .step-indicator-icon) {
     width: 18px; height: 18px; flex-basis: 18px;
   }
-  #app :is(.page-lesson, .page-activity) .macro-step-pill:focus-visible {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill:focus-visible {
     outline: 3px solid #143f37 !important; outline-offset: -3px !important;
   }
 
@@ -4493,6 +4493,74 @@
   }
   #app .page-activity .question-card:has(.mascot-floating-bubble):has(.activity-support-actions > .listen-button) .question-progress-summary { margin-left: 150px; }
 
+  /* Bloco 4: grade, controles e conclusão compartilham a área disponível. */
+  #app .page-crossword .crossword-card {
+  display: grid !important; height: 100% !important; min-width: 0; min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto 4px minmax(0, 1fr) auto auto;
+  gap: 2px 8px; padding: 4px !important;
+  }
+  #app .page-crossword :is(.question-nav-bar, .crossword-header-banner, .crossword-desktop-layout, .crossword-panel-col, .word-bank-container) { display: contents !important; }
+  #app .page-crossword .crossword-mascot { grid-column: 1; grid-row: 1; width: 72px !important; height: 72px !important; min-width: 72px !important; min-height: 72px !important; margin: 0; }
+  #app .page-crossword .crossword-header-banner > .module-badge { grid-column: 1; grid-row: 1; width: 24px; height: 24px; margin-left: 80px; align-self: end; }
+  #app .page-crossword .crossword-header-banner > .question-header-text { grid-column: 1; grid-row: 1; margin: 0 0 28px 80px; padding: 0; align-self: start; min-width: 0; }
+  #app .page-crossword .question-header-text h1 { font-size: 22px; line-height: 1.1; margin: 0; }
+  #app .page-crossword .question-header-text .eyebrow { display: block !important; font-size: 16px !important; line-height: 1.1 !important; margin: 0; }
+  #app .page-crossword .question-nav-bar .back-link { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; width: 110px; padding: 2px !important; gap: 2px; }
+  #app .page-crossword .question-nav-bar .timer-box { grid-column: 2; grid-row: 1; justify-self: end; align-self: end; width: auto; height: auto; min-height: 0; padding: 0; gap: 2px; font-size: 16px; line-height: 1.2; }
+  #app .page-crossword .timer-box :is(span, strong) { font-size: 16px; line-height: 1.2; }
+  #app .page-crossword .timer-icon { width: 16px; height: 16px; }
+  #app .page-crossword .crossword-header-banner > .mascot-floating-bubble { grid-column: 2; grid-row: 1; position: static !important; inset: auto !important; transform: none !important; width: calc(100% - 150px) !important; min-width: 0; max-width: none; height: auto; padding: 2px !important; margin: 0; display: block !important; font-size: 18px !important; line-height: 1.4 !important; }
+  #app .page-crossword .mascot-floating-bubble::before, #app .page-crossword .bubble-audio-indicator { display: none; }
+  #app .page-crossword .crossword-instructions-short { grid-column: 2; grid-row: 2; margin: 0; padding: 0 !important; font-size: 18px !important; line-height: 1.4 !important; background: transparent; border: 0; }
+  #app .page-crossword .crossword-grid-col { grid-column: 1; grid-row: 2 / 7; display: grid !important; grid-template-rows: minmax(0, 1fr) auto; padding: 23px 0 0; gap: 2px; height: 100%; min-height: 0; min-width: 0; container-type: size; }
+  #app .page-crossword .word-grid { grid-row: 1; width: auto !important; height: 100% !important; max-width: 100% !important; max-height: 100cqw !important; min-width: 0 !important; min-height: 0 !important; aspect-ratio: 1; justify-self: center; align-self: center; margin: 0; padding: 0 !important; gap: 1px !important; grid-template-rows: repeat(10, minmax(0, 1fr)) !important; border: 0; }
+  #app .page-crossword .puzzle-row { min-width: 0; min-height: 0; gap: 1px !important; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  #app .page-crossword .puzzle-cell { width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 0 !important; font-size: clamp(14px, 2.5cqh, 22px) !important; line-height: 1 !important; }
+  #app .page-crossword .crossword-keyboard-help { grid-row: 2; margin: 0; font-size: 16px; line-height: 1.2; }
+  #app .page-crossword .crossword-status-bar { grid-column: 2; grid-row: 3; min-height: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 6px; }
+  #app .page-crossword .words-counter-pill { min-height: 0; padding: 0; gap: 2px; font-size: 16px; line-height: 1.2; }
+  #app .page-crossword .words-counter-pill b { font-size: 16px; line-height: 1.2; }
+  #app .page-crossword :is(.words-remaining-tag, .crossword-all-found-badge) { font-size: 16px; line-height: 1.2; padding: 0; min-height: 0; }
+  #app .page-crossword .crossword-word-progress { grid-column: 2; grid-row: 4; height: 4px; min-height: 0; margin: 0; }
+  #app .page-crossword .word-bank-header { grid-column: 1; grid-row: 2; align-self: start; margin: 0; padding: 0; font-size: 16px; line-height: 1.2; }
+  #app .page-crossword .word-list { grid-column: 1 / -1; grid-row: 7; display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-template-rows: auto !important; width: 100%; height: auto !important; min-height: 0; padding: 0; margin: 0; gap: 4px; }
+  #app .page-crossword .word-chip { display: flex; min-width: 0; min-height: var(--control-min-size); height: auto; padding: 2px !important; gap: 2px; font: 400 17px/1.1 Arial, sans-serif !important; justify-content: center; }
+  #app .page-crossword .word-chip span { font: inherit !important; }
+  #app .page-crossword :is(.word-chip .sym, .words-counter-pill .sym, .word-bank-header .sym, .crossword-status-bar .sym) { width: 16px; height: 16px; min-width: 16px; min-height: 16px; flex: 0 0 16px; }
+  #app .page-crossword #crosswordFeedback { grid-column: 2; grid-row: 5; min-height: 0; height: auto; margin: 0; padding: 2px !important; font-size: 18px !important; line-height: 1.4 !important; gap: 2px; }
+  #app .page-crossword #crosswordFeedback .sym { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+  #app .page-crossword .crossword-actions { grid-column: 2; grid-row: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 0; }
+  #app .page-crossword .crossword-actions:has(.next-button) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #app .page-crossword .crossword-actions button { display: block; height: auto; min-height: var(--control-min-size); padding: 2px !important; margin: 0; font: 400 17px/1.1 Arial, sans-serif !important; }
+  #app .page-crossword .crossword-actions button span { font: inherit !important; }
+  #app .page-crossword .crossword-actions .sym { display: none; }
+  #app .page-crossword :is(button, [role=button]):focus-visible { outline: 3px solid #143f37 !important; outline-offset: -3px !important; }
+  #app .page-crossword .primary:focus-visible { outline-color: white !important; box-shadow: inset 0 0 0 6px #143f37; }
+
+  #app .page-complete .completion-card { width: 100%; height: 100% !important; min-width: 0; min-height: 0; padding: 4px !important; }
+  #app .page-complete .complete-desktop-grid { display: grid; grid-template-columns: 160px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; height: 100%; min-width: 0; min-height: 0; }
+  #app .page-complete .complete-left-col { display: contents; }
+  #app .page-complete .completion-mascot-zone { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; min-width: 0; min-height: 72px; height: auto; margin: 0; padding: 0; }
+  #app .page-complete .completion-mascot { width: 72px !important; height: 72px !important; min-width: 72px; min-height: 72px; margin: 0; }
+  #app .page-complete .completion-speech-bubble { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 4px; width: 100%; min-width: 0; height: auto; margin: 0; padding: 4px; font-size: 18px; line-height: 1.4; }
+  #app .page-complete .completion-speech-bubble b { font-size: 18px !important; line-height: 1.4 !important; font-weight: 400; }
+  #app .page-complete .mascot-listen-pill { min-width: 0; min-height: var(--control-min-size); padding: 2px; gap: 2px; font-size: 17px; line-height: 1.2; margin: 0; }
+  #app .page-complete .mascot-listen-pill .sym { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+  #app .page-complete .completion-badges-row { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; min-height: 0; margin: 0; }
+  #app .page-complete .completion-icon { width: 160px; height: 160px; object-fit: contain; }
+  #app .page-complete .completion-trophy { width: 32px; height: 32px; }
+  #app .page-complete .complete-right-col { grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0; }
+  #app .page-complete .complete-right-col h1 { font-size: 26px; line-height: 1.1; margin: 0; }
+  #app .page-complete .complete-right-col p { font-size: 18px; line-height: 1.4; margin: 0; }
+  #app .page-complete .unlock-card-special { min-height: 0; padding: 4px; margin: 0; }
+  #app .page-complete .unlock-badge { padding: 0; font-size: 16px; line-height: 1.2; margin: 0; }
+  #app .page-complete .unlock-badge .sym { width: 16px; height: 16px; }
+  #app .page-complete .unlock-card-special h2 { font-size: 22px; line-height: 1.2; margin: 2px 0; }
+  #app .page-complete .complete-right-col button { min-height: var(--control-min-size); height: auto; padding: 2px !important; font-size: 17px; line-height: 1.2; margin: 0; gap: 2px; }
+  #app .page-complete :is(button, [role=button]):focus-visible { outline: 3px solid #143f37 !important; outline-offset: -3px !important; }
+  #app .page-complete .primary:focus-visible { outline-color: #fff !important; box-shadow: inset 0 0 0 6px #143f37; }
+
   /* Shared floors and geometry; individual screen reflow follows in later blocks. */
   :root {
     --space-1: var(--layout-space-xs);
@@ -4699,40 +4767,40 @@
 @media (min-width: 992px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px),
        (min-width: 768px) and (max-width: 991px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px) {
 
-  #app .shell.has-app-navigation:has(:is(.page-lesson, .page-activity)) {
+  #app .shell.has-app-navigation:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) {
     grid-template-columns: 48px minmax(0, 1fr) 100px 104px 108px !important;
     gap: 4px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.topbar, .desktop-toolbar, .desktop-toolbar-actions) { display: contents !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .brand {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.topbar, .desktop-toolbar, .desktop-toolbar-actions) { display: contents !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .brand {
     grid-column: 1; grid-row: 1; width: 48px; padding: 0;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .brand-logo { width: 48px !important; height: 44px !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .brand-logo { width: 48px !important; height: 44px !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation {
     grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-destination {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-destination {
     flex-direction: row !important; padding: 0 !important; gap: 2px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-label { line-height: 1.15 !important; letter-spacing: -.2px; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-icon { width: 16px !important; height: 16px !important; flex-basis: 16px; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-context {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-label { line-height: 1.15 !important; letter-spacing: -.2px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-icon { width: 16px !important; height: 16px !important; flex-basis: 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-context {
     grid-column: 3; grid-row: 1; min-width: 0; width: 100%; line-height: 1.2;
     justify-content: center; align-content: center;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.desktop-voice-toggle, .comfort-shortcut) > span { min-width: 0; white-space: normal !important; line-height: 1.15 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-voice-toggle {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.desktop-voice-toggle, .comfort-shortcut) > span { min-width: 0; white-space: normal !important; line-height: 1.15 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-voice-toggle {
     grid-column: 4; grid-row: 1; width: 100%; padding: 0 !important; gap: 2px;
     font-size: 17px; line-height: 1.2 !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) .topbar .comfort-shortcut {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .topbar .comfort-shortcut {
     grid-column: 5; grid-row: 1; width: 100%; flex-direction: row !important;
     padding: 0 !important; gap: 2px; margin: 0; line-height: 1.2 !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.desktop-voice-toggle, .comfort-shortcut) .sym { width: 16px; height: 16px; flex: 0 0 16px; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) main#main-content { grid-column: 1 / -1 !important; grid-row: 2 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.brand, .nav-destination, .comfort-shortcut, .desktop-voice-toggle):focus-visible {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.desktop-voice-toggle, .comfort-shortcut) .sym { width: 16px; height: 16px; flex: 0 0 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) main#main-content { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.brand, .nav-destination, .comfort-shortcut, .desktop-voice-toggle):focus-visible {
     outline: 3px solid #143f37 !important; outline-offset: -3px !important;
   }
 

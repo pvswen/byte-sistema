@@ -779,6 +779,92 @@ async function learningStates(page) {
   report.dynamicChecks.push("Estados de aprendizagem em " + viewports.length + " viewports: " + learning.join(", ") + "; máximos extraídos de " + catalogue.lessonCount + " lições e " + catalogue.questionCount + " perguntas reais");
 }
 
+async function finalStageStates(page) {
+  if (!selectedRoutes.some((route) => ["crossword", "complete"].includes(route))) return;
+  const baseline = await page.evaluate(() => ({ state: JSON.parse(JSON.stringify(state)), voice: voicePreferences.get(), progress: JSON.parse(JSON.stringify(moduleProgress)), progressKey: progressModuleKey, storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])) }));
+  const entries = await page.evaluate(() => {
+    const modules = categories.flatMap((category) => category.modules.map((module, moduleIndex) => ({ categoryKey: category.key, moduleIndex, title: module.title, words: module.words.slice(), sum: module.words.join("").length, longest: Math.max(...module.words.map((word) => word.length)) })));
+    const max = (metric) => modules.reduce((best, entry) => entry[metric] > best[metric] ? entry : best);
+    return { bank: max("sum"), word: max("longest"), title: modules.reduce((best, entry) => entry.title.length > best.title.length ? entry : best), first: modules[0] };
+  });
+  const restore = () => page.evaluate((saved) => {
+    cancelSpeech("layout-final-stage-fixture"); Object.assign(state, JSON.parse(JSON.stringify(saved.state)));
+    Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]); Object.assign(moduleProgress, JSON.parse(JSON.stringify(saved.progress))); progressModuleKey = saved.progressKey;
+    localStorage.clear(); Object.entries(saved.storage).forEach(([key, value]) => localStorage.setItem(key, value)); voiceController.configure(saved.voice);
+  }, baseline);
+  const open = async (route, entry, mode = "off", completedAll = false) => {
+    await restore();
+    await page.evaluate(({ route, entry, mode, completedAll }) => {
+      Object.assign(state, { completed: { "computer-0": true }, reduceMotion: true, visualDensity: "low", voiceMode: mode, narration: mode !== "off", tutorialDone: true });
+      if (completedAll) categories.forEach((category) => category.modules.forEach((_, index) => { state.completed[category.key + "-" + index] = true; }));
+      voiceController.configure({ mode }); openModule(entry.categoryKey, entry.moduleIndex); state.foundWords = []; state.foundPaths = {}; state.puzzle = null;
+      state.finalTime = "59:59"; go(prepareModuleStage(route), { skipNarration: true });
+    }, { route, entry, mode, completedAll });
+    await settle(page);
+  };
+  const check = async (label) => {
+    const route = await page.evaluate(() => state.page);
+    currentCase = { ...page.viewportSize(), route, state: label };
+    await geometry(page, label, true); await fillGeometry(page, route, label);
+    if (route === "crossword") {
+      const puzzle = await page.evaluate(() => {
+        const grid = document.querySelector(".word-grid").getBoundingClientRect();
+        const cells = [...document.querySelectorAll(".puzzle-cell")].map((element) => { const r=element.getBoundingClientRect(); return { inside:r.left>=grid.left-1&&r.top>=grid.top-1&&r.right<=grid.right+1&&r.bottom<=grid.bottom+1, font:parseFloat(getComputedStyle(element).fontSize), letter:element.textContent.trim() }; });
+        const words = [...document.querySelectorAll(".word-chip")].map((element) => { const r=element.getBoundingClientRect(); return { text:element.querySelector("span").textContent, visible:r.width>0&&r.height>0&&getComputedStyle(element).visibility!=="hidden" }; });
+        const intersects = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+        return { square:Math.abs(grid.width-grid.height)<=1, rows:document.querySelectorAll(".puzzle-row").length, cells, words, expected:currentModule().words, covered:[...document.querySelectorAll(".crossword-actions button,.word-chip,.mascot-floating-bubble")].filter((e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&intersects(r,grid);}).map((e)=>e.className) };
+      });
+      softAssert.ok(puzzle.square, "Grade permanece quadrada"); softAssert.strictEqual(puzzle.rows, 10, "Dez linhas preservadas"); softAssert.strictEqual(puzzle.cells.length, 100, "Cem células preservadas");
+      softAssert.ok(puzzle.cells.every((cell)=>cell.inside&&cell.font>=13.99&&cell.letter.length===1), "Letras legíveis e contidas na grade");
+      softAssert.deepStrictEqual(puzzle.words.map((word)=>word.text), puzzle.expected, "Cinco palavras reais completas"); softAssert.ok(puzzle.words.every((word)=>word.visible), "Palavras visíveis"); softAssert.deepStrictEqual(puzzle.covered, [], "Controles e balão fora da grade");
+    } else {
+      softAssert.strictEqual(await page.locator(".complete-right-col h1:visible").count(), 1, "Conclusão visível");
+      softAssert.strictEqual(await page.locator(".complete-right-col .primary:visible").count(), 1, "Uma ação principal na conclusão");
+    }
+    report.stateChecks.push({ ...page.viewportSize(), route, state: label });
+  };
+  const byte = async () => page.evaluate(() => {
+    const message = "Aqui você pode aprender no seu ritmo. Você pode pedir uma dica sempre que precisar";
+    if (state.page === "crossword") { mascotInteract(); document.querySelector(".bubble-text").textContent = message; }
+    else document.querySelector(".completion-speech-bubble > b").textContent = message;
+  });
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    if (selectedRoutes.includes("crossword")) {
+      for (const mode of ["off", "manual"]) {
+        await open("crossword", entries.bank, mode); await check("crossword / maior banco / voz " + mode);
+        await page.locator(".word-chip").first().click(); await check("crossword / dica real / voz " + mode);
+        await byte(); await check("crossword / dica e Byte 82 / voz " + mode);
+        await page.evaluate(() => { state.foundWords=currentModule().words.slice(); go("crossword", { skipNarration:true }); });
+        await check("crossword / cinco palavras / voz " + mode);
+        await page.locator(".crossword-actions .next-button").click();
+        softAssert.strictEqual(await page.evaluate(()=>state.page), "complete", "Cinco palavras liberam conclusão real"); await check("complete / transição real / voz " + mode);
+      }
+      await open("crossword", entries.word);
+      await page.locator(".puzzle-cell[tabindex='0']").press("Space"); await page.locator(".puzzle-cell[tabindex='0']").press("ArrowRight");
+      await check("crossword / maior palavra / seleção pelo teclado");
+      await page.locator(".puzzle-cell[tabindex='0']").press("Escape");
+      softAssert.strictEqual(await page.evaluate(()=>state.keyboardSelecting), false, "Escape cancela a seleção"); await check("crossword / seleção cancelada");
+      const round = await page.evaluate(()=>state.round);
+      await page.locator('.crossword-actions [onclick*="newRound"]').click();
+      softAssert.strictEqual(await page.evaluate(()=>state.round), round+1, "Nova rodada funcional"); await check("crossword / nova rodada");
+    }
+    if (selectedRoutes.includes("complete")) {
+      for (const entry of [entries.first, entries.title]) for (const mode of ["off", "manual"]) {
+        await open("complete", entry, mode); await byte();
+        softAssert.strictEqual(await page.locator(".complete-right-col > p > b").textContent(), entry.title, "Maior título de conclusão completo");
+        await check("complete / " + entry.categoryKey + "-" + entry.moduleIndex + " / Byte 82 / voz " + mode);
+      }
+      for (const mode of ["off", "manual"]) {
+        await open("complete", entries.title, mode, true); await byte();
+        await check("complete / todos os módulos concluídos / voz " + mode);
+      }
+    }
+  }
+  await restore();
+  report.dynamicChecks.push("Caça-palavras e conclusão: maiores palavras/títulos, dica, Byte, teclado, nova rodada e conclusão real em " + viewports.length + " viewports");
+}
+
 async function dynamicStates(page) {
   await page.setViewportSize({ width: 1200, height: 768 });
 
@@ -948,6 +1034,7 @@ async function main() {
     await matrix(page);
     await onboardingStates(page);
     await learningStates(page);
+    await finalStageStates(page);
     if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, progresso e caça-palavras; estados de aprendizagem executados conforme BYTE_LAYOUT_ROUTES");
     else {
       try { await dynamicStates(page); }
