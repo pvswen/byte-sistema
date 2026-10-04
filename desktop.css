@@ -3961,6 +3961,538 @@
     box-shadow: inset 0 0 0 6px #143f37;
   }
 
+  /* Bloco 3: lesson and practice progress stays below the content. */
+  #app .shell main#main-content:is(.page-lesson, .page-activity).has-journey {
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    gap: 4px !important;
+  }
+  #app :is(.page-lesson, .page-activity) > .section { grid-row: 1; }
+  #app :is(.page-lesson, .page-activity) .module-journey.slim-journey {
+    position: static !important; inset: auto !important; grid-row: 2;
+    width: 100% !important; height: auto !important; min-height: 0;
+    margin: 0 !important; padding: 0 !important;
+    display: grid !important; grid-template-rows: 4px auto; gap: 4px;
+  }
+  #app :is(.page-lesson, .page-activity) .journey-compact-body {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px; min-height: 0;
+  }
+  #app :is(.page-lesson, .page-activity) .journey-progress-pill { min-height: 0; padding: 2px 4px; }
+  #app :is(.page-lesson, .page-activity) .journey-macro-steps {
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  }
+  #app :is(.page-lesson, .page-activity) .macro-step-pill {
+    display: flex !important; flex-direction: row !important; justify-content: center;
+    padding: 2px 4px !important; gap: 4px !important; height: auto !important;
+  }
+  #app :is(.page-lesson, .page-activity) .macro-step-pill :is(.step-text, .step-count-badge) {
+    font-size: 17px !important; line-height: 1.2 !important; padding: 0;
+  }
+  #app :is(.page-lesson, .page-activity) .macro-step-pill :is(.step-icon, .step-indicator-icon) {
+    width: 18px; height: 18px; flex-basis: 18px;
+  }
+  #app :is(.page-lesson, .page-activity) .macro-step-pill:focus-visible {
+    outline: 3px solid #143f37 !important; outline-offset: -3px !important;
+  }
+
+  /* Bloco 3: module browsing keeps the mentor and every card label contained. */
+  #app .page-modules .module-picker {
+    min-width: 0; min-height: 0;
+    display: grid; grid-template-rows: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  #app .page-modules .map-card {
+    height: 100% !important; min-height: 0; padding: 8px !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr); gap: 8px; align-items: stretch;
+  }
+  #app .page-modules .module-picker-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 72px; margin: 0; gap: 8px;
+  }
+  #app .page-modules .picker-title-group {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto auto; gap: 0 8px;
+  }
+  #app .page-modules .module-picker-head h1 {
+    grid-column: 2; grid-row: 1; align-self: start; z-index: 1;
+    margin: 0; font-size: 24px; line-height: 1.15;
+  }
+  #app .page-modules .modules-mascot-zone {
+    grid-column: 1 / -1; grid-row: 1 / 3;
+    width: 100%; height: 100%; min-height: 72px;
+    display: grid; grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: 28px auto; gap: 0 8px;
+  }
+  #app .page-modules .modules-mascot {
+    --byte-size-screen: 72px;
+    grid-column: 1; grid-row: 1 / 3; align-self: center;
+    width: 72px; height: 72px; min-width: 72px; min-height: 72px;
+  }
+  #app .page-modules .modules-speech-bubble {
+    grid-column: 2; grid-row: 2; align-self: stretch;
+    position: static; width: 100%; min-width: 0; min-height: 0;
+    margin: 0; padding: 0; border: 0; box-shadow: none;
+    gap: 6px; background: transparent;
+  }
+  #app .page-modules .modules-speech-bubble b {
+    font-size: 18px !important; line-height: 1.4 !important;
+  }
+  #app .page-modules .modules-mascot > .mascot {
+    width: 100% !important; height: 100% !important; min-width: 0; min-height: 0;
+  }
+  #app .page-modules .modules-speech-bubble { min-height: var(--control-min-size); }
+  #app .page-modules .picker-title-group:has(.mascot-listen-pill) { grid-template-rows: 48px auto; }
+  #app .page-modules .picker-title-group:has(.mascot-listen-pill) h1 { max-width: calc(100% - 140px); }
+  #app .page-modules .modules-mascot-zone:has(.mascot-listen-pill) { grid-template-rows: 48px auto; }
+  #app .page-modules .modules-speech-bubble:has(.mascot-listen-pill) {
+    grid-row: 1 / 3; display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    grid-template-rows: 48px auto; gap: 0;
+  }
+  #app .page-modules .modules-speech-bubble:has(.mascot-listen-pill) > b { grid-column: 1 / -1; grid-row: 2; }
+  #app .page-modules .modules-speech-bubble > .mascot-listen-pill {
+    grid-column: 2; grid-row: 1; min-width: 0; padding: 2px;
+    gap: 2px; font-family: Arial, sans-serif; font-size: 17px; line-height: 1.1 !important;
+  }
+  #app .page-modules .modules-speech-bubble .mascot-listen-pill .sym {
+    width: 18px; height: 18px; min-width: 18px; min-height: 18px; flex: 0 0 18px;
+  }
+  #app .page-modules .catalog-next {
+    min-width: 0; margin: 0; padding: 6px;
+    grid-template-columns: minmax(0, 1fr) auto; gap: 6px;
+  }
+  #app .page-modules .hero-adv-info { min-width: 0; gap: 2px; }
+  #app .page-modules .catalog-next h2 {
+    font-size: 18px; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  #app .page-modules .hero-adv-info p {
+    display: block; font-size: 16px; line-height: 1.3;
+  }
+  #app .page-modules .hero-play-btn {
+    min-width: 0; padding: 6px; max-width: 128px;
+    gap: 4px; white-space: normal;
+  }
+  #app .page-modules .category-card {
+    padding: 4px; min-height: var(--control-min-size); gap: 4px;
+  }
+  #app .page-modules .category-card:last-child:nth-child(odd) { grid-column: auto; }
+  #app .page-modules .cat-card-details { width: auto; flex: 1; }
+  #app .page-modules .category-grid { height: auto; gap: 4px; }
+  #app .page-modules .trail-header {
+    min-height: 24px; gap: 8px; flex-wrap: nowrap;
+  }
+  #app .page-modules .trail-header h2 { font-size: 18px; line-height: 1.3; }
+  #app .page-modules .trail-header > span { font-size: 16px; line-height: 1.3; }
+  #app .page-modules .catalog-tools { gap: 6px; }
+  #app .page-modules .catalog-tools :is(input, select) {
+    font-size: 17px; line-height: 1.2; min-height: var(--control-min-size);
+    padding: 6px;
+  }
+  #app .page-modules .adventure-trail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  #app .page-modules .module-browser-card {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto; align-content: center;
+    height: 100%; margin: 0; padding: 6px; gap: 2px 6px; overflow: visible;
+  }
+  #app .page-modules .trail-node { margin: 0; padding: 0; align-items: stretch; }
+  #app .page-modules .module-browser-card > .trail-icon {
+    grid-column: 1; grid-row: 1 / 4; align-self: center;
+    width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+    object-fit: contain;
+  }
+  #app .page-modules .module-browser-card .module-card-copy b {
+    grid-column: 2 / -1; grid-row: 1; margin: 0;
+    min-width: 0; overflow: visible; white-space: normal;
+  }
+  #app .page-modules .module-browser-card .module-stage-detail {
+    grid-column: 2 / -1; grid-row: 2;
+    font-size: 17px !important; line-height: 1.4 !important;
+    overflow: visible; white-space: normal;
+  }
+  #app .page-modules .module-browser-card .module-card-status {
+    grid-column: 2; grid-row: 3; gap: 4px;
+    font-size: 17px !important; line-height: 1.4 !important;
+  }
+  #app .page-modules .module-browser-card .trail-action-btn {
+    grid-column: 3; grid-row: 3; min-width: 0; min-height: 0;
+    font-size: 17px !important; line-height: 1.4 !important;
+    padding: 0; gap: 4px; justify-content: flex-start;
+  }
+  #app .page-modules .module-browser-card .sym {
+    width: 18px; height: 18px; min-width: 18px; min-height: 18px; flex: 0 0 18px;
+  }
+  #app .page-modules :is(button, input, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary) !important; outline-offset: -3px !important;
+  }
+  /* Bloco 3: Lesson keeps every step and explanation in the reading workspace. */
+  #app .page-lesson .lesson-card {
+    width: 100%; height: 100% !important; min-width: 0; min-height: 0;
+    margin: 0; padding: 6px !important;
+    display: grid !important;
+    grid-template-columns: minmax(160px, .75fr) repeat(2, minmax(0, 1fr));
+    grid-template-rows: 52px 76px minmax(160px, 1fr) auto auto;
+    gap: 6px; overflow: visible;
+  }
+  #app .page-lesson :is(.lesson-desktop-split, .lesson-visual-col,
+      .lesson-content-col, .lesson-copy, .lesson-audio-actions) {
+    display: contents !important;
+  }
+  #app .page-lesson .activity-top {
+    grid-column: 1 / -1; grid-row: 1;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 0; margin: 0; padding: 0; gap: 4px;
+  }
+  #app .page-lesson .activity-top .back-link {
+    width: 120px; min-width: 0; padding: 2px !important; gap: 2px;
+    white-space: normal; font-size: 17px; line-height: 1.2 !important;
+  }
+  #app .page-lesson .lesson-stage-pill {
+    width: 110px; min-width: 0; padding: 2px; gap: 2px;
+    justify-content: center; font-size: 17px; line-height: 1.2;
+    border: 0; background: transparent;
+  }
+  #app .page-lesson .lesson-stage-pill :is(span, b) { font-size: 17px; line-height: 1.2 !important; }
+  #app .page-lesson .lesson-header {
+    grid-column: 1 / -1; grid-row: 1;
+    min-width: 0; min-height: 0; margin: 0 126px !important;
+    padding: 0; border: 0; background: transparent;
+  }
+  #app .page-lesson .lesson-header-text { min-width: 0; }
+  #app .page-lesson .lesson-header-text .eyebrow {
+    font-size: 16px !important; line-height: 1.1 !important;
+    letter-spacing: 0; margin: 0;
+  }
+  #app .page-lesson .lesson-header-text h1 { font-size: 22px; line-height: 1.15; margin: 0; }
+  #app .page-lesson .lesson-stepper {
+    grid-column: 1 / -1; grid-row: 2;
+    min-width: 0; margin: 0 78px 0 0; gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #app .page-lesson .lesson-step-tab {
+    min-width: 0; min-height: 48px; padding: 3px !important;
+    display: grid; grid-template-columns: 20px minmax(0, 1fr);
+    gap: 4px; align-items: center;
+  }
+  #app .page-lesson .lesson-step-tab .step-badge {
+    width: 20px; height: 24px; min-width: 0; flex-basis: 20px;
+    font-size: 17px; line-height: 1.1;
+  }
+  #app .page-lesson .lesson-step-tab :is(.step-title, .step-desc) {
+    display: block !important; min-width: 0; margin: 0;
+    font-size: 17px !important; line-height: 1.15 !important;
+    white-space: normal; overflow: visible; text-overflow: clip;
+  }
+  #app .page-lesson .lesson-copy .lesson-header-mascot {
+    grid-column: 3; grid-row: 2; justify-self: end; align-self: center;
+    position: static !important; inset: auto !important;
+    width: 72px !important; height: 72px !important;
+    min-width: 72px !important; min-height: 72px !important;
+    margin: 0 !important; padding: 0;
+  }
+  #app .page-lesson .lesson-photo-frame {
+    grid-column: 1; grid-row: 3;
+    min-width: 160px; min-height: 160px !important;
+    width: 100% !important; height: 100% !important;
+    max-width: none !important; max-height: none !important;
+    aspect-ratio: auto !important; margin: 0 !important;
+    display: block !important; overflow: hidden;
+  }
+  #app .page-lesson .lesson-photo-frame .lesson-photo-img {
+    display: block !important; width: 100% !important; height: 100% !important;
+    min-width: 160px; min-height: 160px;
+    max-height: none !important; aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+  #app .page-lesson .lesson-main-text {
+    grid-column: 3; grid-row: 3 / 5;
+    align-self: start; min-width: 0; min-height: 0;
+    margin: 0; padding: 0 !important;
+    font-size: 18px !important; font-weight: 400; line-height: 1.4 !important;
+  }
+  #app .page-lesson .lesson-byte-tip {
+    grid-column: 2; grid-row: 3;
+    min-width: 0; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 4px;
+    border: 0; background: transparent;
+  }
+  #app .page-lesson .byte-tip-header { align-items: flex-start; gap: 2px; }
+  #app .page-lesson .byte-tip-header strong { font-size: 17px; font-weight: 500; line-height: 1.15; }
+  #app .page-lesson .byte-tip-header .tip-icon { width: 18px; height: 20px; flex: 0 0 18px; }
+  #app .page-lesson .byte-tip-text {
+    margin: 0; font-size: 18px !important; font-weight: 400; line-height: 1.4 !important;
+  }
+  #app .page-lesson .lesson-copy > .mascot-floating-bubble {
+    grid-column: 1 / 3; grid-row: 4;
+    position: static !important; inset: auto !important; transform: none !important;
+    width: 100% !important; max-width: none !important; min-width: 0;
+    margin: 0; padding: 3px !important;
+    font-size: 18px !important; line-height: 1.4 !important;
+    text-align: left; align-self: stretch;
+  }
+  #app .page-lesson .lesson-copy > .mascot-floating-bubble .bubble-audio-indicator { display: none; }
+  #app .page-lesson .lesson-actions {
+    grid-column: 2 / 4; grid-row: 5;
+    min-width: 0; min-height: 0; margin: 0;
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 4px;
+  }
+  #app .page-lesson :is(.lesson-actions button, .lesson-audio-actions button) {
+    min-width: 0; width: 100%; padding: 3px !important;
+    gap: 3px; font-size: 17px !important; line-height: 1.2 !important;
+  }
+  #app .page-lesson .lesson-audio-actions button { grid-column: 1; grid-row: 5; }
+  #app .page-lesson :is(button, [role="button"]):focus-visible {
+    outline: 3px solid #143f37 !important; outline-offset: -3px !important;
+  }
+  #app .page-lesson .primary:focus-visible {
+    outline-color: #fff !important;
+  }
+
+  #app .shell:has(.page-modules) .desktop-context { min-width: 180px; }
+  #app .shell:has(.page-modules) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
+  #app .shell:has(.page-modules) .desktop-toolbar {
+    display: grid !important; grid-template-columns: 180px minmax(0, 1fr);
+    height: 100%; min-height: 0; align-items: stretch;
+  }
+  #app .shell:has(.page-modules) .desktop-context { align-content: center; }
+  #app .shell:has(.page-modules) .desktop-toolbar-actions {
+    display: flex !important; flex-wrap: nowrap !important;
+    width: 100%; height: 100%; min-height: 0;
+    align-items: stretch; gap: 8px;
+  }
+  #app .shell:has(.page-modules) .desktop-toolbar .session-return {
+    flex: 1 1 0; min-width: 0; height: 100%; max-width: 300px;
+    margin: 0 !important; padding: 1px 4px !important; gap: 4px;
+    font-family: Arial, sans-serif; font-size: 17px !important; line-height: 1.1 !important;
+  }
+  #app .shell:has(.page-modules) .desktop-toolbar .session-return :is(span, b) {
+    min-width: 0; font-size: 17px !important; line-height: 1.1 !important;
+    white-space: normal;
+  }
+  #app .shell:has(.page-modules) .desktop-toolbar .session-return b { font-weight: 700; }
+  #app .shell:has(.page-modules) .desktop-toolbar .session-return .session-icon {
+    width: 18px; height: 18px; min-width: 18px; min-height: 18px; flex: 0 0 18px;
+  }
+  #app .shell:has(.page-modules) .desktop-toolbar .desktop-voice-toggle {
+    flex: 0 0 auto; height: 100%; margin: 0;
+  }
+  #app .shell:has(.page-modules) .desktop-toolbar :is(.session-return, .desktop-voice-toggle):focus-visible {
+    outline: 3px solid var(--primary) !important; outline-offset: -3px !important;
+  }
+
+  /* Bloco 3: photograph and instructions precede a full-width answer grid. */
+  #app .page-activity .question-section { height: 100%; min-height: 0; }
+  #app .page-activity .question-card {
+    display: grid !important; height: 100%; min-height: 0;
+    grid-template-columns: minmax(160px, .22fr) 112px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto auto minmax(0, 1fr) !important;
+    gap: 2px !important; padding: 4px !important;
+  }
+  #app .page-activity :is(.question-header-banner, .question-header-info,
+      .activity-desktop-split, .activity-visual-col, .activity-options-col,
+      .activity-support-actions, .activity-options-actions) { display: contents !important; }
+  #app .page-activity .question-header-text {
+    grid-column: 3; grid-row: 1; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0; min-width: 0;
+  }
+  #app .page-activity .question-header-text .eyebrow { font-size: 16px !important; line-height: 1.2 !important; letter-spacing: 0; }
+  #app .page-activity .question-header-text h1 { font-size: 18px !important; line-height: 1.1; margin: 0; }
+  #app .page-activity .question-topic-badge {
+    grid-column: 2; grid-row: 1 / 3; justify-self: end; align-self: center;
+    width: 24px; height: 24px; padding: 0;
+  }
+  #app .page-activity .question-topic-badge img { width: 24px; height: 24px; object-fit: contain; }
+  #app .page-activity .question-nav-bar {
+    grid-column: 2; grid-row: 3 / 5; min-width: 0; height: auto !important;
+    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+    align-content: center; padding: 0; gap: 2px; margin: 0;
+  }
+  #app .page-activity .question-nav-bar .back-link {
+    display: flex; flex-direction: column; justify-content: center;
+    width: 100%; padding: 2px !important; gap: 0; line-height: 1.2 !important;
+  }
+  #app .page-activity .question-nav-bar .back-link .sym { width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
+  #app .page-activity .question-badge-pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 0; min-height: 0; font-size: 16px; line-height: 1.2; }
+  #app .page-activity .question-badge-pill .sym { display: none; }
+  #app .page-activity .question-progress-summary {
+    grid-column: 2; grid-row: 5; display: grid; grid-template-columns: minmax(0, 1fr);
+    height: auto !important; min-width: 0; padding: 0; margin: 0; gap: 2px; border: 0;
+  }
+  #app .page-activity .question-progress-copy { display: flex; flex-wrap: wrap; gap: 0 4px; font-size: 16px; line-height: 1.2; }
+  #app .page-activity .question-progress-copy :is(b, span) { font-size: 16px; line-height: 1.2; }
+  #app .page-activity .question-mascot-zone {
+    grid-column: 2; grid-row: 1 / 3; position: static !important;
+    width: 100% !important; height: 100% !important; min-width: 0; min-height: 72px;
+    display: flex !important; align-items: center; justify-content: flex-start; padding: 0; margin: 0;
+  }
+  #app .page-activity .question-mascot-zone .activity-mascot { position: static !important; width: 72px !important; height: 72px !important; }
+  #app .page-activity .question-mascot-zone .mascot { width: 100% !important; height: 100% !important; }
+  #app .page-activity .question-panel-heading {
+    grid-column: 3; min-height: 0; display: flex; gap: 0; padding: 0; margin: 0;
+  }
+  #app .page-activity .question-observe-heading { grid-row: 2; }
+  #app .page-activity .question-choose-heading { grid-row: 4; }
+  #app .page-activity .question-panel-number { display: none; }
+  #app .page-activity .question-panel-heading > span:last-child { display: contents; }
+  #app .page-activity .question-panel-heading :is(b, small) { display: inline; font-size: 16px !important; line-height: 1.2 !important; margin: 0; }
+  #app .page-activity .question-panel-heading { flex-wrap: wrap; column-gap: 4px; }
+  #app .page-activity .question-prompt-text {
+    grid-column: 3; grid-row: 3; padding: 0 !important; margin: 0 !important;
+    height: auto !important; min-height: 0 !important; max-height: none;
+    font-size: 18px !important; line-height: 1.4 !important; border: 0; background: transparent;
+  }
+  #app .page-activity .activity-photo-frame {
+    grid-column: 1; grid-row: 1 / 5; width: 100% !important; height: 100% !important;
+    min-height: 160px !important; max-height: none !important;
+    display: grid !important; padding: 0 !important; margin: 0 !important; aspect-ratio: auto !important; border: 0 !important;
+  }
+  #app .page-activity .activity-photo-frame .activity-photo-img {
+    width: 100% !important; height: 100% !important; min-height: 160px !important;
+    max-height: none !important; aspect-ratio: auto !important; object-fit: contain !important;
+  }
+  #app .page-activity .activity-support-actions > #helpButton {
+    grid-column: 1; grid-row: 5; width: 100%; padding: 2px !important; gap: 2px;
+  }
+  #app .page-activity .activity-support-actions > .listen-button { grid-column: 1; grid-row: 5; }
+  #app .page-activity .activity-options-actions > button { grid-column: 2; grid-row: 5; }
+  #app .page-activity .activity-support-actions:has(.listen-button) > #helpButton { grid-column: 1; grid-row: 4; }
+  #app .page-activity .activity-support-actions:has(.listen-button) ~ * { min-width: 0; }
+  #app .page-activity .quiz-options {
+    grid-column: 1 / -1; grid-row: 6; display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(44px, 1fr)) !important;
+    height: 100%; min-height: 0; width: 100% !important; max-width: none !important; margin: 0; gap: 2px !important;
+  }
+  #app .page-activity .answer-option-row { height: 100%; min-height: 0; }
+  #app .page-activity .answer-option {
+    height: 100%; width: 100%; display: flex !important; align-items: center;
+    min-height: var(--control-min-size) !important; padding: 2px !important; gap: 4px !important;
+    font-size: 17px !important; line-height: 1.1 !important;
+  }
+  #app .page-activity .answer-letter { width: 22px; height: 22px; min-width: 22px; flex: 0 0 22px; font-size: 17px !important; }
+  #app .page-activity .answer-text { min-width: 0; font-size: 17px !important; line-height: 1.1 !important; }
+  #app .page-activity #feedback {
+    grid-column: 3; grid-row: 5; position: static !important;
+    width: 100% !important; height: auto !important; min-height: 0; margin: 0 !important; padding: 0 !important;
+    font-size: 18px !important; line-height: 1.4 !important;
+  }
+  #app .page-activity .hint-spotlight-card {
+    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+    width: 100% !important; height: auto !important; padding: 0 !important; gap: 2px;
+  }
+  #app .page-activity .hint-spotlight-text { margin: 0; font: 400 16px/1.4 Arial, sans-serif !important; }
+  #app .page-activity .hint-listen-pill { grid-column: 1 !important; grid-row: 2 !important; width: 100%; min-height: var(--control-min-size); height: auto !important; }
+  #app .page-activity #feedback .next-step-actions { display: flex; flex-direction: row; align-items: center; gap: 4px; }
+  #app .page-activity #feedback .next-button { min-width: 0; padding: 2px; white-space: normal; }
+  #app .page-activity :is(button, [role="button"]):focus-visible { outline: 3px solid #143f37 !important; outline-offset: -3px !important; }
+  #app .page-activity .primary:focus-visible { outline-color: white !important; box-shadow: inset 0 0 0 6px #143f37; }
+
+  #app .page-activity .question-card {
+    height: 100% !important; padding: 2px !important;
+    grid-template-columns: minmax(161px, .22fr) 112px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto auto minmax(min-content, 1fr) !important;
+  }
+  #app .page-activity .question-nav-bar,
+  #app .page-activity .question-mascot-zone { display: contents !important; }
+  #app .page-activity .question-nav-bar .back-link {
+    grid-column: 3; grid-row: 1; justify-self: end; align-self: start;
+    width: 112px; flex-direction: row; gap: 2px; padding: 2px !important;
+  }
+  #app .page-activity .question-header-text { margin-right: 118px; }
+  #app .page-activity .question-progress-summary {
+    grid-column: 3; grid-row: 1; align-self: end;
+    margin: 0 118px 0 145px; display: flex !important;
+    align-items: center; gap: 4px;
+  }
+  #app .page-activity .question-progress-meter { width: 44px; height: 4px; flex: 0 0 44px; margin: 0; }
+  #app .page-activity .question-badge-pill { grid-column: 2; grid-row: 1; align-self: start; font-size: 17px; }
+  #app .page-activity .question-badge-pill :is(span, b) { font-size: 17px; line-height: 1.2; }
+  #app .page-activity .question-mascot-zone .activity-mascot {
+    grid-column: 2; grid-row: 2 / 4; justify-self: center; align-self: center;
+    margin: 0; min-height: 72px !important; min-width: 72px !important;
+  }
+  #app .page-activity .question-topic-badge { grid-column: 2; grid-row: 1; align-self: start; }
+  #app .page-activity .question-prompt-text,
+  #app .page-activity .hint-spotlight-text { font-weight: 400; }
+  #app .page-activity .question-panel-heading :is(b, small) { font-weight: 400; }
+  #app .page-activity .question-panel-heading { font-size: 16px; line-height: 1.2; }
+  #app .page-activity .question-panel-heading :is(b, small) { font-family: Arial, sans-serif; }
+  #app .page-activity .activity-photo-frame { grid-row: 1 / 6; min-width: 160px; position: relative; overflow: hidden !important; }
+  #app .page-activity .activity-photo-frame .activity-photo-img { position: absolute; inset: 0; min-width: 160px; }
+  #app .page-activity .question-card:has(.activity-support-actions > .listen-button) .activity-photo-frame { grid-row: 2 / 6; }
+  #app .page-activity .activity-support-actions > .listen-button { grid-column: 1; grid-row: 1; }
+  #app .page-activity .activity-options-actions > button { grid-column: 2; grid-row: 4; }
+  #app .page-activity .activity-support-actions > #helpButton,
+  #app .page-activity .activity-support-actions:has(.listen-button) > #helpButton { grid-column: 2; grid-row: 5; }
+  #app .page-activity .hint-listen-pill { grid-column: 2 !important; grid-row: 5 !important; }
+  #app .page-activity .activity-support-actions button,
+  #app .page-activity .hint-listen-pill {
+    min-width: 0; width: 100%; padding: 2px !important;
+    font-size: 17px !important; line-height: 1.2 !important;
+  }
+  #app .page-activity .activity-support-actions button .sym { display: none; }
+  #app .page-activity .question-card .activity-support-actions button,
+  #app .page-activity .question-card .hint-listen-pill {
+    min-height: 48px !important; line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+  }
+  #app .page-activity .hint-listen-pill .sym,
+  #app .page-activity .activity-support-actions .btn-wand-icon { display: none; }
+  #app .page-activity #feedback:has(.hint-spotlight-card),
+  #app .page-activity .hint-spotlight-card { display: contents !important; }
+  #app .page-activity .hint-spotlight-text { grid-column: 3; grid-row: 5; }
+  #app .page-activity .quiz-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto !important; height: auto !important;
+  }
+  #app .page-activity .answer-option { height: auto !important; align-self: stretch; padding: 4px !important; }
+  #app .page-activity .answer-option-row { display: flex; align-items: stretch; height: auto; }
+  #app .page-activity .answer-text { font-weight: 400; line-height: 1.2 !important; }
+  #app .page-activity .question-card .answer-option {
+    display: block !important; text-align: left; font-family: Arial, sans-serif;
+    padding: 2px !important; line-height: 1.1 !important;
+  }
+  #app .page-activity .question-card .answer-option .answer-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    vertical-align: top; margin-right: 2px;
+    width: 20px !important; height: 20px !important; min-width: 20px !important;
+    font-family: Arial, sans-serif; line-height: 20px !important;
+  }
+  #app .page-activity .question-card .answer-option .answer-text {
+    display: inline; font-family: Arial, sans-serif; line-height: 1.1 !important; letter-spacing: -.2px;
+  }
+  #app .page-activity .question-mascot-zone > .mascot-floating-bubble {
+    grid-column: 1 / 3; grid-row: 1;
+    position: static !important; inset: auto !important; transform: none !important;
+    width: 100% !important; max-width: none !important; min-width: 0; margin: 0; padding: 2px !important;
+    font-size: 18px !important; line-height: 1.4 !important;
+  }
+  #app .page-activity .mascot-floating-bubble .bubble-audio-indicator { display: none; }
+  #app .page-activity .question-mascot-zone > .mascot-floating-bubble {
+    display: block !important; min-height: auto !important; height: auto !important;
+    padding: 2px !important; align-self: start;
+  }
+  #app .page-activity .mascot-floating-bubble .bubble-text { display: inline; }
+  #app .page-activity .question-card:has(.mascot-floating-bubble) .activity-mascot { grid-row: 2 / 4; }
+  #app .page-activity .question-card:has(.mascot-floating-bubble) .activity-photo-frame { grid-row: 2 / 6; }
+  #app .page-activity .question-card:has(.mascot-floating-bubble) .activity-support-actions > .listen-button {
+    grid-column: 3; grid-row: 1; justify-self: start; align-self: start; width: 72px;
+  }
+  #app .page-activity .question-card:has(.mascot-floating-bubble) .activity-options-actions > button {
+    grid-column: 3; grid-row: 1; width: 72px; justify-self: start;
+    margin-left: 76px; overflow-wrap: anywhere; align-self: start;
+    height: auto !important; min-height: var(--control-min-size) !important;
+    display: block; font-family: Arial, sans-serif; line-height: 1.2 !important;
+  }
+  #app .page-activity .question-card:has(.mascot-floating-bubble) .question-badge-pill { grid-row: 5; align-self: end; }
+  #app .page-activity .question-card:has(.mascot-floating-bubble):has(.activity-support-actions > .listen-button) .question-header-text {
+    margin-left: 150px; margin-bottom: 22px;
+  }
+  #app .page-activity .question-card:has(.mascot-floating-bubble):has(.activity-support-actions > .listen-button) .question-progress-summary { margin-left: 150px; }
+
   /* Shared floors and geometry; individual screen reflow follows in later blocks. */
   :root {
     --space-1: var(--layout-space-xs);
@@ -4167,6 +4699,47 @@
 @media (min-width: 992px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px),
        (min-width: 768px) and (max-width: 991px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px) {
 
+  #app .shell.has-app-navigation:has(:is(.page-lesson, .page-activity)) {
+    grid-template-columns: 48px minmax(0, 1fr) 100px 104px 108px !important;
+    gap: 4px !important;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.topbar, .desktop-toolbar, .desktop-toolbar-actions) { display: contents !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .brand {
+    grid-column: 1; grid-row: 1; width: 48px; padding: 0;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .brand-logo { width: 48px !important; height: 44px !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation {
+    grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2px !important;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-destination {
+    flex-direction: row !important; padding: 0 !important; gap: 2px !important;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-label { line-height: 1.15 !important; letter-spacing: -.2px; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .nav.app-navigation .nav-icon { width: 16px !important; height: 16px !important; flex-basis: 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-context {
+    grid-column: 3; grid-row: 1; min-width: 0; width: 100%; line-height: 1.2;
+    justify-content: center; align-content: center;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.desktop-voice-toggle, .comfort-shortcut) > span { min-width: 0; white-space: normal !important; line-height: 1.15 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .desktop-voice-toggle {
+    grid-column: 4; grid-row: 1; width: 100%; padding: 0 !important; gap: 2px;
+    font-size: 17px; line-height: 1.2 !important;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) .topbar .comfort-shortcut {
+    grid-column: 5; grid-row: 1; width: 100%; flex-direction: row !important;
+    padding: 0 !important; gap: 2px; margin: 0; line-height: 1.2 !important;
+  }
+  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.desktop-voice-toggle, .comfort-shortcut) .sym { width: 16px; height: 16px; flex: 0 0 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) main#main-content { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity)) :is(.brand, .nav-destination, .comfort-shortcut, .desktop-voice-toggle):focus-visible {
+    outline: 3px solid #143f37 !important; outline-offset: -3px !important;
+  }
+
+  #app .page-modules .adventure-trail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
   #settings-panel .settings-card-voice > .voice-settings { padding: var(--space-1); gap: var(--space-1); }
   #settings-panel .voice-settings-heading h2 { font-size: 20px; }
   #settings-panel .voice-mode-option { padding: var(--space-1); gap: var(--space-1); }
@@ -4734,6 +5307,10 @@
   .crossword-panel-col .crossword-actions > button { font-size: var(--text-secondary); padding: 6px; min-height: 44px; gap: 4px; }
   .crossword-panel-col .crossword-actions > .primary { grid-column: 1 / -1; }
 
+  #app .page-modules .module-browser-card { padding: 3px; font-family: Arial, sans-serif; }
+  #app .page-modules .module-browser-card :is(.module-card-copy b, .module-stage-detail, .module-card-status, .trail-action-btn) {
+    line-height: 1.1 !important;
+  }
   :root { --control-min-size: 44px; --desktop-control: 44px; }
   #app .shell .desktop-toolbar :is(.desktop-voice-toggle, .session-return, .voice-control-button) {
     min-height: 44px !important;
@@ -4758,4 +5335,122 @@
   #app .page-home, #app .page-welcome, #app .page-tutorial, #app .page-complete,
   #app .page-modules, #app .page-activity, #app .page-adult,
   #app .page-crossword, #app .page-settings { --byte-size-screen: 72px; }
+  #app .page-modules .module-picker {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0;
+  }
+  #app .page-modules .map-card {
+    grid-template-columns: minmax(0, 1fr) 140px 84px 96px 104px 94px;
+    grid-template-rows: auto 44px 24px minmax(0, 1fr) 44px;
+    padding: 0 !important; border: 0; box-shadow: none; gap: 0;
+    background: transparent;
+  }
+  #app .page-modules .module-picker-head {
+    grid-column: 1 / -1; grid-row: 1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  #app .page-modules .catalog-next { padding: 0; border: 0; }
+  #app .page-modules .catalog-next h2 { font-size: 17px; line-height: 1.1; }
+  #app .page-modules .hero-adv-info p { font-size: 16px; line-height: 1.1; }
+  #app .page-modules .hero-play-btn {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+    width: 84px; max-width: 84px; padding: 2px;
+    justify-items: center; line-height: 1.05 !important;
+  }
+  #app .page-modules .hero-play-btn > .sym { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+  #app .page-modules .hero-play-btn > span { font-family: Arial, sans-serif; font-size: 17px; line-height: 1.15; }
+  #app .page-modules .picker-title-group:has(.mascot-listen-pill) {
+    grid-template-rows: 44px auto;
+  }
+  #app .page-modules .picker-title-group:has(.mascot-listen-pill) h1 {
+    max-width: calc(100% - 140px);
+  }
+  #app .page-modules .modules-mascot-zone:has(.mascot-listen-pill) {
+    grid-template-rows: 44px auto;
+  }
+  #app .page-modules .modules-speech-bubble:has(.mascot-listen-pill) {
+    grid-row: 1 / 3; display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    grid-template-rows: 44px auto; gap: 0;
+  }
+  #app .page-modules .modules-speech-bubble:has(.mascot-listen-pill) > b {
+    grid-column: 1 / -1; grid-row: 2;
+  }
+  #app .page-modules .modules-speech-bubble > .mascot-listen-pill {
+    grid-column: 2; grid-row: 1; min-width: 0;
+    font-family: Arial, sans-serif; font-size: 17px;
+    line-height: 1.1 !important; padding: 2px; gap: 2px;
+  }
+  #app .page-modules .modules-speech-bubble .mascot-listen-pill .sym {
+    width: 18px; height: 18px; min-width: 18px; min-height: 18px; flex: 0 0 18px;
+  }
+  #app .page-modules .map-desktop-grid,
+  #app .page-modules .map-trail-col,
+  #app .page-modules .adventure-trail-wrap { display: contents; }
+  #app .page-modules .map-sidebar-col {
+    grid-column: 1 / -1; grid-row: 2;
+    min-height: 0; height: 44px;
+  }
+  #app .page-modules .category-section-wrap,
+  #app .page-modules .category-grid { height: 100%; }
+  #app .page-modules .category-grid { gap: 2px; }
+  #app .page-modules .category-card { padding: 1px; gap: 2px; }
+  #app .page-modules .category-card .cat-card-details b { line-height: 1.1 !important; }
+  #app .page-modules .trail-header { grid-column: 1 / -1; grid-row: 3; }
+  #app .page-modules .adventure-trail {
+    grid-column: 1 / -1; grid-row: 4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: 0 2px;
+  }
+  #app .page-modules .module-browser-card {
+    grid-template-columns: 32px minmax(0, 1fr) 110px;
+    grid-template-rows: auto auto auto;
+    gap: 0 4px; padding: 1px 4px; border-width: 1px;
+    font-family: Arial, sans-serif;
+  }
+  #app .page-modules .module-browser-card > .trail-icon {
+    grid-column: 1; grid-row: 1 / 4; justify-self: start;
+    width: 32px; height: 32px; align-self: center;
+  }
+  #app .page-modules .module-browser-card .module-card-copy b {
+    grid-column: 2 / -1; grid-row: 1; align-self: center;
+    line-height: 1.1 !important;
+  }
+  #app .page-modules .module-browser-card .module-stage-detail {
+    grid-column: 2; grid-row: 2 / 4; align-self: center;
+    line-height: 1.1 !important;
+  }
+  #app .page-modules .module-browser-card .module-card-status { grid-column: 3; grid-row: 2; line-height: 1.1 !important; }
+  #app .page-modules .module-browser-card .trail-action-btn {
+    grid-column: 3; grid-row: 3; line-height: 1.1 !important;
+  }
+  #app .page-modules .catalog-tools,
+  #app .page-modules .module-pager { display: contents; }
+  #app .page-modules .catalog-tools > input { grid-column: 1; grid-row: 5; }
+  #app .page-modules .catalog-tools > select { grid-column: 2; grid-row: 5; }
+  #app .page-modules .catalog-tools > button { grid-column: 3; grid-row: 5; }
+  #app .page-modules .module-pager > button:first-child { grid-column: 4; grid-row: 5; }
+  #app .page-modules .module-pager > .pager-status { grid-column: 5; grid-row: 5; }
+  #app .page-modules .module-pager > button:last-child { grid-column: 6; grid-row: 5; }
+  #app .page-modules :is(.catalog-tools, .module-pager) > button {
+    min-width: 0; min-height: 44px; padding: 2px; gap: 2px;
+    font-family: Arial, sans-serif; font-size: 17px; line-height: 1.1 !important;
+  }
+  #app .page-modules :is(.catalog-tools, .module-pager) .sym { width: 18px; height: 18px; min-width: 18px; min-height: 18px; flex: 0 0 18px; }
+  #app .page-modules .pager-status { align-self: center; font-size: 16px; line-height: 1.1; }
+  #app .page-lesson .lesson-card {
+    padding: 2px !important; gap: 2px;
+    grid-template-columns: 160px repeat(2, minmax(0, 1fr));
+    grid-template-rows: 44px 52px minmax(min-content, 1fr) auto auto;
+  }
+  #app .page-lesson .activity-top { justify-content: flex-start; gap: 4px; }
+  #app .page-lesson .lesson-header { margin-inline: 234px 78px !important; }
+  #app .page-lesson .lesson-header-text h1 { font-size: 22px; line-height: 1.15; }
+  #app .page-lesson .lesson-copy .lesson-header-mascot { grid-row: 1 / 3; align-self: start; }
+  #app .page-lesson .lesson-step-tab { padding: 1px !important; gap: 2px; }
+  #app .page-lesson .lesson-step-tab .step-info { display: contents; }
+  #app .page-lesson .lesson-step-tab .step-badge { grid-column: 1; grid-row: 1; height: 22px; line-height: 1.2; }
+  #app .page-lesson .lesson-step-tab .step-title { grid-column: 2; grid-row: 1; }
+  #app .page-lesson .lesson-step-tab .step-desc { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+  #app .page-lesson .lesson-step-tab :is(.step-title, .step-desc) { line-height: 1.2 !important; }
+  #app .page-lesson .lesson-byte-tip { gap: 2px; }
 }

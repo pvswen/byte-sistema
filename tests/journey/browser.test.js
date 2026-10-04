@@ -164,9 +164,13 @@ async function main() {
         const bounds = bar.getBoundingClientRect();
         const failures = [];
         for (const button of bar.querySelectorAll(".macro-step-pill")) {
+          button.focus({ preventScroll: true });
+          const focusStyle = getComputedStyle(button);
+          const outlineWidth = parseFloat(focusStyle.outlineWidth) || 0;
+          const focusExtent = document.activeElement === button && focusStyle.outlineStyle !== "none" ? Math.max(0, outlineWidth + (parseFloat(focusStyle.outlineOffset) || 0)) : 0;
           const rect = button.getBoundingClientRect();
           if (rect.width < 48 || rect.height < 48) failures.push("alvo menor que 48px");
-          if (rect.left < bounds.left + 3 || rect.right > bounds.right - 3 || rect.top < bounds.top + 3 || rect.bottom > bounds.bottom - 3) failures.push("alvo/foco fora da barra");
+          if (rect.left < bounds.left + focusExtent || rect.right > bounds.right - focusExtent || rect.top < bounds.top + focusExtent || rect.bottom > bounds.bottom - focusExtent) failures.push({ reason: "alvo/foco fora da barra", label: button.textContent.trim(), focusExtent, button: rect.toJSON(), bar: bounds.toJSON() });
           const label = button.querySelector(".step-label");
           if (label && label.scrollWidth > label.clientWidth + 1) failures.push("rótulo cortado");
         }

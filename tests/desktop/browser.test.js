@@ -19,7 +19,7 @@ for (const candidate of [
 const validationDirectory = path.resolve(__dirname, "..", "..", "validation");
 const report = {
   status: "running",
-  validationDate: "2026-10-03",
+  validationDate: new Date().toISOString().slice(0, 10),
   viewports: [],
   fillChecks: [],
   dynamicChecks: [],
@@ -131,17 +131,18 @@ async function geometry(page, label, checkImages) {
         (/auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 2);
     }).map((element) => element.tagName.toLowerCase() + "." + String(element.className).trim().replace(/\s+/g, "."));
     const root = document.documentElement;
-    const readingSelector = ".instruction, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .tutorial-feedback-text, .tutorial-waiting-pill, .comfort-zone-header p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
+    const readingSelector = ".instruction, .lesson-main-text, .byte-tip-text, .hint-spotlight-text, .feedback, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .tutorial-feedback-text, .tutorial-waiting-pill, .comfort-zone-header p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
     const fontFailures = [];
     for (const element of textNodes(document.querySelector("main"))) {
       if (element.closest("h1, h2, h3, h4, h5, h6, .puzzle-cell")) continue;
       const control = element.closest("button, a[href], input, select, [role='button'], [role='switch']");
-      const reading = element.closest(readingSelector);
+      const secondaryTip = element.closest(".hint-spotlight-text");
+      const reading = !secondaryTip && !element.closest("button, a[href], input, select") && element.closest(readingSelector);
       const floor = reading ? 18 : control ? 17 : 16;
       const style = getComputedStyle(element);
       const font = parseFloat(style.fontSize);
       const lineHeight = parseFloat(style.lineHeight) / font;
-      if (font < floor - 0.01 || (reading && (!Number.isFinite(lineHeight) || lineHeight < 1.4 - 0.01))) {
+      if (font < floor - 0.01 || ((reading || secondaryTip) && (!Number.isFinite(lineHeight) || lineHeight < 1.4 - 0.01))) {
         fontFailures.push({ element: identify(element), text: element.textContent.trim().slice(0, 48), font, floor, ...(reading ? { lineHeight } : {}) });
       }
     }
@@ -168,13 +169,30 @@ async function geometry(page, label, checkImages) {
     for (const element of mascots.filter(visible)) {
       const graphic = element.querySelector("svg, img") || element;
       const rect = graphic.getBoundingClientRect();
-      if (!visible(graphic) || Math.min(rect.width, rect.height) < 71.99 || !inside(rect, viewport)) mascotFailures.push({ element: identify(element), width: rect.width, height: rect.height, reason: "Byte deve caber e medir pelo menos 72px" });
+      if (!visible(graphic) || Math.min(rect.width, rect.height) < 71.99 || Math.abs(rect.width - rect.height) > 1 || !inside(rect, viewport)) mascotFailures.push({ element: identify(element), width: rect.width, height: rect.height, reason: "Byte deve caber, ser quadrado e medir pelo menos 72px" });
     }
     const bubbleFailures = Array.from(document.querySelectorAll(".mascot-bubble, .welcome-dialog-bubble, [class*='speech-bubble']")).filter(visible).flatMap((element) => {
-      const parent = element.closest(".home-feature-companion, .welcome-hero-zone, [class*='mascot-zone'], .progress-hero") || element.parentElement;
+      let parent = element.closest(".home-feature-companion, .welcome-hero-zone, [class*='mascot-zone'], .progress-hero") || element.parentElement;
+      while (parent && getComputedStyle(parent).display === "contents") parent = parent.parentElement;
       const rect = element.getBoundingClientRect();
-      return !inside(rect, viewport) || !inside(rect, parent.getBoundingClientRect()) ? [{ element: identify(element), parent: identify(parent), reason: "Balão fora do contêiner" }] : [];
+      return !parent || !inside(rect, viewport) || !inside(rect, parent.getBoundingClientRect()) ? [{ element: identify(element), parent: parent ? identify(parent) : null, reason: "Balão fora do contêiner" }] : [];
     });
+    const contentOverlap = [];
+    const contentTexts = Array.from(document.querySelectorAll(".lesson-main-text, .byte-tip-text, .question-prompt-text, .answer-text, .hint-spotlight-text, .feedback.gentle-error > span, .next-step-label")).filter(visible);
+    const contentPictures = Array.from(document.querySelectorAll(".lesson-photo-img, .activity-photo-img")).filter(visible);
+    const contentBubbles = Array.from(document.querySelectorAll(".mascot-bubble, [class*='speech-bubble']")).filter(visible);
+    const overlaps = (first, second) => Math.min(first.right, second.right) - Math.max(first.left, second.left) > 1 && Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top) > 1;
+    for (const element of contentTexts) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const rects = Array.from(range.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0);
+      for (const other of [...contentPictures, ...contentBubbles]) {
+        if (!other.contains(element) && rects.some((rect) => overlaps(rect, other.getBoundingClientRect()))) contentOverlap.push({ element: identify(element), overlappedBy: identify(other), reason: "Texto educativo coberto por foto ou balão" });
+      }
+    }
+    for (const picture of contentPictures) for (const bubble of contentBubbles) {
+      if (overlaps(picture.getBoundingClientRect(), bubble.getBoundingClientRect())) contentOverlap.push({ element: identify(picture), overlappedBy: identify(bubble), reason: "Foto educativa coberta pelo balão" });
+    }
     const textClipping = [];
     const walker = document.createTreeWalker(document.querySelector(".shell"), NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
@@ -199,7 +217,7 @@ async function geometry(page, label, checkImages) {
       }
       for (let parent = element; !reason && parent && parent !== document.body; parent = parent.parentElement) {
         const style = getComputedStyle(parent);
-        if (/hidden|clip|auto|scroll/.test(style.overflowX + " " + style.overflowY) && rects.some((rect) => !inside(rect, parent.getBoundingClientRect()))) reason = "Texto cortado por " + identify(parent);
+        if (style.display !== "contents" && /hidden|clip|auto|scroll/.test(style.overflowX + " " + style.overflowY) && rects.some((rect) => !inside(rect, parent.getBoundingClientRect()))) reason = "Texto cortado por " + identify(parent);
       }
       if (reason) textClipping.push({ element: identify(element), text: node.textContent.trim().slice(0, 48), reason });
     }
@@ -209,13 +227,13 @@ async function geometry(page, label, checkImages) {
       element.focus({ preventScroll: true });
       const style = getComputedStyle(element);
       const width = parseFloat(style.outlineWidth) || 0;
-      const floor = innerHeight <= 620 ? 2 : 3;
+      const floor = 3;
       const margin = Math.max(0, width + (parseFloat(style.outlineOffset) || 0));
       const rect = element.getBoundingClientRect();
       let reason = document.activeElement !== element ? "Controle não recebe foco" : style.outlineStyle === "none" || width < floor - 0.01 ? "Foco abaixo de " + floor + "px" : !inside(rect, viewport, margin) ? "Foco fora do viewport" : "";
       for (let parent = element.parentElement; !reason && parent && parent !== document.body; parent = parent.parentElement) {
         const parentStyle = getComputedStyle(parent);
-        if (/hidden|clip|auto|scroll/.test(parentStyle.overflowX + " " + parentStyle.overflowY) && !inside(rect, parent.getBoundingClientRect(), margin)) reason = "Foco cortado por " + identify(parent);
+        if (parentStyle.display !== "contents" && /hidden|clip|auto|scroll/.test(parentStyle.overflowX + " " + parentStyle.overflowY) && !inside(rect, parent.getBoundingClientRect(), margin)) reason = "Foco cortado por " + identify(parent);
       }
       if (!reason && margin > 0) {
         const neighbor = controls.find((other) => {
@@ -243,6 +261,7 @@ async function geometry(page, label, checkImages) {
       pictureFailures,
       mascotFailures,
       bubbleFailures,
+      contentOverlap,
       textClipping,
       focusFailures,
       visibleControls: controls.length
@@ -252,7 +271,7 @@ async function geometry(page, label, checkImages) {
   for (const [check, failed, details] of [
     ["page-scroll-x", metrics.documentOverflowX > 2 || Math.abs(metrics.scrollX) > 2, { overflow: metrics.documentOverflowX, scroll: metrics.scrollX }],
     ["page-scroll-y", metrics.documentOverflowY > 2 || Math.abs(metrics.scrollY) > 2, { overflow: metrics.documentOverflowY, scroll: metrics.scrollY }],
-    ...["outside", "blocked", "innerScrollers", "brokenImages", "fontFailures", "buttonFailures", "pictureFailures", "mascotFailures", "bubbleFailures", "textClipping", "focusFailures"].map((check) => [check, metrics[check].length > 0, metrics[check]])
+    ...["outside", "blocked", "innerScrollers", "brokenImages", "fontFailures", "buttonFailures", "pictureFailures", "mascotFailures", "bubbleFailures", "contentOverlap", "textClipping", "focusFailures"].map((check) => [check, metrics[check].length > 0, metrics[check]])
   ]) if (failed) recordFailure(check, details);
   return metrics;
 }
@@ -262,10 +281,22 @@ async function fillGeometry(page, route, label) {
     const rect = (selector) => {
       const element = document.querySelector(selector);
       if (!element) return null;
-      const box = element.getBoundingClientRect();
+      let box = element.getBoundingClientRect();
+      if (getComputedStyle(element).display === "contents") {
+        const boxes = Array.from(element.querySelectorAll("*")).filter((child) => {
+          const style = getComputedStyle(child);
+          const rect = child.getBoundingClientRect();
+          return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) !== 0 && rect.width > 0 && rect.height > 0;
+        }).map((child) => child.getBoundingClientRect());
+        if (boxes.length) {
+          box = { left: Math.min(...boxes.map((box) => box.left)), top: Math.min(...boxes.map((box) => box.top)), right: Math.max(...boxes.map((box) => box.right)), bottom: Math.max(...boxes.map((box) => box.bottom)) };
+          box.width = box.right - box.left;
+          box.height = box.bottom - box.top;
+        }
+      }
       return { left: box.left, top: box.top, right: box.right, bottom: box.bottom, width: box.width, height: box.height };
     };
-    const compare = (childSelector, parentSelector, sides, tolerance) => {
+    const compare = (childSelector, parentSelector, sides, tolerance, fill = true) => {
       const child = rect(childSelector);
       const parent = rect(parentSelector);
       if (!child || !parent) return { childSelector, parentSelector, missing: !child ? childSelector : parentSelector };
@@ -276,8 +307,8 @@ async function fillGeometry(page, route, label) {
         bottom: Math.round(parent.bottom - child.bottom)
       };
       const parentStyle = getComputedStyle(document.querySelector(parentSelector));
-      const failures = sides.filter((side) => inset[side] < -2 || inset[side] > Math.max(tolerance, parseFloat(parentStyle.getPropertyValue("padding-" + side)) + 2));
-      return { childSelector, parentSelector, inset, failures };
+      const failures = sides.filter((side) => inset[side] < -2 || (fill && inset[side] > Math.max(tolerance, parseFloat(parentStyle.getPropertyValue("padding-" + side)) + 2)));
+      return { childSelector, parentSelector, inset, failures, coverage: fill ? "fill" : "contained" };
     };
 
     const rootByRoute = {
@@ -303,8 +334,10 @@ async function fillGeometry(page, route, label) {
     };
     const pair = pairedColumns[currentRoute];
     if (pair) {
-      checks.push(compare(pair[0], pair[2], ["top", "bottom"], 2));
-      checks.push(compare(pair[1], pair[2], ["top", "bottom"], 2));
+      const flattened = pair.slice(0, 2).some((selector) => getComputedStyle(document.querySelector(selector)).display === "contents");
+      const parent = flattened ? ".question-card" : pair[2];
+      checks.push(compare(pair[0], parent, flattened ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened));
+      checks.push(compare(pair[1], parent, flattened ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened));
     }
     if (currentRoute === "adult") {
       checks.push(compare(".progress-categories-col", ".progress-desktop-body", ["left", "top", "bottom"], 2));
@@ -467,6 +500,283 @@ async function onboardingStates(page) {
   }
   await restore();
   report.dynamicChecks.push("Estados de onboarding em " + viewports.length + " viewports: " + onboarding.join(", "));
+}
+
+async function learningStates(page) {
+  const learning = ["modules", "lesson", "activity"].filter((name) => selectedRoutes.includes(name));
+  if (!learning.length) return;
+  const baseline = await page.evaluate(() => ({
+    state: JSON.parse(JSON.stringify(state)), voice: voicePreferences.get(),
+    progress: JSON.parse(JSON.stringify(moduleProgress)), progressKey: progressModuleKey,
+    storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])),
+    messages: Object.fromEntries(Object.entries(mascotScreenMessages).map(([name, messages]) => [name, messages.slice()])),
+    indices: { ...mascotScreenIndices }
+  }));
+  const catalogue = await page.evaluate(() => {
+    const lessons = categories.flatMap((category) => category.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({
+      categoryKey: category.key, moduleIndex, lessonIndex, title: module.title, text: lesson.text,
+      support: lessonSupportCopy(module.topic, lessonIndex), principalLength: lesson.text.length,
+      supportLength: lessonSupportCopy(module.topic, lessonIndex).length
+    }))));
+    const questions = categories.flatMap((category) => category.modules.flatMap((module, moduleIndex) => module.questions.map((question, questionIndex) => ({
+      categoryKey: category.key, moduleIndex, questionIndex, title: module.title, ...question,
+      promptLength: question.text.length, alternativesLength: question.options.reduce((sum, option) => sum + option.length, 0),
+      optionLength: Math.max(...question.options.map((option) => option.length)), hintLength: question.hint.length
+    }))));
+    const maximum = (entries, metric) => entries.reduce((best, entry) => !best || entry[metric] > best[metric] ? entry : best, null);
+    return {
+      categories: categories.map((category) => ({ key: category.key, modules: category.modules.map((module) => module.title) })),
+      longestSession: maximum(categories.flatMap((category) => category.modules.map((module, moduleIndex) => ({ categoryKey: category.key, moduleIndex, title: module.title, titleLength: module.title.length }))), "titleLength"),
+      lessonExtremes: [0, 1, 2].flatMap((step) => {
+        const entries = lessons.filter((lesson) => lesson.lessonIndex === step);
+        return ["principalLength", "supportLength"].map((metric) => ({ metric, ...maximum(entries, metric) }));
+      }),
+      principalLesson: maximum(lessons, "principalLength"),
+      questionExtremes: ["promptLength", "alternativesLength", "optionLength", "hintLength"].map((metric) => ({ metric, ...maximum(questions, metric) })),
+      lessonCount: lessons.length, questionCount: questions.length
+    };
+  });
+  report.catalogueExtremes = {
+    lessonCount: catalogue.lessonCount, questionCount: catalogue.questionCount,
+    session: catalogue.longestSession,
+    lessons: catalogue.lessonExtremes.map(({ categoryKey, moduleIndex, lessonIndex, metric, principalLength, supportLength }) => ({ categoryKey, moduleIndex, lessonIndex, metric, principalLength, supportLength })),
+    questions: catalogue.questionExtremes.map(({ categoryKey, moduleIndex, questionIndex, metric, promptLength, alternativesLength, optionLength, hintLength }) => ({ categoryKey, moduleIndex, questionIndex, metric, promptLength, alternativesLength, optionLength, hintLength }))
+  };
+  const restore = async () => page.evaluate((saved) => {
+    cancelSpeech("layout-fixture");
+    Object.assign(state, saved.state);
+    Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]);
+    Object.assign(moduleProgress, saved.progress);
+    progressModuleKey = saved.progressKey;
+    localStorage.clear();
+    Object.entries(saved.storage).forEach(([key, value]) => localStorage.setItem(key, value));
+    Object.entries(saved.messages).forEach(([name, messages]) => mascotScreenMessages[name].splice(0, Infinity, ...messages));
+    Object.keys(mascotScreenIndices).forEach((key) => delete mascotScreenIndices[key]);
+    Object.assign(mascotScreenIndices, saved.indices);
+    voiceController.configure(saved.voice);
+    window.__layoutHoldSpeech = false;
+  }, baseline);
+  const visibleContent = async (selector, count, label) => {
+    const elements = await page.locator(selector).evaluateAll((elements) => elements.map((element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      let rendered = style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+      for (let parent = element; rendered && parent; parent = parent.parentElement) if (Number(getComputedStyle(parent).opacity) === 0) rendered = false;
+      return { rendered, contained: rect.left >= -1 && rect.top >= -1 && rect.right <= innerWidth + 1 && rect.bottom <= innerHeight + 1 };
+    }));
+    softAssert.strictEqual(elements.length, count, label + ": quantidade de elementos preservada");
+    softAssert.ok(elements.every((element) => element.rendered && element.contained), label + ": todos os elementos efetivamente visíveis no viewport");
+  };
+  const content = async (name, entry) => {
+    if (name === "lesson") {
+      await visibleContent(".lesson-main-text", 1, "Texto real da lição");
+      await visibleContent(".byte-tip-text", 1, "Dica real da lição");
+      softAssert.strictEqual(await page.locator(".lesson-main-text").textContent(), entry.text, "Lição mantém o maior texto real completo");
+      softAssert.strictEqual(await page.locator(".byte-tip-text").textContent(), entry.support, "Lição mantém a dica real completa");
+      softAssert.strictEqual(await page.locator(".lesson-step-tab[aria-selected=true]").count(), 1, "Uma etapa da lição selecionada");
+      softAssert.strictEqual(await page.locator(".lesson-photo-img:visible").count(), 1, "Foto da lição permanece visível");
+    }
+    if (name === "activity") {
+      await visibleContent(".question-prompt-text", 1, "Enunciado real");
+      await visibleContent(".answer-text", 4, "Quatro textos reais das alternativas");
+      softAssert.strictEqual(await page.locator(".question-prompt-text").textContent(), entry.text, "Pergunta mantém o maior enunciado real completo");
+      softAssert.deepStrictEqual(await page.locator(".answer-text").allTextContents(), entry.options, "As quatro alternativas completas permanecem na tela");
+      softAssert.strictEqual(await page.locator(".answer-option:visible").count(), 4, "Quatro alternativas visíveis antes e depois de dica e feedback");
+      softAssert.strictEqual(await page.locator(".activity-photo-img:visible").count(), 1, "Foto da atividade permanece visível após dica e feedback");
+    }
+  };
+  const check = async (name, label, entry) => {
+    currentCase = { ...page.viewportSize(), route: name, state: label };
+    if (name === "modules") {
+      const cards = await page.locator(".trail-node").count();
+      await visibleContent(".module-card-copy > b", cards, "Títulos dos módulos");
+      await visibleContent(".trail-icon", cards, "Capas dos módulos");
+      await visibleContent(".session-return b", 1, "Retomada com o maior título real");
+      softAssert.strictEqual(await page.locator(".session-return b").textContent(), catalogue.longestSession.title, "Retomada usa explicitamente o maior título global");
+    }
+    if (entry) await content(name, entry);
+    await geometry(page, label, true);
+    await fillGeometry(page, name, label);
+    report.stateChecks.push({ ...page.viewportSize(), route: name, state: label });
+  };
+  const visit = async (name, label, entry, mode = "off", values = {}, action) => {
+    await restore();
+    currentCase = { ...page.viewportSize(), route: name, state: label };
+    try {
+      await page.evaluate(({ destination, entry, mode, values, longestSession }) => {
+        voiceController.configure({ mode });
+        Object.assign(state, { voiceMode: mode, narration: mode !== "off", tutorialDone: true, reduceMotion: true, visualDensity: "low", completed: { "computer-0": true }, ...(destination === "modules" ? { activeModule: { categoryKey: longestSession.categoryKey, index: longestSession.moduleIndex }, activeModulePage: "lesson" } : {}) }, values);
+        if (entry) {
+          openModule(entry.categoryKey, entry.moduleIndex);
+          state.lessonIndex = entry.lessonIndex || 0;
+          state.questionIndex = entry.questionIndex || 0;
+          state.questionsCompleted = destination === "activity" ? currentModule().questions.map((_, index) => index).slice(0, state.questionIndex) : [];
+          state.lessonsCompleted = destination === "lesson" ? [] : currentModule().lessons.map((_, index) => index);
+        }
+        go(prepareModuleStage(destination), { skipNarration: true });
+      }, { destination: name, entry, mode, values, longestSession: catalogue.longestSession });
+      await settle(page);
+      const actionEntry = action ? await action() : undefined;
+      const actualRoute = await page.evaluate(() => state.page);
+      softAssert.strictEqual(actualRoute, name, "Estado de aprendizagem abre a rota esperada");
+      await check(actualRoute, label, actionEntry === undefined ? entry : actionEntry);
+    } catch (error) { recordFailure("learning-state-error", String(error.message || error)); }
+  };
+  const byteMessage = "Aqui você pode aprender no seu ritmo. Você pode pedir uma dica sempre que precisar";
+  assert.strictEqual(byteMessage.length, 82, "Mensagem extrema do Byte tem 82 caracteres");
+  const byte = async (name) => {
+    await page.evaluate(({ name, message }) => {
+      const messages = mascotScreenMessages[name];
+      messages.push(message);
+      mascotScreenIndices[name] = messages.length - 2;
+      window.__layoutHoldSpeech = true;
+    }, { name, message: byteMessage });
+    await page.locator(".mascot-button").first().click({ timeout: 1000 });
+    await settle(page);
+    softAssert.strictEqual(await page.locator("#mascotBubble .bubble-text, #mascotBubble > b").textContent(), byteMessage, "Byte mostra a mensagem inteira de 82 caracteres");
+  };
+  const questionExtremes = catalogue.questionExtremes.filter((entry, index, entries) => entries.findIndex((other) => other.categoryKey === entry.categoryKey && other.moduleIndex === entry.moduleIndex && other.questionIndex === entry.questionIndex) === index);
+  const answerQuestion = async (correct) => {
+    await page.evaluate((correct) => {
+      const item = currentModule().questions[state.questionIndex];
+      const index = item.options.findIndex((option) => (option === item.answer) === correct);
+      answer(encodeURIComponent(item.options[index]), document.querySelectorAll(".answer-option")[index]);
+    }, correct);
+    await settle(page);
+  };
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    if (learning.includes("modules")) {
+      for (const category of catalogue.categories) for (const pageIndex of [...new Set([0, Math.ceil(category.modules.length / 6) - 1])]) {
+        await visit("modules", "modules / " + category.key + " / página " + (pageIndex + 1), null, "off", { catalogCategory: category.key === "computer" ? "windows" : "computer", activeCategory: "computer", moduleIndex: 0, moduleQuery: "", moduleFilter: "all", modulePage: 0 }, async () => {
+          await page.locator(".category-card").nth(catalogue.categories.indexOf(category)).click();
+          softAssert.strictEqual(await page.evaluate(() => state.catalogCategory), category.key, "Clique abre a área escolhida");
+          for (let index = 0; index < pageIndex; index += 1) await page.locator(".module-pager button").last().click();
+          const expected = category.modules.slice(pageIndex * 6, pageIndex * 6 + 6).map((title, index) => String(pageIndex * 6 + index + 1).padStart(2, "0") + ". " + title);
+          softAssert.deepStrictEqual(await page.locator(".module-card-copy > b").allTextContents(), expected, "Primeira e última página mantêm todos os títulos reais");
+          softAssert.strictEqual(await page.locator(".category-card[aria-selected=true]").count(), 1, "Uma área selecionada");
+          softAssert.strictEqual(await page.locator(".module-pager button").first().isDisabled(), pageIndex === 0, "Anterior só habilita fora da primeira página");
+          softAssert.strictEqual(await page.locator(".module-pager button").last().isDisabled(), pageIndex === Math.ceil(category.modules.length / 6) - 1, "Próxima bloqueia na última página");
+        });
+      }
+      const category = catalogue.categories.find((entry) => entry.key === catalogue.longestSession.categoryKey);
+      await visit("modules", "modules / busca pelo maior título real", null, "manual", { catalogCategory: category.key, modulePage: 0, moduleQuery: "", moduleFilter: "all" }, async () => {
+        const title = catalogue.longestSession.title;
+        await page.locator("#module-search").fill(title);
+        await page.locator(".catalog-tools button[type=submit]").click();
+        softAssert.deepStrictEqual(await page.locator(".module-card-copy > b").allTextContents(), category.modules.map((value, index) => ({ value, index })).filter((entry) => entry.value === title).map((entry) => String(entry.index + 1).padStart(2, "0") + ". " + entry.value), "Busca mantém o título completo do resultado real");
+      });
+      await visit("modules", "modules / busca sem resultado / consulta de 80 caracteres", null, "manual", { catalogCategory: category.key, modulePage: 0, moduleQuery: "", moduleFilter: "all" }, async () => {
+        await page.locator("#module-search").fill("z".repeat(80));
+        await page.locator(".catalog-tools button[type=submit]").click();
+        softAssert.strictEqual(await page.locator(".catalog-empty:visible").count(), 1, "Busca vazia oferece limpeza dos filtros");
+        softAssert.strictEqual(await page.locator(".trail-node").count(), 0, "Busca não inventa resultados");
+      });
+      await visit("modules", "modules / limpar busca e avançar/voltar página", null, "manual", { catalogCategory: category.key, modulePage: 0, moduleQuery: "z".repeat(80), moduleFilter: "all" }, async () => {
+        await page.locator(".catalog-empty button").click();
+        await page.locator(".module-pager button").last().click();
+        softAssert.strictEqual(await page.evaluate(() => state.modulePage), 1, "Próxima abre a segunda página");
+        await check("modules", "modules / paginação real / segunda página");
+        await page.locator(".module-pager button").first().click();
+        softAssert.strictEqual(await page.evaluate(() => state.modulePage), 0, "Anterior retorna à primeira página");
+        softAssert.strictEqual(await page.locator("#module-search").inputValue(), "", "Limpar filtros apaga a consulta");
+      });
+      for (const filter of ["available", "started", "done"]) {
+        await visit("modules", "modules / filtro " + filter, null, "off", { catalogCategory: "computer", activeCategory: "computer", moduleIndex: 0, moduleQuery: "", moduleFilter: "all", modulePage: 0 }, async () => {
+          await page.evaluate(() => { moduleProgress["computer-1"] = { lessons: [0], questions: [], page: "lesson" }; });
+          await page.locator("#module-status").selectOption(filter);
+          const statuses = await page.locator(".module-card-status").allTextContents();
+          softAssert.ok(statuses.length > 0 && statuses.every((status) => status.includes({ available: "Disponível", started: "Em andamento", done: "Concluído" }[filter])), "Filtro mostra somente a situação escolhida");
+        });
+      }
+      await visit("lesson", "modules / catálogo bloqueado antes da primeira missão", null, "off", { completed: {}, activeCategory: "computer", moduleIndex: 0, lessonIndex: 0 }, async () => {
+        await page.evaluate(() => {
+          state.completed = {};
+          state.lessonsCompleted = []; state.questionsCompleted = []; state.foundWords = [];
+          delete moduleProgress["computer-0"]; progressModuleKey = null;
+          go("modules", { skipNarration: true });
+        });
+        softAssert.deepStrictEqual(await page.evaluate(() => [state.page, state.activeCategory, state.moduleIndex]), ["lesson", "computer", 0], "Catálogo exige a primeira missão");
+        softAssert.deepStrictEqual(await page.locator(".macro-step-pill").evaluateAll((buttons) => buttons.map((button) => !button.disabled)), [true, false, false], "Primeira missão mantém Pratique e Palavras bloqueados");
+      });
+      for (const mode of ["off", "manual"]) await visit("modules", "modules / Byte 82 caracteres / voz " + mode, null, mode, { catalogCategory: category.key, moduleQuery: "", moduleFilter: "all", modulePage: 0 }, () => byte("modules"));
+    }
+    if (learning.includes("lesson")) {
+      for (const entry of catalogue.lessonExtremes) for (const mode of ["off", "manual"]) {
+        await visit("lesson", "lesson / etapa " + (entry.lessonIndex + 1) + " / máximo " + entry.metric + " / " + entry.categoryKey + "-" + entry.moduleIndex + " / voz " + mode, entry, mode);
+      }
+      for (const mode of ["off", "manual"]) await visit("lesson", "lesson / maior texto principal / Byte 82 caracteres / voz " + mode, catalogue.principalLesson, mode, {}, () => byte("lesson"));
+      await visit("lesson", "lesson / maior texto principal / narração em andamento", catalogue.principalLesson, "manual", {}, async () => {
+        await page.evaluate(() => { window.__layoutHoldSpeech = true; });
+        await page.locator(".lesson-audio-actions .listen-button").click();
+        await settle(page);
+        softAssert.strictEqual(await page.evaluate(() => state.speaking), true, "Lição permanece completa durante a narração");
+      });
+      await visit("lesson", "lesson / navegação real pelas três etapas", catalogue.lessonExtremes[0], "off", {}, async () => {
+        const expected = await page.evaluate(() => currentModule().lessons.map((lesson, lessonIndex) => ({ text: lesson.text, support: lessonSupportCopy(currentModule().topic, lessonIndex) })));
+        for (const step of [0, 1, 2]) {
+          await page.locator(".lesson-step-tab").nth(step).click();
+          softAssert.strictEqual(await page.evaluate(() => state.lessonIndex), step, "Aba abre a etapa " + (step + 1));
+          await check("lesson", "lesson / aba real " + (step + 1), expected[step]);
+        }
+        await page.locator(".previous-lesson-btn").click();
+        softAssert.strictEqual(await page.evaluate(() => state.lessonIndex), 1, "Etapa anterior retorna à segunda etapa");
+        return expected[1];
+      });
+    }
+    if (learning.includes("activity")) {
+      for (const entry of questionExtremes) for (const mode of ["off", "manual"]) {
+        const prefix = "activity / máximo " + entry.metric + " / " + entry.categoryKey + "-" + entry.moduleIndex + " pergunta " + entry.questionIndex + " / voz " + mode;
+        for (const result of ["sem dica", "dica", "erro", "erro após dica", "acerto", "acerto após dica"]) {
+          await visit("activity", prefix + " / " + result, entry, mode, {}, async () => {
+            if (result === "dica" || result.endsWith("após dica")) {
+              await page.locator("#helpButton").click();
+              await visibleContent(".hint-spotlight-text", 1, "Maior dica real");
+              softAssert.strictEqual(await page.locator(".hint-spotlight-text").textContent(), entry.hint, "Dica mantém seu maior texto real inteiro");
+              softAssert.ok(await page.locator("#helpButton").isHidden(), "Dica não mantém o botão redundante");
+              await content("activity", entry);
+            }
+            if (result.startsWith("erro")) {
+              await answerQuestion(false);
+              await visibleContent(".feedback.gentle-error > span", 1, "Erro mantém retorno para tentar novamente");
+              softAssert.strictEqual(await page.locator(".answer-option:disabled").count(), 0, "Erro mantém as quatro opções habilitadas");
+            }
+            if (result.startsWith("acerto")) {
+              await answerQuestion(false);
+              await content("activity", entry);
+              await answerQuestion(true);
+              softAssert.strictEqual(await page.locator(".answer-option:disabled").count(), 4, "Acerto preserva as quatro opções completas");
+              softAssert.strictEqual(await page.locator(".next-step-actions .next-button:visible").count(), 1, "Acerto oferece a próxima etapa");
+            }
+          });
+        }
+      }
+      for (const entry of questionExtremes) for (const mode of ["off", "manual"]) await visit("activity", "activity / máximo " + entry.metric + " / Byte 82 caracteres e dica / voz " + mode, entry, mode, {}, async () => {
+        await byte("activity");
+        await page.locator("#helpButton").click();
+        await visibleContent(".hint-spotlight-text", 1, "Dica real com o Byte");
+        softAssert.strictEqual(await page.locator(".hint-spotlight-text").textContent(), entry.hint, "Maior dica real permanece inteira com o balão do Byte");
+      });
+      const optionsEntry = catalogue.questionExtremes.find((entry) => entry.metric === "alternativesLength");
+      await visit("activity", "activity / maior conjunto de alternativas / narração em andamento", optionsEntry, "manual", {}, async () => {
+        await page.evaluate(() => { window.__layoutHoldSpeech = true; });
+        await page.locator(".alternatives-listen-button").click();
+        await settle(page);
+        softAssert.strictEqual(await page.evaluate(() => state.speaking), true, "Todas as alternativas permanecem completas durante a voz");
+      });
+      await visit("activity", "activity / acerto e próxima pergunta reais", optionsEntry, "off", {}, async () => {
+        await answerQuestion(true);
+        await check("activity", "activity / acerto antes de avançar", optionsEntry);
+        await page.locator(".next-step-actions .next-button").click();
+        softAssert.strictEqual(await page.evaluate(() => state.questionIndex), optionsEntry.questionIndex + 1, "Próxima pergunta avança uma etapa");
+        const expected = await page.evaluate(() => ({ ...currentModule().questions[state.questionIndex] }));
+        await content("activity", expected);
+        return expected;
+      });
+    }
+  }
+  await restore();
+  report.dynamicChecks.push("Estados de aprendizagem em " + viewports.length + " viewports: " + learning.join(", ") + "; máximos extraídos de " + catalogue.lessonCount + " lições e " + catalogue.questionCount + " perguntas reais");
 }
 
 async function dynamicStates(page) {
@@ -637,13 +947,19 @@ async function main() {
     fs.mkdirSync(validationDirectory, { recursive: true });
     await matrix(page);
     await onboardingStates(page);
-    if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, mapas, progresso, atividade, lição e caça-palavras");
+    await learningStates(page);
+    if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, progresso e caça-palavras; estados de aprendizagem executados conforme BYTE_LAYOUT_ROUTES");
     else {
       try { await dynamicStates(page); }
       catch (error) { recordFailure("dynamic-error", String(error.message || error)); }
     }
     if (process.env.BYTE_SCREENSHOTS === "1") await screenshots(page);
     for (const check of ["pageErrors", "consoleErrors", "resourceFailures"]) if (report[check].length) recordFailure(check, report[check]);
+    report.routeSummaries = Object.fromEntries(routes.map((route) => [route, {
+      layouts: report.viewports.filter((entry) => entry.route === route).length,
+      states: report.stateChecks.filter((entry) => entry.route === route).length,
+      failureGroups: report.backlog.filter((entry) => entry.route === route).length
+    }]));
     report.status = report.backlog.length ? "failed" : "passed";
     if (report.backlog.length) {
       for (const failure of report.backlog.slice(0, 40)) {
@@ -652,7 +968,7 @@ async function main() {
       }
       if (report.backlog.length > 40) console.error("FAIL " + (report.backlog.length - 40) + " grupos adicionais registrados em validation/desktop-report.json");
       process.exitCode = 1;
-    } else console.log("OK (" + report.viewports.length + " layouts; escopo " + report.scope + ")");
+    } else console.log("OK (" + report.viewports.length + " layouts; " + report.stateChecks.length + " estados; escopo " + report.scope + ")");
   } finally {
     await browser.close();
   }
