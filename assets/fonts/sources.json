@@ -1,0 +1,14 @@
+[
+  {
+    "id": "AtkinsonHyperlegibleNext-wght",
+    "file": "assets/fonts/AtkinsonHyperlegibleNext-wght.woff2",
+    "title": "Atkinson Hyperlegible Next (variável, pesos 200–800)",
+    "author": "Braille Institute of America; The Atkinson Hyperlegible Next Project Authors",
+    "license": "OFL-1.1",
+    "licenseFile": "assets/fonts/OFL.txt",
+    "sourceUrl": "https://github.com/googlefonts/atkinson-hyperlegible-next/blob/7925f50f649b3813257faf2f4c0b381011f434f1/fonts/webfonts/AtkinsonHyperlegibleNext%5Bwght%5D.woff2",
+    "revision": "7925f50f649b3813257faf2f4c0b381011f434f1",
+    "sha256": "abde1ad5cf78b9ac575ef90d991f2e9101eb0b3b6668bde9a00e2e1e27d99afd",
+    "changes": "Nenhuma; arquivo renomeado sem colchetes."
+  }
+]

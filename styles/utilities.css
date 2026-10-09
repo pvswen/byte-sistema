@@ -1,0 +1,23 @@
+@layer utilities {
+
+  /* Durante o arraste, nada de seleção de texto. */
+  body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+
+  /* Modo calmo e "Mais calmo": nenhuma animação (o visual v3 não usa sombras decorativas). */
+  body[data-calm="1"] *, body[data-calm="1"] *::before, body[data-calm="1"] *::after,
+  body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="off"] *::after {
+    animation: none;
+  }
+}
+
+/* Preferência do sistema: zera movimento. Único lugar com !important, como pede a especificação. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    /* "none" e não 0.01ms: com transition-property = all (padrão), qualquer duração animaria
+       todas as propriedades, inclusive a reserva da barra inferior. */
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

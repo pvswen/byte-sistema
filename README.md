@@ -1,47 +1,97 @@
 # Byte
 
-Um espaço acolhedor para aprender a usar o computador, no próprio ritmo. Aplicação local em português, sem contas, chamadas de IA ou serviços externos durante o uso.
+Aplicação web educacional, em português do Brasil, que ensina informática básica (computador e periféricos, Windows 11, Word, PowerPoint e Excel) para crianças e pessoas autistas (TEA), no ritmo de cada uma. Funciona offline: não há contas, chamadas de rede, IA, analytics ou CDNs. Todo o progresso fica no navegador.
 
 ## Usar
 
-Abra `index.html` ou execute `node tools/preview-server.js` nesta pasta e abra [Byte local](http://127.0.0.1:4173). Na primeira visita, escolha a voz, pratique o clique e o arraste e selecione o apoio desejado. A conclusão do primeiro módulo libera as cinco áreas.
+- **Duplo clique em `index.html`**, ou
+- **servidor local**: `node tools/preview-server.js` (ou `npm start`) e abra <http://127.0.0.1:4173>.
 
-- 131 módulos: 11 sobre computador e periféricos e 30 em cada área Windows, Word, PowerPoint e Excel.
-- Todos os módulos seguem Veja (3 lições) → Pratique (16 perguntas com quatro alternativas) → Caça-palavras (grade 10×10 com 5 palavras) → Conclusão.
-- Progresso e preferências ficam neste navegador. O botão de continuar retoma a atividade salva.
-- Voz automática, manual ou desligada; Escape interrompe a fala. A voz depende das opções instaladas no navegador.
-- O modo Super Tranquilo reduz estímulos. A preferência de movimento reduzido do sistema também é respeitada.
-- No caça-palavras, toque na primeira letra e depois na última ou deslize em linha reta. Pelo teclado, Enter ou Espaço marca o início, as setas movem a seleção, Enter confirma e Escape cancela.
+Não há etapa de build e não há dependências em tempo de execução.
 
-## Interface e manutenção
+Na primeira visita, o Byte pergunta como a pessoa prefere usar o app (com voz ou em silêncio). Depois vêm um tutorial de três gestos e a escolha do ritmo de apoio. O primeiro módulo (Conhecer: Monitor) é obrigatório e libera as cinco áreas.
 
-`tokens.css` define cores semânticas, tipografia, espaços e movimento. `styles.css` reúne componentes e telas; `interactions.css` contém as interações e o caça-palavras; `desktop.css` e `mobile.css` organizam cada formato.
+- **131 módulos**: 11 em Começando e 30 em cada área de aplicativo (Conhecer, Praticar e Revisar de 10 temas).
+- Cada módulo segue sempre a mesma ordem: **Veja** (3 lições) → **Pratique** (16 perguntas) → **Caça-palavras** (5 palavras) → **Conclusão**.
+- Nunca há contagem regressiva nem perda de progresso. Errar sempre permite tentar de novo.
+- **Perfil de apoio**: muda o número de alternativas (4/3/2), quando a dica aparece, como a lição é dividida e as direções do caça-palavras.
+- **Conforto**: "Menos estímulos" e "Modo Super Tranquilo". Sons, música e vibração começam desligados. A voz pode ficar automática, manual ou desligada, e Esc interrompe a fala.
+- **Teclado**: abas com setas, Home e End. No caça-palavras, as setas movem, Enter ou Espaço marca o início e o fim, e Esc cancela. O arraste sempre tem alternativa por toque e por teclado.
 
-A interface desktop é ativada a partir de 1200px e também em paisagem com largura de pelo menos 768px e altura de pelo menos 500px. A navegação é lateral; nas lições, atividades, caça-palavras e conclusão com até 1100px de largura, fica no cabeçalho para ampliar o espaço educativo. Tokens fluidos e três camadas compactas (largura 1100px, alturas 700px e 620px) ajustam os painéis. Tablets em retrato e celulares em paisagem abaixo de 500px de altura mantêm o formato mobile com rolagem vertical. As ações possuem rótulos, foco visível e alternativas ao arraste. Abas funcionam com setas, Home e End.
-
-O mascote e os ícones são imagens locais WebP com fallback PNG. Não há SVGs em execução ou no conjunto final de arquivos. Fontes, licenças e tamanhos estão em [`assets/images/README.md`](assets/images/README.md) e no manifesto individual. O gerador de raster lê as fontes históricas do checkpoint Git, sem criar arquivos vetoriais.
-
-O motor de voz fica em `assets/js/voice/`. Somente a apresentação dos controles mudou; a lógica de síntese, cancelamento e progressão foi preservada.
-
-## Verificação
+## Verificar
 
 ```text
-node --check app.js
-node tests/voice/unit.test.js
-node tests/voice/browser.test.js
-node tests/mobile/browser.test.js
-node tests/desktop/browser.test.js
-node tests/journey/browser.test.js
-node tests/crossword/browser.test.js
-node tests/mascot/browser.test.js
-node tests/redesign/browser.test.js
-git diff --check
+npm test              # unitários (Node) + navegador (Playwright/Chromium)
+npm run test:layout   # 15 resoluções desktop + 7 cenários mobile × 16 estados de tela
 ```
 
-As suítes usam Playwright e Edge. Os caminhos podem ser definidos por `BYTE_PLAYWRIGHT` e `BYTE_BROWSER`. Os relatórios ficam em `validation/`. Jornada verifica as etapas e retomada; caça-palavras verifica 393 grades (131 módulos × 3 rodadas), toque, arraste, teclado, dicas e persistência dos trajetos em celulares, tablets e desktop. A suíte de remodelagem compara o conteúdo dos 131 módulos com a linha de base, além de testar fotos reais, logomarcas, contraste, teclado e ações primárias.
+As dependências de teste são Playwright e Sharp. Com `npm install` elas ficam em `node_modules`. Também é possível apontar para uma instalação existente com `BYTE_NODE_MODULES=<pasta node_modules>` e, para usar um navegador específico, `BYTE_BROWSER=<caminho do executável>`.
 
-A matriz desktop cobre 15 resoluções e 11 telas, incluindo 800×500. Ela verifica rolagem, texto recortado, sobreposição de conteúdo, fontes, controles, foco, Byte, balões e imagens. O relatório registra as falhas por tela e resolução; a execução retorna erro se qualquer verificação falhar. Para verificar somente determinadas telas, defina `BYTE_LAYOUT_ROUTES` com os nomes das rotas separados por vírgulas antes de executar a suíte. Além dos layouts iniciais, esse recorte verifica voz, música, perfis, retomada, Tutorial, catálogo, lições longas e atividades com dica, feedback, áudio e balões do Byte. Também verifica a grade quadrada 10×10, palavras completas, seleção pelo teclado, nova rodada, conclusão após as cinco palavras e os estados de desbloqueio e término dos módulos. Ajustes e Progresso também cobrem as três abas, modos de voz, escolhas de conforto e todas as páginas das cinco áreas; o Bloco 6 faz o fechamento geral.
+A matriz de layout aceita filtros: `BYTE_LAYOUT_SIZES=1366x768,390x844` e `BYTE_LAYOUT_ROUTES=home,activity-hint`. O relatório fica em `validation/layout-report.json`.
 
-A linha de base registra os hashes do conteúdo educativo atual para comprovar que títulos, temas, lições, perguntas, respostas e cinco palavras por módulo foram preservados.
+O que é verificado:
 
-Histórico em `memoria.md`; levantamento e resultado em `validation/remodelagem-fase0.md` e `validation/remodelagem-report.json`.
+- **Conteúdo**:
+  - 131 módulos, 393 lições e 2.096 perguntas com 4 alternativas únicas e a resposta presente;
+  - 5 palavras por módulo;
+  - variação por estágio e posições da resposta balanceadas;
+  - toda imagem real existe e tem descrição;
+  - o gerador reproduz exatamente o catálogo antigo no modo legado;
+  - linha de base v2.
+- **Caça-palavras**: 393 grades × 3 perfis válidas; grades idênticas às da versão anterior no perfil Autonomia; trajetos revalidados.
+- **Voz**: preferências e migração, segmentação, escolha de voz, fila, cancelamento, timeouts, modos e uma leitura automática por visita.
+- **Estado**: migração de todas as chaves antigas, armazenamento indisponível, guardas de etapa, recomendação e perfis.
+- **Navegador**:
+  - jornada completa do primeiro módulo (com tutorial, erro, 16 acertos e palavras por toque, arraste e teclado);
+  - guardas de etapa e retomada após recarregar;
+  - voz desligada, manual e automática, e bloqueio durante a fala;
+  - modo calmo e abas pelo teclado;
+  - busca e paginação, perfis e dica;
+  - mascote, toque no celular e fallback de imagens;
+  - migração no navegador;
+  - zoom de 200%;
+  - `file://` e servidor sem erros nem assets ausentes.
+- **Layout**: sem rolagem horizontal, sem rolagem interna, sem controle cortado ou encoberto, sem texto recortado, fontes e alvos mínimos, mascote 1:1 ≥ 72 px, balão contido e no máximo uma ação primária. No desktop a partir de 1024 × 600, também sem rolagem da página (veja `docs/decisoes.md`).
+
+## Estrutura
+
+```text
+index.html            casca e ordem dos scripts
+credits.html          créditos das imagens (gerado)
+content/              topics.json e templates.json (editáveis) + content.js (gerado)
+src/core              namespace e utilidades (escape, normalização)
+src/content           fotos por tema e gerador do catálogo
+src/games             caça-palavras (lógica pura) e grade interativa
+src/state             armazenamento, migração, store e seletores de progresso
+src/voice             preferências, segmentação, engine e controlador da voz
+src/audio             efeitos, música generativa e vibração
+src/ui                ícones, mascote, componentes e moldura
+src/screens           as 11 telas
+src/router.js         go(page) e guardas de acesso
+src/app.js            estado, navegação e render
+src/app-voice.js      voz, mascote e conforto
+src/events.js         ações globais, eventos e início
+styles/               tokens, base, components, screens, utilities (@layer)
+tools/                servidor, espelho do conteúdo, recortes, manifesto e capturas
+tests/                unit, browser, layout e helpers
+docs/                 arquitetura, decisões, plano da v3 e prancha visual
+```
+
+## Editar o conteúdo
+
+1. Edite os temas em `content/topics.json` (nome, termo do caça-palavras, significado, ação, exemplo, cuidado e foto) ou os textos-modelo em `content/templates.json`.
+2. Rode `npm run content` para atualizar `content/content.js`.
+3. Rode `npm test`. Se a mudança for intencional, atualize a linha de base com `BYTE_UPDATE_BASELINE=1 npm test`.
+
+## Imagens
+
+Todas as imagens são locais, em WebP com fallback (JPEG para fotos, PNG para ícones e logos). As fontes são Wikimedia Commons, Unsplash e Pexels, com autor, licença e alterações em `assets/images/photos/*/sources.json` e em `credits.html` (acessível em Ajustes).
+
+- `npm run photos` gera os recortes por tema a partir das fotos licenciadas.
+- `npm run assets` gera `assets/manifest.json`, com dimensões, tamanho, fonte, licença e SHA-256 de cada arquivo, e `credits.html`.
+
+Os ícones são Material Icons Rounded (Apache 2.0). As logomarcas da Microsoft só identificam as áreas, sem patrocínio. A fonte é Atkinson Hyperlegible Next (SIL OFL 1.1), embutida em `assets/fonts` (origem e SHA-256 em `assets/fonts/sources.json`).
+
+## Licença
+
+MIT. Fotos, ícones, marcas e sons mantêm as licenças indicadas em `credits.html` e `assets/manifest.json`.

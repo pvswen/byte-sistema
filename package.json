@@ -1,0 +1,27 @@
+{
+  "name": "byte",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Byte: informática básica no próprio ritmo, para crianças e pessoas autistas. Aplicação estática, offline e sem dependências em tempo de execução.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/preview-server.js",
+    "test": "node tests/run.js",
+    "test:unit": "node tests/run.js --unit",
+    "test:browser": "node tests/run.js --browser",
+    "test:layout": "node tests/layout/matrix.test.js",
+    "content": "node tools/build-content.js",
+    "photos": "node tools/make-topic-photos.js",
+    "assets": "node tools/build-asset-catalog.js",
+    "screens": "node tools/capture-screens.js validation/screens 1366x768 390x844",
+    "test:quick": "node tests/layout/matrix.test.js --quick",
+    "size": "node tools/size-report.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

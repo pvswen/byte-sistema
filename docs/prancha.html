@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Prancha Byte 2.0</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/utilities.css">
+<style>
+  /* Só da prancha: a tela de exemplo ocupa a primeira dobra; no mobile a barra fica dentro dela. */
+  .demo { position: relative; }
+  @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) { .demo .mainnav { position: absolute; } .demo { min-height: 100dvh; } }
+  .sheet { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; display: flex; flex-direction: column; gap: 32px; }
+  .sheet > section { display: flex; flex-direction: column; gap: 12px; }
+  .swatch { display: flex; flex-direction: column; justify-content: flex-end; min-height: 84px; padding: 10px; border-radius: 14px; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--line); }
+  .ratio { display: block; overflow-x: auto; }
+  .ratio td, .ratio th { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .q-photo { width: 100%; height: 100%; min-height: 160px; object-fit: cover; border-radius: 16px; }
+  .demo-main { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
+  @media (min-width: 1200px), (orientation: landscape) and (min-width: 768px) and (min-height: 500px) {
+    .demo-main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .demo-main > .card { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+    .demo-photo { flex: 1 1 auto; min-height: 0; }
+  }
+</style>
+</head>
+<body data-motion="on">
+
+<!-- 1. Tela de exemplo (Pratique) na moldura nova -->
+<div class="shell shell-module demo">
+  <header class="appbar">
+    <button class="brand" type="button" aria-label="Byte, ir para o início"><img class="brand-logo" src="assets/images/logos/byte.webp" alt="Byte"></button>
+    <span class="appbar-title">05. Teclado <span class="muted small">· Computador</span></span>
+    <div class="appbar-tools">
+      <button class="btn btn-secondary btn-sq" type="button" aria-label="Ouvir a orientação" data-i="volume_up"></button>
+      <button class="btn btn-secondary" type="button" data-calm-toggle aria-pressed="false"><span data-i="spa"></span>Menos estímulos</button>
+    </div>
+  </header>
+  <nav class="mainnav" aria-label="Principal">
+    <ul>
+      <li><button class="nav-item" type="button"><span data-i="home"></span>Início</button></li>
+      <li><button class="nav-item" type="button" aria-current="page"><span data-i="extension"></span>Ati&shy;vi&shy;da&shy;des</button></li>
+      <li><button class="nav-item" type="button"><span data-i="insights"></span>Pro&shy;gres&shy;so</button></li>
+      <li><button class="nav-item" type="button"><span data-i="settings"></span>Ajustes</button></li>
+    </ul>
+  </nav>
+  <main class="screen stack">
+    <div class="row">
+      <ol class="stepper" aria-label="Etapas do módulo">
+        <li><button class="step is-done" type="button"><span data-i="check_circle"></span>Veja <span class="step-count">3/3</span></button></li>
+        <li><button class="step" type="button" aria-current="step"><span data-i="touch_app"></span>Pratique <span class="step-count">4/16</span></button></li>
+        <li><button class="step" type="button" disabled><span data-i="lock"></span>Palavras <span class="step-count">0/5</span></button></li>
+      </ol>
+      <div class="row push small muted" style="flex:0 1 220px"><span>45%</span><div class="meter fill"><span style="width:45%"></span></div></div>
+    </div>
+    <div class="demo-main">
+      <section class="card">
+        <div class="demo-photo"><img class="q-photo" src="assets/images/photos/hardware/keyboard.webp" alt="Teclado de computador visto de cima"></div>
+        <div class="companion"><span data-mascot="mid"></span><div class="bubble" role="button" tabindex="0">Compare as quatro opções com a imagem.<span class="bubble-hint"><span data-i="volume_up"></span></span></div></div>
+      </section>
+      <section class="card">
+        <div class="row"><span class="eyebrow">Pergunta 5 de 16</span><button class="btn btn-ghost push" type="button"><span data-i="volume_up"></span>Ouvir</button></div>
+        <h1>Para que serve o teclado?</h1>
+        <div class="stack" style="--gap:10px">
+          <button class="option" type="button"><span class="option-key">A</span>Mostrar imagens e vídeos na tela.</button>
+          <button class="option is-wrong" type="button"><span class="option-key">B</span>Imprimir textos em papel.</button>
+          <button class="option is-correct" type="button"><span class="option-key">C</span>Escrever letras, números e comandos.</button>
+          <button class="option" type="button"><span class="option-key">D</span>Guardar arquivos fora do computador.</button>
+        </div>
+        <div class="feedback is-ok"><span data-i="check_circle"></span>Muito bem! O teclado serve para escrever.</div>
+        <div class="row"><button class="btn btn-secondary" type="button"><span data-i="lightbulb"></span>Dica</button><button class="btn btn-primary btn-lg push" type="button">Próxima<span data-i="arrow_forward"></span></button></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 2. Sistema -->
+<div class="sheet">
+  <section>
+    <h2>Byte v3: tamanhos e estados</h2>
+    <p class="muted">Mesmo robô-monitor, em traço plano: ~20 formas, cores dos tokens, sem gradientes. Mínimo de 72 px. Clique em "Menos estímulos" no topo para ver o modo calmo, em que as animações param.</p>
+    <div class="row" style="align-items:flex-end">
+      <figure class="center"><span data-mascot="hero"></span><figcaption class="small muted">hero · idle</figcaption></figure>
+      <figure class="center"><span data-mascot="mid" data-state="preparing"></span><figcaption class="small muted">mid · preparing</figcaption></figure>
+      <figure class="center"><span data-mascot="mid" data-state="speaking"></span><figcaption class="small muted">mid · speaking</figcaption></figure>
+      <figure class="center"><span data-mascot="small" data-state="interacting" data-hop></span><figcaption class="small muted">small · interacting (pulo a cada 2 s)</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cores e contraste (WCAG 2.2 AA)</h2>
+    <div class="grid" style="--min:120px" id="swatches"></div>
+    <table class="ratio"><thead><tr><th>Texto</th><th>Fundo</th><th>Razão</th><th>Mínimo</th><th></th></tr></thead><tbody id="ratios"></tbody></table>
+  </section>
+
+  <section>
+    <h2>Tipografia: Atkinson Hyperlegible Next</h2>
+    <p style="font-size:var(--text-display);font-weight:800;line-height:1.1">Uma descoberta de cada vez</p>
+    <h1>Título da tela (22–30 px)</h1>
+    <p>Corpo de texto (17–19 px). Letras como Il1 O0 rn m são fáceis de distinguir, o que ajuda quem está aprendendo a ler.</p>
+    <p class="small muted">Texto secundário (16 px, nunca menor).</p>
+  </section>
+
+  <section>
+    <h2>Botões: 3 variantes</h2>
+    <div class="row">
+      <button class="btn btn-primary btn-lg" type="button">Começar<span data-i="arrow_forward"></span></button>
+      <button class="btn btn-primary" type="button">Primário</button>
+      <button class="btn btn-secondary" type="button"><span data-i="replay"></span>Secundário</button>
+      <button class="btn btn-ghost" type="button">Fantasma</button>
+      <button class="btn btn-secondary btn-sq" type="button" aria-label="Parar" data-i="stop"></button>
+      <button class="btn btn-secondary" type="button" aria-pressed="true">Selecionado</button>
+      <button class="btn btn-primary" type="button" disabled>Bloqueado</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Controles</h2>
+    <div class="grid" style="--min:320px">
+      <div class="card">
+        <div class="setting-row"><div><span class="setting-title">Sons</span><span class="setting-description">Cliques e recompensas.</span></div>
+          <button class="switch is-on" type="button" role="switch" aria-checked="true"><span class="switch-track"><span class="switch-thumb"></span></span>Ligado</button></div>
+        <div class="setting-row"><div><span class="setting-title">Música</span><span class="setting-description">Fundo calmo a 76 BPM.</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false"><span class="switch-track"><span class="switch-thumb"></span></span>Desligado</button></div>
+      </div>
+      <div class="card stack">
+        <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" type="button"><img class="tab-logo" src="assets/images/logos/windows-11.webp" alt="">Windows</button><button class="tab" role="tab" aria-selected="false" type="button"><img class="tab-logo" src="assets/images/logos/word-365.webp" alt="">Word</button><button class="tab" role="tab" aria-selected="false" type="button"><img class="tab-logo" src="assets/images/logos/excel-365.webp" alt="">Excel</button></div>
+        <div class="row"><input class="field fill" type="search" placeholder="Buscar tema" aria-label="Buscar tema" style="width:auto"><button class="btn btn-secondary" type="button">Buscar</button></div>
+        <nav class="pager"><button class="btn btn-secondary btn-sq" type="button" aria-label="Anterior" data-i="arrow_back"></button><span class="pager-status">Página 1 de 4</span><button class="btn btn-secondary btn-sq" type="button" aria-label="Próxima" data-i="arrow_forward"></button></nav>
+      </div>
+      <div class="card stack">
+        <div class="row"><span class="chip">TECLADO</span><span class="chip is-ok word-chip is-found">MOUSE</span><span class="status"><span data-i="schedule"></span>02:15</span></div>
+        <div class="hint-card"><span data-i="lightbulb"></span><div><strong>Dica</strong>Procure a palavra que começa na letra destacada.</div></div>
+        <div class="feedback is-retry"><span data-i="refresh"></span>Quase! Tente de novo.</div>
+        <div class="word-grid" style="grid-template-columns:repeat(6,1fr);max-width:300px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cartões de módulo</h2>
+    <div class="grid" style="--min:200px">
+      <button class="module-card" type="button"><img class="module-card-photo" src="assets/images/photos/hardware/mouse.webp" alt=""><span class="module-card-body"><span class="module-card-title">04. Mouse</span><span class="module-card-detail">Pratique · 4/16</span><span class="status"><span data-i="play_circle"></span>Em andamento</span></span></button>
+      <button class="module-card is-done" type="button"><img class="module-card-photo" src="assets/images/photos/hardware/monitor.webp" alt=""><span class="module-card-body"><span class="module-card-title">03. Monitor</span><span class="module-card-detail">Tudo concluído</span><span class="status"><span data-i="check_circle"></span>Concluído</span></span></button>
+      <button class="module-card" type="button"><img class="module-card-photo" src="assets/images/photos/hardware/printer.webp" alt=""><span class="module-card-body"><span class="module-card-title">06. Impressora</span><span class="module-card-detail">Veja · 0/3 etapas</span><span class="status"><span data-i="arrow_forward"></span>Começar</span></span></button>
+      <button class="module-card" type="button" disabled><img class="module-card-photo" src="assets/images/photos/hardware/webcam.webp" alt=""><span class="module-card-body"><span class="module-card-title">07. Webcam</span><span class="module-card-detail">Conclua o anterior</span><span class="status"><span data-i="lock"></span>Bloqueado</span></span></button>
+    </div>
+  </section>
+</div>
+
+<script src="src/core/byte.js"></script>
+<script src="src/ui/icons.js"></script>
+<script src="src/ui/mascot.js"></script>
+<script>
+  "use strict";
+  var B = window.Byte;
+  document.querySelectorAll("[data-i]").forEach(function (el) {
+    var img = String(B.ui.icon(el.dataset.i, "btn-glyph"));
+    if (el.tagName === "SPAN") el.outerHTML = img; else el.insertAdjacentHTML("afterbegin", img);
+  });
+  document.querySelectorAll("[data-mascot]").forEach(function (el) {
+    var holder = document.createElement("div");
+    holder.innerHTML = String(B.ui.mascot({ size: el.dataset.mascot }));
+    var m = holder.firstChild;
+    m.dataset.state = el.dataset.state || "idle";
+    if (el.hasAttribute("data-hop")) setInterval(function () { m.dataset.state = "idle"; requestAnimationFrame(function () { m.dataset.state = "interacting"; }); }, 2000);
+    el.replaceWith(m);
+  });
+  "BYTETECLAMOUSEVOZDICA".split("").concat("RTELAOK".split("")).concat("ABCDEFGH".split("")).slice(0, 36).forEach(function (ch, i) {
+    var cls = i < 4 ? " is-found" : i === 12 ? " is-hint" : i === 13 || i === 14 ? " is-selected" : "";
+    document.querySelector(".word-grid").insertAdjacentHTML("beforeend", '<span class="cell' + cls + '">' + ch + "</span>");
+  });
+  document.querySelector("[data-calm-toggle]").addEventListener("click", function (e) {
+    var on = document.body.dataset.calm !== "1";
+    document.body.dataset.calm = on ? "1" : "0";
+    document.body.dataset.motion = on ? "off" : "on";
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    paint();
+  });
+
+  /* Contraste calculado a partir dos tokens em vigor (o teste unitário faz a mesma conta). */
+  var PAIRS = [["ink", "bg", 4.5], ["ink", "surface", 4.5], ["ink-2", "bg", 4.5], ["ink-2", "surface", 4.5], ["ink-2", "surface-2", 4.5],
+    ["on-primary", "primary", 4.5], ["primary", "surface", 4.5], ["primary", "primary-soft", 4.5], ["ok", "ok-soft", 4.5], ["hint", "hint-soft", 4.5],
+    ["retry", "retry-soft", 4.5], ["error", "surface", 4.5], ["line-strong", "surface", 3], ["primary", "bg", 3], ["byte-screen", "byte-body", 3]];
+  function lum(hex) {
+    return [1, 3, 5].map(function (i) { var c = parseInt(hex.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); })
+      .reduce(function (s, c, i) { return s + c * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function token(name) { return getComputedStyle(document.body).getPropertyValue("--" + name).trim(); }
+  function paint() {
+    document.getElementById("swatches").innerHTML = ["bg", "surface", "surface-2", "ink", "ink-2", "line-strong", "primary", "primary-soft", "ok", "ok-soft", "hint", "hint-soft", "retry", "retry-soft", "byte-body", "byte-screen"].map(function (n) {
+      var v = token(n), dark = lum(v) < 0.25;
+      return '<div class="swatch" style="background:' + v + ";color:" + (dark ? "#fff" : "#1d2639") + '">--' + n + "<br>" + v + "</div>";
+    }).join("");
+    document.getElementById("ratios").innerHTML = PAIRS.map(function (p) {
+      var r = ratio(token(p[0]), token(p[1]));
+      return "<tr><td>--" + p[0] + "</td><td>--" + p[1] + "</td><td><strong>" + r.toFixed(2) + ":1</strong></td><td>" + p[2] + ":1</td><td>" + (r >= p[2] ? "✓" : "✗ ajustar") + "</td></tr>";
+    }).join("");
+  }
+  paint();
+</script>
+</body>
+</html>

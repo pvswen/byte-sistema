@@ -1,0 +1,747 @@
+{
+ "version": 1,
+ "bank": "Google Material Icons (Rounded)",
+ "repository": "https://github.com/google/material-design-icons",
+ "license": "Apache-2.0",
+ "icons": [
+  {
+   "name": "add_box",
+   "glyph": "add_box",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/add_box/materialiconsround/48dp/2x/round_add_box_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "9d919a31653f749240e6bf3848d999052952a40068aea2aa2c791e361c5e4b77"
+  },
+  {
+   "name": "apps",
+   "glyph": "apps",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/apps/materialiconsround/48dp/2x/round_apps_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "0e373cced9e82bebc004b3421fecd20bcc9fef850b1043f88ca1624fa6ed1a95"
+  },
+  {
+   "name": "arrow_back",
+   "glyph": "arrow_back",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/arrow_back/materialiconsround/48dp/2x/round_arrow_back_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "a3ba0708d28d460881cc7ebecacf69a3a7692b6de5ee84fc9a0eed372a39470a"
+  },
+  {
+   "name": "arrow_forward",
+   "glyph": "arrow_forward",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/arrow_forward/materialiconsround/48dp/2x/round_arrow_forward_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "c81f009fba33e3c5f6730a8eb2bf098942e3557c26e12971ac0a958cc2fe28f0"
+  },
+  {
+   "name": "arrow_right",
+   "glyph": "arrow_right",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/arrow_right/materialiconsround/48dp/2x/round_arrow_right_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b9de85aaa7ed916df7db73558abfa1598645f59bb1e11e095f1b5fe6fdb4f49d"
+  },
+  {
+   "name": "auto_awesome",
+   "glyph": "auto_awesome",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/auto_awesome/materialiconsround/48dp/2x/round_auto_awesome_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "632a43ac7a14cc46d4253b14820a0002fdc08c5b591492ca9c560a96267b1abf"
+  },
+  {
+   "name": "backspace",
+   "glyph": "backspace",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/backspace/materialiconsround/48dp/2x/round_backspace_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "724c4f4d419b66694f791d585a42fcc94dd8cb8feb49de5f3b0a2d45854c5f2a"
+  },
+  {
+   "name": "calculate",
+   "glyph": "calculate",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/calculate/materialiconsround/48dp/2x/round_calculate_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6286d7ccf7b3d580455c9aae92bc5fdbda485e00f7742a78b0d22442cfd1a307"
+  },
+  {
+   "name": "category",
+   "glyph": "category",
+   "category": "maps",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/category/materialiconsround/48dp/2x/round_category_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "c395d49f0bd5351d7be7cb79156ae8f7927c53b76e7c7346cf8e9b90f4d6e37c"
+  },
+  {
+   "name": "celebration",
+   "glyph": "celebration",
+   "category": "maps",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/celebration/materialiconsround/48dp/2x/round_celebration_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "f1c1f99a488f2bcd9d40afb2195c94864efdf118ce705eee499ca3359005a7cc"
+  },
+  {
+   "name": "check",
+   "glyph": "check",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/check/materialiconsround/48dp/2x/round_check_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e8a122b6b7a4d9f748233672d62e3b4d68cb55b91f6b6a442f72bdbf3c606165"
+  },
+  {
+   "name": "check_circle",
+   "glyph": "check_circle",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/check_circle/materialiconsround/48dp/2x/round_check_circle_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "33cacc405dfd99c7421398417906cbc7929a6b4f502918b6564ca186bc49ac0e"
+  },
+  {
+   "name": "checklist",
+   "glyph": "checklist",
+   "category": "editor",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/editor/checklist/materialiconsround/48dp/2x/round_checklist_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6c53cbf3ed8ddc6548c622c9048ef32e833ffd41942d9ec7576a30f7696a7c5b"
+  },
+  {
+   "name": "chevron_left",
+   "glyph": "chevron_left",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/chevron_left/materialiconsround/48dp/2x/round_chevron_left_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "013de7ffccba7f37f2fbad968536f45b0414e2a1d4664aefd2fe8ef7bdc31b5c"
+  },
+  {
+   "name": "chevron_right",
+   "glyph": "chevron_right",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/chevron_right/materialiconsround/48dp/2x/round_chevron_right_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "fe4924bf060d61591f3996baf7b56e18d879f2158ef66def4c861ffd0c3bdd40"
+  },
+  {
+   "name": "circle",
+   "glyph": "circle",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/circle/materialiconsround/48dp/2x/round_circle_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e4340bae6013f62b350f3f4cde8de5922bdc093ef68d6f12c44feea9f5765cb9"
+  },
+  {
+   "name": "close",
+   "glyph": "close",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/close/materialiconsround/48dp/2x/round_close_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "44a48ee41c2d4ec7b7a1d5d8f1c0a1879c9236fc180a7a947f39928e9cb9d7b2"
+  },
+  {
+   "name": "cloud",
+   "glyph": "cloud",
+   "category": "file",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/file/cloud/materialiconsround/48dp/2x/round_cloud_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "ce2bb81e3e1c25e1950b3f886f79c6a67b778192add90ee3ec3ca53a89334d37"
+  },
+  {
+   "name": "co_present",
+   "glyph": "co_present",
+   "category": "communication",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/communication/co_present/materialiconsround/48dp/2x/round_co_present_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "404d9026c049b2c8c7c2e871cca8b6f4aeeb395163a2b5dc60c39aa767635795"
+  },
+  {
+   "name": "content_cut",
+   "glyph": "content_cut",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/content_cut/materialiconsround/48dp/2x/round_content_cut_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "67dc0ca6fb7a98c45b8d055b09c54f0641d836336236e5d295970af895b1cb81"
+  },
+  {
+   "name": "crop_free",
+   "glyph": "crop_free",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/crop_free/materialiconsround/48dp/2x/round_crop_free_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "ca0c626f67e050ff5311ba7784ea5ec4b41ebee843552b5c980a8405c4a910cd"
+  },
+  {
+   "name": "crop_square",
+   "glyph": "crop_square",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/crop_square/materialiconsround/48dp/2x/round_crop_square_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b80fed21cb1aa2576df8bc093bf7f467ceda7033277d0b3b5f0b175988fe288d"
+  },
+  {
+   "name": "cruelty_free",
+   "glyph": "cruelty_free",
+   "category": "social",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/social/cruelty_free/materialiconsround/48dp/2x/round_cruelty_free_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "a9f676875c54f4f231de827a4e3b98be77b878e33f187435eb3bd6268d92919b"
+  },
+  {
+   "name": "description",
+   "glyph": "description",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/description/materialiconsround/48dp/2x/round_description_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "66934d6ce4fdaa0bebddc85ac7029b487555190bb21607e033c126222ce8ffb2"
+  },
+  {
+   "name": "desktop_windows",
+   "glyph": "desktop_windows",
+   "category": "hardware",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/hardware/desktop_windows/materialiconsround/48dp/2x/round_desktop_windows_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "125edb0f7ffce72b3cd7ab94f97f45a23ac607bc6ca836e5d6462b860b2105dd"
+  },
+  {
+   "name": "done",
+   "glyph": "done",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/done/materialiconsround/48dp/2x/round_done_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6d5d236df281cc2c16d756d4656aec1c204e04dfdeb9d649720dbb733c8a6463"
+  },
+  {
+   "name": "edit",
+   "glyph": "edit",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/edit/materialiconsround/48dp/2x/round_edit_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6d50477d46fe1ca42aa241709bba06381cd001b329d6651fd91d1fb47f33209c"
+  },
+  {
+   "name": "edit_note",
+   "glyph": "edit_note",
+   "category": "editor",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/editor/edit_note/materialiconsround/48dp/2x/round_edit_note_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "4ced81a4c2265424d5d461fe3cce3abe17c88f47a959858b119ea807ab1f3dcd"
+  },
+  {
+   "name": "emoji_events",
+   "glyph": "emoji_events",
+   "category": "social",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/social/emoji_events/materialiconsround/48dp/2x/round_emoji_events_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "2a111229d6b089c73909116fe0fb07979de1c282b748a19546cc90ed72eaccaa"
+  },
+  {
+   "name": "explore",
+   "glyph": "explore",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/explore/materialiconsround/48dp/2x/round_explore_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "46d03724239e7ed5020a58877123c7bfb1273e5845825e5cdfe6cb9281acecb4"
+  },
+  {
+   "name": "extension",
+   "glyph": "extension",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/extension/materialiconsround/48dp/2x/round_extension_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b9ed757dc4779337228aa1ec0c483f69048d52e90aaf92f6c4f4d723947f9831"
+  },
+  {
+   "name": "favorite",
+   "glyph": "favorite",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/favorite/materialiconsround/48dp/2x/round_favorite_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6fb5570bbd6c4a1082526eeef43e4f50e7235e904df0b6b233a8193dc96ca4f3"
+  },
+  {
+   "name": "flag",
+   "glyph": "flag",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/flag/materialiconsround/48dp/2x/round_flag_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "bc7ec8ee0f06b5c6d82dc2074b54e12f4ddae0228df57132049b4be83cdd51bc"
+  },
+  {
+   "name": "format_list_numbered",
+   "glyph": "format_list_numbered",
+   "category": "editor",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/editor/format_list_numbered/materialiconsround/48dp/2x/round_format_list_numbered_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "85b3420907f18598edf455746e2a580054775f3915315df959ab165aa217b49a"
+  },
+  {
+   "name": "format_size",
+   "glyph": "format_size",
+   "category": "editor",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/editor/format_size/materialiconsround/48dp/2x/round_format_size_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "cfb7c2b7932829ea63b2c09d375ddf4855d7148b3bb09bb76d4eb65d792a9956"
+  },
+  {
+   "name": "glasses",
+   "glyph": "visibility",
+   "category": "action",
+   "aliasFor": "glasses",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/visibility/materialiconsround/48dp/2x/round_visibility_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5a21743164a758c7e16860eddae557722f71c22e558ef46b4a94d03f05ae7d7e"
+  },
+  {
+   "name": "graphic_eq",
+   "glyph": "graphic_eq",
+   "category": "device",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/device/graphic_eq/materialiconsround/48dp/2x/round_graphic_eq_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "d9d0b64d50c38e6a9ad0ce02248eaee8d29a8341c42907727e1c2b1376481b87"
+  },
+  {
+   "name": "hearing",
+   "glyph": "hearing",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/hearing/materialiconsround/48dp/2x/round_hearing_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e66937b3b6679f0dd03a7b4146d82801ec85cf72ea62fa96ee1bd6ac588be0cd"
+  },
+  {
+   "name": "help",
+   "glyph": "help",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/help/materialiconsround/48dp/2x/round_help_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "2ba0db96b398e09a8fa664032ed69c03687d280e428a1f851beefdfcfd61e86c"
+  },
+  {
+   "name": "home",
+   "glyph": "home",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/home/materialiconsround/48dp/2x/round_home_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "c316ed1b791ebc62a454220223d2212ea78c2ddf3b58aa12ce469f38b818b06d"
+  },
+  {
+   "name": "hourglass_bottom",
+   "glyph": "hourglass_bottom",
+   "category": "communication",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/communication/hourglass_bottom/materialiconsround/48dp/2x/round_hourglass_bottom_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "ab73e6a0ae21c5f17f982b9fa7b221fe85bc14261863add95907f22d708be18f"
+  },
+  {
+   "name": "info",
+   "glyph": "info",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/info/materialiconsround/48dp/2x/round_info_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5184b068ae6ea36aff45f7ee03c364c5ea9f5f7a625a8af067ac4a781ccf03ed"
+  },
+  {
+   "name": "ink_eraser",
+   "glyph": "backspace",
+   "category": "content",
+   "aliasFor": "ink_eraser",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/backspace/materialiconsround/48dp/2x/round_backspace_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "724c4f4d419b66694f791d585a42fcc94dd8cb8feb49de5f3b0a2d45854c5f2a"
+  },
+  {
+   "name": "insights",
+   "glyph": "insights",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/insights/materialiconsround/48dp/2x/round_insights_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "baa3bbc09d4067304c7a6428145dd7eab2b2ab65648e0690d9110bc7b1d6657a"
+  },
+  {
+   "name": "key",
+   "glyph": "key",
+   "category": "communication",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/communication/key/materialiconsround/48dp/2x/round_key_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "9262974a7e3f2740b64b99df96794c8b025eee480229c2a86455997200c3b5b9"
+  },
+  {
+   "name": "keyboard",
+   "glyph": "keyboard",
+   "category": "hardware",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/hardware/keyboard/materialiconsround/48dp/2x/round_keyboard_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "ef966ba131362b34276838e5d45438530c97e1a8f2625e8ab5a6f3be455d67c4"
+  },
+  {
+   "name": "label",
+   "glyph": "label",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/label/materialiconsround/48dp/2x/round_label_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "9fc58929e0931bfc0329f2dbfbb6541ca2bb9c4c5bb687a6f6fd20fa68babf4d"
+  },
+  {
+   "name": "lightbulb",
+   "glyph": "lightbulb",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/lightbulb/materialiconsround/48dp/2x/round_lightbulb_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5193b79a28696aaa668fd04b37b59f0a0f37295e3c7d66619900fb1baccda1d4"
+  },
+  {
+   "name": "local_cafe",
+   "glyph": "local_cafe",
+   "category": "maps",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/local_cafe/materialiconsround/48dp/2x/round_local_cafe_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5a344b7eb9850cf50b765389ff3ee2bf3a4936fb0d199255ff9cd6a6a6e5db58"
+  },
+  {
+   "name": "lock",
+   "glyph": "lock",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/lock/materialiconsround/48dp/2x/round_lock_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e77effd40998d0b71040a5a89c25755ef8a462ff93d52b387e8c0d477cc5ba2d"
+  },
+  {
+   "name": "logout",
+   "glyph": "logout",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/logout/materialiconsround/48dp/2x/round_logout_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "4f7151d5660c78633fa3875ccdde9c8131972cda7739678ee8ee11e984c0b90a"
+  },
+  {
+   "name": "manage_search",
+   "glyph": "manage_search",
+   "category": "search",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/search/manage_search/materialiconsround/48dp/2x/round_manage_search_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b1579ffafae80e9957117016aa47e675b64523d86a431e889fc775f64defa8da"
+  },
+  {
+   "name": "menu_book",
+   "glyph": "menu_book",
+   "category": "maps",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/menu_book/materialiconsround/48dp/2x/round_menu_book_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "f82a9e895cd5dca0bca05f48fcadbaec1d6f89d09ccf07e84cbe96b62e8b1917"
+  },
+  {
+   "name": "mic",
+   "glyph": "mic",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/mic/materialiconsround/48dp/2x/round_mic_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "38a8e73988562406d7a33be40c06e670182948b2aef1c4a4ec22f40463291d90"
+  },
+  {
+   "name": "mouse",
+   "glyph": "mouse",
+   "category": "hardware",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/hardware/mouse/materialiconsround/48dp/2x/round_mouse_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "d271b37e3f81b3b0a575db9fa59f1539f94c0a411c87735d5eb75968d664c886"
+  },
+  {
+   "name": "music_note",
+   "glyph": "music_note",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/music_note/materialiconsround/48dp/2x/round_music_note_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "179e3478b9a77e42e5210a3081489938069d0b6a9c6d63eea2ce29f59fc054ef"
+  },
+  {
+   "name": "note_add",
+   "glyph": "note_add",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/note_add/materialiconsround/48dp/2x/round_note_add_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "7094e29a081da8ec37c57b547fe5752158e800d946ab82a805caf30828534170"
+  },
+  {
+   "name": "nutrition",
+   "glyph": "restaurant",
+   "category": "maps",
+   "aliasFor": "nutrition",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/restaurant/materialiconsround/48dp/2x/round_restaurant_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "65a5ef3c3cea812efc8cf5cdca9d15a22795bb05377362a553095038a56d016f"
+  },
+  {
+   "name": "palette",
+   "glyph": "palette",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/palette/materialiconsround/48dp/2x/round_palette_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "8b166dd5b317236fb2ef8bb4bf1e6e8da4f4056fd1b399f43e54a6564fa1d7b4"
+  },
+  {
+   "name": "pause",
+   "glyph": "pause",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/pause/materialiconsround/48dp/2x/round_pause_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "3ba8a4c8f8bdcba40f353e59c5af660b552b7cab4f783843e65c41aaddd31636"
+  },
+  {
+   "name": "photo_camera",
+   "glyph": "photo_camera",
+   "category": "image",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/image/photo_camera/materialiconsround/48dp/2x/round_photo_camera_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "0bd164c208060ccb362d7781978c87793056d9024302a7c74f1ca93c01385274"
+  },
+  {
+   "name": "play_arrow",
+   "glyph": "play_arrow",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/play_arrow/materialiconsround/48dp/2x/round_play_arrow_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e2b4b4b02762ef5d7e2bcb8a91e2ebea7c9d787f33dbcdad1f751f5cba395fc7"
+  },
+  {
+   "name": "play_circle",
+   "glyph": "play_circle",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/play_circle/materialiconsround/48dp/2x/round_play_circle_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e8e040a9edb39cf599a667ccc87535b52591a5c81931361d96e9bf494db0e0ce"
+  },
+  {
+   "name": "power_settings_new",
+   "glyph": "power_settings_new",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/power_settings_new/materialiconsround/48dp/2x/round_power_settings_new_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "688ef8b171255d54dae9cfcb80cf85b35e391a1794e195addde9484cbaafb2be"
+  },
+  {
+   "name": "print",
+   "glyph": "print",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/print/materialiconsround/48dp/2x/round_print_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "8504c95d1427b8bc186b554cef5d0b9787a858568855781749de45ba71749707"
+  },
+  {
+   "name": "public",
+   "glyph": "public",
+   "category": "social",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/social/public/materialiconsround/48dp/2x/round_public_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6abc1889f14a1bd5d30563493e1922aac0f727a03efb76a85809cb7b0d3d8456"
+  },
+  {
+   "name": "radio",
+   "glyph": "radio",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/radio/materialiconsround/48dp/2x/round_radio_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "1efac902094bb2521b7e7d54cb23acb8b3bdc95176d1f31a7a15d90bd0146fee"
+  },
+  {
+   "name": "radio_button_unchecked",
+   "glyph": "radio_button_unchecked",
+   "category": "toggle",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/toggle/radio_button_unchecked/materialiconsround/48dp/2x/round_radio_button_unchecked_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "2fc27b15979b83c25f46313f59384af45ded2bfe26f7d93df29810d3b1585231"
+  },
+  {
+   "name": "record_voice_over",
+   "glyph": "record_voice_over",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/record_voice_over/materialiconsround/48dp/2x/round_record_voice_over_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "d9a3c5f04cf39c9e2d8cd78104499aee137a026d4fa68a21e77ef3530fb67ae5"
+  },
+  {
+   "name": "refresh",
+   "glyph": "refresh",
+   "category": "navigation",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/navigation/refresh/materialiconsround/48dp/2x/round_refresh_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "108629e584b2b587252e45cf5cdd1620a0eac734b79a9021d9239481340337b8"
+  },
+  {
+   "name": "replay",
+   "glyph": "replay",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/replay/materialiconsround/48dp/2x/round_replay_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "91d1641fdb9184184720cf30a4bd940e2e115b5b5044b8664c1205ce6dc623fe"
+  },
+  {
+   "name": "rocket_launch",
+   "glyph": "rocket_launch",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/rocket_launch/materialiconsround/48dp/2x/round_rocket_launch_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b3a3cf68a6617f3984c151e1f909dc46dad9ccf93e6a8bb8fcf76d2d07fe59cb"
+  },
+  {
+   "name": "save",
+   "glyph": "save",
+   "category": "content",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/content/save/materialiconsround/48dp/2x/round_save_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "393dd0678208252b4d993b02cb0ff2c833d283b4d419e65ceb8a7574ef5e4e12"
+  },
+  {
+   "name": "schedule",
+   "glyph": "schedule",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/schedule/materialiconsround/48dp/2x/round_schedule_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "2d236a5fb028d9af4e3fabb13626a6147570910bedcd7c6780889f36a3bee669"
+  },
+  {
+   "name": "school",
+   "glyph": "school",
+   "category": "social",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/social/school/materialiconsround/48dp/2x/round_school_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b84ccd84613392c36aacdd020897137a3dd452e89a0893b9287d3b8ad6aca402"
+  },
+  {
+   "name": "search",
+   "glyph": "search",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/search/materialiconsround/48dp/2x/round_search_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "760fefbdbda01708796d9bc9c312d08ba7f752acdda96da40e00db57a66eaa15"
+  },
+  {
+   "name": "settings",
+   "glyph": "settings",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/settings/materialiconsround/48dp/2x/round_settings_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "d47f5876d1e9b8f7bb727b4225406ca8103c2d350ab46a267916a8c691224484"
+  },
+  {
+   "name": "spa",
+   "glyph": "spa",
+   "category": "places",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/places/spa/materialiconsround/48dp/2x/round_spa_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "1e41e505cfa63708dc938f134e27a41d6c6e1546647d7e6d207b73ef40532d3d"
+  },
+  {
+   "name": "star",
+   "glyph": "star",
+   "category": "toggle",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/toggle/star/materialiconsround/48dp/2x/round_star_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b716d62babe8964fb6eda00d01b471006f81fcb3dc5b8f6c700ff351ab950d98"
+  },
+  {
+   "name": "star_border",
+   "glyph": "star_border",
+   "category": "toggle",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/toggle/star_border/materialiconsround/48dp/2x/round_star_border_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "b1a71c22cad29abdc8c545b1c37d293bd0c01b8f82bbafa7b127c1af88883c09"
+  },
+  {
+   "name": "stars",
+   "glyph": "stars",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/stars/materialiconsround/48dp/2x/round_stars_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "6c902951162d40f4fa97efad4e4a8d99cac9941558ec8daaff3a288dba0edab4"
+  },
+  {
+   "name": "stop",
+   "glyph": "stop",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/stop/materialiconsround/48dp/2x/round_stop_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "382d18aaafe2f98c08fc4485003401104404e7cc36cb2b4b612c1ee2aacf2e9c"
+  },
+  {
+   "name": "stop_circle",
+   "glyph": "stop_circle",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/stop_circle/materialiconsround/48dp/2x/round_stop_circle_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "01c7868d9a017b18c2e0e412c26f6a47f8f685099ec73c9a701ef45ea010c257"
+  },
+  {
+   "name": "table_chart",
+   "glyph": "table_chart",
+   "category": "editor",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/editor/table_chart/materialiconsround/48dp/2x/round_table_chart_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "de41dbd886d23bed10196aa8f7fdb17e0fb722c7c140265894cab29fb1a9259f"
+  },
+  {
+   "name": "thumb_up",
+   "glyph": "thumb_up",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/thumb_up/materialiconsround/48dp/2x/round_thumb_up_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "a03698b820434cde6897d3d2921b9625e68a59472bcc2351810d1be6be4243af"
+  },
+  {
+   "name": "touch_app",
+   "glyph": "touch_app",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/touch_app/materialiconsround/48dp/2x/round_touch_app_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "e7e72b1dac654679088934b449b3039b2efd04af0cdd8a33447fc0a7695d256f"
+  },
+  {
+   "name": "verified",
+   "glyph": "verified",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/verified/materialiconsround/48dp/2x/round_verified_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "41a1ddd72ac55c4216764491ac47b949c587b43db8b7c1c864df71d4dbc08c49"
+  },
+  {
+   "name": "visibility",
+   "glyph": "visibility",
+   "category": "action",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/action/visibility/materialiconsround/48dp/2x/round_visibility_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5a21743164a758c7e16860eddae557722f71c22e558ef46b4a94d03f05ae7d7e"
+  },
+  {
+   "name": "volume_off",
+   "glyph": "volume_off",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/volume_off/materialiconsround/48dp/2x/round_volume_off_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "f962e3a1ce78dc61f146d9e9c99b57098d254770431e712aceca7164ebb4fd40"
+  },
+  {
+   "name": "volume_up",
+   "glyph": "volume_up",
+   "category": "av",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/av/volume_up/materialiconsround/48dp/2x/round_volume_up_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "68ca88a73cf7f235b938cb446a90188bb69a384ecc0a11ecbd09cdd081935b63"
+  },
+  {
+   "name": "volunteer_activism",
+   "glyph": "volunteer_activism",
+   "category": "maps",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/maps/volunteer_activism/materialiconsround/48dp/2x/round_volunteer_activism_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "0bca1adc0553ed156e9fd44c50c9cb68659a96820a240b5af14d00921e501bab"
+  },
+  {
+   "name": "window",
+   "glyph": "window",
+   "category": "search",
+   "sourceUrl": "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/png/search/window/materialiconsround/48dp/2x/round_window_black_48dp.png",
+   "revision": "bd8cb85bd4bad964fe6918f79665bb40c3a8efef",
+   "originalSha256": "5abe87115061f01bbcd0c0f7b75dc810e84412c67caae0626f08cd244eff1ab8"
+  }
+ ]
+}

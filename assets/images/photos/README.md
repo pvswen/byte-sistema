@@ -1,7 +1,8 @@
 # Fotografias e capturas reais
 
-21 imagens de Wikimedia Commons, Unsplash e Pexels. Não foram usados SVGs, desenhos gerados por IA nem recriações das telas. Hardware usa fotos; Word inclui duas capturas reais para mostrar documento e formatação.
+As fotos vêm de Wikimedia Commons, Unsplash e Pexels: 10 de hardware e 11 de software. Não há SVGs, ilustrações geradas por IA nem recriações de telas.
 
-Fontes, autores, licenças e alterações: [créditos](credits.html), [hardware](hardware/sources.json), [software](software/sources.json). Arquivos WebP com fallback JPEG local. As imagens mantêm suas licenças originais, inclusive CC BY-SA nas respectivas versões derivadas.
+- `hardware/` e `software/`: fotografias originais otimizadas (WebP com fallback JPEG). Autor, licença, fonte e alterações estão em `sources.json` de cada pasta.
+- `topics/`: 30 recortes, um por tema, feitos a partir das fotos acima por `tools/make-topic-photos.js`, sem baixar nada novo. Cada recorte herda a licença da foto de origem e registra o retângulo em `topics/sources.json`.
 
-Reprodução: `node tools/import-hardware-photos.js`, `node tools/import-software-photos.js`, `node tools/update-photo-catalog.js`. Os importadores precisam de rede e Sharp; a aplicação funciona offline.
+Os créditos completos estão em `credits.html`, na raiz do projeto, que também abre pelos Ajustes. Para regenerar: `npm run photos` e `npm run assets` (Node + Sharp). A aplicação funciona offline.

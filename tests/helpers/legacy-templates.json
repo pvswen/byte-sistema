@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "about": "Textos-modelo da versão anterior do Byte, usados só nos testes para provar que o gerador reproduz o conteúdo antigo quando as correções estão desligadas.",
+  "casing": { "keepCapitalized": [] },
+  "stages": [
+    { "key": "conhecer", "name": "Conhecer", "focus": "" },
+    { "key": "praticar", "name": "Praticar", "focus": "" },
+    { "key": "revisar", "name": "Revisar", "focus": "" }
+  ],
+  "lessonSteps": [
+    { "title": "Veja a Imagem", "description": "Reconheça o objeto real", "tipTitle": "Pista para observar" },
+    { "title": "Entenda a Ideia", "description": "Para que serve", "tipTitle": "Para lembrar" },
+    { "title": "Como Usar", "description": "Ação prática e segura", "tipTitle": "Como praticar" }
+  ],
+  "lessons": {
+    "conhecer": [
+      { "text": "Vamos observar {nameLower} com calma. {meaning}. Um exemplo para reconhecer isso é {exampleLower}.", "tip": "Observe a imagem e procure {exampleLower}. Essa pista ajuda a ligar o desenho à ideia explicada." },
+      { "text": "Agora vamos ligar a ideia à prática. {meaning}. Pense em {exampleLower} e lembre-se: {safeLower}.", "tip": "Quando encontrar o tema, lembre-se de {safeLower}. Assim, você pode fazer uma escolha por vez." },
+      { "text": "Sua vez de praticar. {action}. Depois, confira o resultado. Para seguir com calma, lembre-se de {safeLower}.", "tip": "A ação sugerida é {actionLower}. Faça devagar e compare o resultado com o exemplo aprendido." }
+    ]
+  },
+  "questions": {
+    "meaning": {
+      "prompt": "Leia a explicação com atenção: o que é {name} e como podemos reconhecê-lo nesta atividade?",
+      "answer": "{meaning}. Essa explicação ajuda a identificar {nameLower} durante a atividade.",
+      "hint": "Pense na função principal de {nameLower}: {meaning}. A resposta certa deve explicar essa função, sem trocar o tema por outro."
+    },
+    "action": {
+      "prompt": "Pensando em {name}, qual ação descreve melhor o que devemos fazer, passo a passo?",
+      "answer": "{action}. Faça uma etapa por vez e observe o resultado.",
+      "hint": "Imagine a sequência com calma: {actionLower}. Procure a alternativa que descreve esses movimentos na mesma ordem."
+    },
+    "example": {
+      "prompt": "Qual exemplo apresenta uma pista clara para reconhecer {name} durante a atividade?",
+      "answer": "{example}. Use esse exemplo como uma pista para reconhecer o tema.",
+      "hint": "Use a pista visual: {exampleLower}. Escolha a alternativa que apresenta essa situação como um exemplo do tema."
+    },
+    "name": {
+      "prompt": "Observe o tema da atividade: qual nome devemos procurar para identificar esta parte do computador ou aplicativo?",
+      "answer": "{name}. Esse é o nome apresentado nesta atividade.",
+      "hint": "Compare os nomes das opções com a imagem e com o assunto da tela. Procure a alternativa que nomeia exatamente o item mostrado, sem confundir com outra parte."
+    },
+    "safe": {
+      "prompt": "Qual atitude torna o uso de {name} mais seguro, organizado e tranquilo para quem está aprendendo?",
+      "answer": "{safe}. Assim, você pode revisar antes de seguir.",
+      "hint": "Pense no cuidado durante a atividade: {safeLower}. Escolha a alternativa que orienta uma atitude tranquila antes de avançar."
+    }
+  },
+  "questionTypes": ["meaning", "action", "example", "name", "safe"]
+}

@@ -1,0 +1,1056 @@
+{
+  "version": 1,
+  "policy": "Recortes de fotografias reais já licenciadas no projeto, um por tema. Nenhuma imagem gerada por IA.",
+  "assets": [
+    {
+      "name": "click-finger",
+      "id": "click-finger",
+      "alt": "Dedo pressionando o botão de um mouse",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/hardware/hand-mouse.jpg",
+      "crop": {
+        "left": 230,
+        "top": 250,
+        "width": 420,
+        "height": 350
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Nenad Stojkovic",
+      "license": "CC-BY-2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hand_on_the_computer_mouse_-_50202556601.jpg",
+      "changes": "Recorte de 420×350 px da imagem local (hardware/hand-mouse.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/click-finger.webp",
+          "width": 420,
+          "height": 350,
+          "bytes": 12648,
+          "sha256": "b436d10338e5550a5f820ba89cff0a5769cc937185afe0ce2c866eee0960b5b0"
+        },
+        {
+          "file": "assets/images/photos/topics/click-finger.jpg",
+          "width": 420,
+          "height": 350,
+          "bytes": 19191,
+          "sha256": "8a5b4b7667e6e3e3893c64a27a6f929154caf59aab874fc176a5478108499a2e"
+        }
+      ]
+    },
+    {
+      "name": "power-button",
+      "id": "power-button",
+      "alt": "Botão de energia redondo na frente do gabinete do computador",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/hardware/desktop-computer.jpg",
+      "crop": {
+        "left": 18,
+        "top": 150,
+        "width": 255,
+        "height": 330
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Ente75",
+      "license": "LicenseRef-Public-Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dell_Desktop_Computer_in_school_classroom.jpg",
+      "changes": "Recorte de 255×330 px da imagem local (hardware/desktop-computer.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/power-button.webp",
+          "width": 255,
+          "height": 330,
+          "bytes": 8016,
+          "sha256": "5d54a0b22f667cad160adf2476e3ed865d2987dc928969f5639199e5e297a7c0"
+        },
+        {
+          "file": "assets/images/photos/topics/power-button.jpg",
+          "width": 255,
+          "height": 330,
+          "bytes": 11636,
+          "sha256": "a91ea4ddb154ca6b32282bdce2281c3f8f0c16c315a8a26a83fbbe632db8aada"
+        }
+      ]
+    },
+    {
+      "name": "desktop-icons",
+      "id": "desktop-icons",
+      "alt": "Ícones na Área de trabalho, cada um com o nome embaixo",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-laptop.jpg",
+      "crop": {
+        "left": 150,
+        "top": 62,
+        "width": 290,
+        "height": 185
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Ashley Pomeroy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:HP_Compaq_TC4400.jpg",
+      "changes": "Recorte de 290×185 px da imagem local (software/windows-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/desktop-icons.webp",
+          "width": 290,
+          "height": 185,
+          "bytes": 7860,
+          "sha256": "54f1fc1ff2f7b9cb7ff2b012c35e263b11e5aec9e9d542eda27baa6bce82a02c"
+        },
+        {
+          "file": "assets/images/photos/topics/desktop-icons.jpg",
+          "width": 290,
+          "height": 185,
+          "bytes": 10231,
+          "sha256": "cc50296c0c56f8be988633842d9bf97d28fbe86fb5770f75bf0b040187e24c01"
+        }
+      ]
+    },
+    {
+      "name": "wallpaper",
+      "id": "wallpaper",
+      "alt": "Papel de parede azul do Windows 11 no fundo da tela",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-desktop.jpg",
+      "crop": {
+        "left": 360,
+        "top": 120,
+        "width": 560,
+        "height": 380
+      },
+      "bank": "Unsplash",
+      "author": "Daniel Romero",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/hands-holding-a-modern-laptop-with-windows-11-MBm5AtVdiVY",
+      "changes": "Recorte de 560×380 px da imagem local (software/windows-desktop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/wallpaper.webp",
+          "width": 560,
+          "height": 380,
+          "bytes": 24128,
+          "sha256": "9801bd76b717bdfd530e57d267e345af4209d96bd938f85540a73d3130edc15f"
+        },
+        {
+          "file": "assets/images/photos/topics/wallpaper.jpg",
+          "width": 560,
+          "height": 380,
+          "bytes": 34415,
+          "sha256": "6dc15fd7001fd00f54c892668375f9a57474d7c6464d11e2b026b43ccbd7500c"
+        }
+      ]
+    },
+    {
+      "name": "taskbar",
+      "id": "taskbar",
+      "alt": "Barra de tarefas do Windows 11 na parte de baixo da tela",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-desktop.jpg",
+      "crop": {
+        "left": 320,
+        "top": 450,
+        "width": 660,
+        "height": 250
+      },
+      "bank": "Unsplash",
+      "author": "Daniel Romero",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/hands-holding-a-modern-laptop-with-windows-11-MBm5AtVdiVY",
+      "changes": "Recorte de 660×250 px da imagem local (software/windows-desktop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/taskbar.webp",
+          "width": 660,
+          "height": 250,
+          "bytes": 26826,
+          "sha256": "d6ea0a49c5bc8082433895aec519570fcd832eb7e89dc62deba6539bd41e4a90"
+        },
+        {
+          "file": "assets/images/photos/topics/taskbar.jpg",
+          "width": 660,
+          "height": 250,
+          "bytes": 33685,
+          "sha256": "b18fb42f8ec58ef783f0c7d8baa703791f7a51fc51a1bfcdff2e57c6265906ac"
+        }
+      ]
+    },
+    {
+      "name": "start-button",
+      "id": "start-button",
+      "alt": "Botão Iniciar, com o símbolo do Windows, no canto da barra de tarefas",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-desktop.jpg",
+      "crop": {
+        "left": 300,
+        "top": 560,
+        "width": 380,
+        "height": 150
+      },
+      "bank": "Unsplash",
+      "author": "Daniel Romero",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/hands-holding-a-modern-laptop-with-windows-11-MBm5AtVdiVY",
+      "changes": "Recorte de 380×150 px da imagem local (software/windows-desktop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/start-button.webp",
+          "width": 380,
+          "height": 150,
+          "bytes": 8682,
+          "sha256": "0ca6972865715f8a4c914a21fa07fc019dfe970091e957aa4e3ee0411376e9ac"
+        },
+        {
+          "file": "assets/images/photos/topics/start-button.jpg",
+          "width": 380,
+          "height": 150,
+          "bytes": 11398,
+          "sha256": "86a1625d52cd5f6b2bd2e434c642a4b65607e2d172061714eda68c80d218fc15"
+        }
+      ]
+    },
+    {
+      "name": "window-buttons",
+      "id": "window-buttons",
+      "alt": "Janela aberta com os botões de minimizar, maximizar e fechar no alto",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-windows.jpg",
+      "crop": {
+        "left": 890,
+        "top": 270,
+        "width": 370,
+        "height": 330
+      },
+      "bank": "Unsplash",
+      "author": "Will Ulmer",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/black-laptop-computer-turned-on-displaying-microsoft-word--R-mVjSc828",
+      "changes": "Recorte de 370×330 px da imagem local (software/windows-windows.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/window-buttons.webp",
+          "width": 370,
+          "height": 330,
+          "bytes": 28294,
+          "sha256": "869025213aa9e769f5cadd88ae615353ea952ca7014821a0d2bb7b07abf5e93d"
+        },
+        {
+          "file": "assets/images/photos/topics/window-buttons.jpg",
+          "width": 370,
+          "height": 330,
+          "bytes": 28846,
+          "sha256": "bddb22dca4cf86dd8748789a764c3923be54ce043283c6f299c7478ac528ae57"
+        }
+      ]
+    },
+    {
+      "name": "file-list",
+      "id": "file-list",
+      "alt": "Lista de arquivos com nome e tipo no Explorador de Arquivos",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/windows-windows.jpg",
+      "crop": {
+        "left": 895,
+        "top": 500,
+        "width": 350,
+        "height": 260
+      },
+      "bank": "Unsplash",
+      "author": "Will Ulmer",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "sourcePage": "https://unsplash.com/photos/black-laptop-computer-turned-on-displaying-microsoft-word--R-mVjSc828",
+      "changes": "Recorte de 350×260 px da imagem local (software/windows-windows.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/file-list.webp",
+          "width": 350,
+          "height": 260,
+          "bytes": 20516,
+          "sha256": "e28732a07c128f8fb0bf2629244738237837cccb691c706faba327db02251800"
+        },
+        {
+          "file": "assets/images/photos/topics/file-list.jpg",
+          "width": 350,
+          "height": 260,
+          "bytes": 20847,
+          "sha256": "68d431084b936d7a3847f2b8aabf7dc9ec766b4ce1d3f31955e58788ee4658c8"
+        }
+      ]
+    },
+    {
+      "name": "word-open",
+      "id": "word-open",
+      "alt": "Word aberto na tela, com a régua e o título do documento",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-document.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 677,
+        "height": 200
+      },
+      "bank": "Wikimedia Commons",
+      "author": "ManuelJünior7000; texto: colaboradores da Simple English Wikipedia; foto no documento: Pelle Wessman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Editing_in_Microsoft_Word.png",
+      "changes": "Recorte de 677×200 px da imagem local (software/word-document.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-open.webp",
+          "width": 677,
+          "height": 200,
+          "bytes": 16994,
+          "sha256": "b51f9f3e94f979f9bdb8d882a18d649c630435a2f9251572fd65187a90a8bbee"
+        },
+        {
+          "file": "assets/images/photos/topics/word-open.jpg",
+          "width": 677,
+          "height": 200,
+          "bytes": 24822,
+          "sha256": "d94888371ac14c166f1e0b1ae504502a8d6cca6f038b9009ac8afb2b523a5183"
+        }
+      ]
+    },
+    {
+      "name": "word-page",
+      "id": "word-page",
+      "alt": "Página branca do Word com parágrafos de texto",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-document.jpg",
+      "crop": {
+        "left": 50,
+        "top": 30,
+        "width": 580,
+        "height": 300
+      },
+      "bank": "Wikimedia Commons",
+      "author": "ManuelJünior7000; texto: colaboradores da Simple English Wikipedia; foto no documento: Pelle Wessman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Editing_in_Microsoft_Word.png",
+      "changes": "Recorte de 580×300 px da imagem local (software/word-document.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-page.webp",
+          "width": 580,
+          "height": 300,
+          "bytes": 26686,
+          "sha256": "dafd2501b33101f5a9efdcc31b1514e9addaaadb0282ba0d2a20301abb23b656"
+        },
+        {
+          "file": "assets/images/photos/topics/word-page.jpg",
+          "width": 580,
+          "height": 300,
+          "bytes": 36985,
+          "sha256": "b7821455fb47728055a20f40ea58e7c41cdfd3e748f9453d515189f65b33a413"
+        }
+      ]
+    },
+    {
+      "name": "word-cursor",
+      "id": "word-cursor",
+      "alt": "Começo do texto em uma página do Word, onde a próxima letra aparece",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-document.jpg",
+      "crop": {
+        "left": 120,
+        "top": 95,
+        "width": 430,
+        "height": 110
+      },
+      "bank": "Wikimedia Commons",
+      "author": "ManuelJünior7000; texto: colaboradores da Simple English Wikipedia; foto no documento: Pelle Wessman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Editing_in_Microsoft_Word.png",
+      "changes": "Recorte de 430×110 px da imagem local (software/word-document.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-cursor.webp",
+          "width": 430,
+          "height": 110,
+          "bytes": 15496,
+          "sha256": "f6b6da144f49236fa9f9a03975585904906300f7cda928213823109e9a6d0344"
+        },
+        {
+          "file": "assets/images/photos/topics/word-cursor.jpg",
+          "width": 430,
+          "height": 110,
+          "bytes": 17793,
+          "sha256": "d8d208aa2f10c7c0471a130e9134e7a6c1092e484ac5065e4f371e0e8765e466"
+        }
+      ]
+    },
+    {
+      "name": "backspace-key",
+      "id": "backspace-key",
+      "alt": "Tecla Backspace no canto de cima, à direita, do teclado",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-typing.jpg",
+      "crop": {
+        "left": 940,
+        "top": 470,
+        "width": 215,
+        "height": 140
+      },
+      "bank": "Pexels",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourcePage": "https://www.pexels.com/photo/hands-typing-on-a-laptop-6405641/",
+      "changes": "Recorte de 215×140 px da imagem local (software/word-typing.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/backspace-key.webp",
+          "width": 215,
+          "height": 140,
+          "bytes": 3734,
+          "sha256": "d3707bb77ce9542ccf8db152c569c357c4c5342ae75f2cdd663fac01fd7b2ba4"
+        },
+        {
+          "file": "assets/images/photos/topics/backspace-key.jpg",
+          "width": 215,
+          "height": 140,
+          "bytes": 5779,
+          "sha256": "348944106767c9f7f26d1416e7f44d88dd98b94937d15c832df31c7cb896e406"
+        }
+      ]
+    },
+    {
+      "name": "word-bold",
+      "id": "word-bold",
+      "alt": "Palavras em negrito, com letras mais fortes e grossas",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-formatting.jpg",
+      "crop": {
+        "left": 40,
+        "top": 125,
+        "width": 315,
+        "height": 70
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Dibbydib",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Examples_of_formatting.png",
+      "changes": "Recorte de 315×70 px da imagem local (software/word-formatting.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-bold.webp",
+          "width": 315,
+          "height": 70,
+          "bytes": 2774,
+          "sha256": "50dc4200fc66ee4d2f4860c78815be5b169f81f52bbf8a439dc7a5e0e908cfbf"
+        },
+        {
+          "file": "assets/images/photos/topics/word-bold.jpg",
+          "width": 315,
+          "height": 70,
+          "bytes": 4059,
+          "sha256": "8d2d1d7a4b22fab312053dc4816458b98549d322ee68cc5fd0713e3c645b2541"
+        }
+      ]
+    },
+    {
+      "name": "word-color",
+      "id": "word-color",
+      "alt": "Palavras escritas na cor vermelha",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-formatting.jpg",
+      "crop": {
+        "left": 385,
+        "top": 190,
+        "width": 285,
+        "height": 75
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Dibbydib",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Examples_of_formatting.png",
+      "changes": "Recorte de 285×75 px da imagem local (software/word-formatting.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-color.webp",
+          "width": 285,
+          "height": 75,
+          "bytes": 3028,
+          "sha256": "c2c8e08a1f23abb06d67cc1551e4a675675104156ecb7ee8b4fff0f39f8969cd"
+        },
+        {
+          "file": "assets/images/photos/topics/word-color.jpg",
+          "width": 285,
+          "height": 75,
+          "bytes": 4420,
+          "sha256": "4c16610596fc42d2c3d183d6d718fdf2717c720f50826459ca7c061a97cba2c6"
+        }
+      ]
+    },
+    {
+      "name": "word-size",
+      "id": "word-size",
+      "alt": "Letras grandes ao lado de letras pequenas",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/word-formatting.jpg",
+      "crop": {
+        "left": 40,
+        "top": 50,
+        "width": 680,
+        "height": 150
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Dibbydib",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Examples_of_formatting.png",
+      "changes": "Recorte de 680×150 px da imagem local (software/word-formatting.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/word-size.webp",
+          "width": 680,
+          "height": 150,
+          "bytes": 11900,
+          "sha256": "9a3e20a53b1487a15824153401a3331f9af12d01279281dfb55a6cf7acfc1a86"
+        },
+        {
+          "file": "assets/images/photos/topics/word-size.jpg",
+          "width": 680,
+          "height": 150,
+          "bytes": 15183,
+          "sha256": "e7cea236a3738937b869582c8351d31c5bed021c520abc61c8d3ada0670bdcdb"
+        }
+      ]
+    },
+    {
+      "name": "pp-two-slides",
+      "id": "pp-two-slides",
+      "alt": "Dois slides azuis de uma mesma apresentação, lado a lado",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/presentation-laptop.jpg",
+      "crop": {
+        "left": 60,
+        "top": 0,
+        "width": 800,
+        "height": 600
+      },
+      "bank": "Pexels",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourcePage": "https://www.pexels.com/photo/person-in-front-of-his-laptop-3184170/",
+      "changes": "Recorte de 800×600 px da imagem local (software/presentation-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/pp-two-slides.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 47636,
+          "sha256": "f9c22003ae06558f797de43bbb2c7293bd26d28f9dc9af4e6fc5ee17933c1f87"
+        },
+        {
+          "file": "assets/images/photos/topics/pp-two-slides.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 62978,
+          "sha256": "410733dd5944f6dde8335849a176d9a44cdb861f73a11521019ee540358f9536"
+        }
+      ]
+    },
+    {
+      "name": "pp-left-slide",
+      "id": "pp-left-slide",
+      "alt": "Slide com um título em cima e uma lista de tópicos abaixo",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/presentation-laptop.jpg",
+      "crop": {
+        "left": 70,
+        "top": 30,
+        "width": 420,
+        "height": 540
+      },
+      "bank": "Pexels",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourcePage": "https://www.pexels.com/photo/person-in-front-of-his-laptop-3184170/",
+      "changes": "Recorte de 420×540 px da imagem local (software/presentation-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/pp-left-slide.webp",
+          "width": 420,
+          "height": 540,
+          "bytes": 19846,
+          "sha256": "7bcc1927049973cb664245502277ef42a80d9097ab2e883971feb41efbd1d70b"
+        },
+        {
+          "file": "assets/images/photos/topics/pp-left-slide.jpg",
+          "width": 420,
+          "height": 540,
+          "bytes": 27681,
+          "sha256": "8ef842da83d3e44fad8a60ab10b6fad48eb8232b8faa3d592082cda7fdc5dffb"
+        }
+      ]
+    },
+    {
+      "name": "pp-text",
+      "id": "pp-text",
+      "alt": "Frases de texto dentro de um slide",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/presentation-laptop.jpg",
+      "crop": {
+        "left": 200,
+        "top": 170,
+        "width": 280,
+        "height": 240
+      },
+      "bank": "Pexels",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourcePage": "https://www.pexels.com/photo/person-in-front-of-his-laptop-3184170/",
+      "changes": "Recorte de 280×240 px da imagem local (software/presentation-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/pp-text.webp",
+          "width": 280,
+          "height": 240,
+          "bytes": 8918,
+          "sha256": "9aa79211115d9768d95f8c4439703710793a547a6434c82e13730a87036c065d"
+        },
+        {
+          "file": "assets/images/photos/topics/pp-text.jpg",
+          "width": 280,
+          "height": 240,
+          "bytes": 11412,
+          "sha256": "13ff307c167618bf5558dc4797dfd3f1b25f533a0e6a3ef59e8cedd6eb5b96c5"
+        }
+      ]
+    },
+    {
+      "name": "pp-right-slide",
+      "id": "pp-right-slide",
+      "alt": "Slide novo, ainda com pouco conteúdo: só um título",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/presentation-laptop.jpg",
+      "crop": {
+        "left": 430,
+        "top": 0,
+        "width": 430,
+        "height": 520
+      },
+      "bank": "Pexels",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "sourcePage": "https://www.pexels.com/photo/person-in-front-of-his-laptop-3184170/",
+      "changes": "Recorte de 430×520 px da imagem local (software/presentation-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/pp-right-slide.webp",
+          "width": 430,
+          "height": 520,
+          "bytes": 18950,
+          "sha256": "9c835929456ed5dfd207e1f5cd069ceafa9692cfd3bd42d287a84a5c75751c7f"
+        },
+        {
+          "file": "assets/images/photos/topics/pp-right-slide.jpg",
+          "width": 430,
+          "height": 520,
+          "bytes": 25580,
+          "sha256": "543130f89bad9f738c09320e8ec25f7257036131bb8a26def53864972445fa2f"
+        }
+      ]
+    },
+    {
+      "name": "pp-image-slide",
+      "id": "pp-image-slide",
+      "alt": "Slide com a imagem de uma cortina vermelha ao fundo",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/powerpoint-slides.jpg",
+      "crop": {
+        "left": 120,
+        "top": 10,
+        "width": 470,
+        "height": 465
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Gareth Saunders",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Slideshow.jpg",
+      "changes": "Recorte de 470×465 px da imagem local (software/powerpoint-slides.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/pp-image-slide.webp",
+          "width": 470,
+          "height": 465,
+          "bytes": 15314,
+          "sha256": "f3bf00c00613efe8d25275f92fa0ae064680cf234ac96a26bbc8223a9bf111f1"
+        },
+        {
+          "file": "assets/images/photos/topics/pp-image-slide.jpg",
+          "width": 470,
+          "height": 465,
+          "bytes": 25472,
+          "sha256": "af83e7cb4958eb9faf66724d33da1755b3ef4274e4cc144910630788b2e3b74a"
+        }
+      ]
+    },
+    {
+      "name": "arrow-keys",
+      "id": "arrow-keys",
+      "alt": "Teclas de seta do teclado, usadas para passar os slides",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/hardware/keyboard.jpg",
+      "crop": {
+        "left": 610,
+        "top": 478,
+        "width": 180,
+        "height": 100
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Samiknoov",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_Computer_keyboard.jpg",
+      "changes": "Recorte de 180×100 px da imagem local (hardware/keyboard.jpg), sem ampliação; brilho multiplicado por 1.8; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/arrow-keys.webp",
+          "width": 180,
+          "height": 100,
+          "bytes": 1934,
+          "sha256": "3cc70ef7af5ba00cf7449e4767c029cd5dec7e849ac8de2c04823382abff1d34"
+        },
+        {
+          "file": "assets/images/photos/topics/arrow-keys.jpg",
+          "width": 180,
+          "height": 100,
+          "bytes": 2861,
+          "sha256": "1f2b172beb44f6d2ba27a66d19fdfc1547b22b3d52e019c2ee923bd4eb2db036"
+        }
+      ]
+    },
+    {
+      "name": "excel-laptop",
+      "id": "excel-laptop",
+      "alt": "Notebook com o Excel aberto, mostrando uma tabela e um gráfico",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-laptop.jpg",
+      "crop": {
+        "left": 700,
+        "top": 2050,
+        "width": 1830,
+        "height": 1450
+      },
+      "bank": "Wikimedia Commons",
+      "author": "European Commission / Christophe Licoppe",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teleworking_-_P060782-39376.jpg",
+      "changes": "Recorte de 1830×1450 px da imagem local (software/excel-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-laptop.webp",
+          "width": 909,
+          "height": 720,
+          "bytes": 63156,
+          "sha256": "6400265f3a6e5521d82b2dd49f1f3fd0a25abc154112d2c08b6e49ac0ab3786f"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-laptop.jpg",
+          "width": 909,
+          "height": 720,
+          "bytes": 84510,
+          "sha256": "e5808cf397226635a35b76ac8bf38126ae5f1112e08b235f89c000e268045105"
+        }
+      ]
+    },
+    {
+      "name": "excel-cells",
+      "id": "excel-cells",
+      "alt": "Células da planilha, cada quadradinho com um dado",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 270,
+        "top": 200,
+        "width": 200,
+        "height": 150
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 200×150 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-cells.webp",
+          "width": 200,
+          "height": 150,
+          "bytes": 9024,
+          "sha256": "0defc88c273cac2b7357860cbe8189a34e81a495e5218a79b0aa98f85fea8ac3"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-cells.jpg",
+          "width": 200,
+          "height": 150,
+          "bytes": 9019,
+          "sha256": "9b8b26cd598cfe16662792d29eb8db815a2867c1019f05be7e9b3134f89dca6e"
+        }
+      ]
+    },
+    {
+      "name": "excel-rows",
+      "id": "excel-rows",
+      "alt": "Linhas numeradas da planilha: fileiras deitadas",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 160,
+        "top": 300,
+        "width": 300,
+        "height": 300
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 300×300 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-rows.webp",
+          "width": 300,
+          "height": 300,
+          "bytes": 22750,
+          "sha256": "4961677a14e204323513426b40de5fdbc5caaa061bd6572814262020e5b6269e"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-rows.jpg",
+          "width": 300,
+          "height": 300,
+          "bytes": 24156,
+          "sha256": "3f033a57714155f546044eb07f16feefaf4cc1c464aeaadac65595e622ca0730"
+        }
+      ]
+    },
+    {
+      "name": "excel-columns",
+      "id": "excel-columns",
+      "alt": "Títulos das colunas A, B, C e D no alto da planilha",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 150,
+        "top": 150,
+        "width": 330,
+        "height": 120
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 330×120 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-columns.webp",
+          "width": 330,
+          "height": 120,
+          "bytes": 9624,
+          "sha256": "06cb15e76ce682d4625877118e8686f86e822d0e2d215b31f90a03109ca0ddc5"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-columns.jpg",
+          "width": 330,
+          "height": 120,
+          "bytes": 9977,
+          "sha256": "80586addb8151cf3452821704e068cd1c25d7a0a37481eaa0901346c8db1cfdb"
+        }
+      ]
+    },
+    {
+      "name": "excel-data",
+      "id": "excel-data",
+      "alt": "Dados de vendas organizados nas células",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-laptop.jpg",
+      "crop": {
+        "left": 880,
+        "top": 2360,
+        "width": 460,
+        "height": 340
+      },
+      "bank": "Wikimedia Commons",
+      "author": "European Commission / Christophe Licoppe",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teleworking_-_P060782-39376.jpg",
+      "changes": "Recorte de 460×340 px da imagem local (software/excel-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-data.webp",
+          "width": 460,
+          "height": 340,
+          "bytes": 31080,
+          "sha256": "3396bd4285ee3fcbb3843ec4dd255191d2c251414be42a78112b2be8795d4f08"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-data.jpg",
+          "width": 460,
+          "height": 340,
+          "bytes": 35740,
+          "sha256": "5b819b387f29c044d9e7fd415464da202b61a22ce286f3ae80338eda75c83639"
+        }
+      ]
+    },
+    {
+      "name": "excel-numbers",
+      "id": "excel-numbers",
+      "alt": "Coluna com números digitados: 2, 20, 20, 4 e 81",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 270,
+        "top": 220,
+        "width": 130,
+        "height": 230
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 130×230 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-numbers.webp",
+          "width": 130,
+          "height": 230,
+          "bytes": 9212,
+          "sha256": "d4c1ad7f24b6281ff95f56240d8d1a6c8f66de0635a46bbb0d474ba689449fbc"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-numbers.jpg",
+          "width": 130,
+          "height": 230,
+          "bytes": 9492,
+          "sha256": "c1b11acb0778946720b3515bd543298d44694c31c7ae85ffc1eca0c81f34df14"
+        }
+      ]
+    },
+    {
+      "name": "excel-table",
+      "id": "excel-table",
+      "alt": "Tabela do Excel com linhas e colunas organizadas",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-laptop.jpg",
+      "crop": {
+        "left": 800,
+        "top": 2110,
+        "width": 1650,
+        "height": 840
+      },
+      "bank": "Wikimedia Commons",
+      "author": "European Commission / Christophe Licoppe",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teleworking_-_P060782-39376.jpg",
+      "changes": "Recorte de 1650×840 px da imagem local (software/excel-laptop.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-table.webp",
+          "width": 960,
+          "height": 489,
+          "bytes": 59906,
+          "sha256": "23578774dc5733f619e987db18cd46e239125073b095642992cdde947f779706"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-table.jpg",
+          "width": 960,
+          "height": 489,
+          "bytes": 75861,
+          "sha256": "b0fc65fb0db2d9749403c6d26d0530ca3fae5e8ecc8427882eeed0644ea1035e"
+        }
+      ]
+    },
+    {
+      "name": "excel-select",
+      "id": "excel-select",
+      "alt": "Caixa de nome mostrando a célula escolhida e a linha 13 destacada",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 150,
+        "top": 135,
+        "width": 230,
+        "height": 320
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 230×320 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-select.webp",
+          "width": 230,
+          "height": 320,
+          "bytes": 16762,
+          "sha256": "6100d152a41462cc20176ab702620f62ec03ce7b6ff80116cd591151b84fe2d2"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-select.jpg",
+          "width": 230,
+          "height": 320,
+          "bytes": 17856,
+          "sha256": "4570989ae44adf1572324cfb838ef788a60f0c204d2d9d90e52ab4a169ed726e"
+        }
+      ]
+    },
+    {
+      "name": "excel-sum",
+      "id": "excel-sum",
+      "alt": "Linha TOTAL com a soma dos valores da coluna",
+      "kind": "crop",
+      "derivedFrom": "assets/images/photos/software/excel-spreadsheet.jpg",
+      "crop": {
+        "left": 290,
+        "top": 580,
+        "width": 200,
+        "height": 240
+      },
+      "bank": "Wikimedia Commons",
+      "author": "Texas State Library and Archives Commission",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Closeup_of_Excel_Spreadsheet_template_to_track_printouts_(29911005444).jpg",
+      "changes": "Recorte de 200×240 px da imagem local (software/excel-spreadsheet.jpg), sem ampliação; codificado em WebP e JPEG.",
+      "outputs": [
+        {
+          "file": "assets/images/photos/topics/excel-sum.webp",
+          "width": 200,
+          "height": 240,
+          "bytes": 15760,
+          "sha256": "6795d5a3512ccb1e2ca919368f6af86d58f385576e68bce44d9ca3c96e720f8a"
+        },
+        {
+          "file": "assets/images/photos/topics/excel-sum.jpg",
+          "width": 200,
+          "height": 240,
+          "bytes": 15520,
+          "sha256": "607fa1f7034e47bf92ce4d438139cdcba0a0791a8d8a94cb3fb90f2019dc6586"
+        }
+      ]
+    }
+  ]
+}

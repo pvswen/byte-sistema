@@ -1,0 +1,74 @@
+/* Ordem das camadas: o que vem depois vence, sem !important. */
+@layer tokens, base, components, screens, utilities;
+
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer tokens {
+  :root {
+    /* "Quarto silencioso": base fria, um acento índigo para a próxima ação; verde só no Byte e no progresso. */
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --surface-2: #e9edf4;
+    --ink: #1d2639;
+    --ink-2: #4b566c;
+    --line: #dfe4ee;
+    --line-strong: #7d879c;
+    --primary: #3346a8;
+    --primary-hover: #283a8f;
+    --primary-soft: #e4e8f8;
+    --on-primary: #ffffff;
+    --ok: #1f6b4f;
+    --ok-soft: #e1f2ea;
+    --hint: #7a5600;
+    --hint-soft: #fbf0d2;
+    --retry: #9a3f2c;
+    --retry-soft: #fbe6df;
+    --error: #a3332b;
+    --byte-body: #2fbf8f;
+    --byte-dark: #1f8a68;
+    --byte-screen: #173a3a;
+    --byte-eye: #ffffff;
+    --byte-blush: #7ee2bd;
+
+    --font: "Atkinson Next", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    --text-small: 16px;
+    --text-label: 17px;
+    --text-body: clamp(18px, 1.05rem + 0.15vw, 20px);
+    --text-title: clamp(22px, 1.1rem + 0.8vw, 30px);
+    --text-display: clamp(28px, 1.3rem + 1.6vw, 40px);
+    --leading: 1.45;
+
+    --r-card: 20px;
+    --r-field: 14px;
+    --r-cell: 8px;
+    --control: 48px;
+    --gap: clamp(8px, 1.6vh, 18px);
+    --pad: clamp(12px, 2.2vh, 28px);
+    --rail-w: 108px;
+    --nav-h: 72px;
+    --motion: 160ms;
+
+    /* Mascote sempre 1:1; mínimo 72 px. */
+    --byte-hero: clamp(120px, 14vw, 176px);
+    --byte-mid: clamp(96px, min(9vw, 16vh), 120px);
+    --byte-small: clamp(72px, 7vw, 96px);
+  }
+
+  /* Modo calmo: acento e Byte mais suaves. */
+  body[data-calm="1"] {
+    --primary: #46538f;
+    --primary-hover: #3a467a;
+    --byte-body: #6fb39c;
+    --byte-blush: #a9d8c5;
+  }
+
+  body[data-density="low"] {
+    --gap: clamp(12px, 2.2vh, 24px);
+    --pad: clamp(16px, 2.8vh, 34px);
+  }
+}
