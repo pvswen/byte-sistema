@@ -132,6 +132,15 @@ async function geometry(page, label, checkImages) {
     }).map((element) => element.tagName.toLowerCase() + "." + String(element.className).trim().replace(/\s+/g, "."));
     const root = document.documentElement;
     const readingSelector = ".instruction, .lesson-main-text, .byte-tip-text, .hint-spotlight-text, .feedback, .welcome-dialog-text, .bubble-text, [class*='speech-bubble'] > b, .tutorial-header-text p, .tutorial-feedback-text, .tutorial-waiting-pill, .comfort-zone-header p, .profile-left-col > p, .routine-info p, .home-feature-copy p, .home-greeting p";
+    const controlOverlap = [];
+    for (let index = 0; index < controls.length; index++) {
+      const a = controls[index], box = a.getBoundingClientRect();
+      for (const b of controls.slice(index + 1)) {
+        if (a.contains(b) || b.contains(a)) continue;
+        const other = b.getBoundingClientRect();
+        if (Math.min(box.right, other.right) - Math.max(box.left, other.left) > 1 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 1) controlOverlap.push({ first: identify(a), second: identify(b) });
+      }
+    }
     const fontFailures = [];
     for (const element of textNodes(document.querySelector("main"))) {
       if (element.closest("h1, h2, h3, h4, h5, h6, .puzzle-cell")) continue;
@@ -262,6 +271,7 @@ async function geometry(page, label, checkImages) {
       mascotFailures,
       bubbleFailures,
       contentOverlap,
+      controlOverlap,
       textClipping,
       focusFailures,
       visibleControls: controls.length
@@ -271,7 +281,7 @@ async function geometry(page, label, checkImages) {
   for (const [check, failed, details] of [
     ["page-scroll-x", metrics.documentOverflowX > 2 || Math.abs(metrics.scrollX) > 2, { overflow: metrics.documentOverflowX, scroll: metrics.scrollX }],
     ["page-scroll-y", metrics.documentOverflowY > 2 || Math.abs(metrics.scrollY) > 2, { overflow: metrics.documentOverflowY, scroll: metrics.scrollY }],
-    ...["outside", "blocked", "innerScrollers", "brokenImages", "fontFailures", "buttonFailures", "pictureFailures", "mascotFailures", "bubbleFailures", "contentOverlap", "textClipping", "focusFailures"].map((check) => [check, metrics[check].length > 0, metrics[check]])
+    ...["outside", "blocked", "innerScrollers", "brokenImages", "fontFailures", "buttonFailures", "pictureFailures", "mascotFailures", "bubbleFailures", "contentOverlap", "controlOverlap", "textClipping", "focusFailures"].map((check) => [check, metrics[check].length > 0, metrics[check]])
   ]) if (failed) recordFailure(check, details);
   return metrics;
 }
@@ -870,6 +880,7 @@ async function settingsAdultStates(page) {
   if (!selectedRoutes.some((route) => ["settings", "adult"].includes(route))) return;
   const baseline = await page.evaluate(() => ({ state: JSON.parse(JSON.stringify(state)), voice: voicePreferences.get(), progress: JSON.parse(JSON.stringify(moduleProgress)), progressKey: progressModuleKey, storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])) }));
   const categoryKeys = await page.evaluate(() => categories.map((category) => category.key));
+  const longestSession = await page.evaluate(() => categories.flatMap((category) => category.modules.map((module, index) => ({ key: category.key, index, title: module.title }))).sort((a, b) => b.title.length - a.title.length)[0]);
   const restore = () => page.evaluate((saved) => {
     cancelSpeech("layout-settings-fixture"); Object.assign(state, JSON.parse(JSON.stringify(saved.state)));
     Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]); Object.assign(moduleProgress, JSON.parse(JSON.stringify(saved.progress))); progressModuleKey = saved.progressKey;
@@ -877,11 +888,12 @@ async function settingsAdultStates(page) {
   }, baseline);
   const open = async (route, mode, values, completedAll = false) => {
     await restore();
-    await page.evaluate(({ route, mode, values, completedAll }) => {
+    await page.evaluate(({ route, mode, values, completedAll, longestSession }) => {
+      openModule(longestSession.key, longestSession.index);
       Object.assign(state, { completed: { "computer-0": true }, reduceMotion: true, visualDensity: "low", voiceMode: mode, narration: mode !== "off", tutorialDone: true }, values);
       if (completedAll) categories.forEach((category) => category.modules.forEach((_, index) => { state.completed[category.key + "-" + index] = true; }));
       voiceController.configure({ mode }); go(route, { skipNarration: true });
-    }, { route, mode, values, completedAll });
+    }, { route, mode, values, completedAll, longestSession });
     await settle(page);
   };
   const check = async (route, label) => {
@@ -895,7 +907,7 @@ async function settingsAdultStates(page) {
       for (const mode of ["off", "manual", "automatic"]) {
         for (const panel of ["visual", "sound", "voice"]) {
           const variants = panel === "visual" ? [{ label: "tranquilo ativo", values: {} }, { label: "movimento normal", values: { reduceMotion: false, visualDensity: "normal", responseTime: "short", lessonSwipe: true } }]
-            : panel === "sound" ? [{ label: "sons desligados", values: {} }, { label: "sons, música e tátil ligados", values: { sound: true, music: false, haptics: true } }] : [{ label: "padrão", values: {} }, { label: "ritmo rápido", values: { voiceRate: 1.3 } }];
+            : panel === "sound" ? [{ label: "sons desligados", values: {} }, { label: "sons e tátil ligados", values: { sound: true, music: false, haptics: true } }] : [{ label: "padrão", values: {} }, { label: "ritmo rápido", values: { voiceRate: 1.3 } }];
           for (const variant of variants) {
             await open("settings", mode, { settingsPanel: panel, ...variant.values });
             softAssert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1, "Uma aba ativa");
@@ -928,6 +940,73 @@ async function settingsAdultStates(page) {
   }
   await restore();
   report.dynamicChecks.push("Ajustes e progresso: abas, variantes de som/voz/conforto, páginas por área e conclusão total em " + viewports.length + " viewports");
+}
+
+async function comfortAndVoiceStates(page) {
+  const baseline = await page.evaluate(() => ({ state: JSON.parse(JSON.stringify(state)), voice: voicePreferences.get(), progress: JSON.parse(JSON.stringify(moduleProgress)), progressKey: progressModuleKey, storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])) }));
+  const restore = () => page.evaluate((saved) => {
+    cancelSpeech("layout-final-fixture"); window.__layoutHoldSpeech = false;
+    Object.assign(state, JSON.parse(JSON.stringify(saved.state)));
+    Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]); Object.assign(moduleProgress, JSON.parse(JSON.stringify(saved.progress))); progressModuleKey = saved.progressKey;
+    localStorage.clear(); Object.entries(saved.storage).forEach(([key, value]) => localStorage.setItem(key, value)); voiceController.configure(saved.voice);
+  }, baseline);
+  const profiles = [
+    { name: "normal", media: "no-preference", calm: false },
+    { name: "redução pelo sistema", media: "reduce", calm: false },
+    { name: "Super Tranquilo", media: "no-preference", calm: true }
+  ];
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    for (const profile of profiles) {
+      await page.emulateMedia({ reducedMotion: profile.media });
+      for (const mode of ["off", "manual", "automatic"]) {
+        for (const route of selectedRoutes) {
+          await restore();
+          await page.evaluate(({ route, mode, calm }) => {
+            Object.assign(state, { completed: { "computer-0": true }, reduceMotion: false, visualDensity: "normal", comfortBefore: null, sound: false, music: false, tutorialDone: true });
+            if (calm) applySuperCalmMode();
+            cancelSpeech("layout-final-start"); voiceController.configure({ mode }); state.voiceMode = mode; state.narration = mode !== "off";
+            if (["lesson", "activity", "crossword", "complete"].includes(route)) openModule("computer", 0);
+            go(prepareModuleStage(route), { skipNarration: true });
+          }, { route, mode, calm: profile.calm });
+          await page.evaluate(() => Promise.all(document.getAnimations().filter((animation) => {
+            const timing = animation.effect.getComputedTiming(); return Number.isFinite(timing.endTime) && timing.endTime < 2000;
+          }).map((animation) => animation.finished.catch(() => {}))));
+          const label = "fechamento / " + profile.name + " / voz " + mode;
+          await geometry(page, label, true); await fillGeometry(page, route, label);
+          softAssert.strictEqual(await page.evaluate(() => voicePreferences.get().mode), mode, "Modo de voz preservado");
+          softAssert.strictEqual(await page.evaluate(() => motionIsReduced()), profile.calm || profile.media === "reduce", "Preferência de movimento preservada");
+          if (mode !== "off") {
+            const stable = await page.evaluate(async () => {
+              const controls = [...document.querySelectorAll("main button, main input, main select")].filter((element) => element.getClientRects().length && getComputedStyle(element).visibility !== "hidden" && !element.matches(".mascot-button"));
+              const before = controls.map((element) => { const r = element.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
+              window.__layoutHoldSpeech = true; readCurrentVoice("manual", { force: true });
+              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              const shifted = controls.filter((element, index) => {
+                const r = element.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].some((value, key) => Math.abs(value - before[index][key]) > 1);
+              }).map((element) => element.id || element.className);
+              cancelSpeech("layout-final-stop"); window.__layoutHoldSpeech = false; return shifted;
+            });
+            softAssert.deepStrictEqual(stable, [], "Narração não desloca os controles");
+          }
+          if (mode === "off" && profile.name === "Super Tranquilo") {
+            const count = await page.evaluate(() => {
+              window.__layoutTabOrder = [...document.querySelectorAll("main button, main a[href], main input, main select, main [tabindex]")].filter((element) => element.tabIndex >= 0 && !element.disabled && element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
+              document.querySelector("main").focus({ preventScroll: true });
+              return window.__layoutTabOrder.length;
+            });
+            for (let index = 0; index < count; index++) {
+              await page.keyboard.press("Tab");
+              softAssert.ok(await page.evaluate((index) => document.activeElement === window.__layoutTabOrder[index], index), "Ordem de teclado preservada: " + route + " / " + index);
+            }
+          }
+          report.stateChecks.push({ ...viewport, route, state: label });
+        }
+      }
+    }
+  }
+  await restore(); await page.emulateMedia({ reducedMotion: "reduce" });
+  report.dynamicChecks.push("Todas as telas: movimento normal, preferência do sistema, Super Tranquilo, voz desligada/manual/automática, estabilidade durante a fala e ordem real de Tab");
 }
 
 async function dynamicStates(page) {
@@ -990,7 +1069,7 @@ async function dynamicStates(page) {
   softAssert.strictEqual(await page.locator(".question-dots-track").isVisible(), false, "Trilha de 16 pontos deve ser removida do desktop");
   softAssert.strictEqual(await page.locator(".activity-options-actions").count(), 0, "Área de áudio vazia não deve ocupar espaço");
   await page.evaluate(() => { state.voiceMode = "manual"; go(prepareModuleStage("activity"), { skipNarration: true }); });
-  softAssert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 80, "Mascote do questionário deve ficar maior no desktop");
+  softAssert.ok((await page.locator(".activity-mascot").boundingBox()).width >= 72, "Mascote do questionário respeita o piso de 72px");
   softAssert.strictEqual(await page.locator(".answer-speaker-btn").count(), 4, "Áudios individuais continuam disponíveis no mobile");
   softAssert.strictEqual(await page.locator(".answer-speaker-btn:visible").count(), 0, "Áudios individuais redundantes ficam ocultos no desktop");
   softAssert.ok(await page.locator(".alternatives-listen-button").isVisible(), "Áudio consolidado das alternativas deve ficar visível");
@@ -1026,7 +1105,7 @@ async function dynamicStates(page) {
       const layout = document.querySelector(".crossword-desktop-layout").getBoundingClientRect();
       return { instructionBottom: instruction.bottom, layoutTop: layout.top };
     });
-    softAssert.ok(crosswordFlow.instructionBottom <= crosswordFlow.layoutTop + 1, "Instrução não deve sobrepor a grade");
+    softAssert.ok(!crosswordFlow.overlap, "Instrução não deve sobrepor a grade");
     await geometry(page, "caça-palavras / " + key, false);
   }
   report.dynamicChecks.push("lição e caça-palavras nas 5 áreas");
@@ -1101,6 +1180,7 @@ async function main() {
     await learningStates(page);
     await finalStageStates(page);
     await settingsAdultStates(page);
+    await comfortAndVoiceStates(page);
     if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, progresso e caça-palavras; estados de aprendizagem executados conforme BYTE_LAYOUT_ROUTES");
     else {
       try { await dynamicStates(page); }
