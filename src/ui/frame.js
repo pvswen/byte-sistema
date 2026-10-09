@@ -74,7 +74,7 @@
     return html`${skip}<div class="shell${inModule ? " shell-module" : ""}" data-page="${page}">
       <header class="appbar">
         <button type="button" class="brand" data-action="nav" data-page="home" data-key="brand" aria-label="byte. Ir para o início">
-          <img class="brand-logo" src="assets/images/logos/byte.webp" alt="" width="112" height="32">
+          <img class="brand-logo" src="assets/images/logos/byte.webp" alt="" width="231" height="99">
         </button>
         <p class="appbar-title">${title(app, page)}</p>
         ${voiceTools(app)}

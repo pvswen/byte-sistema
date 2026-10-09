@@ -39,20 +39,20 @@
   },
   {
    "file": "assets/fonts/OFL.txt",
-   "bytes": 4431,
-   "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+   "bytes": 4524,
+   "sha256": "b5b7a8bc1e0e92be9b64abd8abd92659488733aa5be8d982bc872c36dac73f08",
    "kind": "document"
   },
   {
    "file": "assets/fonts/sources.json",
-   "bytes": 735,
-   "sha256": "e597918b130f5c8e2290b1e95206b2e23069cb548737f7dc4567628b2ae1b8ee",
+   "bytes": 749,
+   "sha256": "857b55954a02cbbc9b74baa1184d5d0106fd6754c08fd7b5796edd71854c83a1",
    "kind": "document"
   },
   {
    "file": "assets/images/icons/ATTRIBUTION.md",
-   "bytes": 929,
-   "sha256": "13695ffa8048d8df5d0e10e2fe5bc11aaaaaa9cd8398d5a5da660c8cec5b0ea8",
+   "bytes": 938,
+   "sha256": "0858ce9767b4b9f652751b51aa3ec1ce0d1dfc9acd3e706773f3f9dab9bb41e2",
    "kind": "document"
   },
   {
@@ -2225,8 +2225,8 @@
   },
   {
    "file": "assets/images/icons/sources.json",
-   "bytes": 39915,
-   "sha256": "8e026fab00ab30780a5c9a9d33fabf4ae69984133f208d92f9ed9d9da03f830f",
+   "bytes": 40662,
+   "sha256": "77bfcbf9e944e6d4646aa43cbee5b9f6d40924575b348b6681cd32b0fdddebc0",
    "kind": "document"
   },
   {
@@ -2651,16 +2651,16 @@
   },
   {
    "file": "assets/images/logos/README.md",
-   "bytes": 966,
-   "sha256": "b7095819636b44a7e8f82b8ac14e45278084b7f1543310f9a72973de82431e96",
+   "bytes": 1441,
+   "sha256": "921b9e7554b4ce97eca69c24854652533ba9fb94224dee19ad16a94adcc5f91a",
    "kind": "document"
   },
   {
    "file": "assets/images/logos/byte.png",
-   "bytes": 4607,
-   "sha256": "056e27f48ad9378bca0fb8b7021302b7a3566a9ada5c5e7b26cfa834d0e83f97",
-   "width": 560,
-   "height": 160,
+   "bytes": 3763,
+   "sha256": "1c8bb553c15387eea24bfe52fb29dac1695df2522e69a7c914801767d62eb2db",
+   "width": 231,
+   "height": 99,
    "format": "png",
    "kind": "brand",
    "source": "Projeto Byte",
@@ -2669,10 +2669,10 @@
   },
   {
    "file": "assets/images/logos/byte.webp",
-   "bytes": 2488,
-   "sha256": "a5e831489fff6945b7ef45350033ef3ea029d0393bc7dd6a4ac5ab415e7ceac2",
-   "width": 560,
-   "height": 160,
+   "bytes": 2438,
+   "sha256": "2548656d3c6aaf75166963eec64142251b93b66f57bbffd52c88e92688cabb32",
+   "width": 231,
+   "height": 99,
    "format": "webp",
    "kind": "brand",
    "source": "Projeto Byte",
@@ -2753,10 +2753,10 @@
   },
   {
    "file": "assets/images/logos/windows-11.png",
-   "bytes": 3757,
-   "sha256": "fe04ab3a2dd12409c6b728f34aa3e17f5dc7849c43be2d2117590b2c7a8e861e",
-   "width": 360,
-   "height": 66,
+   "bytes": 1088,
+   "sha256": "de0604dac93ba0eda9047dd318446aee1fdcfee6106111d9e9a0af989cf54b50",
+   "width": 256,
+   "height": 256,
    "format": "png",
    "kind": "trademark",
    "source": "Wikimedia Commons (ver assets/images/logos/README.md)",
@@ -2765,10 +2765,10 @@
   },
   {
    "file": "assets/images/logos/windows-11.webp",
-   "bytes": 2548,
-   "sha256": "a3b615f614a97bd8deddf9eef1d11f5a5498ef057563478b65396389bf3bbee6",
-   "width": 360,
-   "height": 66,
+   "bytes": 98,
+   "sha256": "c3846dea8a07fcedbb774f693cb0dadc857a5eed7b4beab71eb931bb9bba071f",
+   "width": 256,
+   "height": 256,
    "format": "webp",
    "kind": "trademark",
    "source": "Wikimedia Commons (ver assets/images/logos/README.md)",
@@ -2801,8 +2801,8 @@
   },
   {
    "file": "assets/images/photos/README.md",
-   "bytes": 785,
-   "sha256": "1fe2f04bb706aa7414db85202369224a6c4c574daa7fee8414bc3eff91ef3076",
+   "bytes": 793,
+   "sha256": "adfe20684324b78a8a668504fc415b7d6d6dca172d32f90cf65029ed0334559e",
    "kind": "document"
   },
   {
@@ -3949,8 +3949,8 @@
   },
   {
    "file": "assets/images/photos/topics/sources.json",
-   "bytes": 38724,
-   "sha256": "3217fced6fc641d4b2419a0328259a064f96852d1336e41e33a7d66d75814ee4",
+   "bytes": 39780,
+   "sha256": "6310b084b31c152ac6db6de1e5027633db8c534b72146608e225253113646405",
    "kind": "document"
   },
   {
