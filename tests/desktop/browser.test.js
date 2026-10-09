@@ -333,15 +333,16 @@ async function fillGeometry(page, route, label) {
       settings: [".settings-comfort-hero", ".settings-card-visual", "#settings-panel"]
     };
     const pair = pairedColumns[currentRoute];
-    if (pair) {
+    if (pair && pair.every((selector) => document.querySelector(selector))) {
       const flattened = pair.slice(0, 2).some((selector) => getComputedStyle(document.querySelector(selector)).display === "contents");
-      const parent = flattened ? ".question-card" : pair[2];
-      checks.push(compare(pair[0], parent, flattened ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened));
-      checks.push(compare(pair[1], parent, flattened ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened));
+      const parent = flattened && currentRoute === "activity" ? ".question-card" : pair[2];
+      const stacked = currentRoute === "settings";
+      checks.push(compare(pair[0], parent, flattened || stacked ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened && !stacked));
+      checks.push(compare(pair[1], parent, flattened || stacked ? ["left", "top", "right", "bottom"] : ["top", "bottom"], 2, !flattened && !stacked));
     }
     if (currentRoute === "adult") {
-      checks.push(compare(".progress-categories-col", ".progress-desktop-body", ["left", "top", "bottom"], 2));
-      checks.push(compare(".progress-resume-col", ".progress-desktop-body", ["right", "top", "bottom"], 2));
+      checks.push(compare(".progress-categories-col", ".progress-dashboard", ["left", "top", "right", "bottom"], 2, false));
+      checks.push(compare(".progress-resume-col", ".progress-dashboard", ["left", "top", "right", "bottom"], 2, false));
     }
     return checks;
   }, route);
@@ -865,6 +866,70 @@ async function finalStageStates(page) {
   report.dynamicChecks.push("Caça-palavras e conclusão: maiores palavras/títulos, dica, Byte, teclado, nova rodada e conclusão real em " + viewports.length + " viewports");
 }
 
+async function settingsAdultStates(page) {
+  if (!selectedRoutes.some((route) => ["settings", "adult"].includes(route))) return;
+  const baseline = await page.evaluate(() => ({ state: JSON.parse(JSON.stringify(state)), voice: voicePreferences.get(), progress: JSON.parse(JSON.stringify(moduleProgress)), progressKey: progressModuleKey, storage: Object.fromEntries(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])) }));
+  const categoryKeys = await page.evaluate(() => categories.map((category) => category.key));
+  const restore = () => page.evaluate((saved) => {
+    cancelSpeech("layout-settings-fixture"); Object.assign(state, JSON.parse(JSON.stringify(saved.state)));
+    Object.keys(moduleProgress).forEach((key) => delete moduleProgress[key]); Object.assign(moduleProgress, JSON.parse(JSON.stringify(saved.progress))); progressModuleKey = saved.progressKey;
+    localStorage.clear(); Object.entries(saved.storage).forEach(([key, value]) => localStorage.setItem(key, value)); voiceController.configure(saved.voice);
+  }, baseline);
+  const open = async (route, mode, values, completedAll = false) => {
+    await restore();
+    await page.evaluate(({ route, mode, values, completedAll }) => {
+      Object.assign(state, { completed: { "computer-0": true }, reduceMotion: true, visualDensity: "low", voiceMode: mode, narration: mode !== "off", tutorialDone: true }, values);
+      if (completedAll) categories.forEach((category) => category.modules.forEach((_, index) => { state.completed[category.key + "-" + index] = true; }));
+      voiceController.configure({ mode }); go(route, { skipNarration: true });
+    }, { route, mode, values, completedAll });
+    await settle(page);
+  };
+  const check = async (route, label) => {
+    currentCase = { ...page.viewportSize(), route, state: label };
+    await geometry(page, label, true); await fillGeometry(page, route, label);
+    report.stateChecks.push({ ...page.viewportSize(), route, state: label });
+  };
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    if (selectedRoutes.includes("settings")) {
+      for (const mode of ["off", "manual", "automatic"]) {
+        for (const panel of ["visual", "sound", "voice"]) {
+          const variants = panel === "visual" ? [{ label: "tranquilo ativo", values: {} }, { label: "movimento normal", values: { reduceMotion: false, visualDensity: "normal", responseTime: "short", lessonSwipe: true } }]
+            : panel === "sound" ? [{ label: "sons desligados", values: {} }, { label: "sons, música e tátil ligados", values: { sound: true, music: false, haptics: true } }] : [{ label: "padrão", values: {} }, { label: "ritmo rápido", values: { voiceRate: 1.3 } }];
+          for (const variant of variants) {
+            await open("settings", mode, { settingsPanel: panel, ...variant.values });
+            softAssert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1, "Uma aba ativa");
+            softAssert.strictEqual(await page.locator("#settings-panel").getAttribute("aria-labelledby"), "settings-tab-" + panel, "Painel ligado à aba");
+            await check("settings", panel + " / " + variant.label + " / voz " + mode);
+          }
+        }
+      }
+      await open("settings", "manual", { settingsPanel: "voice" });
+      for (const key of ["ArrowRight", "Home", "End"]) {
+        await page.locator(".settings-tab[aria-selected=true]").press(key);
+        await settle(page);
+        softAssert.strictEqual(await page.locator(".settings-tab[aria-selected=true]").count(), 1, "Abas respondem a " + key);
+      }
+    }
+    if (selectedRoutes.includes("adult")) {
+      for (const mode of ["off", "manual"]) {
+        for (const key of categoryKeys) {
+          const pages = await page.evaluate((value) => Math.ceil(categories.find((category) => category.key === value).modules.length / 6), key);
+          for (const index of Array.from({ length: pages }, (_, index) => index)) {
+            await open("adult", mode, { progressCategory: key, progressPage: index });
+            softAssert.ok(await page.locator(".progress-page-card").count() <= 6, "No máximo seis fases por página");
+            await check("adult", key + " / página " + (index + 1) + " / voz " + mode);
+          }
+        }
+        await open("adult", mode, { progressCategory: categoryKeys[0], progressPage: 0 }, true);
+        await check("adult", "todos os módulos concluídos / voz " + mode);
+      }
+    }
+  }
+  await restore();
+  report.dynamicChecks.push("Ajustes e progresso: abas, variantes de som/voz/conforto, páginas por área e conclusão total em " + viewports.length + " viewports");
+}
+
 async function dynamicStates(page) {
   await page.setViewportSize({ width: 1200, height: 768 });
 
@@ -1035,6 +1100,7 @@ async function main() {
     await onboardingStates(page);
     await learningStates(page);
     await finalStageStates(page);
+    await settingsAdultStates(page);
     if (process.env.BYTE_LAYOUT_ROUTES) report.dynamicChecks.push("Estados antigos fora do escopo omitidos: ajustes, progresso e caça-palavras; estados de aprendizagem executados conforme BYTE_LAYOUT_ROUTES");
     else {
       try { await dynamicStates(page); }

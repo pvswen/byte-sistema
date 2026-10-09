@@ -3962,36 +3962,36 @@
   }
 
   /* Module progress stays below the content throughout the learning journey. */
-  #app .shell main#main-content:is(.page-lesson, .page-activity, .page-crossword, .page-complete).has-journey {
+  #app .shell main#main-content:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult).has-journey {
     grid-template-rows: minmax(0, 1fr) auto !important;
     gap: 4px !important;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) > .section { grid-row: 1; }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .module-journey.slim-journey {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) > .section { grid-row: 1; }
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .module-journey.slim-journey {
     position: static !important; inset: auto !important; grid-row: 2;
     width: 100% !important; height: auto !important; min-height: 0;
     margin: 0 !important; padding: 0 !important;
     display: grid !important; grid-template-rows: 4px auto; gap: 4px;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-compact-body {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .journey-compact-body {
     display: grid !important; grid-template-columns: auto minmax(0, 1fr);
     gap: 4px; min-height: 0;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-progress-pill { min-height: 0; padding: 2px 4px; }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .journey-macro-steps {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .journey-progress-pill { min-height: 0; padding: 2px 4px; }
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .journey-macro-steps {
     display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .macro-step-pill {
     display: flex !important; flex-direction: row !important; justify-content: center;
     padding: 2px 4px !important; gap: 4px !important; height: auto !important;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill :is(.step-text, .step-count-badge) {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .macro-step-pill :is(.step-text, .step-count-badge) {
     font-size: 17px !important; line-height: 1.2 !important; padding: 0;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill :is(.step-icon, .step-indicator-icon) {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .macro-step-pill :is(.step-icon, .step-indicator-icon) {
     width: 18px; height: 18px; flex-basis: 18px;
   }
-  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete) .macro-step-pill:focus-visible {
+  #app :is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult) .macro-step-pill:focus-visible {
     outline: 3px solid #143f37 !important; outline-offset: -3px !important;
   }
 
@@ -4561,6 +4561,262 @@
   #app .page-complete :is(button, [role=button]):focus-visible { outline: 3px solid #143f37 !important; outline-offset: -3px !important; }
   #app .page-complete .primary:focus-visible { outline-color: #fff !important; box-shadow: inset 0 0 0 6px #143f37; }
 
+  /* Bloco 5: Ajustes. Cabeçalho, abas, painel e ações dividem a altura; o painel reflui em colunas. */
+  #app .page-settings .settings-section {
+    display: grid !important; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+    gap: 4px !important; height: 100%; min-width: 0; min-height: 0; padding: 4px !important; overflow: visible;
+  }
+  #app .page-settings .settings-page-header {
+    display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 8px; align-items: center; min-width: 0; margin: 0; padding: 0;
+  }
+  #app .page-settings .settings-header-copy h1 { margin: 0; font-size: 24px; line-height: 1.15; }
+  #app .page-settings .settings-header-copy p { margin: 0; font-size: 18px; line-height: 1.4; }
+  #app .page-settings .settings-mascot-zone {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: center;
+    width: 100%; min-width: 0; height: auto; margin: 0;
+  }
+  #app .page-settings .settings-mascot { --byte-size-screen: 72px; width: 72px; height: 72px; min-width: 72px; min-height: 72px; }
+  #app .page-settings .settings-speech-bubble {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px;
+    position: static; width: 100%; min-width: 0; height: auto; margin: 0; padding: 2px 6px; box-sizing: border-box;
+  }
+  #app .page-settings .settings-speech-bubble::before { display: none; }
+  #app .page-settings .settings-speech-bubble b { font-size: 18px; line-height: 1.4; font-weight: 650; min-width: 0; }
+  #app .page-settings .settings-speech-bubble .mascot-listen-pill {
+    min-width: 0; min-height: var(--control-min-size); padding: 2px 6px; gap: 4px;
+    font-size: 17px; line-height: 1.2; white-space: nowrap;
+  }
+  body:has(.desktop-voice-toggle[aria-checked="false"]) #app .page-settings .settings-speech-bubble { grid-template-columns: minmax(0, 1fr); }
+
+  #app .page-settings .settings-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  #app .page-settings .settings-tab {
+    min-width: 0; min-height: var(--control-min-size); height: auto; padding: 2px 8px; gap: 6px;
+    font-size: 17px; line-height: 1.2;
+  }
+  #app .page-settings .settings-tab .sym { width: 20px; height: 20px; min-width: 20px; flex: 0 0 20px; }
+
+  #app .page-settings .settings-panel {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto;
+    gap: 8px; min-width: 0; min-height: 0; margin: 0; padding: 0; align-items: stretch;
+  }
+  #app .page-settings .settings-panel > * { min-width: 0; min-height: 0; margin: 0; }
+  #app .page-settings .settings-panel:has(.settings-card-visual) { grid-template-rows: auto minmax(0, 1fr); }
+  #app .page-settings .settings-panel:has(.settings-card-sound) { grid-template-rows: minmax(0, 1fr); }
+  #app .page-settings .settings-panel:has(.settings-card-voice) { grid-template-rows: minmax(0, 1fr); }
+  #app .page-settings .settings-section-card, #app .page-settings .settings-comfort-hero {
+    display: grid; align-content: start; gap: 4px; padding: 8px !important; height: 100%; box-sizing: border-box;
+  }
+  #app .page-settings .settings-section-header { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 0 2px; border-bottom: 1.5px solid var(--line); }
+  #app .page-settings .settings-section-header h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+  #app .page-settings .settings-section-header p { display: block; margin: 0; font-size: 16px; line-height: 1.4; }
+  #app .page-settings .settings-card-icon-img { display: block; width: 32px; height: 32px; flex: 0 0 32px; }
+  #app .page-settings .setting-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px;
+    min-height: var(--control-min-size); margin: 0; padding: 2px 0;
+  }
+  #app .page-settings .setting-row > span { display: grid; min-width: 0; }
+  #app .page-settings .setting-row b { font-size: 18px; line-height: 1.3; }
+  #app .page-settings .setting-row small { display: block; font-size: 16px; line-height: 1.4; }
+  #app .page-settings .toggle { min-width: 0; min-height: var(--control-min-size); padding: 2px 10px; font-size: 17px; line-height: 1.2; white-space: nowrap; }
+  #app .page-settings :is(.preview-btn, .test-mascot-voice-btn, .comfort-preset-btn, .voice-settings > .secondary-button) {
+    width: 100%; min-width: 0; min-height: var(--control-min-size); padding: 2px 8px; gap: 6px;
+    font-size: 17px; line-height: 1.2; white-space: normal;
+  }
+  #app .page-settings .sym.action-icon, #app .page-settings .preview-btn .sym, #app .page-settings .test-mascot-voice-btn .sym { width: 20px; height: 20px; min-width: 20px; flex: 0 0 20px; }
+  #app .page-settings .settings-preview-row, #app .page-settings .voice-live-test-box { display: block; margin: 0; padding: 0; }
+
+  /* Visual: o Modo Super Tranquilo ocupa uma faixa; as quatro escolhas ficam abaixo. */
+  #app .page-settings .settings-comfort-hero {
+    grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(180px, .45fr); align-items: center; height: auto; gap: 8px; text-align: left;
+  }
+  #app .page-settings .comfort-hero-content { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; }
+  #app .page-settings .comfort-hero-icon { position: static; width: 40px; height: 40px; }
+  #app .page-settings .comfort-hero-text h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+  #app .page-settings .comfort-hero-text p { margin: 0; font-size: 18px; line-height: 1.4; }
+  #app .page-settings .settings-card-visual { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 4px 16px; height: 100%; }
+  #app .page-settings .settings-card-visual > .settings-section-header { grid-column: 1 / -1; }
+
+  /* Som: cada interruptor fica ao lado do seu teste. */
+  #app .page-settings .settings-card-sound { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 4px 16px; height: 100%; }
+  #app .page-settings .settings-card-sound > .settings-section-header { grid-column: 1 / -1; }
+  #app .page-settings .settings-card-sound .volume-row { grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 8px; }
+  #app .page-settings .settings-card-sound .volume-row label { display: flex; gap: 8px; align-items: center; }
+  #app .page-settings .volume-row b, #app .page-settings .volume-badge { font-size: 18px; line-height: 1.3; }
+  #app .page-settings input[type="range"] { min-width: 0; width: 100%; min-height: var(--control-min-size); height: var(--control-min-size); margin: 0; }
+
+  /* Voz: ritmo e teste à esquerda; modo, volume, velocidade e voz à direita. */
+  #app .page-settings .settings-card-voice { display: contents; }
+  #app .page-settings .settings-card-voice > :is(.settings-section-header, .voice-speed-block, .voice-live-test-box) { grid-column: 1; }
+  #app .page-settings .settings-card-voice > .settings-section-header { grid-row: 1; padding: 8px 8px 2px; background: var(--surface); border: 1.5px solid var(--line); border-bottom: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  #app .page-settings .settings-card-voice > .voice-speed-block { grid-row: 2; padding: 0 8px; background: var(--surface); border-inline: 1.5px solid var(--line); }
+  #app .page-settings .settings-card-voice > .voice-live-test-box { grid-row: 3; padding: 4px 8px 8px; background: var(--surface); border: 1.5px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius-card) var(--radius-card); }
+  #app .page-settings .voice-speed-block { display: grid; gap: 2px; align-content: start; }
+  #app .page-settings .voice-speed-block .setting-sublabel { font-size: 17px; line-height: 1.3; }
+  #app .page-settings .voice-speed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto !important; gap: 4px; height: auto; }
+  #app .page-settings .voice-speed-card {
+    flex-direction: column; justify-content: center; gap: 0; min-width: 0; min-height: var(--control-min-size); height: auto; padding: 2px;
+  }
+  #app .page-settings .speed-card-img { width: 28px; height: 28px; }
+  #app .page-settings .voice-speed-card strong { font-size: 17px; line-height: 1.2; }
+  #app .page-settings .voice-speed-card small { font-size: 16px; line-height: 1.2; }
+  #app .page-settings .settings-card-voice > .voice-settings {
+    grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none;
+    align-content: start; gap: 4px 8px; height: 100%; margin: 0; padding: 8px !important; box-sizing: border-box;
+  }
+  #app .page-settings .voice-settings > * { grid-column: 1 / -1; grid-row: auto; min-width: 0; margin: 0; }
+  #app .page-settings .voice-settings-heading { display: block; }
+  #app .page-settings .voice-settings-heading h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+  #app .page-settings .voice-settings-heading :is(.eyebrow, p) { display: block; margin: 0; font-size: 16px; line-height: 1.4; }
+  #app .page-settings .voice-mode-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  #app .page-settings .voice-mode-option { display: grid; align-content: center; gap: 0; min-width: 0; min-height: var(--control-min-size); height: auto; padding: 2px 4px; text-align: center; }
+  #app .page-settings .voice-mode-option strong { font-size: 17px; line-height: 1.2; }
+  #app .page-settings .voice-mode-option span { display: block; font-size: 16px; line-height: 1.3; }
+  #app .page-settings .voice-setting-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; align-items: end; }
+  #app .page-settings .voice-setting-fields label { display: flex; justify-content: space-between; gap: 4px; font-size: 17px; line-height: 1.3; }
+  #app .page-settings .voice-setting-fields output { font-size: 17px; line-height: 1.3; }
+  #app .page-settings .voice-setting-fields > label:has(select), #app .page-settings .voice-setting-fields > .voice-no-voices { grid-column: 1 / -1; }
+  #app .page-settings .voice-setting-fields select { width: 100%; min-height: var(--control-min-size); margin: 0; font-size: 17px; }
+  #app .page-settings .voice-no-voices { font-size: 16px; line-height: 1.4; margin: 0; }
+
+  #app .page-settings .settings-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  #app .page-settings .settings-actions button { min-width: 0; min-height: var(--control-min-size); height: auto; padding: 2px 8px; gap: 6px; font-size: 17px; line-height: 1.2; margin: 0; }
+  #app .page-settings :is(button, a, select, input, [role=tab], [role=switch]):focus-visible { outline: 3px solid var(--primary) !important; outline-offset: -3px !important; }
+  #app .page-settings .primary:focus-visible { outline-color: #fff !important; box-shadow: inset 0 0 0 6px #143f37; }
+
+/* Ajustes: controles e descrições ocupam colunas sem ocultar conteúdo. */
+#app .page-settings .settings-section { grid-template-columns: repeat(6,minmax(0,1fr)); grid-template-rows: auto minmax(0,1fr) auto !important; }
+#app .page-settings .settings-page-header { grid-column: 1/-1; grid-row: 1; }
+#app .page-settings .settings-tabs, #app .page-settings .settings-actions { display: contents; }
+#app .page-settings .settings-tab { grid-row: 3; padding: 2px; }
+#app .page-settings .settings-actions button { grid-row: 3; padding: 2px; }
+#app .page-settings .settings-panel { grid-column: 1/-1; grid-row: 2; gap: 4px; }
+#app .page-settings .settings-panel:has(.settings-card-visual) { grid-template-columns: .9fr 1fr 1fr; grid-template-rows: auto repeat(2,minmax(0,1fr)); }
+#app .page-settings .settings-comfort-hero { grid-column: 1; grid-row: 1/4; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 4px !important; }
+#app .page-settings .comfort-hero-content { display: block; }
+#app .page-settings .comfort-hero-icon { float: left; margin-right: 4px; }
+#app .page-settings .settings-card-visual { display: contents; }
+#app .page-settings .settings-card-visual > .settings-section-header { grid-column: 2/4; grid-row: 1; }
+#app .page-settings .settings-card-visual .setting-row { grid-column: 2; grid-row: 2; }
+#app .page-settings .settings-card-visual .setting-row:nth-child(3) { grid-column: 3; }
+#app .page-settings .settings-card-visual .setting-row:nth-child(4) { grid-row: 3; }
+#app .page-settings .settings-card-visual .setting-row:nth-child(5) { grid-column: 3; grid-row: 3; }
+#app .page-settings .setting-row { align-content: center; grid-template-columns: minmax(0,1fr) auto; padding: 0; gap: 2px; }
+#app .page-settings .setting-row > span { display: contents; }
+#app .page-settings .setting-row b { font-size: 18px; line-height: 1.2; grid-column: 1; grid-row: 1; }
+#app .page-settings .setting-row small { font-size: 16px; line-height: 1.25; grid-column: 1/-1; grid-row: 2; }
+#app .page-settings .setting-row .toggle { grid-column: 2; grid-row: 1; padding: 2px 4px; }
+#app .page-settings .settings-section-header p { line-height: 1.25; }
+#app .page-settings .settings-card-sound { padding: 4px !important; grid-template-rows: auto repeat(3,minmax(0,1fr)); }
+#app .page-settings .settings-card-sound .settings-preview-row { align-self: center; }
+#app .page-settings .settings-panel:has(.settings-card-voice) { grid-template-columns: .85fr 1fr 1fr; grid-template-rows: auto auto minmax(0,1fr) auto; }
+#app .page-settings .settings-card-voice > .settings-section-header { grid-column: 1; grid-row: 1; padding: 0; border: 0; }
+#app .page-settings .settings-card-voice > .voice-speed-block { grid-column: 1; grid-row: 2/4; padding: 0; border: 0; align-content: center; }
+#app .page-settings .settings-card-voice > .voice-live-test-box { grid-column: 1; grid-row: 4; padding: 0; border: 0; }
+#app .page-settings .settings-card-voice > .voice-settings { display: contents; }
+#app .page-settings .voice-settings > .voice-settings-heading { grid-column: 2/4; grid-row: 1; }
+#app .page-settings .voice-settings-heading :is(.eyebrow,p) { line-height: 1.25; }
+#app .page-settings .voice-settings-heading h2 { font-size: 20px; }
+#app .page-settings .voice-settings > .voice-mode-options { grid-column: 2; grid-row: 2/5; grid-template-columns: minmax(0,1fr); grid-template-rows: repeat(3,minmax(0,1fr)); gap: 2px; }
+#app .page-settings .voice-mode-option { padding: 2px; }
+#app .page-settings .voice-mode-option span { font-size: 17px; line-height: 1.15; }
+#app .page-settings .voice-settings > .voice-setting-fields { grid-column: 3; grid-row: 2/4; display: grid; grid-template-columns: minmax(0,1fr); gap: 0; align-content: center; }
+#app .page-settings .voice-setting-fields > * { grid-column: 1; grid-row: auto; }
+#app .page-settings .voice-setting-fields label { font-size: 17px; line-height: 1.1; }
+#app .page-settings .voice-setting-fields label:has(select) { display: grid; gap: 0; }
+#app .page-settings .voice-setting-fields select { padding: 0 4px; min-width: 0; }
+#app .page-settings .voice-settings > [data-voice-action=test] { grid-column: 3; grid-row: 4; }
+#app .page-settings .speed-card-img { display: none; }
+#app .page-settings .voice-speed-card small { font-size: 17px; line-height: 1.1; }
+#app .page-settings .voice-speed-grid { grid-template-columns: minmax(0,1fr) !important; gap: 2px; }
+#app .page-settings .voice-speed-card { flex-direction: row; gap: 4px; }
+
+
+#app .page-settings :is(.settings-tab, .settings-actions button) .sym { display: none; }
+#app .page-settings .settings-card-voice > .settings-section-header .settings-card-icon-img { display: none; }
+#app .page-settings .settings-card-voice > .settings-section-header h2 { font-size: 20px; }
+#app .page-settings .settings-panel:has(.settings-card-voice) { grid-template-rows: auto minmax(0,1fr) auto; }
+#app .page-settings .settings-card-voice > .voice-speed-block { grid-row: 2; }
+#app .page-settings .settings-card-voice > .voice-live-test-box { grid-row: 3; }
+#app .page-settings .voice-settings > .voice-mode-options { grid-row: 2/4; }
+#app .page-settings .voice-settings > .voice-setting-fields { grid-row: 2; grid-template-columns: 115px minmax(0,1fr); gap: 0 4px; }
+#app .page-settings .voice-setting-fields > input { grid-column: 2; }
+#app .page-settings .voice-setting-fields > label { grid-column: 1; }
+#app .page-settings .voice-setting-fields label[for=voice-volume] { grid-row: 1; }
+#app .page-settings #voice-volume { grid-row: 1; }
+#app .page-settings .voice-setting-fields label[for=voice-rate] { grid-row: 2; }
+#app .page-settings #voice-rate { grid-row: 2; }
+#app .page-settings .voice-setting-fields > :is(label:has(select),.voice-no-voices) { grid-column: 1/-1; grid-row: 3; }
+#app .page-settings .voice-settings > [data-voice-action=test] { grid-row: 3; }
+#app .page-settings .voice-setting-fields output { font-size: 17px; line-height: 1.1; }
+
+/* Progresso: cabeçalho, filtros, seis fases e retomada em uma única grade. */
+#app .shell .page-adult .progress-dashboard { display:grid !important; grid-template-columns: minmax(0,1fr) 190px; grid-template-rows: 78px auto auto minmax(0,1fr) auto; gap:2px; height:100%; min-height:0; }
+#app .shell .page-adult :is(.progress-desktop-body,.progress-categories-col,.progress-category-panel,.progress-resume-col) { display:contents !important; }
+#app .shell .page-adult .progress-hero-banner { grid-column:1; grid-row:1; display:grid !important; grid-template-columns:72px minmax(0,1fr); grid-template-rows:minmax(0,1fr); height:100%; min-height:0; padding:0; margin:0; gap:4px; }
+#app .shell .page-adult .progress-hero-mascot { grid-column:1; grid-row:1; width:72px; height:72px; }
+#app .shell .page-adult .progress-hero-left { grid-column:2; grid-row:1; min-width:0; }
+#app .shell .page-adult .progress-hero-banner h1 { font-size:22px; line-height:1.1; margin:0; }
+#app .shell .page-adult .progress-hero-mascot :is(.progress-mascot-btn,.mascot) { --byte-size-screen:72px; width:72px; height:72px; min-width:72px; min-height:72px; }
+#app .shell .page-adult .progress-speech-bubble { display:block !important; position:static; width:100%; padding:0 2px; margin:0; border:0; min-height:0; font-size:18px; line-height:1.4; }
+#app .shell .page-adult .progress-speech-bubble::before { display:none; }
+#app .shell .page-adult .progress-speech-bubble b { font-size:18px; line-height:1.4; font-weight:500; }
+#app .shell .page-adult .progress-listen-btn { float:right; display:inline-flex; width:100px; padding:0; gap:2px; margin:0 0 0 4px; min-height:var(--control-min-size); font-size:17px; line-height:1.1; }
+#app .shell .page-adult .progress-listen-btn .sym { display:none; }
+#app .shell .page-adult .progress-metrics-grid { grid-column:2; grid-row:1; display:grid !important; grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:2px; margin:0; min-height:0; }
+#app .shell .page-adult .progress-metric-card { display:flex; gap:4px; padding:0 4px; min-height:0; }
+#app .shell .page-adult .progress-metric-card .sym { width:20px; height:20px; flex:0 0 20px; }
+#app .shell .page-adult .metric-info { display:flex; flex-wrap:wrap; align-items:center; gap:0 6px; }
+#app .shell .page-adult .metric-info :is(span,strong) { font-size:16px; line-height:1.1; margin:0; }
+#app .shell .page-adult .progress-category-tabs { grid-column:1/-1; grid-row:2; display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:0; }
+#app .shell .page-adult .progress-category-tab { display:flex; flex-direction:row; gap:4px; min-height:var(--control-min-size); padding:2px; font-size:17px; line-height:1.1; }
+#app .shell .page-adult .progress-category-tab img { display:block !important; width:22px; height:22px; flex:0 0 22px; }
+#app .shell .page-adult .progress-category-tab small { font-size:17px; line-height:1.1; }
+#app .shell .page-adult .progress-category-summary { grid-column:1; grid-row:3; display:flex; gap:4px; margin:0; padding:0; }
+#app .shell .page-adult .progress-category-summary :is(h3,strong) { font-size:18px; line-height:1.2; margin:0; }
+#app .shell .page-adult .progress-page-grid { grid-column:1; grid-row:4; display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; min-height:0; }
+#app .shell .page-adult .progress-page-card { display:grid !important; grid-template-columns:40px minmax(0,1fr); grid-template-rows:auto auto auto; gap:0 4px; padding:2px; height:100%; min-height:var(--control-min-size); align-content:center; font:17px/1.05 Arial,sans-serif; }
+#app .shell .page-adult .progress-page-card > .trail-icon { display:block; grid-column:1; grid-row:1/4; width:40px; height:44px; min-height:0; object-fit:contain; align-self:center; }
+#app .shell .page-adult .module-card-copy { display:contents; }
+#app .shell .page-adult .module-card-copy b { grid-column:2; grid-row:1; font:17px/1.05 Arial,sans-serif; margin:0; overflow:visible; white-space:normal; }
+#app .shell .page-adult .module-stage-detail { grid-column:2; grid-row:2; font:17px/1.05 Arial,sans-serif; white-space:normal; display:block; overflow:visible; margin:0; }
+#app .shell .page-adult .module-card-status { grid-column:2; grid-row:3; font:17px/1.05 Arial,sans-serif; }
+#app .shell .page-adult .module-card-status .sym { width:16px; height:16px; }
+#app .shell .page-adult .progress-page-card > .trail-action-btn { grid-column:1; grid-row:3; display:flex; flex-direction:row; justify-content:center; padding:0; font:17px/1.05 Arial,sans-serif; }
+#app .shell .page-adult .trail-action-btn .sym { display:none; }
+#app .shell .page-adult .progress-pager { grid-column:1; grid-row:5; display:grid; grid-template-columns:1fr auto 1fr; gap:4px; min-height:0; padding:0; }
+#app .shell .page-adult .progress-pager button { min-height:var(--control-min-size); padding:2px; font-size:17px; line-height:1.1; }
+#app .shell .page-adult .progress-pager .pager-status { font-size:16px; line-height:1.2; }
+#app .shell .page-adult .progress-resume-card { grid-column:2; grid-row:3/5; display:grid; grid-template-columns:72px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; height:100%; gap:2px; padding:2px; min-height:0; }
+#app .shell .page-adult .progress-resume-card > div:first-child { grid-column:1/-1; }
+#app .shell .page-adult .progress-resume-card > img { grid-column:1; grid-row:2; width:72px; height:80px; align-self:center; object-fit:contain; }
+#app .shell .page-adult .progress-resume-card > div:nth-of-type(2) { grid-column:2; grid-row:2; align-self:center; }
+#app .shell .page-adult .progress-resume-card h2 { font-size:20px; line-height:1.1; margin:0; }
+#app .shell .page-adult .progress-resume-card h3 { font-size:18px; line-height:1.1; margin:0; }
+#app .shell .page-adult .progress-resume-card p { font-size:16px; line-height:1.2; margin:0; }
+#app .shell .page-adult .progress-resume-card button { grid-column:1/-1; grid-row:3; min-height:var(--control-min-size); font-size:17px; line-height:1.1; padding:2px; }
+#app .shell .page-adult .progress-footer-actions { grid-column:2; grid-row:5; display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+#app .shell .page-adult .progress-footer-actions button { min-height:var(--control-min-size); height:auto; padding:2px; font-size:17px; line-height:1.1; }
+#app .shell .page-adult .progress-footer-actions .sym { display:none; }
+#app .shell .page-adult :is(button,[role=button]):focus-visible { outline:3px solid #143f37 !important; outline-offset:-3px !important; }
+#app .shell .page-adult .primary:focus-visible { outline-color:white !important; box-shadow:inset 0 0 0 6px #143f37; }
+
+#app .page-settings { font-family: Arial,sans-serif; }
+
+
+#app .shell .page-adult { font-family: Arial,sans-serif; }
+#app .shell .page-adult :is(.progress-category-tab,.progress-footer-actions button,.progress-pager button,.progress-listen-btn) { line-height:1.1 !important; }
+#app .shell .page-adult .progress-listen-btn { white-space:normal; }
+#app .shell .page-adult .progress-page-card { grid-template-columns:32px minmax(0,1fr) 86px; padding:1px 2px; gap:0 2px; border-width:1px; }
+#app .shell .page-adult .progress-page-card > .trail-icon { width:32px; height:32px; grid-row:2/4; }
+#app .shell .page-adult .module-card-copy b { grid-column:1/-1; }
+#app .shell .page-adult .module-stage-detail { grid-column:2; grid-row:2/4; align-self:center; }
+#app .shell .page-adult .module-card-status { grid-column:3; grid-row:2; }
+#app .shell .page-adult .module-card-status .sym { display:none; }
+#app .shell .page-adult .progress-page-card > .trail-action-btn { grid-column:3; grid-row:3; justify-content:start; }
+#app .shell .page-adult .progress-page-card :is(b,small,.module-card-status,.trail-action-btn) { font:17px/1.1 Arial,sans-serif !important; }
+
   /* Shared floors and geometry; individual screen reflow follows in later blocks. */
   :root {
     --space-1: var(--layout-space-xs);
@@ -4767,40 +5023,40 @@
 @media (min-width: 992px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px),
        (min-width: 768px) and (max-width: 991px) and (orientation: landscape) and (min-height: 500px) and (max-width: 1100px) {
 
-  #app .shell.has-app-navigation:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) {
-    grid-template-columns: 48px minmax(0, 1fr) 100px 104px 108px !important;
+  #app .shell.has-app-navigation:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) {
+    grid-template-columns: 48px minmax(0, 1fr) 100px 116px 108px !important;
     gap: 4px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.topbar, .desktop-toolbar, .desktop-toolbar-actions) { display: contents !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .brand {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) :is(.topbar, .desktop-toolbar, .desktop-toolbar-actions) { display: contents !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .brand {
     grid-column: 1; grid-row: 1; width: 48px; padding: 0;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .brand-logo { width: 48px !important; height: 44px !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .brand-logo { width: 48px !important; height: 44px !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .nav.app-navigation {
     grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-destination {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .nav.app-navigation .nav-destination {
     flex-direction: row !important; padding: 0 !important; gap: 2px !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-label { line-height: 1.15 !important; letter-spacing: -.2px; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .nav.app-navigation .nav-icon { width: 16px !important; height: 16px !important; flex-basis: 16px; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-context {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .nav.app-navigation .nav-label { line-height: 1.15 !important; letter-spacing: -.2px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .nav.app-navigation .nav-icon { width: 16px !important; height: 16px !important; flex-basis: 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .desktop-context {
     grid-column: 3; grid-row: 1; min-width: 0; width: 100%; line-height: 1.2;
     justify-content: center; align-content: center;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.desktop-voice-toggle, .comfort-shortcut) > span { min-width: 0; white-space: normal !important; line-height: 1.15 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .desktop-voice-toggle {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .desktop-context :is(span, strong) { font-size: 16px !important; line-height: 1.2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) :is(.desktop-voice-toggle, .comfort-shortcut) > span { min-width: 0; white-space: normal !important; line-height: 1.15 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .desktop-voice-toggle {
     grid-column: 4; grid-row: 1; width: 100%; padding: 0 !important; gap: 2px;
     font-size: 17px; line-height: 1.2 !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) .topbar .comfort-shortcut {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) .topbar .comfort-shortcut {
     grid-column: 5; grid-row: 1; width: 100%; flex-direction: row !important;
     padding: 0 !important; gap: 2px; margin: 0; line-height: 1.2 !important;
   }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.desktop-voice-toggle, .comfort-shortcut) .sym { width: 16px; height: 16px; flex: 0 0 16px; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) main#main-content { grid-column: 1 / -1 !important; grid-row: 2 !important; }
-  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete)) :is(.brand, .nav-destination, .comfort-shortcut, .desktop-voice-toggle):focus-visible {
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) :is(.desktop-voice-toggle, .comfort-shortcut) .sym { width: 16px; height: 16px; flex: 0 0 16px; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) main#main-content { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  #app .shell:has(:is(.page-lesson, .page-activity, .page-crossword, .page-complete, .page-settings, .page-adult)) :is(.brand, .nav-destination, .comfort-shortcut, .desktop-voice-toggle):focus-visible {
     outline: 3px solid #143f37 !important; outline-offset: -3px !important;
   }
 
